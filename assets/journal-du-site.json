@@ -1,0 +1,56 @@
+{
+  "type": "journal-du-site-sophia",
+  "version": 1,
+  "formule": "sceau = SHA-256(prev + date|fait|source) ; prev du premier maillon = GENÈSE",
+  "entrees": [
+    {
+      "seq": 0,
+      "date": "2026-11-25",
+      "fait": "La demande au fonds Epistemics est soumise : 20 000 $ US, quatre sections versées au mot près.",
+      "source": "Dossier — paquet de soumission Epistemics du 25 novembre 2026",
+      "sceau": "91e19af94c51c50f3df3b0d4c6e30e68e0e1936e0912905cc1cd9e493ab104bf"
+    },
+    {
+      "seq": 1,
+      "date": "2026-11-27",
+      "fait": "Le nom d'entreprise est décidé : Mémoire Cumulative Chaînée Souveraine (MCCS).",
+      "source": "Décision d'Alexandre Vautour Gagnon, 27 novembre 2026",
+      "sceau": "d884c3f948fac597df9c8ed71353c84919124089c8f073f296dc87fdddd0f49d"
+    },
+    {
+      "seq": 2,
+      "date": "2026-11-28",
+      "fait": "Le Registre des conditions est complété : les conditions de 19 plateformes, lues de A à Z et versées au registre.",
+      "source": "Registre des conditions des plateformes — passe 3 du 28 novembre 2026",
+      "sceau": "9a8abf2f84088b1863ab48718ebbb4bb5be06782a110d62aaacf869a592fdc9b"
+    },
+    {
+      "seq": 3,
+      "date": "2026-11-29",
+      "fait": "Ancrage hebdomadaire de la chaîne : le sceau maître est horodaté à l'extérieur du site (Bitcoin et RFC 3161).",
+      "source": "Dossier — ancrage hebdomadaire du 29 novembre 2026",
+      "sceau": "9e5abd266b896a388bab4fe2ebc47e9bb160a53569ed8103162fa69943651dd2"
+    },
+    {
+      "seq": 4,
+      "date": "2026-11-30",
+      "fait": "La version 8 du site est publiée et revérifiée à la page servie.",
+      "source": "Publication de la version 8 — 30 novembre 2026",
+      "sceau": "cf2c74a8eeb109b007c97e1e4824b5ef87a40a5f6b943cecaba63f9b31eb079f"
+    },
+    {
+      "seq": 5,
+      "date": "2026-11-30",
+      "fait": "Le Registre des promesses est versé : 97 engagements du conseil municipal de Sainte-Martine, chaînés et vérifiables.",
+      "source": "Registre des promesses — rapport du 30 novembre 2026",
+      "sceau": "9946cb2c56564197a11afc9cb925fc236401bda564f98c318fb3822690a2524e"
+    },
+    {
+      "seq": 6,
+      "date": "2026-11-30",
+      "fait": "L'espion inverse (extension de navigateur) et le logiciel Contre-espion sont construits et éprouvés au chantier.",
+      "source": "Rapports de construction du 30 novembre 2026",
+      "sceau": "61a5488d52fcf185ce6fa993446b32537c11ffa687346f72947dbe6777469e88"
+    }
+  ]
+}
