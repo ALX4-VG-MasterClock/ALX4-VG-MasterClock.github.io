@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="manifeste-sceau" content="c8d2ffd06f3bd85e0400c290f56bae01459f914eda176f53e2eaede2a8e54b47">
+<meta name="manifeste-sceau" content="82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F4F7F9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#081A2C">
@@ -465,6 +465,35 @@ footer a{color:var(--rouge);font-weight:700}
 #btn-envoyer{background:var(--rouge);color:#fff;border:0}
 .sources{background:var(--puit);border:1px solid var(--ligne)}
 </style>
+<section id="recolte-du-jour" style="max-width:900px;margin:2rem auto;padding:1.2rem 1.4rem;border:2px solid #b8860b;border-radius:10px">
+  <h2>La récolte du jour</h2>
+  <p>Chaque jour, la ronde du Web rapporte des pièces. Elles sont travaillées ici, en français — résumé, idée première, angle, élaboration — et rien ne devient un article sans la rétention d’Alex. La récolte du jour, telle qu’elle se présente :</p>
+  <div id="recolte-liste"><p>La récolte du jour se charge…</p></div>
+  <script>
+  (function () {
+    var boite = document.getElementById('recolte-liste');
+    fetch('assets/recolte-du-jour.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('absent'); return r.json(); })
+      .then(function (d) {
+        var pieces = (d && d.pieces) || [];
+        if (!pieces.length) { boite.innerHTML = '<p>Aucune pièce retenue pour l’instant.</p>'; return; }
+        boite.innerHTML = '';
+        pieces.forEach(function (p) {
+          var art = document.createElement('article');
+          function bloc(titre, texte) {
+            if (!texte) return '';
+            return '<h3 style="margin:.8rem 0 .2rem">' + titre + '</h3><p style="margin:.1rem 0">' + texte + '</p>';
+          }
+          art.innerHTML = bloc('Résumé', p.resume) + bloc('L’idée première', p.idee_premiere) + bloc('L’angle de SoPHIa', p.angle) + bloc('Élaboration', p.elaboration)
+            + (p.source ? '<p style="margin:.5rem 0 0"><em>Source : ' + p.source + '</em></p>' : '')
+            + (p.statut ? '<p style="margin:.2rem 0 0"><strong>' + p.statut + '</strong></p>' : '');
+          boite.appendChild(art);
+        });
+      })
+      .catch(function () { boite.innerHTML = '<p>La récolte du jour n’est pas encore déposée.</p>'; });
+  })();
+  </script>
+</section>
 <footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
 <script src="assets/elaboration.js" defer></script>
 </body>

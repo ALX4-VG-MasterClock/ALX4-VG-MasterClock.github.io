@@ -28,7 +28,7 @@
     body.impression-recu .ne-pas-imprimer { display: none !important; }
   }
 </style>
-<meta name="manifeste-sceau" content="c8d2ffd06f3bd85e0400c290f56bae01459f914eda176f53e2eaede2a8e54b47">
+<meta name="manifeste-sceau" content="82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b">
 </head>
 <body>
 <nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
@@ -49,6 +49,7 @@
 
   <section id="section-depot">
     <h2>Déposer une œuvre</h2>
+    <div data-bandeau-palier="12" data-palier-nom="Déposer une œuvre" data-palier-montant="15 000"><strong>Se débloque au palier 12 — Déposer une œuvre (15 000 $) — </strong><a href="paliers.html">voir le baromètre</a>. Le dépôt public gratuit — le versement de ton maillon au registre public — entre en service à ce grade. Le dépôt local ci-dessous, sur ton appareil, reste gratuit et ouvert.</div>
     <label for="depot-fichier">Ton œuvre en fichier (texte, image, document, code…) — lu ici même, jamais envoyé</label>
     <input id="depot-fichier" type="file">
     <label for="depot-texte">… ou ton œuvre en texte (si un fichier est choisi, c'est lui qui est déposé)</label>
@@ -350,5 +351,6 @@ $('verifier-oeuvre').addEventListener('click', async () => {
   maj(); setInterval(maj, 1000);
 } catch (e) {} })();
 </script>
+<script type="module" src="modules/module-paliers.js"></script>
 </body>
 </html>

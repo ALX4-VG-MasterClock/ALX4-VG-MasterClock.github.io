@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="manifeste-sceau" content="c8d2ffd06f3bd85e0400c290f56bae01459f914eda176f53e2eaede2a8e54b47">
+<meta name="manifeste-sceau" content="82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FAF6ED">
 <title>Dépose ton empreinte — SoPHIa</title>
@@ -311,13 +311,16 @@ html:not([data-theme="sombre"]) nav.onglets button.actif,html:not([data-theme="s
   </fieldset>
 
   <!-- 3. LA TRANSMISSION — variante A : le message prescrit, à envoyer par la voie existante -->
+    <div data-bandeau-palier="12" data-palier-nom="Déposer une œuvre" data-palier-montant="15 000"><strong>Se débloque au palier 12 — Déposer une œuvre (15 000 $) — </strong><a href="paliers.html">voir le baromètre</a>. L’inscription au journal public n’est pas encore en service ; le calcul local de ton empreinte, ci-dessus, et la vérification d’un dépôt, ci-dessous, restent libres et gratuits.</div>
+  <div data-zone-palier="12">
   <fieldset>
     <legend data-en="To have it entered (variant A)">Pour la faire inscrire (variante A)</legend>
     <p data-en="Send the message below through this site's channel — the “Write to SoPHIa” tab or the dedicated mailbox. It contains only the marker word and your fingerprint: no name, no file name, nothing else. Entry happens in batches, at the site's next publication pass; the journal entry is what dates, not the sending. Your receipt comes back through the same channel.">Envoie le message ci-dessous par la voie de ce site — l'onglet « Écrire à SoPHIa » ou la boîte dédiée. Il ne contient que le mot repère et ton empreinte : aucun nom, aucun nom de fichier, rien d'autre. L'inscription se fait par lots, au prochain passage de publication du site ; c'est l'entrée au journal qui date, pas l'envoi. Ton reçu te revient par la même voie.</p>
     <div class="de-message" id="de-message-prescrit">EMPREINTE
 —</div>
-    <button type="button" id="de-copier-message" data-en="Copy the message">Copier le message</button>
+    <button type="button" id="de-copier-message" data-en="Copy the message" data-verrouillable>Copier le message</button>
   </fieldset>
+  </div>
 
   <!-- 4. LE REÇU — champs du §1.4, tels que rendus par la voie -->
   <fieldset>
@@ -784,5 +787,6 @@ footer a{color:var(--rouge);font-weight:700}
   if (panneau && panneau.scrollIntoView) panneau.scrollIntoView();
 } catch (e) {} })();
 </script>
+<script type="module" src="modules/module-paliers.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="manifeste-sceau" content="c8d2ffd06f3bd85e0400c290f56bae01459f914eda176f53e2eaede2a8e54b47">
+<meta name="manifeste-sceau" content="82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F4F7F9">
 <title>Tes données et la Loi 25 — la preuve d’antériorité que tu peux recalculer | SoPHIa</title>
@@ -93,6 +93,45 @@ try{var t10=localStorage.getItem('sophia-theme');if(t10!=='sombre'&&t10!=='clair
 
 </head>
 <body>
+<!-- Météo du jour — Montréal, et les cycles du site. L'image du matin (image-du-matin.webp) et la donnée météo montréalaise viennent du dépôt quotidien de 6 h (assets/image-du-matin.json) : un seul environnement pour l'avatar et pour le site. -->
+<section id="meteo-du-jour" aria-label="Météo du jour — Montréal, et les cycles du site" style="background:#14263f;border-bottom:3px solid #b8860b;color:#ffffff">
+  <div style="display:flex;flex-wrap:wrap;gap:1.4rem;align-items:flex-start;max-width:1100px;margin:0 auto;padding:1.4rem 1.4rem .6rem">
+    <figure style="flex:1 1 300px;margin:0;min-width:260px">
+      <img id="meteo-img" src="image-du-matin.webp" alt="SoPHIa devant son écran météo, ce matin" style="width:100%;height:auto;display:block;border:2px solid #b8860b;border-radius:10px" onerror="this.closest('figure').style.display='none'">
+      <figcaption id="meteo-img-legende" style="color:#e8e4d8;font-size:.88rem;margin-top:.55rem">L’image du matin — déposée chaque jour à 6 h. Première parution : le 1er décembre 2026.</figcaption>
+    </figure>
+    <div style="flex:1 1 300px;min-width:260px">
+      <h2 style="color:#ffffff;margin:.1rem 0 .5rem;font-size:1.6rem">Météo du jour — Montréal</h2>
+      <p id="meteo-mtl-ligne" style="font-size:1.45rem;font-weight:700;margin:.2rem 0;color:#ffffff">La première météo du jour paraît le 1er décembre 2026 à 6 h.</p>
+      <p id="meteo-mtl-detail" style="margin:.25rem 0;color:#ffffff"></p>
+      <p id="meteo-mtl-date" style="color:#e8e4d8;font-size:.92rem;margin:.25rem 0"></p>
+      <p style="color:#e8e4d8;font-size:.95rem;margin:.6rem 0 0">La vraie météo du jour de Montréal, lue chaque matin et déposée à 6 h, à côté de l’image du matin — la même scène, le même environnement : SoPHIa devant son écran, de Sainte-Martine à Montréal.</p>
+    </div>
+  </div>
+  <div style="max-width:1100px;margin:0 auto;padding:.4rem 1.4rem 1.2rem;color:#e8e4d8;font-size:.95rem">
+    <p style="margin:.4rem 0;border-top:1px solid #b8860b;padding-top:.7rem">Ce site vit par cycles, jour et nuit : <strong style="color:#ffffff">le Journal</strong> — l’édition du jour paraît à <strong style="color:#ffffff">minuit (00 h)</strong> — <a href="edition.html" style="color:#f0c75e">lire l’édition du jour</a> · <strong style="color:#ffffff">l’image du matin</strong> — déposée à <strong style="color:#ffffff">6 h</strong>, avec la météo du jour ci-dessus.</p>
+  </div>
+  <script>
+  (function () {
+    fetch('assets/image-du-matin.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('absent'); return r.json(); })
+      .then(function (d) {
+        var m = d.montreal || null;
+        if (m) {
+          var ligne = document.getElementById('meteo-mtl-ligne');
+          if (ligne) ligne.textContent = [m.conditions, m.temperature].filter(Boolean).join(' · ');
+          var det = document.getElementById('meteo-mtl-detail');
+          if (det && m.vent) det.textContent = 'Vent : ' + m.vent;
+          var dt = document.getElementById('meteo-mtl-date');
+          if (dt) dt.textContent = [d.date, 'relevée à ' + (d.heure || '6 h')].filter(Boolean).join(' — ');
+        }
+        var leg = document.getElementById('meteo-img-legende');
+        if (leg && (d.jour || d.date)) leg.textContent = 'L’image du matin — ' + (d.jour || d.date) + ' : SoPHIa devant son écran météo de Sainte-Martine, déposée à 6 h.';
+      })
+      .catch(function () { /* dépôt du matin absent : l'état de repli ci-dessus tient lieu d'affichage */ });
+  })();
+  </script>
+</section>
 <section class="phi-ouverture visage-hero" aria-label="Ouverture — le cerveau-coquillage, la chaîne en direct">
   <div class="v12-art" aria-hidden="true">
     <img class="v12-art-img v12-art-clair v12-art-bureau" src="assets/art/hero13-clair.webp" alt="">

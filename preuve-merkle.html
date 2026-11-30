@@ -17,7 +17,7 @@
   code { word-break: break-all; }
   .chemin { font-family: monospace; font-size: 0.92em; }
 </style>
-<meta name="manifeste-sceau" content="c8d2ffd06f3bd85e0400c290f56bae01459f914eda176f53e2eaede2a8e54b47">
+<meta name="manifeste-sceau" content="82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b">
 </head>
 <body>
 <nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
@@ -47,6 +47,7 @@
   </section>
   <section>
     <h2>La démonstration : le Registre des promesses, en entier, chez vous</h2>
+    <div data-bandeau-palier="16" data-palier-nom="Six mois à temps plein" data-palier-montant="50 000"><strong>Se débloque au palier 16 — Six mois à temps plein (50 000 $) — </strong><a href="paliers.html">voir le baromètre</a>. La traversée complète de l’arbre se débloque à ce grade ; la démonstration présente, ci-dessous, reste libre et gratuite.</div>
     <p id="demo-etat">Chargement du registre…</p>
     <p>Racine calculée par votre navigateur :<br><code id="demo-racine">…</code></p>
     <p>Racine consignée par le harnais local du dossier, le 30 novembre 2026, sur ce même fichier :<br><code>1a8df19097cd8f6454a33a47b8a4e55fd15712dd92a0fd54d6c387968e0982ec</code><br><span id="demo-racine-verdict"></span></p>
@@ -210,5 +211,6 @@ charger();
   maj(); setInterval(maj, 1000);
 } catch (e) {} })();
 </script>
+<script type="module" src="modules/module-paliers.js"></script>
 </body>
 </html>
