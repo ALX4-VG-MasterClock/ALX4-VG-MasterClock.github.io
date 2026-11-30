@@ -15,6 +15,8 @@
  * est détectable par qui les cherche — le canal cache le CONTENU, il ne
  * rend pas le porteur indétectable.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 const ZW = ['​', '‌']; // bit 0, bit 1

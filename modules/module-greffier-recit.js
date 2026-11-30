@@ -11,6 +11,8 @@
  * pour chaque maillon recalculé. Aucun fait n'est ajouté : le greffier
  * ne raconte que ce que la chaîne contient.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

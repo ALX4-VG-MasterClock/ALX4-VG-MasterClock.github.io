@@ -13,6 +13,8 @@
  * soumise aux règles CORS du site visé ; quand elle est bloquée, le citoyen
  * colle le texte de la page — le sceau porte alors sur le texte collé.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

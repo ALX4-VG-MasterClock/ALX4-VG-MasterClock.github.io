@@ -10,6 +10,8 @@
  * La couche radio (Bluetooth LE via conteneur natif, Wi-Fi Direct,
  * LoRa) transporte ces paquets sans jamais les lire.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 // SHA-256 hex via WebCrypto (crypto.subtle), disponible navigateur et conteneur natif.

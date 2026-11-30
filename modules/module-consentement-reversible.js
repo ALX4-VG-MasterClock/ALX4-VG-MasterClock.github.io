@@ -13,6 +13,8 @@
  * Borne : ceci trace le consentement entre les parties ; sa force en cas de
  * litige appartient aux tribunaux — le module produit la preuve, pas le jugement.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

@@ -13,6 +13,8 @@
  * exactement ce que la méthode d'Alex dénonce. L'écran neutre ne dit
  * rien — il ne ment pas.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function cleDepuisPhrase(phrase, sel) {

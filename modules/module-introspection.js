@@ -17,6 +17,8 @@
  * n'est prétendu, et les alertes sont des lectures de dates et de
  * mots présents dans les chambres, pas des conseils.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 import { vecteurTrigrammes, cosinus } from './module-resonance.js';

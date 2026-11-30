@@ -17,6 +17,8 @@
  * l'engagement — le champ « sceauEmetteur » est réservé à cette fin.
  * Aucune preuve à divulgation nulle complète n'est simulée ici.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

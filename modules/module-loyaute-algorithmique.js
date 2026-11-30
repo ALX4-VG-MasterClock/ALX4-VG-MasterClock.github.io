@@ -15,6 +15,8 @@
  * les deux consultations — les horodatages des deux sceaux font partie
  * de la preuve et bornent la conclusion.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

@@ -13,6 +13,8 @@
  * Le texte généré est un document de demande, pas un avis juridique.
  * L'envoi reste le geste du citoyen, en son nom.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 const DROITS_PAR_ATOME = {

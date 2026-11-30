@@ -19,6 +19,8 @@
  * aucun autre site ; il agit uniquement sur ce que le coquillage émet
  * depuis l'appareil de la personne, quand elle l'a activé.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 // Générateur pseudo-aléatoire déterministe (mulberry32) depuis une graine texte.

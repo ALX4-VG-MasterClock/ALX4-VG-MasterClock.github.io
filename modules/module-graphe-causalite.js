@@ -15,6 +15,8 @@
  * Formule fidèle à la chaîne d'Alex : SHA-256 du précédent et du contenu.
  * (φ est le cap de l'œuvre, pas un ingrédient du hachage.)
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

@@ -13,6 +13,8 @@
  * au-delà, les caméras perdent des fragments ; la fontaine repasse en
  * boucle jusqu'à complétude.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

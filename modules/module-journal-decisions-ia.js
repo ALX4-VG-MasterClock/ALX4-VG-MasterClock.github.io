@@ -11,6 +11,8 @@
  * C'est la discipline des classes [T]/[R]/[V] du dossier d'Alex, offerte
  * comme outil : [R] réponse de modèle, [V] vérification humaine, décision.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

@@ -13,6 +13,8 @@
  * lie les utilisateurs de bonne foi, elle ne détruit pas les copies
  * qu'un tiers aurait déjà déchiffrées.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 const ITERATIONS = 150000;

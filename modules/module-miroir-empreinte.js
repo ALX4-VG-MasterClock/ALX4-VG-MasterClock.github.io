@@ -11,6 +11,8 @@
  * pistage affiché est le SHA-256 de l'ensemble — calculé et gardé ici.
  * Aucune donnée ne quitte l'appareil : le miroir regarde, il ne rapporte pas.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

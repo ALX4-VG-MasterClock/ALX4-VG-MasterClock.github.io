@@ -13,6 +13,8 @@
  * seule qu'un recul a eu lieu — la lecture des passages reste humaine.
  * L'angle sémantique (plongements) peut s'y brancher via module-sens.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 import { vecteurTrigrammes, cosinus } from './module-resonance.js';

@@ -14,6 +14,8 @@
  * la borne supérieure vient de l'ancrage public (OpenTimestamps, RFC 3161)
  * et de la réception par des témoins.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

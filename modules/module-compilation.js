@@ -10,6 +10,8 @@
  * prêt à imprimer ou à déposer. La compilation est mécanique : elle
  * assemble et cite, elle n'écrit aucun texte nouveau.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 function compilerLivre(corpusData, dateISO) {

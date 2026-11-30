@@ -11,6 +11,8 @@
  * JAMAIS dans le site : ils vivent dans l'outil privé de l'auteur.
  * Aucun serveur d'activation : la vérification se fait sur place.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 // Clé publique de l'auteur (JWK) — À REMPLACER par la vraie clé générée

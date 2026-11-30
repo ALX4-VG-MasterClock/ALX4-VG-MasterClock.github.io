@@ -14,6 +14,8 @@
  * protocole rend la triche impossible, pas l'abandon. Les empreintes
  * engagées restent la preuve publique de l'abandon.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {
