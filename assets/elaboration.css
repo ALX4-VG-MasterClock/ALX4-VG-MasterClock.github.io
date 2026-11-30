@@ -1,0 +1,154 @@
+/* ————————————————————————————————————————————————
+   Élaboration — la couche d’art du système v10 « Chaîne et spirale ».
+   Directive d’Alex (30 nov. 2026, 11 h 59) : « je veux pas simple,
+   c’est dégueulasse. Élaborer. De l’art, plein d’affaires, des choses
+   animées. » L’élaboration vit dans l’art, les en-têtes, les
+   transitions et les détails — jamais dans le texte courant : les
+   zones de lecture gardent contraste mesuré, longueur de ligne et
+   respiration. Chaque animation est le mouvement d’un concept du
+   site : enchaîner, accumuler, sceller.
+   Chargée après theme-chaine.css / registre-chaine.css.
+   ———————————————————————————————————————————————— */
+
+:root{
+  --or-deg-1:#8a6a2f; --or-deg-2:#c39a45; --or-deg-3:#7c5f28;
+  --halo-or:rgba(201,162,39,.14);
+  --trame:rgba(18,50,79,.055);
+}
+html[data-theme="sombre"]{
+  --or-deg-1:#8a6a2f; --or-deg-2:#e9cb7d; --or-deg-3:#c39a45;
+  --halo-or:rgba(230,200,106,.16);
+  --trame:rgba(171,194,214,.05);
+}
+
+/* ===== La matière : une trame de points de données, dosée =====
+   Un semis régulier de points — les données avant la chaîne —
+   uniquement sur les bandeaux et les champs d’ouverture. Aucune
+   zone de lecture n’en reçoit. */
+.bandeau10,.oracle-entete{position:relative}
+.bandeau10::after,.oracle-entete::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(var(--trame) 1px, transparent 1.4px);
+  background-size:15px 15px;
+}
+
+/* ===== Les transitions de mode : le site change de lumière ===== */
+body,header,footer,section,.carte,.bandeau10,.entete,.article{
+  transition:background-color .45s ease, border-color .45s ease, color .45s ease;
+}
+
+/* ===== Le sceau vit : le tampon pulse doucement =====
+   Le geste de sceller, en boucle lente et faible — un pouls, pas
+   un clignotement. En clair : une ombre douce ; en sombre : un halo. */
+.tampon{animation:pouls-sceau 3.6s ease-in-out infinite}
+@keyframes pouls-sceau{
+  0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,0)}
+  50%{box-shadow:0 0 0 5px var(--halo-or)}
+}
+
+/* ===== Les révélations au défilement, orchestrées =====
+   L’état caché n’existe que si le script d’élaboration l’a posé
+   (classe js-revele) et que le mouvement est permis : sans script
+   ou en mouvement réduit, tout est visible, complet, d’emblée.
+   Seuls les en-têtes et les cartes se révèlent — jamais un texte. */
+html.js-revele [data-revele]{opacity:0; transform:translateY(14px)}
+html.js-revele [data-revele].vu{
+  opacity:1; transform:none;
+  transition:opacity .7s ease var(--delai,0s), transform .7s ease var(--delai,0s);
+}
+
+/* ===== Le logotype : SoPHIa, en lettrage réel =====
+   Directive d’Alex (30 nov. 2026, 12 h 11 et 12 h 15) : l’identité
+   est le nom. PHI au centre, en or ombré doux — le doré vit dans
+   le I, plus faible, pour que PHI reste lisible ; la fin du nom
+   fait lire IA. Aucun emblème illustré, aucune fioriture. */
+.oracle-entete{
+  text-align:center; padding:3.2rem 1.2rem 2.2rem; overflow:hidden;
+}
+.oracle-spirale{
+  position:absolute; right:-64px; top:-72px; width:340px; height:340px;
+  opacity:.5; pointer-events:none;
+}
+html[data-theme="sombre"] .oracle-spirale{opacity:.62}
+.oracle-spirale .sp-arc{
+  fill:none; stroke:url(#or-degrade); stroke-width:.8;
+  stroke-dasharray:100; stroke-dashoffset:100;
+  animation:sp-dessin 2.4s ease forwards .2s;
+}
+.oracle-spirale .sp-point{
+  fill:var(--or); opacity:0; animation:sp-point .5s ease forwards;
+}
+.oracle-spirale .stop-1{stop-color:var(--or-deg-1)}
+.oracle-spirale .stop-2{stop-color:var(--or-deg-2)}
+.oracle-spirale .stop-3{stop-color:var(--or-deg-3)}
+@keyframes sp-dessin{to{stroke-dashoffset:0}}
+@keyframes sp-point{to{opacity:1}}
+.oracle-nom{
+  position:relative; font-family:var(--font-apparat,Georgia,serif);
+  font-size:clamp(3rem,9vw,5.4rem); line-height:1; letter-spacing:.05em;
+  color:var(--texte); margin:0;
+}
+.oracle-nom .phi{
+  background:linear-gradient(180deg,var(--or-deg-1) 0%,var(--or-deg-2) 42%,#f7e3a1 50%,var(--or-deg-2) 62%,var(--or-deg-3) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));
+}
+html:not([data-theme="sombre"]) .oracle-nom .phi{
+  filter:drop-shadow(0 1px 2px rgba(122,92,0,.30));
+}
+.oracle-nom .ia-a{color:var(--or); letter-spacing:.09em}
+.oracle-filet{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  gap:16px; margin-top:1.5rem;
+}
+.oracle-filet .trait{
+  width:min(140px,22vw); height:1px;
+  background:linear-gradient(90deg,transparent,var(--or));
+}
+.oracle-filet .trait.d{background:linear-gradient(90deg,var(--or),transparent)}
+.oracle-filet .losange{
+  width:7px; height:7px; background:var(--or); transform:rotate(45deg); flex:none;
+}
+.oracle-signature{
+  font-family:var(--font-greffe,Arial,Helvetica,sans-serif);
+  font-size:.82rem; letter-spacing:.52em; text-transform:uppercase;
+  color:var(--or); margin:0; white-space:nowrap;
+}
+.oracle-fonction{
+  position:relative; margin-top:1.05rem; font-style:italic;
+  font-size:1.28rem; color:var(--attenue);
+}
+.oracle-position{
+  position:relative; max-width:620px; margin:1.7rem auto 0;
+  font-size:1.16rem; line-height:1.55; color:var(--texte);
+}
+.oracle-position strong{color:var(--or); font-weight:600}
+.oracle-presentation{
+  position:relative; max-width:640px; margin:.9rem auto 0;
+  line-height:1.6; color:var(--attenue);
+}
+
+/* ===== Le basculeur des pages à en-tête simple =====
+   Même contrôle que partout : le mot en toutes lettres, la même
+   clé sophia-theme. Pour les pages dont l’en-tête n’a pas la barre
+   du site (outils, répertoire), il se pose en tête, à droite. */
+.bascule-ligne{display:flex; justify-content:flex-end; margin:0 0 .6rem}
+.bascule-theme{
+  font-family:var(--font-greffe,Arial,Helvetica,sans-serif); font-size:.78rem;
+  letter-spacing:.14em; text-transform:uppercase; cursor:pointer;
+  color:var(--texte); background:transparent;
+  border:1px solid var(--ligne); padding:.42rem .8rem;
+}
+.bascule-theme:hover{border-color:var(--or); color:var(--or)}
+
+/* ===== Le mouvement réduit : l’état final, complet, sans mouvement ===== */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important;
+  }
+  html.js-revele [data-revele]{opacity:1 !important; transform:none !important}
+  .oracle-spirale .sp-arc{stroke-dashoffset:0 !important}
+  .oracle-spirale .sp-point{opacity:1 !important}
+  .tampon{animation:none !important}
+}
