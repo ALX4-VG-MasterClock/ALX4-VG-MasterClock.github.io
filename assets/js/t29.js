@@ -98,6 +98,15 @@
           entrees.forEach(function(b){if(b.parentElement.style.display!=='none')any=true;});
           f.style.display=any?'':'none';
         });
+        // Refonte navigation (30 nov. 2026) : les sections pliables du menu
+        // (Explorer, Espace d'Alex) s'ouvrent sur les résultats de la recherche
+        // et se referment quand la recherche s'efface.
+        mPan.querySelectorAll('details.menu-famille').forEach(function(d){
+          if(!q){d.open=false;return;}
+          var vis=false;
+          d.querySelectorAll('button.menu-entree').forEach(function(b){if(b.parentElement.style.display!=='none')vis=true;});
+          d.open=vis;
+        });
         if(mVide)mVide.style.display=total?'none':'';
       });
     }
