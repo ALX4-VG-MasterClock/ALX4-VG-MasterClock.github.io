@@ -1,0 +1,14 @@
+{
+  "format": "sophia-sceau/1",
+  "site": "https://alx4-vg-masterclock.github.io/",
+  "auteur": {
+    "nom": "Alexandre Vautour Gagnon",
+    "orcid": "https://orcid.org/0009-0006-9124-4407"
+  },
+  "genere": "2026-11-30T00:40:43.393832-05:00",
+  "manifeste": {
+    "fichier": "manifeste-v8.json",
+    "racine": "1133b5f24f490df6e4c29fe5485984e91b3a69cfae0b25b9dba5caa5773954a2",
+    "sceau": "bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe"
+  }
+}
