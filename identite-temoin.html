@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identité et témoin — on te reconnaît par le SHA, on ne connaît rien de toi | SoPHIa</title>
+<meta name="description" content="Ton identité ici est une somme : une chaîne de SHA-256 accumulée depuis ta première visite — tes choix, tes reçus, tes visites. Le site est ton témoin externe : il ne garde que des empreintes et des heures, il te reconnaît par la poignée de main MATCH, et il prouve que tes choix existaient à une date — sans jamais rien connaître de toi.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/identite-temoin.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .bloc-outil { border-top: 1px solid rgba(127,127,127,.35); padding: .8rem 0 .4rem; }
+  .actions-outil button { font: inherit; padding: .55rem 1rem; cursor: pointer; border: 1px solid currentColor; border-radius: .4rem; background: transparent; margin: .2rem .3rem .2rem 0; }
+  .actions-outil input[type="text"], .actions-outil input[type="password"] { font: inherit; padding: .45rem .6rem; width: min(34rem, 100%); }
+  #identite-empreinte, #identite-tete { word-break: break-all; }
+  #chaine-resultat, #poignee-resultat, #depot-actuel { white-space: pre-wrap; word-break: break-word; border: 1px solid rgba(127,127,127,.4); padding: 1rem; }
+  #profil-texte, #recu-texte, #import-texte, #export-zone { width: 100%; min-height: 6rem; font: inherit; }
+  #liste-couches p { border-left: 3px solid rgba(127,127,127,.4); padding-left: .8rem; word-break: break-all; }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="services.html">← Retour aux services</a></p>
+  <h1>Identité et témoin — on te reconnaît par le SHA</h1>
+  <p>Le manque, d’abord : partout ailleurs, « ton identité » veut dire ton nom, ton courriel, ton numéro — des choses qu’on te demande, qu’on stocke, qu’on perd ou qu’on revend. Et quand tu veux prouver qu’un choix était le tien, à telle date, il ne te reste que ta parole contre leurs journaux.</p>
+  <p>Ici, c’est l’inverse. <strong>Ton identité est une somme</strong> : une chaîne de SHA-256 qui naît sur ton appareil et grandit à mesure que tu accumules — un profil de choix, un reçu, une visite, un appareil, un lieu. Chaque couche est hachée dans la précédente ; on ne revient jamais à la case départ. Et le site devient <strong>ton témoin externe</strong> : il ne garde que des empreintes et des heures. <strong>On ne connaît rien de toi — on te reconnaît par le SHA, on te mémorise par le SHA, on peut t’aider par le SHA.</strong> Quand tu en as besoin, tu présentes ta chaîne, le site recalcule, et c’est la poignée de main : <strong>MATCH</strong> — tes choix existaient à la date du dépôt, prouvés par un témoin qui n’a jamais rien su d’autre.</p>
+</header>
+<main>
+  <section>
+    <h2>Comment ça marche — quatre pas</h2>
+    <ol>
+      <li><strong>La genèse.</strong> Ton appareil tire une graine secrète au hasard cryptographique. Son empreinte SHA-256 devient ton identité. La graine ne s’affiche pas, ne se copie pas d’ici, ne quitte jamais ton appareil — sauf dans un export de sauvegarde que tu composes toi-même.</li>
+      <li><strong>Les couches.</strong> Chaque chose que tu verses — un profil de choix vérifié, l’empreinte d’un reçu, une visite — devient une couche chaînée : <em>tête = SHA-256(tête précédente + type + empreinte du contenu + date)</em>. La chaîne ne garde que des empreintes, jamais les contenus.</li>
+      <li><strong>Le témoin.</strong> Tu déposes ta tête de chaîne : le témoin ne conserve que ton empreinte d’identité, cette tête, et l’heure. C’est une chaîne crypto, dans l’esprit de Bitcoin : ce qui est déposé ne se réécrit pas en silence.</li>
+      <li><strong>La poignée de main.</strong> Plus tard, quand tu dois prouver, ta chaîne est recalculée au complet, depuis la graine. Si la tête égale l’empreinte déposée : <strong>MATCH</strong>. Un seul caractère changé quelque part : <strong>ÉCART</strong>, et la couche fautive est nommée.</li>
+    </ol>
+    <p>À ce stade du chantier, tout se passe sur ton appareil, et le « registre du témoin » ci-dessous est une <strong>démonstration locale</strong> du mécanisme — le vrai point de dépôt est spécifié, et il ne sera déployé que sur décision. La mécanique, elle, est réelle et éprouvée dès maintenant.</p>
+  </section>
+
+  <section>
+    <h2>1) Genèse — faire naître ton identité-somme</h2>
+    <p id="etat-identite" role="status"></p>
+    <p class="actions-outil"><button type="button" id="btn-creer-identite">Faire naître mon identité</button></p>
+    <div id="bloc-identite" hidden>
+      <p>Ton empreinte d’identité :<br><code id="identite-empreinte"></code></p>
+      <p>Tête de chaîne actuelle :<br><code id="identite-tete"></code></p>
+      <p>Couches accumulées : <strong id="identite-nb-couches">0</strong></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2) Ajouter une couche — ton identité évolue</h2>
+    <p>Chaque couche dit : à cette date, ceci s’est ajouté à ta somme. La chaîne ne conserve que l’empreinte du contenu — le contenu reste chez toi.</p>
+
+    <div class="bloc-outil">
+      <h3>Un profil de choix</h3>
+      <p>Le profil que compose la page <a href="mes-choix.html">Mes choix</a> — tes options cochées, signées de ton geste. Ici, son empreinte est <strong>revérifiée avant d’être chaînée</strong> : un profil modifié donne ÉCART et est refusé, ici comme partout.</p>
+      <p><input type="file" id="profil-fichier" accept=".json,application/json"></p>
+      <p><textarea id="profil-texte" placeholder="… ou colle ici le contenu du fichier profil (.json)"></textarea></p>
+      <p class="actions-outil"><button type="button" id="btn-ajouter-profil">Vérifier et chaîner ce profil</button></p>
+      <p id="profil-message" role="status"></p>
+    </div>
+
+    <div class="bloc-outil">
+      <h3>Un reçu</h3>
+      <p>N’importe quel document dont tu veux pouvoir prouver l’existence et l’intégrité à une date : un fichier, ou un texte collé. Seule son empreinte entre dans la chaîne.</p>
+      <p><input type="file" id="recu-fichier"></p>
+      <p><textarea id="recu-texte" placeholder="… ou colle ici un texte dont l’empreinte sera chaînée"></textarea></p>
+      <p class="actions-outil"><button type="button" id="btn-ajouter-recu">Chaîner ce reçu</button></p>
+      <p id="recu-message" role="status"></p>
+    </div>
+
+    <div class="bloc-outil">
+      <h3>Une visite</h3>
+      <p>La couche du contexte : la date, l’appareil que ton navigateur déclare, et le lieu si tu veux l’écrire. Chaque téléphone, chaque lieu nourrit l’identité — c’est l’accumulation qui la fait.</p>
+      <p>Appareil déclaré par ton navigateur : <span id="visite-appareil">…</span></p>
+      <p class="actions-outil"><input type="text" id="visite-lieu" placeholder="Lieu (libre, peut rester vide)"></p>
+      <p class="actions-outil"><button type="button" id="btn-ajouter-visite">Chaîner cette visite</button></p>
+      <p id="visite-message" role="status"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3) Ta chaîne — la voir, la revérifier</h2>
+    <p>Voici ta somme, couche par couche : dates, types, empreintes. La revérification recalcule tout, depuis la graine — si une seule couche avait été retouchée, elle serait nommée.</p>
+    <div id="liste-couches"></div>
+    <p class="actions-outil"><button type="button" id="btn-reverifier">Revérifier ma chaîne</button></p>
+    <pre id="chaine-resultat" aria-live="polite"></pre>
+  </section>
+
+  <section>
+    <h2>4) Le témoin externe — déposer, puis la poignée de main</h2>
+    <p>Déposer, c’est dire au témoin : « à cette heure, ma tête de chaîne était celle-ci ». Il ne reçoit rien d’autre — pas ton nom, pas tes contenus, pas ta graine. Plus tard, la poignée de main compare ta chaîne recalculée à ce dépôt : c’est ainsi que le site te reconnaît, et qu’il peut attester que tes choix existaient à cette date.</p>
+    <pre id="depot-actuel"></pre>
+    <p class="actions-outil">
+      <button type="button" id="btn-deposer">Déposer ma tête chez le témoin (démonstration)</button>
+      <button type="button" id="btn-poignee">Faire la poignée de main</button>
+    </p>
+    <pre id="poignee-resultat" aria-live="polite"></pre>
+    <p>Le témoin regarde dans l’autre sens que les pisteurs : l’outil qui observe ce qui part de toi, vers qui et pourquoi, est le <a href="contre-espion.html">Contre-espion — l’espion inverse</a>. Le témoin, lui, ne regarde que des empreintes — et c’est assez pour prouver.</p>
+  </section>
+
+  <section>
+    <h2>5) Sauvegarde, restauration, départ — et les bornes</h2>
+    <p>Ton identité vit sur cet appareil. Pour qu’elle survive à un téléphone perdu ou changé, exporte-la. Avec une <strong>phrase secrète</strong>, la graine et les repères de tes couches voyagent chiffrés (AES-GCM, clé dérivée par PBKDF2-SHA-256, 150 000 itérations). Sans phrase, l’export est <strong>en clair et contient ta graine</strong> : garde-le comme un mot de passe maître.</p>
+    <p class="actions-outil"><input type="password" id="export-phrase" placeholder="Phrase secrète pour chiffrer l’export (optionnel)"></p>
+    <p class="actions-outil">
+      <button type="button" id="btn-exporter">Composer l’export</button>
+      <button type="button" id="btn-telecharger-export">Télécharger l’export (.json)</button>
+    </p>
+    <p><textarea id="export-zone" readonly placeholder="L’export composé apparaîtra ici"></textarea></p>
+    <h3>Restaurer</h3>
+    <p><input type="file" id="import-fichier" accept=".json,application/json"></p>
+    <p><textarea id="import-texte" placeholder="… ou colle ici le contenu d’un export d’identité-somme"></textarea></p>
+    <p class="actions-outil"><input type="password" id="import-phrase" placeholder="Phrase secrète de l’export, s’il est chiffré"></p>
+    <p class="actions-outil"><button type="button" id="btn-importer">Restaurer cette identité</button></p>
+    <p id="import-message" role="status"></p>
+    <h3>Départ</h3>
+    <p>Tout effacer de cet appareil est un geste définitif : identité, chaîne et dépôt de démonstration disparaissent. <strong>La borne, dite net : perdre la graine sans export, c’est une identité irréconstructible.</strong> Le témoin ne garderait alors qu’une empreinte orpheline — une preuve datée que cette somme a existé, et rien de plus.</p>
+    <p class="actions-outil"><button type="button" id="btn-tout-effacer">Tout effacer de cet appareil</button></p>
+    <p id="depart-message" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Ce que le témoin ne saura jamais</h2>
+    <ul>
+      <li><strong>Ton nom.</strong> Il n’y a ni compte, ni courriel, ni formulaire d’identité : il n’y a qu’une empreinte.</li>
+      <li><strong>Tes contenus.</strong> Tes choix, tes reçus, tes lieux ne voyagent pas : ils restent chez toi, et seule leur empreinte peut être déposée.</li>
+      <li><strong>Ta graine.</strong> Elle ne quitte ton appareil que dans un export que tu composes — jamais vers le site.</li>
+      <li><strong>Qui tu es.</strong> Le témoin peut attester qu’une somme existait à une date et qu’elle recalcule MATCH. Relier cette somme à une personne, c’est toi qui le fais, quand tu en as besoin — en présentant ta chaîne.</li>
+    </ul>
+    <p>Et ce que cette page ne fait pas : elle ne dépose encore rien chez un vrai témoin (le registre ci-dessus est la démonstration locale du mécanisme, étiquetée comme telle), elle n’envoie rien, elle ne garde rien ailleurs que dans le stockage de ton navigateur. Efface tout (section 5), et il ne reste rien.</p>
+    <noscript>
+      <p>Cette page a besoin de JavaScript : l’identité naît, se chaîne et se revérifie sur ton appareil, par calcul — rien n’est transmis. Sans JavaScript, le mécanisme reste décrit ci-dessus, et le configurateur de choix est à <a href="mes-choix.html">Mes choix</a>.</p>
+    </noscript>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-identite-temoin.js"></script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

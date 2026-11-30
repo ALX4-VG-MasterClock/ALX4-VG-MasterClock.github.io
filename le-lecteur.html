@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Lecteur — le site lit tes SHA-256 et te raconte ce qui s’est passé | SoPHIa</title>
+<meta name="description" content="Tu reviens sur le site avec l’export de ton identité-somme : le Lecteur revérifie chaque couche, retrouve ta dernière visite reconnue chez le témoin, et te raconte l’intervalle — chez toi, dans tes choix, dans le monde. Chaque ligne du récit pointe son empreinte. La lecture se fait sur ton appareil ; le site ne reçoit rien.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/le-lecteur.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .lecteur-actions button { font: inherit; padding: .55rem 1rem; cursor: pointer; border: 1px solid currentColor; border-radius: .4rem; background: transparent; }
+  #lecture-resultat, #volet-choix-resultat { white-space: pre-wrap; word-break: break-word; border: 1px solid rgba(127,127,127,.4); padding: 1rem; }
+  #identite-texte, #profil-ancien-texte, #profil-nouveau-texte { width: 100%; min-height: 6rem; font: inherit; }
+  #tete-temoin, #phrase { width: 100%; font: inherit; }
+  #volet-chez-toi details { border-top: 1px solid rgba(127,127,127,.35); padding: .6rem 0; }
+  #volet-chez-toi summary { cursor: pointer; }
+  #volet-chez-toi pre { white-space: pre-wrap; word-break: break-word; }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="identite-temoin.html">← Identité et témoin — là où ta chaîne naît</a></p>
+  <h1>Le Lecteur — ce qui s’est passé, ce qui a changé</h1>
+  <p>Le manque, d’abord : tu reviens sur un site, et personne ne te dit ce qui s’est passé depuis ton départ. Tes affaires ont bougé — des choix, des reçus, des visites — et le monde aussi — des conditions relues, des versions publiées — mais tout ça dort en empreintes SHA-256 que rien ne lit à voix haute. <strong>Cette page est le Lecteur : elle lit les SHA-256.</strong> Tu lui présentes l’export de ton identité-somme ; elle revérifie chaque couche, retrouve ta dernière visite reconnue chez le témoin, et te raconte l’intervalle — chez toi, dans tes choix, dans le monde. Chaque ligne du récit peut s’agrandir jusqu’à son empreinte.</p>
+  <p>Et la règle tient ici comme partout sur ce site : <strong>la lecture se fait sur ton appareil.</strong> Le site ne reçoit rien, ne garde rien — il lit ce que tu lui présentes, le temps de la page, puis tout s’efface.</p>
+</header>
+<main id="lecteur-app">
+  <section>
+    <h2>Comment ça marche — trois pas</h2>
+    <ol>
+      <li><strong>Présente ton export.</strong> Le fichier d’identité-somme que la page <a href="identite-temoin.html">Identité et témoin</a> t’a remis — ou son contenu, collé. Si ton export est chiffré, ta phrase ouvre le bloc sensible (la graine et les détails des visites) ; sans elle, la lecture continue, partielle et dite comme telle.</li>
+      <li><strong>Le Lecteur revérifie.</strong> La graine refait ton identité ; chaque couche recalcule sa tête, une à une. Verdict : MATCH — ou le premier écart, nommé par son numéro de couche.</li>
+      <li><strong>Il raconte l’intervalle.</strong> Depuis la tête que tu as déposée chez le témoin — ta dernière visite reconnue — tout ce qui suit est raconté : les couches nouvelles chez toi, tes choix changés si tu présentes tes deux profils, et les faits du journal du site qui tombent dans tes dates.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Présente ton identité-somme</h2>
+    <p><input type="file" id="identite-fichier" accept=".json,application/json"></p>
+    <p><textarea id="identite-texte" placeholder="… ou colle ici le contenu du fichier d’export (.json)"></textarea></p>
+    <div id="bloc-phrase" hidden>
+      <p>Ton export porte un bloc chiffré. Ta phrase — celle que tu as choisie à l’export — ouvre la graine et les détails des visites. Elle ne quitte pas ton appareil et n’est jamais gardée.</p>
+      <p><input type="password" id="phrase" autocomplete="off" placeholder="Ta phrase d’export"></p>
+    </div>
+    <p>Si l’export ne porte pas son dépôt de témoin, tu peux coller ici la tête déposée (l’empreinte que le témoin t’a reconnue) :</p>
+    <p><input type="text" id="tete-temoin" placeholder="Tête déposée chez le témoin (SHA-256, optionnel)"></p>
+    <p class="lecteur-actions"><button type="button" id="btn-lire">Lire — revérifier et raconter</button></p>
+    <pre id="lecture-resultat" aria-live="polite"></pre>
+    <noscript>
+      <p>Le Lecteur a besoin de JavaScript pour recalculer les empreintes — tout se fait alors sur ton appareil, rien n’est transmis. Sans JavaScript, tes sceaux restent revérifiables à la main depuis la page <a href="verifier.html">Vérifier</a>.</p>
+    </noscript>
+  </section>
+
+  <section>
+    <h2 id="intervalle-titre">Depuis ta dernière visite</h2>
+    <div id="volet-chez-toi">
+      <p>Ce volet se remplit à la lecture : tes couches nouvelles, en phrases — la somme d’abord, puis chaque couche, puis son détail, à mesure que tu agrandis.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tes choix changés — l’ancien profil contre le nouveau</h2>
+    <p>Ta chaîne dit <em>qu’un</em> profil de choix a été versé ; elle ne dit pas ce qu’il contient — une empreinte ne se lit pas. Pour raconter ce qui a changé dans tes choix, présente les deux fichiers profil de la page <a href="mes-choix.html">Mes choix</a> : l’ancien et le nouveau. Le Lecteur revérifie chacun (MATCH ou ÉCART), puis nomme, en langage clair, les options ajoutées et les options retirées.</p>
+    <p>Ancien profil : <input type="file" id="profil-ancien-fichier" accept=".json,application/json"></p>
+    <p><textarea id="profil-ancien-texte" placeholder="… ou colle ici le contenu de l’ancien profil (.json)"></textarea></p>
+    <p>Nouveau profil : <input type="file" id="profil-nouveau-fichier" accept=".json,application/json"></p>
+    <p><textarea id="profil-nouveau-texte" placeholder="… ou colle ici le contenu du nouveau profil (.json)"></textarea></p>
+    <p class="lecteur-actions"><button type="button" id="btn-comparer">Comparer les deux profils</button></p>
+    <pre id="volet-choix-resultat" aria-live="polite"></pre>
+  </section>
+
+  <section>
+    <h2>Dans le monde — le journal du site, dans tes dates</h2>
+    <div id="volet-monde">
+      <p>Le site tient son propre journal chaîné — ses lectures, ses publications, ses faits datés et sourcés. À ta lecture, le Lecteur le revérifie (MATCH, ou l’écart nommé) et n’en raconte que les faits qui tombent dans ton intervalle.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Les bornes du Lecteur — dites comme elles sont</h2>
+    <ul>
+      <li><strong>Il ne reçoit rien.</strong> Aucun fichier, aucune empreinte, aucune phrase n’est envoyé au site ni conservé par lui. Ferme la page : tout disparaît.</li>
+      <li><strong>Il ne lit pas le contenu d’une empreinte.</strong> Un SHA-256 prouve qu’une chose existe et n’a pas changé ; il ne dit pas ce qu’elle contient. C’est pourquoi le volet des choix exige les deux fichiers profil : sans eux, ce volet le dit et se ferme, plutôt que deviner.</li>
+      <li><strong>Sans la graine, la vérification est partielle.</strong> Les couches sont alors revérifiées tête à tête, depuis l’identité déclarée dans l’export — leur cohérence est prouvée, mais l’ancre elle-même n’est pas refaite. Le verdict le dit : MATCH <em>partiel</em>, jamais déguisé en complet.</li>
+      <li><strong>Le témoin, à ce stade, est une démonstration locale.</strong> La tête déposée que le Lecteur situe est celle que ton export porte. Le vrai point de dépôt — empreintes seulement, racine publiée — est spécifié et attend la décision d’Alex ; tant qu’il n’est pas déployé, la poignée de main se joue entre ton export et ton dépôt local, et c’est écrit.</li>
+      <li><strong>Il raconte ce que les couches disent — rien de plus.</strong> Une couche de visite sans détail lisible est racontée comme une visite, sans appareil ni lieu inventés. Un récit qui pointe ses empreintes n’a pas le droit d’en rajouter.</li>
+    </ul>
+    <p>Pour faire naître ou continuer ta chaîne : <a href="identite-temoin.html">Identité et témoin</a>. Pour composer ou refaire tes choix : <a href="mes-choix.html">Mes choix</a>. Pour voir ce qui part de ton navigateur, en direct : le <a href="contre-espion.html">Contre-espion</a>. Pour revérifier un sceau seul : <a href="verifier.html">Vérifier</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-lecteur.js"></script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

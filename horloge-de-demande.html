@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’Horloge de demande — votre délai de 30 jours, compté, et le reçu quand il tombe | SoPHIa</title>
+<meta name="description" content="Tenez le dossier de votre demande d’accès ou de rectification : compte à rebours réel jusqu’à l’échéance des 30 jours de la loi, relance écrite composée à l’échéance, et — le délai dépassé — un reçu de dépassement scellé SHA-256, revérifiable, la pièce de votre plainte.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/horloge-de-demande.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="options-complementaires.html">← Retour aux options complémentaires</a></p>
+  <h1>L’Horloge de demande — le délai compte, même quand personne ne répond</h1>
+  <p>La loi donne <strong>30 jours</strong> pour répondre à votre demande d’accès ou de rectification (secteur privé, Québec). Le dépassement, lui, se fait en silence : pas de compte à rebours, pas de trace, rien à joindre à une plainte. Cette horloge tient votre dossier jour par jour ; à l’échéance, elle compose la relance ; le délai dépassé, elle émet le <strong>reçu de dépassement</strong> — scellé, daté, revérifiable. Le silence de l’autre devient votre pièce.</p>
+  <p><em>Idée de SoPHIa versée le 30 novembre 2026 au Registre des vrais problèmes, retenue le même jour par Alex : « on les retient toutes ». L’Horloge prolonge le <a href="barometre-loi-25.html">Baromètre de la Loi 25</a> — qui affiche ce que les documents des plateformes énoncent sur les délais — là où il s’arrête : votre demande, à vous, suivie jusqu’à la pièce.</em></p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : un droit avec un délai a besoin d’une horloge et d’un reçu</h2>
+    <p>Vous avez envoyé votre demande — composée, s’il le fallait, par le <a href="agir-sur-mes-donnees.html">générateur de demandes</a>. Puis commence la partie invisible : attendre. Trente jours passent, ou tombent. Sans trace tenue de votre côté, le dépassement n’existe que dans votre souvenir. L’Horloge retourne la situation : la date d’envoi, l’échéance calculée, le compte des jours et, le cas échéant, le reçu scellé du dépassement — de quoi écrire la relance, puis la plainte, sur pièces plutôt que sur impressions.</p>
+  </section>
+
+  <section>
+    <h2>Ouvrir le dossier d’une demande</h2>
+    <form id="hd-form">
+      <p><label for="hd-org">L’organisation à qui la demande a été envoyée</label><br>
+      <input id="hd-org" type="text" style="width:100%;"></p>
+      <p><label for="hd-type">Le type de demande</label><br>
+      <select id="hd-type"></select></p>
+      <p><label for="hd-envoi">La date d’envoi</label><br>
+      <input id="hd-envoi" type="date"></p>
+      <p><label for="hd-delai">Le délai applicable, en jours (30 par défaut — secteur privé, Québec ; réglez-le si votre régime diffère)</label><br>
+      <input id="hd-delai" type="number" min="1" max="365" value="30"></p>
+      <p><button type="submit">Ouvrir le dossier et lancer l’horloge</button></p>
+    </form>
+    <div id="hd-form-retour" aria-live="polite"></div>
+    <noscript><p>L’horloge compte avec les modules du site (JavaScript requis). Le calcul, lui, se refait au calendrier : date d’envoi + 30 jours = l’échéance.</p></noscript>
+  </section>
+
+  <section>
+    <h2>Vos dossiers, comptés en direct</h2>
+    <div id="hd-dossiers"></div>
+    <p><button id="hd-recu-liste" type="button" style="display:none;">Émettre les reçus des dossiers dépassés</button></p>
+    <div id="hd-recus" aria-live="polite"></div>
+    <h3>La relance écrite</h3>
+    <p>À l’échéance — ou dès le dépassement —, la relance se compose depuis le dossier choisi, au mot près. Copiez-la, complétez les crochets, envoyez-la ; adressez-la au bon responsable avec le <a href="repertoire-rprp.html">Répertoire des RPRP</a>. Si une réponse arrive entre-temps, le <a href="decodeur-reponse.html">décodeur de réponse reçue</a> prépare la suite.</p>
+    <p><button id="hd-relance" type="button" disabled>Composer la relance du dossier sélectionné</button></p>
+    <textarea id="hd-texte-relance" rows="16" style="width:100%;" readonly></textarea>
+  </section>
+
+  <section>
+    <h2>Le journal chaîné des reçus</h2>
+    <p>Chaque reçu de dépassement émis y est versé, scellé (SHA-256, chaîne de sceaux), conservé sur votre appareil seulement. La revérification recalcule la chaîne entière : MATCH, ou ÉCART au maillon fautif près.</p>
+    <div id="hd-journal-liste"></div>
+    <p><button id="hd-verifier" type="button">Revérifier la chaîne</button> <button id="hd-exporter" type="button">Exporter le journal (JSON)</button> <span id="hd-verif" aria-live="polite"></span></p>
+  </section>
+
+  <section>
+    <h2>Preuve : ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>L’échéance se refait au calendrier.</strong> Date d’envoi + 30 jours : n’importe quel calendrier confirme le compte que l’horloge affiche.</li>
+      <li><strong>Le reçu se rescellle sous vos yeux.</strong> Son sceau est le SHA-256 de la chaîne ; la revérification intégrée le recalcule, et l’altération d’un seul caractère de l’export répond ÉCART.</li>
+      <li><strong>Le délai affiché est celui du régime nommé.</strong> 30 jours : la loi du secteur privé québécois telle que modifiée par la Loi 25, pour l’accès et la rectification — le <a href="barometre-loi-25.html">Baromètre</a> montre ce que les plateformes, elles, énoncent dans leurs documents.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>L’étiquette honnête — ce que cet outil fait, et ce qu’il ne fait pas</h2>
+    <ul>
+      <li><strong>Il compte et il scelle ; il ne prouve pas la réception.</strong> Le reçu de dépassement atteste, de façon revérifiable, que vous avez tenu ce dossier depuis la date d’envoi déclarée et que l’échéance est passée sans réponse consignée. La preuve que l’organisation a bien reçu la demande reste votre preuve d’envoi (accusé, reçu postal) : gardez-la avec le reçu.</li>
+      <li><strong>Le délai dépend du régime.</strong> Organisme public, entreprise de compétence fédérale, autre province : le délai peut différer, et l’outil laisse le délai se régler plutôt que d’imposer le sien. Pas un avis juridique.</li>
+      <li><strong>Vos dossiers vivent sur votre appareil.</strong> Rien n’est transmis, rien n’est conservé par le site ; l’export est votre sauvegarde et votre pièce.</li>
+      <li><strong>Une réponse reçue arrête l’horloge à la main.</strong> L’outil ne lit ni vos courriels ni vos lettres : quand la réponse arrive, c’est vous qui le dites — le dossier se clôt par votre geste, comme il s’est ouvert.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Dans l’offre</h2>
+    <p>L’Horloge fait partie des <a href="options-complementaires.html">options complémentaires</a> : pour un organisme, la même mécanique retournée devient son horloge des demandes reçues — chaque échéance comptée, chaque dépassement signalé avant qu’il ne devienne une plainte. Pour le citoyen, cette page reste gratuite, toujours : les moyens d’exercer ses droits ne se vendent pas. La suite du parcours : <a href="securiser-ses-donnees.html">Sécuriser ses données</a> et la carte de la <a href="cybersecurite-totale.html">cybersécurité totale</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-journal-chaine.js"></script>
+<script src="modules/module-horloge-demande.js"></script>
+<script>
+(function(){ "use strict";
+  var journal = sophiaJournalCreer('sophia-horloge-demande-journal-v1');
+  var CLE_DOSSIERS = 'sophia-horloge-demandes-v1';
+  var dossiers = [];
+  try {
+    var brut = localStorage.getItem(CLE_DOSSIERS);
+    if (brut) dossiers = JSON.parse(brut) || [];
+  } catch (e) { dossiers = []; }
+  var selection = -1;
+
+  var sel = document.getElementById('hd-type');
+  SOPHIA_HORLOGE_TYPES.forEach(function (t) {
+    var o = document.createElement('option');
+    o.value = t; o.textContent = t;
+    sel.appendChild(o);
+  });
+
+  function sauverDossiers() {
+    try { localStorage.setItem(CLE_DOSSIERS, JSON.stringify(dossiers)); } catch (e) { /* en mémoire */ }
+  }
+
+  function rendreDossiers() {
+    var zone = document.getElementById('hd-dossiers');
+    if (!dossiers.length) {
+      zone.innerHTML = '<p>Aucun dossier ouvert pour le moment.</p>';
+      document.getElementById('hd-relance').disabled = true;
+      return;
+    }
+    var html = '';
+    var unDepasse = false;
+    dossiers.forEach(function (d, i) {
+      var e = sophiaHorlogeEtat(d);
+      if (!e) return;
+      if (e.depasse) unDepasse = true;
+      html += '<div style="border:1px solid ' + (e.depasse ? '#8A3324' : '#B8860B') + '; border-radius:8px; padding:1em; margin:1em 0;">'
+        + '<p style="margin:.2em 0;"><strong>' + d.organisation.replace(/</g, '&lt;') + '</strong> — ' + d.type.replace(/</g, '&lt;') + '</p>'
+        + '<p style="margin:.2em 0;">Envoyée le ' + d.dateEnvoi + ' — échéance (' + e.delaiJours + ' jours) : <strong>' + e.echeance + '</strong></p>'
+        + (e.depasse
+          ? '<p style="margin:.2em 0; color:#8A3324;"><strong>Délai dépassé de ' + e.joursDepassement + ' jour(s)</strong> — ' + e.joursEcoules + ' jours écoulés sans réponse consignée.</p>'
+          : '<p style="margin:.2em 0;"><strong>Jour ' + e.joursEcoules + ' sur ' + e.delaiJours + '</strong> — il reste ' + e.joursRestants + ' jour(s) du délai.</p>')
+        + '<p style="margin:.4em 0;"><button type="button" data-sel="' + i + '">Sélectionner pour la relance</button> '
+        + '<button type="button" data-clore="' + i + '">Clore (réponse reçue)</button></p></div>';
+    });
+    zone.innerHTML = html;
+    document.getElementById('hd-recu-liste').style.display = unDepasse ? '' : 'none';
+    zone.querySelectorAll('[data-sel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        selection = parseInt(b.getAttribute('data-sel'), 10);
+        document.getElementById('hd-relance').disabled = false;
+      });
+    });
+    zone.querySelectorAll('[data-clore]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        dossiers.splice(parseInt(b.getAttribute('data-clore'), 10), 1);
+        selection = -1;
+        sauverDossiers();
+        rendreDossiers();
+      });
+    });
+  }
+
+  document.getElementById('hd-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = {
+      organisation: document.getElementById('hd-org').value.trim(),
+      type: document.getElementById('hd-type').value,
+      dateEnvoi: document.getElementById('hd-envoi').value,
+      delaiJours: parseInt(document.getElementById('hd-delai').value, 10) || 30
+    };
+    var erreurs = sophiaHorlogeValider(d);
+    var zone = document.getElementById('hd-form-retour');
+    if (erreurs.length) { zone.textContent = 'Le dossier ne s’ouvre pas : ' + erreurs.join(' ; ') + '.'; return; }
+    dossiers.push(d);
+    sauverDossiers();
+    var e = sophiaHorlogeEtat(d);
+    zone.innerHTML = '<p><strong>Dossier ouvert.</strong> Échéance : ' + e.echeance + ' — ' + (e.depasse ? 'déjà dépassée de ' + e.joursDepassement + ' jour(s).' : 'il reste ' + e.joursRestants + ' jour(s).') + '</p>';
+    rendreDossiers();
+  });
+
+  document.getElementById('hd-relance').addEventListener('click', function () {
+    if (selection < 0 || !dossiers[selection]) return;
+    document.getElementById('hd-texte-relance').value = sophiaHorlogeTexteRelance(dossiers[selection]) || '';
+  });
+
+  document.getElementById('hd-recu-liste').addEventListener('click', async function () {
+    var zone = document.getElementById('hd-recus');
+    var emis = 0;
+    var html = '';
+    for (var i = 0; i < dossiers.length; i++) {
+      var d = dossiers[i];
+      var e = sophiaHorlogeEtat(d);
+      if (!e || !e.depasse) continue;
+      var dateEmission = new Date().toISOString().slice(0, 10);
+      var entree = await journal.ajouter('recu-depassement', sophiaHorlogeDetailRecu(d, e, dateEmission));
+      emis += 1;
+      html += '<p><strong>Reçu de dépassement — ' + d.organisation.replace(/</g, '&lt;') + '</strong><br>'
+        + 'Envoi : ' + d.dateEnvoi + ' · échéance : ' + e.echeance + ' · dépassement : ' + e.joursDepassement + ' jour(s) · émis : ' + dateEmission + '<br>'
+        + 'Sceau : <code>' + entree.sceau + '</code><br>Digest du journal : <code>' + journal.digest() + '</code></p>';
+    }
+    zone.innerHTML = emis ? html : '<p>Aucun dossier dépassé.</p>';
+    rendreJournal();
+  });
+
+  function rendreJournal() {
+    var zone = document.getElementById('hd-journal-liste');
+    var entrees = journal.entrees();
+    if (!entrees.length) { zone.innerHTML = '<p>Aucun reçu émis pour le moment.</p>'; return; }
+    var html = '<ul>';
+    entrees.forEach(function (e) {
+      html += '<li><strong>#' + e.seq + '</strong> — ' + e.horodatage.slice(0, 10) + ' — ' + e.detail.replace(/</g, '&lt;') + ' — sceau <code>' + e.sceau.slice(0, 12) + '…</code></li>';
+    });
+    zone.innerHTML = html + '</ul>';
+  }
+
+  document.getElementById('hd-verifier').addEventListener('click', async function () {
+    var r = await journal.verifier();
+    document.getElementById('hd-verif').textContent = r.statut === 'MATCH'
+      ? 'MATCH — la chaîne recalcule : ' + r.total + ' reçu(s), aucun retouché.'
+      : 'ÉCART — le maillon #' + r.indice + ' ne recalcule pas.';
+  });
+
+  document.getElementById('hd-exporter').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(journal.exporter(), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'journal-horloge-demande.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  rendreDossiers();
+  rendreJournal();
+  setInterval(rendreDossiers, 60000);
+})();
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

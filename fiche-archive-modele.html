@@ -1,0 +1,28 @@
+<!-- Fiche d'archive — modèle (forme « Zenodo local »), prochaine version du site.
+     Une fiche par document publié : identifiant permanent, métadonnées JSON-LD,
+     empreinte SHA-256, preuve d'horodatage (.ots) jointe, bouton de citation.
+     © 2026 Alexandre Vautour Gagnon — Tous droits réservés. ORCID : https://orcid.org/0009-0006-9124-4407 -->
+<article class="fiche-archive" data-identifiant="MCCS-AAAA-000">
+  <h2><!-- Titre du document --></h2>
+  <dl>
+    <dt>Identifiant permanent</dt><dd>MCCS-AAAA-000</dd>
+    <dt>Auteur</dt><dd>Alexandre Vautour Gagnon</dd>
+    <dt>Date de publication</dt><dd><time datetime="AAAA-MM-JJ">JJ mois AAAA</time></dd>
+    <dt>Empreinte SHA-256</dt><dd><code><!-- 64 caractères hex --></code></dd>
+    <dt>Horodatage</dt><dd><a href="<!-- fichier .ots joint -->">Preuve OpenTimestamps (.ots)</a></dd>
+    <dt>Version précédente</dt><dd><!-- identifiant de la version remplacée, ou « — » --></dd>
+  </dl>
+  <button type="button" class="citer" data-format="texte">Citer ce document</button>
+  <button type="button" class="citer" data-format="bibtex">BibTeX</button>
+  <button type="button" class="citer" data-format="json">JSON</button>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "identifier": "MCCS-AAAA-000",
+    "author": { "@id": "https://orcid.org/0009-0006-9124-4407" },
+    "datePublished": "AAAA-MM-JJ",
+    "inLanguage": "fr-CA"
+  }
+  </script>
+</article>

@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solutions pour entreprises — le Coffre-Greffier Loi 25 | SoPHIa</title>
 <meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
 <link rel="canonical" href="https://alx4-vg-masterclock.github.io/entreprises.html">
 <link rel="stylesheet" href="theme-sophia-v8.css">
 <link rel="manifest" href="manifest.json">
 <link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
-<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
 </head>
 <body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
 <header>
   <p><a href="index.html">← Retour à l'accueil</a></p>
   <h1>Pour les entreprises : la preuve, sans le nuage</h1>
@@ -26,11 +28,17 @@
   <p>Pour les professionnels sur le terrain — inspecteurs, entrepreneurs, gestionnaires : la photo et le constat sont empreints au moment de la capture, avec la preuve de présence, et le certificat voyage en code QR. En cas de litige, l'intégrité se démontre au lieu de se discuter.</p>
   <h2>Licences, sans serveur d'activation</h2>
   <p>Chaque licence est un jeton signé que le logiciel vérifie hors ligne, sur place. Pas de compte à créer chez nous, pas de données de vos clients chez nous — par construction, pas par promesse.</p>
+  <h2>Le Carnet vivant de la Loi 16, hébergé ici</h2>
+  <p>Les syndicats de copropriété doivent tenir un carnet d'entretien, le mettre à jour chaque année et pouvoir montrer son histoire — de plus en plus, ce sont des bénévoles qui portent ce document de 25 ans dans des fichiers modifiables sans trace. Notre page <a href="carnet-entretien.html">Carnet vivant</a> héberge l'outil qui le tient en chaîne, dans le navigateur du syndicat : chaque mise à jour est scellée, l'ensemble se vérifie par recalcul, et l'attestation à l'acheteur se génère depuis l'état scellé. Aucune donnée du syndicat ne transite par nos serveurs.</p>
+  <h2>Le Gardien d'intégrité, hébergé ici</h2>
+  <p>La surveillance d'intégrité des fichiers — un contrôle que PCI DSS nomme et que les grandes organisations paient en suites sur devis — tient en un manifeste : notre page <a href="gardien-integrite.html">Gardien d'intégrité</a> calcule, dans votre navigateur, l'empreinte SHA-256 de chaque fichier que vous choisissez, assemble le manifeste scellé de l'ensemble (racine de Merkle et sceau) et vous le remet. Plus tard, la revérification nomme chaque fichier modifié, ajouté ou manquant. Aucun fichier ne quitte votre appareil ; le manifeste et sa garde restent chez vous.</p>
   <h2>Le pré-audit gratuit, ici même</h2>
   <p>Ouvre le code source de ta page d'accueil (affichage du code source dans ton navigateur), colle-le ci-dessous : le pré-audit signale ce qui s'y voit — la mention de ton responsable, ta politique, tes traceurs. Il lit la page que tu lui donnes ; il ne certifie pas une conformité, il te montre où regarder.</p>
   <p><textarea id="source-page" rows="6" cols="72" placeholder="Colle ici le code source de ta page…"></textarea></p>
   <p><button id="preauditer" type="button">Lancer le pré-audit</button></p>
   <div id="preaudit-resultats"></div>
+  <h2>Un site à construire, pas seulement des outils</h2>
+  <p>Ces preuves peuvent aussi naître avec votre site : création de sites vitrines, sécurisés ou conformes à la Loi 25 par construction, avec manifeste d'intégrité, sceau public et reçu de consentement chez vous — voir la page <a href="services.html">Services</a> pour les paliers, le processus et les bornes.</p>
   <p><strong>Demander une licence ou une intégration :</strong> par la page <a href="contact.html">Contact</a>. Les tarifs sont établis directement avec l'auteur.</p>
   <p><small>Ces outils produisent des preuves et des registres ; ils ne constituent pas un avis juridique, et la conformité demeure la responsabilité de chaque organisation.</small></p>
 </main>
@@ -46,5 +54,6 @@ document.getElementById('preauditer').addEventListener('click', () => {
 <footer>
   <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
 </footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
 </body>
 </html>

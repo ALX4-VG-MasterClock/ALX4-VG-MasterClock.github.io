@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’Horloge Cosmique — une option complémentaire : le sceau accompagné de ses coordonnées | SoPHIa</title>
+<meta name="description" content="Option complémentaire, désactivée par défaut : chaque sceau peut être accompagné d’un bloc cosmique calculé — jour julien, temps sidéral local à Sainte-Martine, Soleil, Lune — et de l’empreinte de ce bloc. Le sceau de base ne change pas, et le ciel ne date rien : l’étiquette le dit.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/horloge-cosmique.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="options-complementaires.html">← Retour aux options complémentaires</a></p>
+  <h1>L’Horloge Cosmique — le sceau, accompagné du ciel</h1>
+  <p>C’est une <strong>option complémentaire</strong> : elle s’active ou non, au choix de la personne — le sceau de base suffit à qui le veut ainsi, et rien n’est imposé. Quand elle est activée, chaque sceau est accompagné d’un <strong>bloc cosmique</strong> : les coordonnées calculées de l’instant — jour julien, temps sidéral local à l’ancrage de Sainte-Martine, position approximative du Soleil, âge de la Lune — et l’empreinte propre de ce bloc, affichée à côté du sceau.</p>
+  <p><em>Source : proposition de la série du 29 novembre 2026 (texte 24) — « paramètres astronomiques fusionnés au SHA-256 » — retenue d’abord à l’arbitrage, puis construite comme option sur le mot du 30 novembre 2026 : « on ajoute tout — ça devient des options complémentaires ». Elle converge avec une pratique plus ancienne de l’auteur : la triangulation du temps — heure civile, heure avancée, temps sidéral local — inscrite dans sa méthode depuis octobre 2026, et déjà calculée en direct par la bande d’ancrage de chaque page de ce site.</em></p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : situer le sceau dans le temps du monde, pas seulement dans celui des horloges</h2>
+    <p>Une horloge civile se règle, se décale, se conteste. Le ciel, lui, donne à chaque instant une configuration que n’importe qui peut recalculer : le temps sidéral dit où la Terre en est dans sa rotation, la Lune dit où elle en est dans son mois, le Soleil où il en est dans son année. L’Horloge Cosmique attache cette configuration au sceau — non comme une preuve de date, mais comme un <strong>repère d’ancrage</strong> : le maillon ne dit pas seulement « voici mon empreinte », il dit « voici l’état du ciel au moment où je me suis scellé, recalculez-le ».</p>
+  </section>
+  <section>
+    <h2>Le ciel de l’instant, calculé ici</h2>
+    <p>Ces coordonnées se recalculent chaque seconde, sur votre appareil, pour l’ancrage du site (Sainte-Martine, 45,2532° N · 73,7977° O) :</p>
+    <pre id="hc-ciel" class="recu">Calcul en cours…</pre>
+  </section>
+  <section>
+    <h2>Comment : sceller, avec ou sans l’option</h2>
+    <p>Le scellement ci-dessous est réel : la formule est celle de la méthode — <code>SHA-256(sceau précédent + texte)</code> — et elle ne change <strong>jamais</strong>, option activée ou non. L’option ajoute l’accompagnement ; elle ne touche pas au sceau.</p>
+    <p><label><input type="checkbox" id="hc-option"> J’active l’option Horloge Cosmique (désactivée par défaut) — chaque sceau sera accompagné de son bloc cosmique</label></p>
+    <label for="hc-prev">Sceau précédent (ou le mot GENÈSE pour un premier sceau)</label>
+    <input id="hc-prev" type="text" size="72" value="GENÈSE">
+    <label for="hc-texte">Le texte à sceller</label>
+    <textarea id="hc-texte" rows="4" cols="72" placeholder="Écrivez le texte du maillon à sceller.">Premier maillon accompagné par l’Horloge Cosmique.</textarea>
+    <p><button id="hc-sceller" type="button">Sceller</button></p>
+    <div id="hc-resultat" aria-live="polite"></div>
+  </section>
+  <section>
+    <h2>Preuve : ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>Le sceau ne dépend pas de l’option.</strong> Scellez le même texte avec le même précédent, option éteinte puis allumée : le sceau est identique, caractère pour caractère. Seul l’accompagnement s’ajoute.</li>
+      <li><strong>Le bloc se recalcule.</strong> Le jour julien, le temps sidéral et l’âge de la Lune se retrouvent dans n’importe quel éphéméride ou logiciel d’astronomie, pour le même instant : comparez.</li>
+      <li><strong>L’empreinte du bloc se recalcule.</strong> Copiez le bloc affiché dans n’importe quel calculateur SHA-256 : vous retombez sur l’empreinte affichée à côté du sceau.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>L’étiquette honnête — ce que cette option fait, et ce qu’elle ne fait pas</h2>
+    <ul>
+      <li><strong>Elle accompagne ; elle ne date pas.</strong> L’état du ciel se calcule pour toute date, passée ou future : un bloc cosmique ne prouve donc pas qu’un sceau a été fait à l’instant qu’il affiche. Ce qui date, c’est la réception par autrui et l’ancrage externe — un horodatage RFC 3161, une preuve OpenTimestamps sur Bitcoin. Cette page ne dira jamais le contraire.</li>
+      <li><strong>Les positions sont approximatives.</strong> Formules simplifiées : le Soleil à une fraction de degré, l’âge de la Lune au jour près environ. Ce ne sont pas des éphémérides d’observatoire, et elles ne servent ni à naviguer ni à observer.</li>
+      <li><strong>Les pulsars ne sont pas calculés ici.</strong> La proposition d’origine les nommait ; leur chronométrie appartient aux observatoires et à leurs catalogues. Ce module ne simule pas ce qu’il ne peut pas calculer honnêtement — il porte ce qui se calcule : le temps sidéral, le Soleil, la Lune.</li>
+      <li><strong>Rien ne quitte votre appareil.</strong> Tout est calculé dans votre navigateur ; le texte scellé ici n’est ni envoyé ni conservé.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Dans l’offre</h2>
+    <p>L’Horloge Cosmique est une des <a href="options-complementaires.html">options complémentaires</a> des <a href="services.html">services</a> : pour un registre tenu par ce site — le vôtre, celui de votre organisme — elle se branche au scellement, et chaque maillon livré porte alors son bloc cosmique et son empreinte d’accompagnement, recalculables par quiconque. Le prix et la portée se fixent dans le sommaire de mandat, comme tout le reste ; l’option ne change ni le prix du sceau ni sa valeur de preuve.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-horloge-cosmique.js"></script>
+<script>
+(function(){ "use strict";
+  function majCiel(){
+    try {
+      var coords = sophiaCosmosCoordonnees(new Date());
+      document.getElementById('hc-ciel').textContent = sophiaCosmosBlocCanonique(coords);
+    } catch (e) {}
+  }
+  majCiel(); setInterval(majCiel, 1000);
+  var bouton = document.getElementById('hc-sceller');
+  bouton.addEventListener('click', async function(){
+    var zone = document.getElementById('hc-resultat');
+    zone.textContent = 'Scellement en cours…';
+    try {
+      var prev = document.getElementById('hc-prev').value;
+      var texte = document.getElementById('hc-texte').value;
+      var actif = document.getElementById('hc-option').checked;
+      var r = await sophiaHorlogeSceller(prev, texte, actif, new Date());
+      var html = '<h3>Le maillon scellé</h3>' +
+        '<p><strong>Sceau</strong> — SHA-256 du précédent et du texte, la formule intacte :</p>' +
+        '<pre class="recu">' + r.sceau + '</pre>';
+      if (actif) {
+        html += '<p><strong>Son accompagnement cosmique</strong> — le bloc calculé à l’instant du scellement :</p>' +
+          '<pre class="recu">' + r.blocCosmique.replace(/</g, '&lt;') + '</pre>' +
+          '<p><strong>Empreinte du bloc cosmique</strong> (SHA-256 du bloc ci-dessus — elle accompagne le sceau, elle n’entre pas dedans) :</p>' +
+          '<pre class="recu">' + r.empreinteCosmos + '</pre>';
+      } else {
+        html += '<p><em>Option éteinte : le sceau seul, sans accompagnement — exactement le même sceau que si l’option était allumée. Activez l’option et rescellez : comparez.</em></p>';
+      }
+      zone.innerHTML = html;
+    } catch (e) {
+      zone.textContent = 'Le scellement a échoué dans ce navigateur (WebCrypto indisponible).';
+    }
+  });
+})();
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

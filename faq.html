@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foire aux questions — SoPHIa</title>
+<meta name="description" content="Les questions qui reviennent, répondues sobrement — chaque réponse renvoie à la page qui la prouve : le sceau SHA-256, ce que Google détient, la non-récolte de ce site, la vérification de la chaîne par soi-même, le don, le contact.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/faq.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Foire aux questions</h1>
+  <p>Les questions qui reviennent, répondues sobrement — chaque réponse renvoie à la page qui la prouve.</p>
+</header>
+<main>
+  <section>
+  <details class="faq-item" open><summary>Qu’est-ce qu’un sceau SHA-256 ?</summary><p>Une empreinte calculée d’un contenu : 64 caractères produits par l’algorithme SHA-256. Si le contenu change d’un seul caractère, l’empreinte change entièrement. Un sceau prouve qu’un contenu existait à une date et n’a pas changé depuis — il ne tranche pas la vérité du contenu. N’importe qui peut recalculer une empreinte et comparer.</p></details>
+  <details class="faq-item"><summary>Que détient Google sur moi ?</summary><p>Selon le dossier rassemblé ici : ce que tu dis, ce que tu fais, où tu vas et ce que tu écoutes — quatre dimensions de récolte, documentées page par page. <a href="aller.html">Le parcours des données — aller chercher ce qu’ils ont récolté</a></p></details>
+  <details class="faq-item"><summary>Le site récolte-t-il mes données ?</summary><p>Non. Aucun cookie, aucune analytique, aucun traqueur. La mémoire du visiteur (le « cerveau visiteur ») vit dans ton propre navigateur et ne quitte pas ton appareil. Seule exception, à ta demande expresse : l’infolettre mensuelle, par courriel — voir <a href="suivi.html">Agir et suivi</a>.</p></details>
+  <details class="faq-item"><summary>Comment vérifier la chaîne moi-même ?</summary><p>La recette est publique : chaque version du site porte un sceau canonique et un sceau chaîné recalculables, et le Répertoire du propre publie les sceaux maillon par maillon. <a href="registre.html">Le Répertoire du propre</a> · <a href="verifier.html">Vérifier</a></p></details>
+  <details class="faq-item"><summary>Comment faire un don ?</summary><p>Par virement Interac Autodépôt à agent.ia.sophia@gmail.com, en écrivant le code de l’usage choisi dans le message du virement. Sept usages, comptés en agrégat. Ce n’est pas un organisme de charité : aucun reçu d’impôt n’est émis. <a href="don.html">La page Don</a></p></details>
+  <details class="faq-item"><summary>Comment contacter Alexandre ?</summary><p>Par SoPHIa : le bouton doré « Parler à SoPHIa », présent sur toutes les pages, ou par courriel à agent.ia.sophia@gmail.com. Alexandre Vautour Gagnon est l’auteur et le développeur de ce site ; SoPHIa est son agente — relais et module de conversation.</p></details>
+  </section>
+  <section>
+    <p>Une question qui n’est pas ici ? <a href="ecrire.html">Écrire à SoPHIa</a> — ou par courriel à agent.ia.sophia@gmail.com.</p>
+  </section>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

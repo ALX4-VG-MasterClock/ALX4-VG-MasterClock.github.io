@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Gardien d'intégrité — manifeste scellé de tes fichiers, revérifiable | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/gardien-integrite.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+  .ecart { border: 1px solid #b8860b; border-radius: 6px; padding: .7rem; margin: .5rem 0; }
+  .ok { color: #1a7a1a; } .ko { color: #b00020; }
+  code { word-break: break-all; }
+  label { display: block; margin: .5rem 0 .2rem; font-weight: 600; }
+  input[type="text"] { font-size: 1rem; padding: .4rem; max-width: 100%; }
+  button { font-size: 1rem; padding: .55rem 1rem; margin: .3rem .2rem; cursor: pointer; }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Le Gardien d'intégrité : savoir si tes fichiers ont changé, et le prouver</h1>
+  <p>Les grandes organisations surveillent l'intégrité de leurs fichiers avec des suites spécialisées — agents sur chaque machine, prix sur devis, équipe pour les opérer. Une PME ou un organisme n'a rien de tout ça : il apprend qu'un fichier a changé le jour où quelque chose casse, ou ne l'apprend jamais. Le Gardien répond à ce manque avec la mécanique de ce site lui-même : un <strong>manifeste scellé</strong> de tes fichiers — l'empreinte SHA-256 de chacun, une racine de Merkle, un sceau — que tu gardes chez toi, et que tu revérifies quand tu veux. Si un fichier a été modifié, ajouté ou retiré depuis, la revérification le dit, et le nomme.</p>
+</header>
+<main>
+  <section>
+    <h2>Comment ça marche</h2>
+    <p><strong>1. Tu scelles un état.</strong> Tu choisis l'ensemble de fichiers qui compte — les fichiers de ton site, un dossier de documents, des configurations — et l'outil calcule l'empreinte de chacun et assemble le manifeste. Tu télécharges ce manifeste : c'est ton état de référence, daté et scellé.</p>
+    <p><strong>2. Tu gardes le manifeste chez toi.</strong> Sur un autre support que les fichiers surveillés, et si tu veux le dater publiquement, tu peux publier son sceau chez toi — ce site fait exactement ça avec le sien, à <code>/.well-known/sophia-sceau.json</code>.</p>
+    <p><strong>3. Tu revérifies.</strong> Une semaine ou un an plus tard, tu recharges le manifeste et le même ensemble de fichiers : <strong>MATCH</strong> si rien n'a changé, <strong>ÉCART</strong> nommé — fichier par fichier — si quelque chose a bougé. Choisis les fichiers <em>de la même façon</em> les deux fois (même dossier, même sélection) : la comparaison se fait sur les chemins tels qu'ils ont été inscrits.</p>
+    <p>Tout se passe <strong>dans ton navigateur</strong> : tes fichiers ne sont ni envoyés ni copiés nulle part — seules leurs empreintes se calculent, ici, sur ton appareil. Ce site ne reçoit rien et ne conserve rien.</p>
+  </section>
+
+  <section id="section-creer">
+    <h2>Créer le manifeste d'un ensemble</h2>
+    <label for="nom-ensemble">Nom de l'ensemble (ex. : Site Web de l'entreprise — état du 30 novembre 2026)</label>
+    <input id="nom-ensemble" type="text" size="58" placeholder="Ex. : Documents du conseil — état de référence">
+    <label for="fichiers-creer">Choisir des fichiers</label>
+    <input id="fichiers-creer" type="file" multiple>
+    <label for="dossier-creer">… ou choisir un dossier entier</label>
+    <input id="dossier-creer" type="file" webkitdirectory>
+    <p><button id="generer-manifeste" type="button">Générer le manifeste scellé</button> <span id="info-creer"></span></p>
+    <div id="resultat-creer"></div>
+    <p id="zone-telecharger" style="display:none"><button id="telecharger-manifeste" type="button">Télécharger le manifeste (.json)</button></p>
+  </section>
+
+  <section id="section-verifier">
+    <h2>Revérifier un ensemble contre son manifeste</h2>
+    <label for="manifeste-fichier">Le manifeste (.json) créé par cet outil</label>
+    <input id="manifeste-fichier" type="file" accept=".json,application/json">
+    <p id="etat-manifeste"></p>
+    <label for="fichiers-verifier">Choisir les fichiers à revérifier</label>
+    <input id="fichiers-verifier" type="file" multiple>
+    <label for="dossier-verifier">… ou le même dossier entier</label>
+    <input id="dossier-verifier" type="file" webkitdirectory>
+    <p><button id="reverifier" type="button">Revérifier l'ensemble</button> <span id="info-verifier"></span></p>
+    <div id="verdict-verifier"></div>
+  </section>
+
+  <section>
+    <h2>Les bornes, écrites</h2>
+    <p><strong>L'intégrité prouve l'identité, pas la salubrité.</strong> Le manifeste démontre que les fichiers sont exactement ceux de l'état scellé — il ne dit pas que cet état était sain : un fichier malveillant présent dès le départ serait scellé comme les autres. Le Gardien répond à « est-ce que ça a changé ? », pas à « est-ce que c'est sûr ? ».</p>
+    <p><strong>La garde du manifeste t'appartient.</strong> Si le manifeste se perd, il n'y a plus d'état de référence ; s'il est modifié, sa propre cohérence interne (racine et sceau recalculés à l'import) le dénonce, mais la preuve de sa date repose sur l'endroit où tu l'as conservé ou publié. Garde-le sur un support distinct des fichiers surveillés.</p>
+    <p><strong>Tes fichiers restent chez toi.</strong> Aucun fichier, aucun contenu, aucune empreinte n'est transmis à ce site ni à qui que ce soit : tout se calcule dans ton navigateur. Ce site ne reçoit rien et ne conserve rien.</p>
+    <p><strong>Pas un avis de sécurité certifié.</strong> Cet outil produit un manifeste et des verdicts de comparaison ; il ne constitue ni un audit, ni une certification, ni une surveillance en continu — la revérification se fait quand tu la lances. La sécurité de tes systèmes demeure ta responsabilité et celle des professionnels que tu mandates.</p>
+    <p><small>Le manque auquel cet outil répond est documenté dans la carte des constructions cybersécurité de SoPHIa (30 novembre 2026) : la surveillance d'intégrité des fichiers, un contrôle nommé par PCI DSS 4.x, n'existe pour les petites organisations qu'en suites sur devis ou en logiciels libres à opérer soi-même. Le Gardien est hébergé gratuitement par ce site ; l'accompagnement des entreprises vit sur la page <a href="entreprises.html">Entreprises</a>.</small></p>
+  </section>
+</main>
+<script type="module">
+import {
+  empreinterEnsemble, creerManifeste, verifierEnsemble,
+  exporterManifeste, importerManifeste
+} from './modules/module-gardien-integrite.js';
+
+const $ = (id) => document.getElementById(id);
+const echapper = (t) => (t || '').replace(/</g, '&lt;');
+
+let manifesteCree = null;
+let manifesteCharge = null;
+
+async function lireSelection(inputFichiers, inputDossier) {
+  const source = (inputDossier.files && inputDossier.files.length) ? inputDossier.files : inputFichiers.files;
+  const liste = [];
+  for (const f of source) {
+    liste.push({ chemin: f.webkitRelativePath || f.name, octets: new Uint8Array(await f.arrayBuffer()) });
+  }
+  return liste;
+}
+
+$('generer-manifeste').addEventListener('click', async () => {
+  const info = $('info-creer');
+  const liste = await lireSelection($('fichiers-creer'), $('dossier-creer'));
+  if (!liste.length) { info.textContent = 'Choisis d\u2019abord des fichiers ou un dossier.'; return; }
+  info.textContent = `Empreintes en cours sur ${liste.length} fichier(s)…`;
+  const entrees = await empreinterEnsemble(liste);
+  manifesteCree = await creerManifeste(entrees, { nom: $('nom-ensemble').value });
+  info.textContent = '';
+  $('resultat-creer').innerHTML =
+    `<div class="boite"><strong>Manifeste scellé</strong> — ${echapper(manifesteCree.nom)}<br>` +
+    `${manifesteCree.fichiers.length} fichier(s) — créé le ${echapper(manifesteCree.creeISO)}<br>` +
+    `Racine de Merkle : <code>${manifesteCree.racine}</code><br>` +
+    `Sceau du manifeste : <code>${manifesteCree.sceau}</code><br>` +
+    `Télécharge le manifeste et garde-le sur un autre support que les fichiers surveillés.</div>`;
+  $('zone-telecharger').style.display = 'block';
+});
+
+$('telecharger-manifeste').addEventListener('click', () => {
+  if (!manifesteCree) return;
+  const blob = new Blob([exporterManifeste(manifesteCree)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'manifeste-integrite.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+$('manifeste-fichier').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const etat = $('etat-manifeste');
+  try {
+    const { manifeste, coherence } = await importerManifeste(await f.text());
+    if (!coherence.conforme) {
+      manifesteCharge = null;
+      etat.innerHTML = '<span class="ko">Ce manifeste ne recalcule pas (sa racine ou son sceau a été retouché) : il ne peut pas servir d\u2019état de référence.</span>';
+      return;
+    }
+    manifesteCharge = manifeste;
+    etat.innerHTML = `<span class="ok">Manifeste chargé et cohérent</span> — ${echapper(manifeste.nom)}, ${manifeste.fichiers.length} fichier(s), scellé le ${echapper(manifeste.creeISO)}.`;
+  } catch (err) {
+    manifesteCharge = null;
+    etat.innerHTML = '<span class="ko">Fichier illisible comme manifeste d\u2019intégrité.</span>';
+  }
+  e.target.value = '';
+});
+
+$('reverifier').addEventListener('click', async () => {
+  const info = $('info-verifier');
+  const verdict = $('verdict-verifier');
+  if (!manifesteCharge) { info.textContent = 'Charge d\u2019abord un manifeste.'; return; }
+  const liste = await lireSelection($('fichiers-verifier'), $('dossier-verifier'));
+  if (!liste.length) { info.textContent = 'Choisis les fichiers à revérifier.'; return; }
+  info.textContent = `Empreintes en cours sur ${liste.length} fichier(s)…`;
+  const entrees = await empreinterEnsemble(liste);
+  const v = verifierEnsemble(manifesteCharge, entrees);
+  info.textContent = '';
+  if (v.conforme) {
+    verdict.innerHTML = `<p><span class="ok"><strong>MATCH</strong> — les ${v.nombreActuel} fichiers présentés sont exactement ceux du manifeste : rien n'a été modifié, ajouté ni retiré depuis le ${echapper(manifesteCharge.creeISO)}.</span></p>`;
+    return;
+  }
+  let html = `<p><span class="ko"><strong>ÉCART</strong> — l'ensemble a changé depuis le manifeste du ${echapper(manifesteCharge.creeISO)} :</span></p>`;
+  for (const m of v.modifies) html += `<div class="ecart"><strong>Modifié :</strong> ${echapper(m.chemin)}<br>Empreinte au manifeste : <code>${m.attendu}</code><br>Empreinte actuelle : <code>${m.actuel}</code></div>`;
+  for (const c of v.ajoutes) html += `<div class="ecart"><strong>Ajouté :</strong> ${echapper(c)} — absent du manifeste.</div>`;
+  for (const c of v.manquants) html += `<div class="ecart"><strong>Manquant :</strong> ${echapper(c)} — au manifeste, absent de l'ensemble présenté.</div>`;
+  verdict.innerHTML = html;
+});
+</script>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+</body>
+</html>
