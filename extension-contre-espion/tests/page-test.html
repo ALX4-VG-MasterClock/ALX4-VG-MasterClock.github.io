@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Page de test — Espion inverse</title>
+</head>
+<body>
+<h1>Page de test locale</h1>
+<p>Cette page déclenche des requêtes vers deux domaines de pisteurs réels et un domaine neutre. Aucune donnée personnelle : identifiants invalides, aucun témoin posé par la page elle-même.</p>
+<!-- Pisteur 1 : Google Analytics (domaine google-analytics.com), identifiant volontairement invalide -->
+<img src="https://www.google-analytics.com/g/collect?v=2&tid=G-INVALIDETEST&en=page_view" alt="" width="1" height="1">
+<!-- Pisteur 2 : Meta Pixel (domaine connect.facebook.net), bibliothèque publique -->
+<script src="https://connect.facebook.net/en_US/fbevents.js"></script>
+<!-- Domaine neutre : example.com, tiers non identifié attendu -->
+<img src="https://example.com/image-de-test.png" alt="" width="1" height="1">
+</body>
+</html>
