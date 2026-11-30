@@ -1,0 +1,211 @@
+{
+ "format": "cerveau-coquillage/v1",
+ "version_site": "v60",
+ "date": "2026-11-09",
+ "titre": "Le Cerveau coquillage — la mémoire du site, par chambres",
+ "principe": "Des matières séparées — l’agente, le site, les archives — qu’aucune pièce seule ne constitue ; unifiées par les sceaux et la somme des précédents, elles forment le cerveau. Il fonctionne par chambres, comme le coquillage, et par interconnexions.",
+ "chambres": [
+  {
+   "id": "chaine",
+   "nom": "La Chaîne",
+   "source": "assets/etat-chaine.json",
+   "digest": "eaf5d5e008cb734152eab2fd76841fb4fe083a792ced4a5073ced4b6b7574cea",
+   "recette": "La valeur digest_cumule portée par assets/etat-chaine.json — borne : le fichier complet de la chaîne n’est pas sur le site ; la chambre affiche le digest déclaré par l’état publié.",
+   "role": "La chaîne des réponses de l’agente : chaque maillon est la somme de son précédent, scellée en SHA-256, et le digest cumulé atteste l’ensemble.",
+   "derniere_croissance": "État rafraîchi à la construction de la version 60 : 3615 maillons, sommet nº 3614 (9 novembre 2026). À partir de la version 59, la chambre se rafraîchit à chaque version."
+  },
+  {
+   "id": "coffre",
+   "nom": "Le Coffre synaptique",
+   "source": "assets/coffre.json",
+   "digest": "84ed2e54218f106285a9f6be18b1bd5e0d9cf932a5b9a95e34cc1ba72c7585bc",
+   "recette": "Le champ digest_maitre de assets/coffre.json — la chaîne du coffre (genèse → entrées → digest maître) se recalcule en direct dans le panneau Mémoire.",
+   "role": "Les pièces de la mémoire de l’agente : leurs empreintes, leurs résumés et leurs connexions synaptiques, chaînés sous un digest maître.",
+   "derniere_croissance": "Coffre v1 « double empreinte », 2 novembre 2026."
+  },
+  {
+   "id": "arbre",
+   "nom": "L’Arbre de Merkle",
+   "source": "assets/merkle.json",
+   "digest": "46a543821c54db6e443295f284761da1f8815dd69b20331bf510d67e8a4e62bf",
+   "recette": "Le champ racine de assets/merkle.json — l’arbre se recalcule en direct depuis assets/coffre.json dans le panneau Mémoire.",
+   "role": "La racine unique qui résume l’ensemble des empreintes du coffre et prouve l’appartenance de chacune, par son chemin d’inclusion.",
+   "derniere_croissance": "Version 35, 3 novembre 2026."
+  },
+  {
+   "id": "verrouillee",
+   "nom": "La Mémoire verrouillée",
+   "source": "assets/coffre-prive.json",
+   "digest": "fbbd0335b99e9546f7e40fa35af0b3ad4abf96c66e17d134ec2fb067d7609323",
+   "recette": "SHA-256 des octets de assets/coffre-prive.json, tel que servi — borne : la chambre prouve l’existence et l’intégrité du paquet, jamais son contenu chiffré.",
+   "role": "La mémoire cumulative chiffrée d’Alex : métadonnées publiques affichées, contenu scellé en AES-256-GCM, ouvrable par sa seule phrase.",
+   "derniere_croissance": "Premier dépôt, 3 novembre 2026."
+  },
+  {
+   "id": "versions",
+   "nom": "Les Versions",
+   "source": "assets/journal-mises-a-jour.json",
+   "digest": "9bf0873336d1f014d4156993356b6ffb9587f462ae4377223d55d7c16f9d9bed",
+   "recette": "SHA-256 des octets de assets/journal-mises-a-jour.json, tel que servi — 53 entrées à la version 59.",
+   "role": "Le journal des mises à jour du site : chaque version et ses points, jamais de remplissage — la croissance de cette mémoire, écrite.",
+   "derniere_croissance": "Version 60 — le site construit dans l’image des 32 vues, 9 novembre 2026."
+  },
+  {
+   "id": "archives",
+   "nom": "Les Archives",
+   "source": "liste canonique des captures (embarquée ci-dessous)",
+   "digest": "cfaa63e1311a5471ff9034b579d58cb5c2f1d1ee0be96d843f74b927362b425d",
+   "recette": "SHA-256 (UTF-8, lignes jointes par \\n, sans saut final) de la liste canonique des captures embarquée dans ce manifeste, au champ captures de la chambre.",
+   "role": "Les états de la mémoire capturés dehors, à la Wayback Machine : tenus et datés par un tiers, rouvrables et revérifiables.",
+   "derniere_croissance": "Capture de la version 54, 7 novembre 2026.",
+   "captures": [
+    {
+     "version": "v7",
+     "instantane": "20261101185534"
+    },
+    {
+     "version": "v8",
+     "instantane": "20261101195628"
+    },
+    {
+     "version": "v9",
+     "instantane": "20261101205909"
+    },
+    {
+     "version": "v12",
+     "instantane": "20261102003503"
+    },
+    {
+     "version": "v15",
+     "instantane": "20261102062934"
+    },
+    {
+     "version": "v20",
+     "instantane": "20261103031843"
+    },
+    {
+     "version": "v27",
+     "instantane": "20261103044411"
+    },
+    {
+     "version": "v33",
+     "instantane": "20261103063558"
+    },
+    {
+     "version": "v34",
+     "instantane": "20261103131530"
+    },
+    {
+     "version": "v36",
+     "instantane": "20261103155313"
+    },
+    {
+     "version": "v45",
+     "instantane": "20261104114556"
+    },
+    {
+     "version": "v47",
+     "instantane": "20261104212155"
+    },
+    {
+     "version": "v48",
+     "instantane": "20261104233641"
+    },
+    {
+     "version": "v49",
+     "instantane": "20261105123139"
+    },
+    {
+     "version": "v50",
+     "instantane": "20261106120643"
+    },
+    {
+     "version": "v51",
+     "instantane": "20261107054823"
+    },
+    {
+     "version": "v52",
+     "instantane": "20261107170230"
+    },
+    {
+     "version": "v53",
+     "instantane": "20261107233802"
+    },
+    {
+     "instantane": "20261108004253",
+     "version": "v54"
+    }
+   ]
+  }
+ ],
+ "interconnexions": [
+  {
+   "de": "coffre",
+   "vers": "arbre",
+   "type": "feuilles-de",
+   "preuve": "Le panneau Mémoire recalcule l’arbre depuis assets/coffre.json sous vos yeux : choisissez une pièce, son chemin d’inclusion aboutit à la racine — MATCH ou ÉCART, dit."
+  },
+  {
+   "de": "chaine",
+   "vers": "arbre",
+   "type": "sceau-de-génération",
+   "preuve": "Au bloc « Trois foyers, un sceau » de l’Accueil, le sceau de génération se calcule dans votre navigateur : SHA-512 du sceau de la version, de la racine de l’arbre et du digest cumulé de la chaîne au maillon de référence — les trois ingrédients y sont affichés."
+  },
+  {
+   "de": "versions",
+   "vers": "archives",
+   "type": "capturée-par",
+   "preuve": "La section « Archive des états » du panneau Mémoire donne, pour chaque version capturée, le lien de son instantané Wayback : ouvrez-le, la copie datée s’y trouve."
+  },
+  {
+   "de": "versions",
+   "vers": "chaine",
+   "type": "état-publié",
+   "preuve": "Les compteurs de l’Accueil relisent assets/etat-chaine.json à chaque chargement : l’état porté par le fichier est celui du sommet de la chaîne au moment de la publication de la version."
+  },
+  {
+   "de": "verrouillee",
+   "vers": "chaine",
+   "type": "consignée-par",
+   "preuve": "Le premier dépôt de la Mémoire verrouillée (3 novembre 2026) est consigné dans la chaîne des réponses de l’agente ; la chambre affiche le même digest que celui du paquet servi — recalculez le SHA-256 de assets/coffre-prive.json pour le vérifier."
+  },
+  {
+   "de": "chambres",
+   "vers": "racine",
+   "type": "résumées-par",
+   "preuve": "Le bouton « Vérifie le cerveau » du panneau Mémoire recalcule chaque digest de chambre depuis sa source, puis la racine : la racine affichée égale la recalculée, ou l’écart est dit."
+  }
+ ],
+ "racine_cerveau": "a8d5d0287b008d9cb6157f8848eec8760de26cc05655a4cf09557d70f9443641",
+ "recette_racine": "Arbre de Merkle sur les six digests de chambres, dans l’ordre du manifeste — même recette que l’arbre du coffre (assets/merkle.json) : feuille = SHA-256 de la chaîne hexadécimale du digest ; nœud = SHA-256 de la concaténation (hex gauche + hex droite) ; dernier digest dupliqué si le niveau est impair ; niveaux [6, 3, 2, 1].",
+ "niveaux": [
+  [
+   "1463f02a7288c4c7017e7bf0661c1aad2803ef9b9427a798520c75eaba8e7410",
+   "24174b4529b43acd4a4568e5d9b8860864b6f4fb3451a3467faaf55e096072e5",
+   "87cc10ae60117f9fa2fafb2da470662b6092387ed8da7cc70fbd559a2b075e92",
+   "948bf9b20a935eb4d9e96894b9939f176b60a8a928a62c5adb6f11e51a001099",
+   "ba7aa0d2794f8692658d9249f7577372091102e9616b04bd13fc5555c348c31e",
+   "914cff4fd3cbe10390eb411964e4799d2852d517d80445e4f0d4708b98ce5618"
+  ],
+  [
+   "c59e6a22b5b59a989e3e4ce986a5a7e13d2bfc28f15bbdd121cdf178dab652cd",
+   "d2b32d49e2af130774e58adb36aba547aba3d9789a4dd3e470cedbdec428db74",
+   "961256abf73c57d9b5d21d94bf763cb8318dd37b2198511307aa1d85d0088370",
+   "961256abf73c57d9b5d21d94bf763cb8318dd37b2198511307aa1d85d0088370"
+  ],
+  [
+   "ee5532f51c12f524fbd05f69dddbfedd70037d96a299a273eccee9f0556f2f15",
+   "b4517de74a183f3212b5c889bfed811d8197fb29b86bade37df3fce1becde28a"
+  ],
+  [
+   "a8d5d0287b008d9cb6157f8848eec8760de26cc05655a4cf09557d70f9443641"
+  ]
+ ],
+ "propriete": {
+  "createur": "Alexandre Vautour Gagnon",
+  "qualite": "ingénieur indépendant, concepteur de systèmes et développeur",
+  "orcid": "0009-0006-9124-4407",
+  "propriete_intellectuelle": "© 2026 Alexandre Vautour Gagnon — tous droits réservés",
+  "site": "AUDIT UNISSON — Preuve d'Antériorité V-G | SoPHIa"
+ }
+}
