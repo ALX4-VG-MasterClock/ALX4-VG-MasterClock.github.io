@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activer mon achat — entrer mon code d'activation | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/activer-mon-achat.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="60c44a618423d2fb29dfaedaa1db7828f00c0d948d040c196b2c6d1b1d758644">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="services.html">← Retour aux services</a></p>
+  <h1>Activer mon achat</h1>
+  <p>Vous avez payé par virement Interac et reçu votre <strong>code d'activation</strong> par courriel. Entrez-le ici : la vérification se fait dans votre navigateur, sans serveur d'activation, et votre package se débloque <strong>immédiatement</strong> — tout ce que vous avez acheté, déjà préparé. Un code ne débloque que le produit qu'il nomme.</p>
+</header>
+<main>
+  <h2>Votre code d'activation</h2>
+  <p>
+    <label for="code-activation">Code reçu par courriel :</label><br>
+    <input type="text" id="code-activation" size="60" autocomplete="off" spellcheck="false" placeholder="MCC1.……">
+  </p>
+  <p><button type="button" id="bouton-verifier">Vérifier et débloquer</button></p>
+  <div id="resultat-activation" aria-live="polite"></div>
+  <h2>Comment ça marche</h2>
+  <ol>
+    <li><strong>Vous payez</strong> par virement Interac (voir la page <a href="services.html#acheter">Services — Acheter</a>).</li>
+    <li><strong>Vous recevez</strong> votre code d'activation par courriel. Ce code est signé : il ne peut pas être fabriqué ni modifié sans être détecté.</li>
+    <li><strong>Vous l'entrez ici</strong> : la signature est vérifiée avec la clé publique, et le package de votre produit s'affiche aussitôt, avec l'empreinte SHA-256 de chaque fichier — vous pouvez la recalculer après le téléchargement pour prouver que le fichier reçu est celui qui a été préparé pour vous.</li>
+  </ol>
+  <p>Un problème avec votre code ? Écrivez-nous par la page <a href="contact.html">Contact</a>, en gardant votre preuve de virement : un nouveau code peut être émis.</p>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-activation.js"></script>
+<script>
+(function () {
+  var zone = document.getElementById('resultat-activation');
+  var bouton = document.getElementById('bouton-verifier');
+  var champ = document.getElementById('code-activation');
+  var manifeste = null;
+
+  function echapper(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  fetch('assets/packages/packages-manifeste.json')
+    .then(function (r) { return r.json(); })
+    .then(function (m) { manifeste = m; })
+    .catch(function () { manifeste = null; });
+
+  bouton.addEventListener('click', async function () {
+    zone.innerHTML = '';
+    if (!manifeste) {
+      zone.innerHTML = '<p><strong>Le catalogue des packages n\'a pas pu être chargé. Réessayez dans un instant.</strong></p>';
+      return;
+    }
+    var res = await ActivationMCCS.debloquerAchat(champ.value, manifeste);
+    if (!res.valide) {
+      zone.innerHTML = '<p><strong>' + echapper(res.raison) + '</strong></p>';
+      return;
+    }
+    var html = '<h3>' + echapper(res.produit.nom) + '</h3>';
+    html += '<p>Votre achat est débloqué. Voici votre package, prêt maintenant :</p><ul>';
+    res.produit.fichiers.forEach(function (f) {
+      html += '<li><a href="assets/packages/' + echapper(f.fichier) + '" download>' + echapper(f.nom) + '</a>' +
+        ' — ' + f.taille + ' octets<br><small>Empreinte SHA-256 : <code>' + echapper(f.sha256) + '</code></small></li>';
+    });
+    html += '</ul><p>Conservez votre code d\'activation : il est la preuve de votre achat et redonne accès à ce package.</p>';
+    zone.innerHTML = html;
+  });
+})();
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>
