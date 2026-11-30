@@ -5,10 +5,10 @@
     "nom": "Alexandre Vautour Gagnon",
     "orcid": "https://orcid.org/0009-0006-9124-4407"
   },
-  "genere": "2026-11-30T15:36:18.532-05:00",
+  "genere": "2026-11-30T23:11:59-05:00",
   "manifeste": {
-    "fichier": "manifeste-v10.json",
-    "racine": "04a58fbe85c0b0a1b8ffff7a97385e92adbc404168e037908c3f61cb831171eb",
-    "sceau": "c8d2ffd06f3bd85e0400c290f56bae01459f914eda176f53e2eaede2a8e54b47"
+    "fichier": "manifeste-v11.json",
+    "racine": "c1a46de570c1b65fa7f037fd508618b552e9aff81cf81851c2a4603307c9d3c7",
+    "sceau": "82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b"
   }
 }
