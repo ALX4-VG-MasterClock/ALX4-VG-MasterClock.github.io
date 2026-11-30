@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cybersécurité totale — la carte du périmètre de l’espion SoPHIa | SoPHIa</title>
+<meta name="description" content="Le périmètre complet de l’espion SoPHIa dans le téléphone, en cinq domaines — l’appareil, les comptes, le réseau, les données, la famille — avec pour chaque fonction son niveau réel (page Web, extension, package téléphone) et son état (construit, en construction, dessiné). Aucune fonction dessinée ne se présente comme existante.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/cybersecurite-totale.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="contre-espion.html">← Retour au Contre-espion</a></p>
+  <h1>La cybersécurité totale — la carte du périmètre de l’espion SoPHIa</h1>
+  <p>Le 30 novembre 2026, l’exigence a été posée en toutes lettres : <em>« je veux que SoPHIa l’espion dans le téléphone soit capable d’assurer sa cybersécurité dans sa totalité »</em>. La totalité ne veut pas dire un outil : elle veut dire un périmètre — <strong>l’appareil, les comptes, le réseau, les données, la famille</strong> — tenu par un même gardien, avec une mémoire qui n’oublie pas. Cette page est la carte de ce périmètre. Pour chaque fonction : ce qu’elle fait, <strong>son niveau réel</strong> — page Web aujourd’hui, extension de navigateur, package téléphone — et <strong>son état</strong> — construit, en construction, dessiné. Aucune fonction dessinée ne se présente comme existante : la carte vaut par ce qu’elle avoue autant que par ce qu’elle montre.</p>
+</header>
+<main>
+  <section>
+    <h2>Comment lire la carte</h2>
+    <ul>
+      <li><strong>Niveau « page Web »</strong> : la fonction s’exécute dans le navigateur, depuis une page de ce site, sans rien installer. Ses limites sont celles d’une page : elle ne voit ni les applications, ni le système, et elle s’arrête quand l’onglet se ferme.</li>
+      <li><strong>Niveau « extension »</strong> : la fonction vit dans le navigateur en continu — observer chaque requête, bloquer à la source, appliquer les règles debout de la personne. L’extension de l’espion inverse est construite au chantier ; elle s’installe manuellement, en mode développeur, et n’est publiée à aucune boutique.</li>
+      <li><strong>Niveau « package téléphone »</strong> : la fonction touche au système de l’appareil — inventaire des applications, permissions système, changements entre deux états. C’est le niveau de l’espion dans le téléphone ; ses fonctions sont dessinées, et leurs formes Web bornées existent déjà quand elles le peuvent.</li>
+      <li><strong>État</strong> : <em>construit</em> = la fonction existe et a été éprouvée ; <em>en construction</em> = le chantier est ouvert ; <em>dessiné</em> = la fonction est spécifiée, pas encore bâtie — elle est offerte comme horizon nommé, jamais comme un fait.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Domaine 1 — L’appareil</h2>
+    <table>
+      <thead><tr><th>Fonction</th><th>Niveau réel</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td><a href="contre-espion.html">Audit de surface</a> — ce que le navigateur expose : empreinte canvas et WebGL, polices, WebRTC, témoins tiers</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="contre-espion.html">Test de blocage</a> — vos défenses actuelles éprouvées contre des domaines de traçage documentés</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="securiser-ses-donnees.html">La base de l’appareil</a> — mises à jour, verrouillage, chiffrement, applications : le guide en trois niveaux, geste par geste</td><td>Page Web (guide)</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="surveillance-permissions.html">Surveillance de permissions</a> — l’inventaire des permissions, chaque état scellé, chaque changement signalé, dans les limites du navigateur</td><td>Page Web (forme bornée)</td><td><strong>Construit</strong></td></tr>
+        <tr><td>Inventaire des applications installées et de leurs permissions système, surveillé en continu entre deux états de l’appareil</td><td>Package téléphone</td><td><em>Dessiné</em></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Domaine 2 — Les comptes</h2>
+    <table>
+      <thead><tr><th>Fonction</th><th>Niveau réel</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td><a href="securiser-ses-donnees.html">Mots de passe, passkeys, double facteur</a> — les gestes et les vérifications, niveaux 1 et 2 du guide</td><td>Page Web (guide)</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="parcours-breche.html">Le parcours brèche 24 heures</a> — quoi faire, dans quel ordre, quand un compte ou un service annonce une fuite</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="agir-sur-mes-donnees.html">Le générateur de demandes</a> et l’<a href="horloge-de-demande.html">Horloge de demande</a> — exercer les droits sur ses comptes, suivre le délai, garder le reçu</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="depart-propre.html">Le départ propre</a> — quitter un service avec un reçu de sortie scellé, plutôt qu’en silence</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td>Le détecteur d’écart — ce que la politique d’un service promet, confronté à ce que l’extension observe réellement partir</td><td>Extension</td><td><em>Dessiné</em></td></tr>
+        <tr><td>La surveillance des alertes de brèche touchant vos comptes, versée à votre mémoire au fil des veilles</td><td>Package téléphone</td><td><em>Dessiné</em></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Domaine 3 — Le réseau</h2>
+    <table>
+      <thead><tr><th>Fonction</th><th>Niveau réel</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td><a href="securiser-ses-donnees.html">Wi-Fi inconnus, VPN, DNS</a> — quoi regarder, quoi régler, quoi vérifier (guide, niveaux 2 et 3)</td><td>Page Web (guide)</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="contre-espion.html">Fuite d’adresse locale (WebRTC)</a> — éprouvée dans l’audit de surface du Contre-espion</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="relais-maille.html">Le relais maillé</a> — communiquer de pair à pair sans passer par un serveur central (première forme, bornes dites sur sa page)</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td>L’espion inverse en continu — chaque requête tierce observée et identifiée, les règles debout appliquées, les pisteurs bloqués à la source au choix de la personne</td><td>Extension</td><td><strong>Construit</strong> (chantier — installation manuelle, aucune boutique)</td></tr>
+        <tr><td><a href="recherche.html#recherche-web">La porte DuckDuckGo</a> — chercher sans nourrir la récolte, et le moteur par défaut du téléphone réglé pas à pas</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Domaine 4 — Les données</h2>
+    <table>
+      <thead><tr><th>Fonction</th><th>Niveau réel</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td><a href="detecteur-collecte.html">Le Détecteur de collecte excessive</a> — ce qu’un formulaire ou un service recueille au-delà du nécessaire</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="contre-espion.html">Le bruit de profil</a> — de vraies requêtes leurres vers DuckDuckGo, au choix de la personne ; jamais un clic publicitaire</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td>Le bruit en continu, planifié selon vos règles, même page fermée</td><td>Extension</td><td><em>Dessiné</em></td></tr>
+        <tr><td><a href="interfaces-truquees.html">Le Détecteur d’interfaces truquées</a> — l’œil entraîné, et le compte rendu scellé d’une interface réelle</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="prix-de-surveillance.html">Le Révélateur de prix</a> — le prix qu’on vous montre, comparé, consigné, et la demande qui s’ensuit</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="veilleur-conditions.html">Le Veilleur de changements</a> — la différence entre deux lectures de conditions, en langage clair</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="controle-export.html">Le contrôle d’export</a> — reprendre ses données avec un reçu d’écart scellé</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="barometre-loi-25.html">Le Baromètre de la Loi 25</a> et le <a href="repertoire-rprp.html">Répertoire des RPRP</a> — les délais des plateformes, et à qui adresser chaque demande</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td>L’alarme de changement silencieux — un nouveau destinataire de données sur un site connu, signalé le jour même</td><td>Extension</td><td><strong>Construit</strong> (chantier — mémoire des visites de l’extension)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Domaine 5 — La famille</h2>
+    <table>
+      <thead><tr><th>Fonction</th><th>Niveau réel</th><th>État</th></tr></thead>
+      <tbody>
+        <tr><td><a href="securiser-ses-donnees.html">Le guide qui se partage</a> — les mêmes trois niveaux, pensés pour être refaits avec un enfant, un parent, un proche : quoi regarder, quoi régler, quoi vérifier ensemble</td><td>Page Web (guide)</td><td><strong>Construit</strong></td></tr>
+        <tr><td><a href="espion-dans-votre-poche.html">L’espion dans votre poche</a> — la page citoyenne qui explique le poste de l’espion, pour la montrer à la famille</td><td>Page Web</td><td><strong>Construit</strong></td></tr>
+        <tr><td>Les profils de choix par membre — chacun coche ses options ; le profil haché de chacun configure son espion, rien de plus que ce qui est coché</td><td>Page Web → package</td><td><em>Dessiné</em></td></tr>
+        <tr><td>La surveillance partagée des appareils de la famille — permissions et changements des appareils des enfants et des aînés, avec leur accord, versés à la mémoire du foyer</td><td>Package téléphone</td><td><em>Dessiné</em></td></tr>
+        <tr><td>Les comptes partagés tenus au registre — qui a accès à quoi, dans la famille, daté et revérifiable</td><td>Package téléphone</td><td><em>Dessiné</em></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Ce qui tient l’ensemble : la mémoire</h2>
+    <p>Cinq domaines, trois niveaux, un seul fil : chaque fonction construite verse ses constats à un <strong>journal chaîné local</strong> — la mémoire cumulative chaînée de la personne, sur son appareil. Les plateformes comptent sur l’oubli : un réglage fait en mars, une permission accordée en juin, un prix relevé en septembre ne se rejoignent jamais. Le gardien, lui, les rejoint — parce qu’il se souvient, et que sa mémoire se revérifie. C’est cette continuité, plus que chaque fonction prise seule, qui fait la totalité.</p>
+  </section>
+
+  <section>
+    <h2>L’étiquette honnête — la carte entière, au complet</h2>
+    <ul>
+      <li><strong>« Totale » nomme le périmètre, pas une promesse d’invulnérabilité.</strong> Aucun outil n’assure une sécurité absolue ; cette carte assure autre chose : que chaque domaine est nommé, que chaque fonction dit son niveau, et que rien de dessiné ne se déguise en construit.</li>
+      <li><strong>Le niveau package n’existe pas encore comme produit.</strong> Ses fonctions sont dessinées ; leurs formes Web bornées — la Surveillance de permissions, les journaux chaînés — existent et disent leurs limites dans l’outil.</li>
+      <li><strong>L’extension est un chantier, pas une boutique.</strong> Construite, éprouvée sur événements simulés et en chargement réel selon son rapport, elle s’installe manuellement ; sa distribution est une décision à venir, pas un fait.</li>
+      <li><strong>La famille se protège avec son accord.</strong> Les fonctions dessinées du domaine 5 supposent le consentement des personnes concernées — surveiller un proche sans son accord serait refaire, en petit, exactement ce que ce site combat.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Dans l’offre</h2>
+    <p>La carte fait partie des <a href="options-complementaires.html">options complémentaires</a> : c’est elle qui dit, pour chaque besoin nommé par la personne, quelle fonction y répond, à quel niveau, et ce qui reste à construire. Pour le citoyen, les fonctions construites de cette carte restent gratuites sur ce site — les moyens d’exercer ses droits et de garder ses données ne se vendent pas ; ce qui se vend, c’est leur construction à la mesure d’un organisme, et demain le package qui les tiendra dans le téléphone.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

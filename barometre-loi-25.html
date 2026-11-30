@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Baromètre de la Loi 25 — ce que les documents énoncent, et leurs silences | SoPHIa</title>
+<meta name="description" content="Le classement périodique des plateformes selon ce que leurs documents énoncent sur les délais de réponse aux demandes de droits — délai énoncé, délai visé, silence nommé, documents non encore lus — fondé sur le Registre des conditions du site, avec l’état de votre propre demande face au délai de 30 jours de la loi.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/barometre-loi-25.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="options-complementaires.html">← Retour aux options complémentaires</a></p>
+  <h1>Le Baromètre de la Loi 25 — les délais, énoncés ou tus</h1>
+  <p>La loi donne un délai pour répondre à vos demandes : <strong>30 jours</strong>. Mais que dit le contrat de chaque plateforme, lui ? Ce baromètre classe les plateformes du <a href="conditions.html">Registre des conditions</a> selon ce que leurs documents énoncent — ou taisent — sur les délais : délai énoncé au contrat, délai seulement « visé » dans des pages d’aide, silence nommé, documents non encore lus. Il se recalcule ici, depuis les données du registre embarquées au site.</p>
+  <p><em>Définition à la source : plan de structuration du site (29 novembre 2026) — « classement périodique fondé sur le registre des conditions, adossé au Journal ». Récolte laissée en rétention, puis construction ordonnée le 30 novembre 2026 : « on ajoute tout — ça devient des options complémentaires ». Lecture du registre portée ici : celle du 3 novembre 2026 (passe 1 : TikTok, Snapchat, Discord, Meta, X ; la passe 2 — Google, Apple, Microsoft — est annoncée et non encore lue : aucun fait de contrat n’est porté pour elles).</em></p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : le droit a un délai ; encore faut-il voir qui le nomme</h2>
+    <p>Une demande sans réponse ne se conteste bien que si l’on sait contre quoi la mesurer. La loi, elle, mesure : 30 jours pour répondre à une demande d’accès ou de rectification dans le secteur privé québécois. Les contrats des plateformes, eux, mesurent rarement — et ce baromètre rend cette différence visible, plateforme par plateforme, depuis les documents lus en entier plutôt que depuis des impressions.</p>
+  </section>
+  <section>
+    <h2>Le baromètre — lecture du registre du 3 novembre 2026</h2>
+    <div id="bl-comptes" aria-live="polite"></div>
+    <div id="bl-barre" role="img" aria-label="Répartition des plateformes par classe de délai documenté" style="display:flex; height:1.6em; border:1px solid #B8860B; border-radius:4px; overflow:hidden; margin:1em 0;"></div>
+    <div id="bl-table"></div>
+    <noscript><p>Le baromètre se calcule avec les modules du site (JavaScript requis) depuis les données du Registre des conditions ; le classement statique de repli est celui-ci : délai énoncé au contrat — Discord (30 jours, politique lue) ; délai visé hors contrat — Snapchat (visé 7 jours, pages d’aide) ; silence nommé — Meta (Facebook et Instagram), TikTok, X ; documents non encore lus — Google, Apple, Microsoft.</p></noscript>
+  </section>
+  <section>
+    <h2>Votre demande, face au délai de la loi</h2>
+    <p>Entrez la date d’envoi de votre demande : l’outil compte les jours écoulés et ce qu’il reste du délai de 30 jours. Le calcul se fait sur votre appareil ; aucune date n’est transmise ni conservée.</p>
+    <label for="bl-date-envoi">Date d’envoi de votre demande</label>
+    <input id="bl-date-envoi" type="date">
+    <p><button id="bl-calculer" type="button">Compter les jours</button></p>
+    <div id="bl-etat" aria-live="polite"></div>
+    <p>Si le délai est dépassé sans réponse, la suite existe : le <a href="decodeur-reponse.html">décodeur de réponse reçue</a> prépare la relance, la demande de révision ou la plainte — et le <a href="repertoire-rprp.html">Répertoire des RPRP</a> aide à adresser la suite au bon responsable. Pour suivre votre demande jour par jour — compte à rebours, relance composée, reçu de dépassement scellé —, l’<a href="horloge-de-demande.html">Horloge de demande</a> prolonge ce baromètre là où il s’arrête.</p>
+  </section>
+  <section>
+    <h2>Preuve : ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>Chaque ligne renvoie à sa matière.</strong> Le texte classé est celui du registre : rouvrez la fiche de la plateforme au <a href="conditions.html">Registre des conditions</a> et retrouvez le délai — ou son absence — dans le document lu.</li>
+      <li><strong>Le classement se recalcule.</strong> Il est produit ici, par le module du baromètre, depuis les données du registre : aucune ligne n’est écrite à la main dans cette page.</li>
+      <li><strong>Votre compte de jours se refait au calendrier.</strong> Date d’envoi, date du jour, échéance à 30 jours : trois dates, un calcul que n’importe quel calendrier confirme.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>L’étiquette honnête — ce que ce baromètre fait, et ce qu’il ne fait pas</h2>
+    <ul>
+      <li><strong>Il classe des documents, pas des pratiques.</strong> Un silence dans un contrat ne prouve pas ce qu’une plateforme fait réellement ; un délai énoncé ne prouve pas qu’il est tenu. Le taux de réponse réel relèvera du journal public des demandes — les reçus des gens — pas de cette page.</li>
+      <li><strong>Il est périodique et daté.</strong> Il vaut pour la lecture du registre qu’il cite (3 novembre 2026). Une plateforme peut changer ses documents demain ; la prochaine lecture du registre refera le classement, et le <a href="edition.html">Journal</a> le portera.</li>
+      <li><strong>Le délai de référence est celui d’un régime.</strong> 30 jours : secteur privé du Québec, demandes d’accès ou de rectification, loi telle que modifiée par la Loi 25. Un organisme public ou une entreprise de compétence fédérale peut relever d’un autre délai. Pas un avis juridique.</li>
+      <li><strong>La couverture est celle du registre.</strong> Neuf plateformes, dont trois aux documents non encore lus — le baromètre affiche ce trou au lieu de le remplir.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Dans l’offre</h2>
+    <p>Le Baromètre fait partie des <a href="options-complementaires.html">options complémentaires</a> : pour un organisme ou une entreprise, la même mécanique se branche à <em>ses</em> délais — demandes reçues, réponses données, échéances de la loi — et produit son baromètre interne, recalculable, plutôt qu’un tableau tenu à la main. Et pour le citoyen, cette page reste ce qu’elle est : gratuite, toujours — les moyens d’exercer ses droits ne se vendent pas.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-donnees-plateformes.js"></script>
+<script src="modules/module-barometre-loi25.js"></script>
+<script>
+(function(){ "use strict";
+  var LIBELLES = {
+    'enonce': 'Délai énoncé au contrat',
+    'vise': 'Délai visé hors contrat (pages d’aide)',
+    'silence': 'Silence nommé — aucun délai énoncé',
+    'non-lu': 'Documents non encore lus au registre'
+  };
+  var COULEURS = { 'enonce': '#2E7D32', 'vise': '#B8860B', 'silence': '#8A3324', 'non-lu': '#5A554D' };
+  var b = sophiaBarometreCalculer(SOPHIA_PLATEFORMES);
+  var comptes = document.getElementById('bl-comptes');
+  comptes.innerHTML = '<p>Sur <strong>' + b.comptes.total + ' plateformes</strong> au registre : ' +
+    '<strong>' + b.comptes.enonce + '</strong> énonce un délai à son contrat ; ' +
+    '<strong>' + b.comptes.vise + '</strong> ne porte qu’un délai visé dans ses pages d’aide ; ' +
+    '<strong>' + b.comptes.silence + '</strong> taisent tout délai dans les documents lus ; ' +
+    '<strong>' + b.comptes['non-lu'] + '</strong> attendent leur lecture. ' +
+    'La loi, elle, énonce <strong>' + b.delaiLoiJours + ' jours</strong>.</p>';
+  var barre = document.getElementById('bl-barre');
+  ['enonce', 'vise', 'silence', 'non-lu'].forEach(function(cl){
+    if (!b.comptes[cl]) return;
+    var seg = document.createElement('div');
+    seg.style.width = (100 * b.comptes[cl] / b.comptes.total) + '%';
+    seg.style.background = COULEURS[cl];
+    seg.title = LIBELLES[cl] + ' : ' + b.comptes[cl];
+    barre.appendChild(seg);
+  });
+  var table = document.getElementById('bl-table');
+  var html = '<table><thead><tr><th>Plateforme</th><th>Classe</th><th>Ce que ses documents énoncent</th></tr></thead><tbody>';
+  b.lignes.forEach(function(l){
+    html += '<tr><td><strong>' + l.nom + '</strong></td><td>' + LIBELLES[l.classe] + (l.jours ? ' — ' + l.jours + ' jours' : '') + '</td><td>' + l.texte.replace(/</g, '&lt;') + '</td></tr>';
+  });
+  html += '</tbody></table>';
+  table.innerHTML = html;
+  document.getElementById('bl-calculer').addEventListener('click', function(){
+    var zone = document.getElementById('bl-etat');
+    var v = document.getElementById('bl-date-envoi').value;
+    if (!v) { zone.textContent = 'Choisissez la date d’envoi de votre demande.'; return; }
+    var etat = sophiaBarometreEtatDemande(v);
+    if (!etat) { zone.textContent = 'Date illisible.'; return; }
+    var echeance = etat.echeance.toISOString().slice(0, 10);
+    zone.innerHTML = etat.depasse
+      ? '<p><strong>Délai dépassé.</strong> ' + etat.joursEcoules + ' jours écoulés depuis l’envoi ; l’échéance de 30 jours était le ' + echeance + '. Le recours existe : relance, demande de révision, plainte — le <a href="decodeur-reponse.html">décodeur</a> prépare la suite.</p>'
+      : '<p><strong>Jour ' + etat.joursEcoules + ' sur 30.</strong> Il reste ' + etat.joursRestants + ' jours du délai de la loi ; l’échéance tombe le ' + echeance + '. Gardez votre reçu et la date d’envoi : ce sont vos pièces.</p>';
+  });
+})();
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

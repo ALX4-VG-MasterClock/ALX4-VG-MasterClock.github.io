@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le départ propre — quitter une plateforme dans le bon ordre | SoPHIa</title>
+<meta name="description" content="Fermer un compte au hasard, c’est perdre ses données ou laisser derrière soi ce qu’on voulait effacer. La séquence guidée du départ propre : exporter d’abord, vérifier l’export, demander l’effacement, noter le délai promis — et repartir avec un reçu de sortie scellé, gardé chez soi.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/depart-propre.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="agir-sur-mes-donnees.html">← Retour à T’accompagner</a></p>
+  <h1>Le départ propre</h1>
+  <p>Quitter une plateforme est un geste simple fait dans le désordre par presque tout le monde : on ferme, puis on se souvient de ce qu’on a perdu — ou de ce qu’on a laissé. Cette page met chaque geste à sa place, et vous repartez avec la preuve du départ.</p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : l’ordre est le droit</h2>
+    <p>Exporter après la fermeture est impossible : l’outil meurt avec le compte. Demander l’effacement avant l’export, c’est risquer d’effacer ce qu’on voulait garder. Partir sans rien noter, c’est ne jamais pouvoir prouver ni la demande, ni le délai promis, ni le silence qui a suivi. La séquence ci-dessous n’invente rien : elle ordonne les droits que vous avez déjà — portabilité d’abord, effacement ensuite, trace toujours.</p>
+    <p>Votre séquence se consigne dans le navigateur de cet appareil (stockage local) : fermez la page, revenez demain, elle vous attend. Rien n’est envoyé au site.</p>
+  </section>
+  <section>
+    <h2>Comment : la séquence, étape par étape</h2>
+    <label for="dp-plateforme">La plateforme que vous quittez</label>
+    <select id="dp-plateforme"></select>
+    <label for="dp-compte">Votre compte ou identifiant (facultatif)</label>
+    <input id="dp-compte" type="text" size="52">
+    <label for="dp-nom">Votre nom (facultatif — pour signer)</label>
+    <input id="dp-nom" type="text" size="52" autocomplete="name">
+<h3>1 · Exporter d’abord</h3>
+<p>Téléchargez l’export complet de vos données AVANT toute fermeture : après la suppression du compte, l’outil d’export disparaît avec lui. Le chemin par plateforme est au <a href="controle-export.html">contrôle d’export</a>.</p>
+<p><label><input type="checkbox" id="dp-fait-export"> Fait</label> <label>le <input type="date" id="dp-date-export"></label></p>
+<h3>2 · Vérifier l’export</h3>
+<p>Passez le paquet reçu au <a href="controle-export.html">contrôle d’export</a> : les catégories promises contre les fichiers livrés, et gardez le reçu de l’écart. Un départ propre commence par une boîte vérifiée.</p>
+<p><label><input type="checkbox" id="dp-fait-verification"> Fait</label> <label>le <input type="date" id="dp-date-verification"></label></p>
+<h3>3 · Demander l’effacement</h3>
+<p>La demande d’effacement se fait par écrit, datée, au responsable des renseignements personnels — la lettre se génère à cette étape, plus bas. Elle vise les renseignements que la plateforme n’a plus de raison de conserver.</p>
+<p><label><input type="checkbox" id="dp-fait-effacement"> Fait</label> <label>le <input type="date" id="dp-date-effacement"></label></p>
+<h3>4 · Noter le délai promis</h3>
+<p>Ce que la plateforme promet — ou tait — comme délai se note avec sa date : c’est l’échéance à laquelle la relance se mesurera. Silence noté vaut silence prouvé.</p>
+<p><label><input type="checkbox" id="dp-fait-delai"> Fait</label> <label>le <input type="date" id="dp-date-delai"></label></p>
+<h3>5 · Repartir avec le reçu de sortie</h3>
+<p>Le reçu de sortie rassemble la séquence, ses dates et son empreinte. Il se garde chez vous, hors de la plateforme quittée : c’est la preuve du départ, tenue par la personne qui part.</p>
+<p><label><input type="checkbox" id="dp-fait-recu"> Fait</label> <label>le <input type="date" id="dp-date-recu"></label></p>
+
+    <h3>La lettre d’effacement (étape 3)</h3>
+    <p><button id="dp-generer-lettre" type="button">Générer la demande d’effacement</button></p>
+    <pre id="dp-lettre" class="recu">La demande préparée s’affichera ici, à relire avant l’envoi — rien ne part sans vous.</pre>
+    <p>
+      <button id="dp-copier-lettre" type="button" disabled>Copier la demande</button>
+      <button id="dp-telecharger-lettre" type="button" disabled>Télécharger la demande (.txt)</button>
+    </p>
+    <h3>Le délai promis (étape 4)</h3>
+    <p id="dp-delai-note"></p>
+    <label for="dp-delai-jours">Délai noté, en jours à compter de la date de la demande d’effacement</label>
+    <input id="dp-delai-jours" type="number" min="0" max="365" value="30">
+    <h3>Le reçu de sortie (étape 5)</h3>
+    <p><button id="dp-generer-recu" type="button">Générer le reçu de sortie</button></p>
+    <pre id="dp-recu" class="recu">Le reçu rassemblera la séquence, ses dates, l’échéance calculée et son empreinte SHA-256.</pre>
+    <p>
+      <button id="dp-copier-recu" type="button" disabled>Copier le reçu</button>
+      <button id="dp-telecharger-recu" type="button" disabled>Télécharger le reçu (.txt)</button>
+    </p>
+  </section>
+  <section>
+    <h2>Preuve : ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>L’export vérifié</strong> — le reçu de l’écart du <a href="controle-export.html">contrôle d’export</a> dit ce que la boîte contenait le jour du départ.</li>
+      <li><strong>La demande datée</strong> — la lettre d’effacement, son envoi par votre canal, et la confirmation écrite quand elle vient : trois pièces, un dossier.</li>
+      <li><strong>L’empreinte du reçu de sortie</strong> — elle se recalcule depuis le texte du reçu : toute retouche ultérieure la dénonce.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Les bornes, dites honnêtement</h2>
+    <ul>
+      <li><strong>Effacement demandé n’est pas effacement obtenu.</strong> Certaines conservations sont prévues par des lois ou des contrats ; la plateforme peut opposer des motifs, qu’elle doit alors énoncer. Si le refus n’est pas motivé, le <a href="decodeur-reponse.html">décodeur de réponse reçue</a> prépare la suite.</li>
+      <li><strong>Le reçu atteste votre séquence, pas leurs gestes.</strong> Ce que la plateforme fait de son bord se prouve par sa confirmation écrite — demandez-la, gardez-la, ajoutez-la au dossier.</li>
+      <li><strong>Pas un avis juridique ; rien ne quitte votre appareil ; gratuit, toujours.</strong> La séquence vit dans le stockage local de ce navigateur : sur un appareil partagé, téléchargez votre reçu et considérez ce qu’y laisser signifie.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-donnees-plateformes.js"></script>
+<script src="modules/module-depart-propre.js"></script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

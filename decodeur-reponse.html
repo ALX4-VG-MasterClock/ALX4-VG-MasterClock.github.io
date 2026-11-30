@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le décodeur de réponse reçue — lire ce qu’une plateforme répond vraiment | SoPHIa</title>
+<meta name="description" content="Vous avez demandé vos renseignements ; la plateforme a répondu, en jargon. Collez sa réponse ici — elle reste dans votre navigateur — : le décodeur dit en langage clair si le délai a été respecté, si le refus est motivé, ce qui manque, et il génère la suite : relance, demande de révision ou plainte.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/decodeur-reponse.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="agir-sur-mes-donnees.html">← Retour à T’accompagner</a></p>
+  <h1>Le décodeur de réponse reçue</h1>
+  <p>La demande est partie — ce site vous a aidé à l’écrire. Puis la réponse arrive, et elle est écrite dans une autre langue : celle des clauses, des exceptions et des délais qui ne se nomment pas. Cette page ferme la boucle : vous collez la réponse, le décodeur la décompose en langage clair, et la suite s’écrit avec vous.</p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : la réponse est le moment où la personne reste seule</h2>
+    <p>Envoyer la demande n’était que la moitié du droit. L’autre moitié se joue à la réception : un refus est-il motivé, ou seulement annoncé ? Le délai a-t-il été respecté ? Des frais sont-ils réclamés là où la consultation est gratuite ? La réponse nomme-t-elle le recours ? Ces questions ont des réponses lisibles — à condition de savoir où regarder dans le texte. Le décodeur regarde à ces endroits-là, et il dit ce qu’il trouve, présent ou absent.</p>
+    <p>Il travaille avec la matière du site : les délais du <a href="conditions.html">Registre des conditions</a> — dans les documents lus, la plupart des plateformes n’énoncent aucun délai de réponse — et le délai que la loi, elle, énonce.</p>
+  </section>
+  <section>
+    <h2>Comment : collez la réponse, lisez le décodage, générez la suite</h2>
+    <p>Tout se passe dans votre navigateur : le texte collé n’est ni envoyé, ni conservé, ni lu par quiconque d’autre. Les dates servent à mesurer le délai ; le texte sert à repérer les signaux.</p>
+    <label for="dec-plateforme">La plateforme qui a répondu</label>
+    <select id="dec-plateforme"></select>
+    <label for="dec-nom">Votre nom (facultatif — il ne sert qu’à signer la suite générée)</label>
+    <input id="dec-nom" type="text" size="52" autocomplete="name">
+    <label for="dec-date-demande">Date d’envoi de votre demande</label>
+    <input id="dec-date-demande" type="date">
+    <label for="dec-date-reponse">Date de la réponse reçue</label>
+    <input id="dec-date-reponse" type="date">
+    <label for="dec-texte">La réponse reçue (collez-la en entier)</label>
+    <textarea id="dec-texte" rows="10" cols="72" placeholder="Collez ici la réponse de la plateforme, telle que reçue."></textarea>
+    <p><button id="dec-analyser" type="button">Décoder la réponse</button></p>
+    <div id="dec-resultats" aria-live="polite"></div>
+    <h3>La suite générée</h3>
+    <pre id="dec-suite" class="recu">Choisissez une suite dans le décodage : la lettre préparée s’affichera ici, à relire et à adapter avant tout envoi — rien ne part sans vous.</pre>
+    <p>
+      <button id="dec-copier" type="button" disabled>Copier la suite</button>
+      <button id="dec-telecharger" type="button" disabled>Télécharger la suite (.txt)</button>
+    </p>
+  </section>
+  <section>
+    <h2>Preuve : ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>Le délai</strong> — il est calculé depuis vos deux dates, sous vos yeux : demande, réponse, nombre de jours, et le délai de référence à côté.</li>
+      <li><strong>Les signaux</strong> — chaque ligne du décodage dit « présent » ou « absent » : rouvrez la réponse et retrouvez-les, ou constatez leur absence vous-même.</li>
+      <li><strong>La suite</strong> — la lettre générée se relit, se corrige et ne part que par votre main, par votre canal.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Les bornes, dites honnêtement</h2>
+    <ul>
+      <li><strong>Pas un avis juridique.</strong> Le décodeur est un aide de lecture : il repère des signaux dans les mots d’une réponse ; il ne tranche aucune question de droit et ne remplace ni un avocat, ni la Commission d’accès à l’information, ni le texte de la loi.</li>
+      <li><strong>Le délai de référence porté ici</strong> — 30 jours pour répondre à une demande d’accès ou de rectification — est celui de la Loi sur la protection des renseignements personnels dans le secteur privé du Québec, telle que modifiée par la Loi 25. Une prolongation est possible dans les cas prévus, si elle est annoncée avant l’échéance. Un organisme public ou une entreprise de compétence fédérale peut relever d’un autre régime et d’un autre délai.</li>
+      <li><strong>Rien ne quitte votre appareil.</strong> Cette page est statique et ses outils sont locaux : le texte que vous collez n’est transmis à personne, pas même à ce site.</li>
+      <li><strong>Gratuit, toujours.</strong> Les moyens d’exercer ses droits ne se vendent pas — c’est la clause du site, et le gardien la tient.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-donnees-plateformes.js"></script>
+<script src="modules/module-decodeur-reponse.js"></script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

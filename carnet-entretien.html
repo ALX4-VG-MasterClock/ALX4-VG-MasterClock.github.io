@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Carnet vivant — carnet d'entretien Loi 16 tenu en chaîne | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/carnet-entretien.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+  .entree { border: 1px solid #b8860b; border-radius: 6px; padding: .7rem; margin: .5rem 0; }
+  .ok { color: #1a7a1a; } .ko { color: #b00020; }
+  code { word-break: break-all; }
+  label { display: block; margin: .5rem 0 .2rem; font-weight: 600; }
+  input[type="text"], input[type="number"], input[type="date"], select, textarea { font-size: 1rem; padding: .4rem; max-width: 100%; }
+  button { font-size: 1rem; padding: .55rem 1rem; margin: .3rem .2rem; cursor: pointer; }
+  pre.attestation { white-space: pre-wrap; background: #fffdf6; border: 1px solid #b8860b; border-radius: 6px; padding: 1rem; font-family: Georgia, serif; }
+  @media print {
+    body.impression-attestation header,
+    body.impression-attestation footer,
+    body.impression-attestation main > section:not(#section-attestation),
+    body.impression-attestation .ne-pas-imprimer { display: none !important; }
+  }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Le Carnet vivant : ton carnet d'entretien, tenu en chaîne</h1>
+  <p>Depuis le règlement entré en vigueur le 14 août 2025, <strong>tous</strong> les syndicats de copropriété du Québec — un triplex comme une tour — doivent obtenir un carnet d'entretien (art. 1070.2 C.c.Q.) et une étude du fonds de prévoyance, au plus tard le <strong>15 août 2028</strong> pour les syndicats existants. Le carnet doit ensuite être <strong>mis à jour au moins chaque année</strong> par le conseil d'administration, pendant des décennies, et révisé par un professionnel tous les 5 ans (10 ans pour les petits immeubles admissibles). Aujourd'hui, le professionnel livre ce carnet comme un document figé, et les mises à jour annuelles retombent sur des bénévoles, dans Word ou Excel, sans historique fiable : personne ne peut plus montrer quelle version du carnet existait à quelle date. Le Carnet vivant répond à ce manque : le carnet devient un registre chaîné, tenu par le syndicat, où chaque mise à jour s'ajoute sans jamais réécrire le passé.</p>
+</header>
+<main>
+  <section>
+    <h2>Comment ça marche</h2>
+    <p>Tu ouvres le carnet de ton syndicat ci-dessous. Chaque entrée — inspection, travaux, étude du fonds de prévoyance, mise à jour annuelle — est <strong>scellée par une empreinte SHA-256</strong> calculée depuis le sceau de l'entrée précédente et le texte de l'entrée : la même convention que la chaîne de ce site. Le carnet entier se <strong>vérifie par recalcul</strong> en un clic : si quelqu'un modifie une vieille entrée, le recalcul le montre, à l'entrée exacte. De l'état scellé courant, tu génères une <strong>attestation imprimable</strong> — celle qu'un acheteur ou son notaire te demandera. Et tu <strong>exportes</strong> le carnet en fichier JSON : c'est ta sauvegarde, à conserver avec les documents du syndicat.</p>
+    <p>Tout se passe <strong>dans ton navigateur</strong> : le carnet vit dans l'appareil où tu l'ouvres, rien n'est envoyé à ce site, et ce site ne conserve rien. Si tu changes d'appareil, exporte le carnet ici et importe-le là-bas.</p>
+  </section>
+
+  <section id="section-outil">
+    <h2>L'outil</h2>
+
+    <div id="zone-creation">
+      <h3>Ouvrir le carnet de mon syndicat</h3>
+      <label for="nom-syndicat">Nom du syndicat de copropriété</label>
+      <input id="nom-syndicat" type="text" size="52" placeholder="Ex. : Syndicat des copropriétaires Les Jardins de Sainte-Martine">
+      <label for="adresse-immeuble">Adresse de l'immeuble</label>
+      <input id="adresse-immeuble" type="text" size="52" placeholder="Ex. : 100, rue Exemple, Sainte-Martine (Québec)">
+      <label for="annee-construction">Année de construction de l'immeuble</label>
+      <input id="annee-construction" type="number" min="1800" max="2100" size="6" placeholder="Ex. : 1998">
+      <p><button id="ouvrir-carnet" type="button">Ouvrir mon carnet</button></p>
+    </div>
+
+    <div id="zone-carnet" style="display:none">
+      <h3 id="titre-carnet"></h3>
+      <p id="etat-carnet"></p>
+      <p>
+        <button id="verifier-carnet" type="button">Vérifier le carnet (recalcul intégral)</button>
+        <button id="exporter-carnet" type="button">Exporter le carnet (.json)</button>
+        <button id="generer-attestation" type="button">Générer l'attestation d'état</button>
+        <button id="effacer-carnet" type="button">Tout effacer de cet appareil</button>
+      </p>
+      <p id="verdict-carnet"></p>
+
+      <h3>Ajouter une entrée</h3>
+      <label for="date-entree">Date de l'événement</label>
+      <input id="date-entree" type="date">
+      <label for="categorie-entree">Catégorie</label>
+      <select id="categorie-entree">
+        <option>Inspection</option>
+        <option>Travaux</option>
+        <option>Étude du fonds de prévoyance</option>
+        <option>Mise à jour annuelle</option>
+        <option>Autre</option>
+      </select>
+      <label for="description-entree">Description</label>
+      <textarea id="description-entree" rows="4" cols="72" placeholder="Ex. : Inspection de la toiture par la firme X — rapport déposé au dossier du syndicat ; aucune réparation requise avant 2028."></textarea>
+      <p><button id="sceller-entree" type="button">Sceller l'entrée dans le carnet</button> <span id="info-entree"></span></p>
+
+      <h3>Restaurer un carnet exporté</h3>
+      <p>Choisis un fichier de carnet (.json) exporté depuis cet outil : sa chaîne est revérifiée avant l'adoption, et il remplace le carnet de cet appareil.
+      <input id="import-fichier" type="file" accept=".json,application/json">
+      <span id="import-verdict"></span></p>
+
+      <h3>Les entrées du carnet</h3>
+      <div id="liste-entrees"></div>
+    </div>
+  </section>
+
+  <section id="section-attestation" style="display:none">
+    <h2 class="ne-pas-imprimer">Attestation d'état du carnet</h2>
+    <pre id="attestation-texte" class="attestation"></pre>
+    <p class="ne-pas-imprimer"><button id="imprimer-attestation" type="button">Imprimer l'attestation</button></p>
+  </section>
+
+  <section>
+    <h2>Les bornes, écrites</h2>
+    <p><strong>Tes données restent chez toi.</strong> Le carnet est conservé dans le navigateur de l'appareil où tu l'ouvres (IndexedDB). Aucune entrée, aucun nom, aucune adresse n'est transmis à ce site ni à qui que ce soit : le site ne reçoit rien et ne conserve rien. Pense à <strong>exporter régulièrement</strong> ton carnet : si l'appareil est perdu ou le navigateur vidé, seul le fichier exporté permet de le restaurer.</p>
+    <p><strong>L'outil tient le carnet ; il ne certifie pas la conformité.</strong> La chaîne prouve qu'une entrée n'a pas été réécrite après coup — elle ne prouve ni que son contenu est vrai, ni que le carnet satisfait la loi. L'établissement du carnet et de l'étude du fonds de prévoyance, comme leur révision périodique, appartiennent aux professionnels que le syndicat mandate ; le contenu et les mises à jour demeurent la responsabilité du syndicat et de son conseil d'administration. Ce qui précède décrit l'obligation telle que la rapportent les sources du milieu (CondoLegal, firmes de carnets d'entretien) ; ce n'est <strong>pas un avis juridique</strong>.</p>
+    <p><small>Le manque auquel cet outil répond est documenté dans la carte des manques du marché de SoPHIa (30 novembre 2026) : un document de 25 ans tenu par des bénévoles, sans chaîne de versions vérifiable. Le Carnet vivant est hébergé gratuitement par ce site ; l'accompagnement des syndicats et des professionnels vit sur la page <a href="entreprises.html">Entreprises</a>.</small></p>
+  </section>
+</main>
+<script type="module">
+import {
+  creerCarnet, ajouterEntree, verifierCarnet, genererAttestation,
+  exporterCarnet, importerCarnet, sauverCarnet, chargerCarnet, effacerCarnet
+} from './modules/module-carnet-entretien.js';
+
+let carnet = null;
+const $ = (id) => document.getElementById(id);
+const echapper = (t) => (t || '').replace(/</g, '&lt;');
+
+function slug(nom) {
+  return (nom || 'carnet').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'carnet';
+}
+
+async function afficher() {
+  const ouvert = !!carnet;
+  $('zone-creation').style.display = ouvert ? 'none' : 'block';
+  $('zone-carnet').style.display = ouvert ? 'block' : 'none';
+  if (!ouvert) return;
+  $('titre-carnet').textContent = `Carnet de ${carnet.syndicat.nom}`;
+  const tete = carnet.entrees.length ? carnet.entrees[carnet.entrees.length - 1].sceau : '—';
+  $('etat-carnet').innerHTML = `${echapper(carnet.syndicat.adresse)} — immeuble construit en ${echapper(String(carnet.syndicat.anneeConstruction))}<br>` +
+    `${carnet.entrees.length} entrée(s) scellée(s) — tête de chaîne : <code>${tete.slice(0, 16)}…</code>`;
+  const div = $('liste-entrees');
+  div.innerHTML = carnet.entrees.slice().reverse().map((e) =>
+    `<div class="entree"><strong>Entrée nº ${e.seq} — ${echapper(e.categorie)}</strong> — ${echapper(e.date)}<br>${echapper(e.description)}<br><code>${e.sceau}</code></div>`
+  ).join('');
+  if (!$('date-entree').value) $('date-entree').value = new Date().toISOString().slice(0, 10);
+}
+
+$('ouvrir-carnet').addEventListener('click', async () => {
+  const nom = $('nom-syndicat').value.trim();
+  const adresse = $('adresse-immeuble').value.trim();
+  const annee = $('annee-construction').value.trim();
+  if (!nom || !adresse || !annee) { alert('Nom du syndicat, adresse et année de construction sont nécessaires pour ouvrir le carnet.'); return; }
+  carnet = await creerCarnet({ nom, adresse, anneeConstruction: annee });
+  await sauverCarnet(carnet);
+  $('verdict-carnet').textContent = '';
+  await afficher();
+});
+
+$('sceller-entree').addEventListener('click', async () => {
+  const description = $('description-entree').value.trim();
+  const date = $('date-entree').value;
+  if (!date || !description) { $('info-entree').textContent = 'Une date et une description sont nécessaires.'; return; }
+  const entree = await ajouterEntree(carnet, { date, categorie: $('categorie-entree').value, description });
+  await sauverCarnet(carnet);
+  $('description-entree').value = '';
+  $('verdict-carnet').textContent = '';
+  $('info-entree').textContent = `Entrée nº ${entree.seq} scellée : ${entree.sceau.slice(0, 16)}…`;
+  await afficher();
+});
+
+$('verifier-carnet').addEventListener('click', async () => {
+  const v = await verifierCarnet(carnet);
+  $('verdict-carnet').innerHTML = v.conforme
+    ? `<span class="ok"><strong>MATCH</strong> — les ${v.nombre} entrées se recalculent de la genèse à la tête, sans écart.</span>`
+    : `<span class="ko"><strong>ÉCART</strong> — l'entrée nº ${v.seqEcart} ne recalcule pas (${v.raison === 'parent' ? 'parent inattendu' : 'sceau inscrit ≠ sceau recalculé'}). Le carnet a été modifié hors de la chaîne.</span>`;
+});
+
+$('exporter-carnet').addEventListener('click', () => {
+  const blob = new Blob([exporterCarnet(carnet)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `carnet-entretien-${slug(carnet.syndicat.nom)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+$('import-fichier').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const verdict = $('import-verdict');
+  try {
+    const { carnet: importe, verification } = await importerCarnet(await f.text());
+    if (!verification.conforme) {
+      verdict.innerHTML = `<span class="ko">Chaîne rompue à l'entrée nº ${verification.seqEcart} : ce fichier n'a pas été adopté. Exporte un carnet intègre, ou repars de celui-ci en connaissance de cause.</span>`;
+      return;
+    }
+    if (!confirm(`Importer le carnet de ${importe.syndicat.nom} (${importe.entrees.length} entrées, chaîne intègre) ? Il remplace le carnet de cet appareil.`)) return;
+    carnet = importe;
+    await sauverCarnet(carnet);
+    verdict.innerHTML = '<span class="ok">Carnet importé et vérifié : MATCH.</span>';
+    $('section-attestation').style.display = 'none';
+    await afficher();
+  } catch (err) {
+    verdict.innerHTML = '<span class="ko">Fichier illisible comme carnet d\u2019entretien.</span>';
+  }
+  e.target.value = '';
+});
+
+$('generer-attestation').addEventListener('click', async () => {
+  const att = await genererAttestation(carnet);
+  $('attestation-texte').textContent = att.texte;
+  $('section-attestation').style.display = 'block';
+  $('section-attestation').scrollIntoView({ behavior: 'smooth' });
+});
+
+$('imprimer-attestation').addEventListener('click', () => {
+  document.body.classList.add('impression-attestation');
+  window.print();
+});
+window.addEventListener('afterprint', () => document.body.classList.remove('impression-attestation'));
+
+$('effacer-carnet').addEventListener('click', async () => {
+  if (!confirm('Effacer le carnet de cet appareil ? Sans fichier exporté, il sera perdu.')) return;
+  if (!confirm('Confirme une deuxième fois : le carnet disparaît de cet appareil.')) return;
+  await effacerCarnet();
+  carnet = null;
+  $('section-attestation').style.display = 'none';
+  await afficher();
+});
+
+(async () => { carnet = await chargerCarnet(); await afficher(); })();
+</script>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+</body>
+</html>

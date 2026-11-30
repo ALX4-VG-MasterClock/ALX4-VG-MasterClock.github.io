@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le contrôle d’export — ouvrir la boîte que la plateforme vous remet | SoPHIa</title>
+<meta name="description" content="Un droit d’accès qui livre une boîte fermée ne sert à rien. Choisissez votre plateforme, puis les fichiers de votre export : l’inventaire se fait dans votre navigateur — noms et tailles seulement, aucun contenu lu, rien d’envoyé — et dit quelles catégories promises sont présentes, lesquelles manquent, avec un reçu de l’écart scellé.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/controle-export.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="agir-sur-mes-donnees.html">← Retour à T’accompagner</a></p>
+  <h1>Le contrôle d’export</h1>
+  <p>L’export est arrivé : un paquet de fichiers, parfois des centaines, dans une structure que personne n’explique. Est-ce que tout y est ? C’est la question à laquelle cette page répond — chez vous, sans que rien ne reparte.</p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : un droit d’accès qui livre une boîte fermée ne sert à rien</h2>
+    <p>La portabilité est un droit : recevoir ses données dans une forme lisible. Mais entre le droit et son exercice, il y a la boîte — et personne ne vérifie une boîte fermée. Le contrôle d’export l’ouvre : il compare ce que la plateforme promet, catégorie par catégorie, à ce que le paquet contient, fichier par fichier. L’écart, quand il y en a un, devient un fait daté et scellé — pas une impression.</p>
+  </section>
+  <section>
+    <h2>Comment : le guide, puis l’inventaire</h2>
+    <h3>1. Choisissez la plateforme — son chemin d’export s’affiche</h3>
+    <label for="ce-plateforme">Plateforme de l’export</label>
+    <select id="ce-plateforme"></select>
+    <div id="ce-chemin"></div>
+    <h3>2. Téléchargez l’export chez la plateforme, puis décompressez-le</h3>
+    <p>Suivez le chemin affiché ci-dessus, sur le site officiel de la plateforme. L’archive reçue se décompresse sur votre appareil. Gardez l’archive d’origine intacte : c’est elle que vous pourrez resceller.</p>
+    <h3>3. Choisissez les fichiers — ou le dossier décompressé au complet</h3>
+    <p>Seuls les <strong>noms</strong> et les <strong>tailles</strong> des fichiers sont lus. Leur contenu ne l’est jamais, et rien n’est envoyé au site.</p>
+    <label for="ce-fichiers">Les fichiers de l’export (sélection multiple)</label>
+    <input id="ce-fichiers" type="file" multiple>
+    <label for="ce-dossier">… ou le dossier décompressé (tous ses fichiers, d’un geste)</label>
+    <input id="ce-dossier" type="file" webkitdirectory>
+    <div id="ce-resultats" aria-live="polite"></div>
+    <h3>Le reçu de l’écart</h3>
+    <pre id="ce-recu" class="recu">Le reçu se générera avec le contrôle : daté, il nomme les catégories présentes et absentes, et porte l’empreinte SHA-256 de l’inventaire — recalculable par quiconque refait le même inventaire.</pre>
+    <p>
+      <button id="ce-copier" type="button" disabled>Copier le reçu</button>
+      <button id="ce-telecharger" type="button" disabled>Télécharger le reçu (.txt)</button>
+    </p>
+    <p>Ce contrôle est aussi l’étape 2 du <a href="depart-propre.html">départ propre</a> : on ne quitte pas une plateforme sur une boîte non vérifiée.</p>
+  </section>
+  <section>
+    <h2>Preuve : ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>L’inventaire</strong> — les exemples de fichiers nommés pour chaque catégorie se retrouvent dans votre dossier, à la main.</li>
+      <li><strong>L’empreinte du reçu</strong> — elle se recalcule depuis la liste triée des noms et des tailles : refaites le contrôle sur le même paquet, elle doit revenir identique.</li>
+      <li><strong>Le chemin d’export</strong> — il se refait chez la plateforme ; son niveau est nommé (politique, pages d’aide ou outil officiel), d’après le <a href="conditions.html">Registre des conditions</a>.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Les bornes, dites honnêtement</h2>
+    <ul>
+      <li><strong>Une catégorie « absente » a un sens précis</strong> : aucun fichier du paquet ne porte les motifs de noms attendus. Les plateformes renomment parfois leurs dossiers sans prévenir — une absence se signale et se documente, elle ne conclut pas à elle seule que la plateforme n’a rien livré de cette catégorie.</li>
+      <li><strong>Les structures décrites datent du 30 novembre 2026.</strong> Les catégories promises viennent du Registre des conditions et des outils officiels ; la passe 2 du registre (Google, Apple, Microsoft, Amazon) est annoncée et non encore lue — pour ces plateformes, aucun fait de contrat n’est porté ici.</li>
+      <li><strong>Le reçu prouve l’inventaire, pas les détentions.</strong> Il atteste ce que le paquet contenait le jour du contrôle ; ce que la plateforme détient au-delà du paquet reste à établir par la demande et la réponse — le <a href="decodeur-reponse.html">décodeur</a> prend le relais à la réception.</li>
+      <li><strong>Pas un avis juridique ; rien ne quitte votre appareil ; gratuit, toujours.</strong></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-donnees-plateformes.js"></script>
+<script src="modules/module-controle-export.js"></script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Contre-espion — l’espion inverse : où partent vos données, et l’outil qui agit | SoPHIa</title>
+<meta name="description" content="L’espion inverse : il regarde dans l’autre sens — ce qui part de vous, où, pourquoi, et ce que vous pouvez faire. Pour 19 plateformes, la destination de vos données poste par poste, sourcée depuis le Registre des conditions (leurs documents, lus en entier). Et l’outil qui agit : audit réel de votre navigateur, bruit de profil que VOUS choisissez, test de blocage, permissions réelles, journal chaîné local revérifiable.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/contre-espion.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="espion-dans-votre-poche.html">← Retour à L’espion dans votre poche</a></p>
+  <h1>Le Contre-espion — l’espion inverse</h1>
+  <p>C’est <strong>l’espion inverse</strong> : il regarde dans l’autre sens. Ce qu’on ne sait pas, ce qu’on ne voit pas, quand on va sur un site : <em>qu’est-ce qui est récolté, qu’est-ce qui s’en va à certains endroits, dans quel but, pourquoi ?</em> Cet outil répond — et il agit. Six fonctions réelles, dans votre navigateur, maintenant : mesurer ce que les espions voient de vous ; montrer, <strong>plateforme par plateforme</strong>, la destination de vos données selon leurs propres documents, lus en entier par le <a href="conditions.html">Registre des conditions</a> ; émettre, si vous le choisissez, un bruit de profil qui brouille ce qu’ils croient savoir ; éprouver vos défenses contre de vrais domaines de traçage ; lire les permissions que ce navigateur expose ; et sceller chacune de ces actions dans un journal chaîné qui reste chez vous — le reçu que l’espion ne vous a jamais donné. <strong>Votre profil de choix le configure</strong> : créé à la page <a href="mes-choix.html">Mes choix</a>, il est importé ci-dessous, son empreinte y est revérifiée, et ses options marquent les fonctions actives de ce poste. Et de tout ce que l’outil fait ici, il émet un <strong>reçu-pièce</strong> — exportable, revérifiable, à garder avec vos autres pièces.</p>
+  <p>La page <a href="espion-dans-votre-poche.html">L’espion dans votre poche</a> nomme l’espion et pose les gestes. Celle-ci <strong>exécute</strong>.</p>
+  <p>De vrais outils de protection existent — <strong>DuckDuckGo</strong>, qui cherche sans profiler ; <strong>Tor</strong>, qui route sans nommer. Ils sont la preuve que la protection réelle n’est pas un slogan. Cet outil-ci est de cette famille, à son niveau : le niveau d’une page Web, réel aujourd’hui, avec ses bornes dites plus bas — jamais confondues avec les autres niveaux.</p>
+  <p><strong>La règle de la maison, tenue dans le code :</strong> tout se calcule et se conserve sur votre appareil. Rien de ce que l’outil apprend sur vous ne part nulle part. Les seules requêtes qui sortent sont celles que <em>vous</em> déclenchez en connaissance de cause — les requêtes leurres du bruit, et les sondes du test de blocage — et chacune est consignée, sous vos yeux, au journal chaîné.</p>
+</header>
+<main>
+  <section>
+    <h2>Votre profil de choix configure ce poste <span class="ce-badge" data-fonction="profil" hidden></span></h2>
+    <p>À la page <a href="mes-choix.html">Mes choix</a>, vous avez coché ce que votre gardien doit effectuer — ou vous pouvez le faire maintenant, puis revenir avec le fichier. Importez-le ici : l’outil <strong>revérifie son empreinte</strong> avant tout usage, par la fonction même qui l’a signée. <strong>MATCH</strong> — le profil est appliqué : les options cochées du domaine de l’espion marquent les fonctions de cette page <em>actives</em> ; les autres restent <em>offertes</em>. <strong>ÉCART</strong> — le profil a été modifié depuis sa création : il est <strong>refusé</strong>, et l’outil le dit ; rien n’est appliqué. C’est le déverrouillage annoncé par la page des choix, livré côté page.</p>
+    <p><em>La borne, dite :</em> sur cette page, le profil règle la configuration présentée — il ne ferme pas l’outil : une fonction offerte reste essayable, et c’est votre profil qui dit ce que votre gardien retient, pas ce que vous avez le droit de toucher. Le produit, sur votre téléphone, appliquera ce même profil à l’activation, exactement comme coché. Le profil importé est gardé dans le stockage local de ce navigateur pour configurer vos prochaines visites — et il y est <strong>revérifié à chaque retour</strong> avant d’être appliqué ; retirez-le quand vous voulez.</p>
+    <p>
+      <label for="ce-profil-fichier">Importer ton profil de choix (.json) :</label>
+      <input id="ce-profil-fichier" type="file" accept=".json,application/json">
+    </p>
+    <p>
+      <label for="ce-profil-texte">… ou colle son contenu :</label><br>
+      <textarea id="ce-profil-texte" rows="4" cols="72" placeholder="{ « type » : « profil-de-choix-sophia », … }"></textarea>
+    </p>
+    <p>
+      <button id="ce-profil-appliquer" type="button">Revérifier et appliquer le profil</button>
+      <button id="ce-profil-retirer" type="button">Retirer le profil de cet appareil</button>
+    </p>
+    <div id="ce-profil-resultat" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>1. Audit de surface — ce que les espions voient de vous <span class="ce-badge" data-fonction="audit" hidden></span></h2>
+    <p>Avant de vous demander un nom, un site peut déjà vous reconnaître : votre navigateur dessine, calcule et déclare assez de détails pour composer une empreinte. Cet audit la mesure <strong>en direct, dans ce navigateur-ci</strong> — empreinte canvas calculée et hachée, moteur WebGL, polices détectables par la mesure, agent utilisateur, écran, fuseau, langues, signaux GPC et DNT, adresses que le WebRTC laisse voir, état des cookies. Chaque poste dit ce qu’il raconte de vous. Rien n’est envoyé : l’audit regarde, il ne rapporte pas.</p>
+    <p><label><input type="checkbox" id="ce-stun"> Inclure le test d’adresse publique par WebRTC (il parle à un serveur STUN public — celui de Google, le plus courant — exactement comme le ferait un site qui veut votre adresse ; sans lui, seul le masquage local est éprouvé)</label></p>
+    <p><button id="ce-audit-btn" type="button">Lancer l’audit de surface</button></p>
+    <div id="ce-audit-note" aria-live="polite"></div>
+    <div id="ce-audit-resultats"></div>
+  </section>
+
+  <section>
+    <h2>2. Destination — où partent vos données, plateforme par plateforme <span class="ce-badge" data-fonction="destination" hidden></span></h2>
+    <p>C’est le cœur de l’espion inverse. Choisissez une plateforme : l’outil répond, <strong>poste par poste</strong>, quatre questions — ce qui est <em>récolté</em>, vers <em>qui</em> ça part, dans quel <em>but</em> déclaré, et <em>votre geste</em> pour chacun. Chaque réponse vient du <a href="conditions.html">Registre des conditions</a> : les conditions et les politiques de la plateforme, <strong>lues en entier</strong> — la date de lecture est affichée avec chaque réponse. Aucune donnée n’est inventée ici : ce que le registre documente, vous le lisez ; <strong>ce que le registre ne documente pas, la page le dit</strong> — les silences d’une plateforme (aucune durée écrite, aucun délai promis, un pays jamais nommé) font partie de la réponse, parce qu’un silence, dans un contrat, est aussi une information.</p>
+    <p>
+      <label for="ce-destination-choix">La plateforme :</label>
+      <select id="ce-destination-choix"></select>
+      <button type="button" id="ce-destination-voir">Voir la destination de mes données</button>
+    </p>
+    <div id="ce-destination-resultat"></div>
+    <p class="petit">La consultation est versée au journal chaîné (section 6) : votre reçu dira que vous avez regardé — pas ce que la plateforme fait de vous. Pour passer aux gestes, tous regroupés : <a href="securiser-ses-donnees.html">Sécuriser ses données</a>, et les modèles de demandes à la page <a href="agir-sur-mes-donnees.html">Agir sur mes données</a>.</p>
+  </section>
+
+  <section>
+    <h2>3. Le bruit de profil — brouiller ce qu’ils croient savoir <span class="ce-badge" data-fonction="bruit" hidden></span></h2>
+    <p>Les plateformes composent votre profil avec des signaux d’intérêt : ce que vous cherchez, ce que vous regardez, ce qui revient. Le bruit répond sur le même terrain : il émet de <strong>vraies requêtes de recherche leurres</strong> — générées ici, depuis des banques de mots locales — vers <strong>DuckDuckGo</strong>, le moteur qui déclare ne pas profiler. Vos intérêts réels ne disparaissent pas ; ils cessent d’être seuls dans le portrait.</p>
+    <p><strong>La ligne rouge, dite avant le bouton et tenue dans le code :</strong> le bruit vise le <strong>profil</strong> — les signaux d’intérêt —, <strong>jamais les clics publicitaires</strong>. Cliquer des annonces pour fausser les compteurs serait de la fraude publicitaire ; cet outil n’émet aucune requête vers un régisseur, aucune annonce, aucun domaine de traçage. Il cherche des leurres, il ne clique rien.</p>
+    <p><strong>La borne, dite aussi :</strong> le bruit <strong>dilue</strong> un profil, il ne l’efface pas. Son efficacité réelle varie selon les plateformes et leurs modèles ; personne d’honnête ne peut vous promettre l’invisibilité. Ce que cet outil promet, il le tient : des requêtes réelles, choisies par vous, visibles par vous, arrêtables par vous — et consignées au journal.</p>
+    <fieldset>
+      <legend>Catégories d’intérêts leurres (votre choix — rien n’est coché pour vous)</legend>
+      <div id="ce-bruit-cats"></div>
+    </fieldset>
+    <p>
+      <label for="ce-bruit-cadence">Cadence d’émission :</label>
+      <select id="ce-bruit-cadence">
+        <option value="20000">≈ toutes les 20 secondes</option>
+        <option value="45000" selected>≈ toutes les 45 secondes</option>
+        <option value="90000">≈ toutes les 90 secondes</option>
+      </select>
+    </p>
+    <p>
+      <button id="ce-bruit-demarrer" type="button">Démarrer le bruit</button>
+      <button id="ce-bruit-arreter" type="button" disabled>■ Arrêter maintenant</button>
+    </p>
+    <p id="ce-bruit-etat" aria-live="polite">Le bruit est <strong>éteint</strong>. Il ne démarre que par votre geste, et il s’arrête dès que vous fermez cette page ou cliquez Arrêter.</p>
+    <h3>Le journal du bruit, en direct</h3>
+    <ul id="ce-bruit-journal"></ul>
+  </section>
+
+  <section>
+    <h2>4. Test de blocage — vos défenses actuelles, éprouvées <span class="ce-badge" data-fonction="blocage" hidden></span></h2>
+    <p>Vous avez peut-être un bloqueur, un DNS filtrant, un navigateur durci — ou rien. Ce test le vérifie au lieu de le croire : il tente de charger une ressource minuscule depuis <strong>douze domaines de traçage publics et documentés</strong> (mesure d’audience, régies, pixels), avec un délai borné. Domaine par domaine : <strong>passé</strong> — la requête a abouti, ce domaine vous atteint depuis ce navigateur ; <strong>bloqué ou injoignable</strong> — quelque chose l’a arrêté.</p>
+    <p><em>Dit avant le bouton :</em> le test parle réellement à ces domaines — c’est son principe, le même que celui des outils d’audit de vie privée reconnus. Chaque domaine testé voit passer une requête anodine (sa propre icône), sans cookie déposé par nous et sans donnée sur vous au-delà de ce qu’une requête ordinaire révèle. Si tout passe, vos défenses sont à construire : la page <a href="securiser-ses-donnees.html#niveau-2">Sécuriser ses données — niveau 2</a> pose les bloqueurs et les réglages, et le <a href="securiser-ses-donnees.html#niveau-3">niveau 3</a> le durcissement. Si tout bloque, vérifiez quand même que votre réseau fonctionne : un réseau coupé bloque tout, et le test le dirait de la même façon.</p>
+    <p><button id="ce-blocage-btn" type="button">Lancer le test de blocage</button></p>
+    <div id="ce-blocage-bilan" aria-live="polite"></div>
+    <div id="ce-blocage-resultats"></div>
+    <p>Chaque résultat est <strong>consigné, domaine par domaine, au journal chaîné</strong> (section 6) : à votre prochaine visite, le dernier test se relit ici même, depuis le journal — la mémoire du contre-espion persiste entre les visites, bornée à cet appareil.</p>
+    <div id="ce-blocage-memoire" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>5. Permissions réelles — ce que ce navigateur expose <span class="ce-badge" data-fonction="permissions" hidden></span></h2>
+    <p>Voici, lues en direct, les permissions que <strong>ce navigateur</strong> déclare pour ce site — géolocalisation, notifications, caméra, micro, presse-papiers… — et le dénombrement des appareils qu’il énumère. Lecture seule : l’outil ne demande <strong>rien</strong> ; aucune fenêtre d’autorisation ne s’ouvrira par lui. Si un état change pendant que vous êtes ici — parce que vous l’avez changé dans vos réglages —, le changement est versé au journal chaîné, daté : c’est le début d’un inventaire qui se surveille.</p>
+    <p><em>La borne du niveau :</em> une page Web ne voit que les permissions du navigateur, pour ce site. Les permissions de vos <strong>applications</strong> — le vrai terrain de l’espion du téléphone — appartiennent au niveau téléphone : c’est le travail de la <a href="surveillance-permissions.html">Surveillance de permissions</a>, votre inventaire chaîné, état par état.</p>
+    <p><button id="ce-perm-btn" type="button">Lire (ou relire) les permissions</button></p>
+    <div id="ce-perm-resultats"></div>
+  </section>
+
+  <section>
+    <h2>6. Le journal chaîné — votre reçu, signé par la chaîne <span class="ce-badge" data-fonction="journal" hidden></span></h2>
+    <p>Chaque action de cet outil — audit lancé, bruit démarré, requête leurre émise, test de blocage, permission lue ou changée — est versée ici, dans un <strong>journal local chaîné SHA-256</strong> : chaque entrée est scellée sur la précédente (<code>SHA-256(prev + entrée)</code>), comme les maillons de la mémoire cumulative chaînée. Le journal vit dans le stockage local de votre navigateur, sur votre appareil. Il prouve <strong>ce que l’outil a fait, et seulement ça</strong> — c’est le reçu de l’espion protecteur, celui que l’autre espion ne vous donnera jamais.</p>
+    <p>
+      <button id="ce-journal-exporter" type="button">Exporter le journal (JSON)</button>
+      <button id="ce-journal-verifier" type="button">Revérifier la chaîne</button>
+      <label for="ce-journal-import">Vérifier un journal exporté :</label>
+      <input id="ce-journal-import" type="file" accept=".json,application/json">
+      <button id="ce-journal-effacer" type="button">Effacer le journal</button>
+    </p>
+    <div id="ce-journal-verdict" aria-live="polite"></div>
+    <p>Digest courant de la chaîne : <code id="ce-journal-digest">GENÈSE</code></p>
+    <div id="ce-journal-liste"></div>
+    <h3>Le reçu-pièce de l’audit <span class="ce-badge" data-fonction="recu" hidden></span></h3>
+    <p>Le journal prouve la chaîne ; le <strong>reçu-pièce</strong> en extrait la pièce à garder : la date, les <strong>résultats par fonction</strong> (audit, consultations, bruit, blocage, permissions — tels que consignés sur cet appareil), les <strong>empreintes du journal</strong> et sa <strong>tête</strong>, le tout signé de l’empreinte du reçu lui-même. C’est le même geste que le reçu de visite de l’extension, côté page : une pièce structurée, pensée pour accompagner vos démarches. Sa revérification est <strong>interne et hors ligne</strong> — l’empreinte du contenu recalcule, le digest se recalcule depuis la seule liste des sceaux, la tête se compare au dernier sceau : <strong>MATCH</strong>, ou <strong>ÉCART</strong> nommé. Le reçu couvre le journal jusqu’à l’entrée qui précède son émission ; l’émission elle-même est consignée au journal, comme toute action de l’outil.</p>
+    <p>
+      <button id="ce-recu-emettre" type="button">Émettre le reçu-pièce (JSON)</button>
+      <label for="ce-recu-import">Revérifier un reçu émis :</label>
+      <input id="ce-recu-import" type="file" accept=".json,application/json">
+    </p>
+    <div id="ce-recu-verdict" aria-live="polite"></div>
+    <pre id="ce-recu-texte" hidden></pre>
+  </section>
+
+  <section>
+    <h2>Ce que cet outil ne peut pas faire — et ce qui le peut</h2>
+    <p>Trois niveaux, jamais confondus :</p>
+    <ul>
+      <li><strong>Le niveau page Web — celui-ci, réel aujourd’hui.</strong> Il mesure l’empreinte que ce navigateur expose, émet le bruit que vous choisissez, éprouve les blocages, lit les permissions du navigateur et tient votre journal scellé. Il ne peut pas bloquer une requête à la source, ni voir vos applications, ni agir quand la page est fermée.</li>
+      <li><strong>Le niveau extension de navigateur — construit : l’espion inverse.</strong> Une extension peut intercepter chaque requête avant qu’elle parte : l’espion inverse (Manifest V3) observe les destinations réelles de vos visites, pisteur par pisteur documenté, bloque au choix par catégorie, applique vos règles debout et le signal GPC, tient le même journal chaîné et émet le reçu de visite — aucune télémétrie. Son installation se fait en mode développeur ; sa signature et sa distribution restent la décision du fondateur. Ce qu’elle ne peut pas faire est dit dans son propre rapport : l’observation reste celle du navigateur, jamais celle des applications du téléphone.</li>
+      <li><strong>Le niveau téléphone — le package.</strong> L’inventaire des applications et de leurs permissions système, les changements signalés entre deux états : c’est la <a href="surveillance-permissions.html">Surveillance de permissions</a>, dans les limites qu’iOS et Android permettent — dites dans l’outil, jamais dépassées en paroles.</li>
+    </ul>
+    <p>Et les preuves d’existence, encore : pour chercher sans nourrir la récolte, <a href="recherche.html#recherche-web">la porte DuckDuckGo</a> — moteur par défaut du téléphone compris ; pour naviguer sans nommer, Tor. Le contre-espion ne remplace ni l’un ni l’autre : il tient le poste que personne ne tenait — voir, choisir, et garder le reçu.</p>
+  </section>
+
+  <section>
+    <h2>L’étiquette honnête — les bornes, au complet</h2>
+    <ul>
+      <li><strong>Le bruit dilue, il n’efface pas.</strong> Un profil nourri de leurres devient moins lisible ; il ne devient pas vierge, et l’effet varie selon les plateformes. Aucune promesse d’invisibilité n’est faite ici.</li>
+      <li><strong>Aucun clic publicitaire, jamais.</strong> Le bruit émet des recherches, pas des clics ; il ne parle à aucune régie. C’est une ligne rouge de conception, pas une préférence.</li>
+      <li><strong>L’audit montre ce navigateur, à cet instant.</strong> Un autre navigateur, un autre appareil, un VPN ou un bloqueur changent le portrait — c’est d’ailleurs le moyen de vérifier que vos réglages travaillent : refaites l’audit après les avoir changés.</li>
+      <li><strong>Le test de blocage dit « passé » ou « bloqué ou injoignable ».</strong> « Bloqué ou injoignable » peut aussi signifier un réseau coupé ou un délai dépassé ; le résultat se lit avec cette borne, pas comme un verdict absolu.</li>
+      <li><strong>Les cookies tiers ne se mesurent pas depuis une page statique</strong> sans la coopération du domaine tiers — coopération que ce site ne demandera à aucun pisteur. L’audit le dit sur son poste au lieu d’inventer un chiffre.</li>
+      <li><strong>Le journal prouve l’intégrité, pas la vérité du monde.</strong> Sa chaîne revérifiée (MATCH) prouve que les entrées n’ont pas été retouchées depuis leur scellement ; elle ne prouve rien au-delà de ce que l’outil a fait et consigné.</li>
+      <li><strong>Le profil configure ce poste, il ne le ferme pas.</strong> Un profil revérifié MATCH marque vos fonctions actives ; les fonctions offertes restent essayables, et un profil en ÉCART est refusé sans rien appliquer. L’application contraignante du profil — exactement les options cochées, rien d’autre — appartient à l’activation du produit sur le téléphone.</li>
+      <li><strong>Le reçu-pièce prouve l’intégrité de la pièce, pas davantage.</strong> Sa revérification (MATCH) établit que ses résultats et ses empreintes sont ceux émis à sa date ; le journal, lui, continue après l’émission — le reçu couvre le journal jusqu’à l’entrée nommée en son corps.</li>
+      <li><strong>Rien ne part, sauf ce que vous déclenchez.</strong> Audit, permissions et journal : 100 % locaux. Bruit et test de blocage : des requêtes que vous lancez, vers les destinations nommées sur cette page, consignées au journal.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Dans l’offre</h2>
+    <p>Le Contre-espion est un outil citoyen de ce site : gratuit, comme tout ce qui relève de l’exercice d’un droit. Il rejoint <a href="options-complementaires.html">les options complémentaires</a> et la page <a href="espion-dans-votre-poche.html">L’espion dans votre poche</a> ; pour un registre tenu par ce site — le vôtre, celui de votre organisme —, son journal chaîné se branche au scellement de la méthode, et le bruit comme les audits deviennent des gestes datés, scellés et revérifiables de votre propre tenue de registre. Le périmètre entier de l’espion — l’appareil, les comptes, le réseau, les données, la famille, chaque fonction à son niveau réel et à son état vrai — est tenu sur la carte de la <a href="cybersecurite-totale.html">cybersécurité totale</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-destinations-registre.js"></script>
+<script src="modules/module-mes-choix.js"></script>
+<script src="modules/module-contre-espion.js"></script>
+<script>
+(function(){ "use strict";
+  var CE = window.sophiaContreEspion;
+  if (!CE) return;
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function $(id){ return document.getElementById(id); }
+
+  /* --- Journal chaîné : affichage --- */
+  function rafraichirJournal(){
+    var entrees = CE.journal.entrees();
+    $("ce-journal-digest").textContent = CE.journal.digest();
+    if (!entrees.length) {
+      $("ce-journal-liste").innerHTML = "<p><em>Le journal est vide : aucune action de l’outil n’a encore été consignée sur cet appareil.</em></p>";
+      return;
+    }
+    var html = "<table><thead><tr><th>Nº</th><th>Horodatage (UTC)</th><th>Action</th><th>Détail</th><th>Sceau (début)</th></tr></thead><tbody>";
+    var affichees = entrees.slice(-200).reverse();
+    affichees.forEach(function(e){
+      html += "<tr><td>" + e.seq + "</td><td>" + esc(e.horodatage) + "</td><td>" + esc(e.type) + "</td><td>" + esc(e.detail) + "</td><td><code>" + esc(e.sceau.slice(0, 12)) + "…</code></td></tr>";
+    });
+    html += "</tbody></table>";
+    if (entrees.length > 200) html += "<p><em>Seules les 200 dernières entrées sont affichées ; l’export contient tout.</em></p>";
+    $("ce-journal-liste").innerHTML = html;
+  }
+
+  CE.configurer({
+    surEmission: function(ev){
+      var li = document.createElement("li");
+      var h = ev.heure;
+      var hh = ("0" + h.getHours()).slice(-2) + ":" + ("0" + h.getMinutes()).slice(-2) + ":" + ("0" + h.getSeconds()).slice(-2);
+      li.textContent = hh + " — [" + ev.categorie + "] " + ev.requete;
+      var ul = $("ce-bruit-journal");
+      ul.insertBefore(li, ul.firstChild);
+      $("ce-bruit-etat").innerHTML = "Le bruit est <strong>actif</strong> — " + ev.numero + " requête(s) leurre(s) émise(s) vers DuckDuckGo. Arrêt immédiat : le bouton ci-dessus, ou fermez la page.";
+      rafraichirJournal();
+    },
+    surChangementPermission: function(){ rafraichirJournal(); }
+  });
+
+  /* --- 1. Audit --- */
+  $("ce-audit-btn").addEventListener("click", async function(){
+    var zone = $("ce-audit-resultats");
+    var note = $("ce-audit-note");
+    zone.innerHTML = ""; note.textContent = "Audit en cours — mesures en direct…";
+    try {
+      var r = await CE.auditerSurface({ avecStun: $("ce-stun").checked });
+      note.innerHTML = "<p><strong>Note de surface : " + r.signaux + " signaux forts sur " + r.total + ".</strong> Plus il y a de signaux, plus un site peut vous reconnaître sans cookie ni compte. Chaque poste ci-dessous est mesuré, pas estimé.</p>";
+      var html = "<table><thead><tr><th>Poste</th><th>Ce qui est lu, ici, maintenant</th><th>Ce que ça dit de vous</th></tr></thead><tbody>";
+      r.postes.forEach(function(p){
+        html += "<tr><td><strong>" + esc(p.nom) + "</strong></td><td>" + esc(p.valeur) + "</td><td>" + esc(p.lecture) + "</td></tr>";
+      });
+      html += "</tbody></table>";
+      zone.innerHTML = html;
+    } catch (e) {
+      note.textContent = "L’audit a échoué dans ce navigateur (WebCrypto ou mesure indisponible).";
+    }
+    rafraichirJournal();
+  });
+
+  /* --- 2. Destination (l’espion inverse) --- */
+  var selDest = $("ce-destination-choix");
+  CE.destinations().forEach(function (p) {
+    var opt = document.createElement("option");
+    opt.value = p.id; opt.textContent = p.nom;
+    selDest.appendChild(opt);
+  });
+  $("ce-destination-voir").addEventListener("click", function () {
+    CE.destination(selDest.value).then(function (p) {
+      var zone = $("ce-destination-resultat");
+      if (!p) { zone.innerHTML = "<p>Cette plateforme n’est pas au Registre des conditions — l’outil ne l’invente pas : il ne la sert pas.</p>"; return; }
+      var h = "<h3>" + esc(p.nom) + " — la destination de vos données</h3>";
+      h += "<p class=\"petit\">Source : Registre des conditions — " + esc(p.entite) + ". Documents lus en entier : " + p.documents.map(function (d) { return esc(d.titre) + " (" + esc(d.effet) + ")"; }).join(" ; ") + ". <strong>Lecture du registre : " + esc(p.lecture) + ".</strong></p>";
+      h += "<table><thead><tr><th>Ce qui est récolté</th><th>Vers qui ça part</th><th>Dans quel but déclaré</th><th>Votre geste</th></tr></thead><tbody>";
+      p.postes.forEach(function (po) {
+        h += "<tr><td>" + esc(po.recolte) + "</td><td>" + esc(po.vers) + "</td><td>" + esc(po.but) + "</td><td>" + esc(po.geste) + "</td></tr>";
+      });
+      h += "</tbody></table>";
+      if (p.silences && p.silences.length) {
+        h += "<h4>Ce que le registre ne documente pas — les silences de " + esc(p.nom) + "</h4><ul>";
+        p.silences.forEach(function (s) { h += "<li>" + esc(s) + "</li>"; });
+        h += "</ul>";
+      }
+      zone.innerHTML = h;
+    });
+  });
+
+  /* --- 3. Bruit --- */
+  var catsDiv = $("ce-bruit-cats");
+  CE.categoriesBruit().forEach(function(cat){
+    var label = document.createElement("label");
+    label.style.display = "block";
+    var input = document.createElement("input");
+    input.type = "checkbox"; input.name = "ce-cat"; input.value = cat;
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(" " + cat));
+    catsDiv.appendChild(label);
+  });
+
+  $("ce-bruit-demarrer").addEventListener("click", function(){
+    var choisies = Array.prototype.map.call(document.querySelectorAll("input[name='ce-cat']:checked"), function(i){ return i.value; });
+    var cadence = parseInt($("ce-bruit-cadence").value, 10) || 45000;
+    CE.demarrerBruit(choisies, cadence);
+    $("ce-bruit-demarrer").disabled = true;
+    $("ce-bruit-arreter").disabled = false;
+    $("ce-bruit-etat").innerHTML = "Le bruit démarre — catégories : " + (choisies.length ? esc(choisies.join(", ")) : "toutes") + ". La première requête part maintenant ; chacune s’inscrit ci-dessous et au journal chaîné.";
+    setTimeout(rafraichirJournal, 400);
+  });
+
+  $("ce-bruit-arreter").addEventListener("click", function(){
+    var r = CE.arreterBruit();
+    $("ce-bruit-demarrer").disabled = false;
+    $("ce-bruit-arreter").disabled = true;
+    $("ce-bruit-etat").innerHTML = "Le bruit est <strong>éteint</strong> — " + r.compteur + " requête(s) leurre(s) émise(s) pendant cette session, toutes au journal.";
+    setTimeout(rafraichirJournal, 400);
+  });
+
+  window.addEventListener("beforeunload", function(){ if (CE.bruitActif()) CE.arreterBruit(); });
+
+  /* --- 4. Blocage --- */
+  $("ce-blocage-btn").addEventListener("click", async function(){
+    var zone = $("ce-blocage-resultats");
+    var bilan = $("ce-blocage-bilan");
+    zone.innerHTML = ""; bilan.textContent = "Test en cours — douze domaines sondés, délai borné à 5 secondes chacun…";
+    try {
+      var r = await CE.testerBlocage(5000);
+      bilan.innerHTML = "<p><strong>Bilan : " + r.bloques + " domaine(s) bloqué(s) ou injoignable(s) sur " + r.total + " ; " + (r.total - r.bloques) + " passé(s).</strong> " +
+        (r.bloques === r.total ? "Tout bloque : vos défenses travaillent — ou votre réseau est coupé ; vérifiez qu’une page ordinaire se charge avant de conclure." :
+         r.bloques === 0 ? "Tout passe : depuis ce navigateur, ces douze domaines vous atteignent. Les réglages du niveau 2 de Sécuriser ses données sont votre prochain geste." :
+         "Protection partielle : ce qui passe vous atteint encore ; ce qui bloque est arrêté avant de vous suivre.") + "</p>";
+      var html = "<table><thead><tr><th>Domaine</th><th>À qui il appartient</th><th>Résultat</th><th>Délai</th></tr></thead><tbody>";
+      r.resultats.forEach(function(x){
+        html += "<tr><td><code>" + esc(x.domaine) + "</code></td><td>" + esc(x.proprietaire) + "</td><td><strong>" + esc(x.etat) + "</strong></td><td>" + x.ms + " ms</td></tr>";
+      });
+      html += "</tbody></table>";
+      zone.innerHTML = html;
+    } catch (e) {
+      bilan.textContent = "Le test a échoué dans ce navigateur.";
+    }
+    rafraichirJournal();
+    afficherMemoireBlocage();
+  });
+
+  /* --- 5. Permissions --- */
+  $("ce-perm-btn").addEventListener("click", async function(){
+    var zone = $("ce-perm-resultats");
+    zone.innerHTML = "<p>Lecture en cours…</p>";
+    try {
+      var r = await CE.inventairePermissions();
+      var html = "<table><thead><tr><th>Permission</th><th>État réel, pour ce site, dans ce navigateur</th></tr></thead><tbody>";
+      r.lignes.forEach(function(l){
+        html += "<tr><td>" + esc(l.etiquette) + " <code>(" + esc(l.nom) + ")</code></td><td><strong>" + esc(l.etat) + "</strong></td></tr>";
+      });
+      html += "</tbody></table>";
+      html += "<p>Appareils énumérés : " + r.appareils.videoIn + " caméra(s), " + r.appareils.audioIn + " microphone(s), " + r.appareils.audioOut + " sortie(s) audio. " +
+        (r.appareils.erreur ? esc(r.appareils.erreur) + "." :
+         r.appareils.etiquettesVisibles ? "Leurs noms sont visibles — ce qui signifie qu’une permission caméra ou micro a déjà été accordée à ce site." :
+         "Leurs noms restent masqués tant qu’aucune permission caméra ou micro n’a été accordée à ce site : c’est la protection normale.") + "</p>";
+      zone.innerHTML = html;
+    } catch (e) {
+      zone.innerHTML = "<p>La lecture des permissions a échoué dans ce navigateur.</p>";
+    }
+    rafraichirJournal();
+  });
+
+  /* --- 6. Journal : exporter, vérifier, importer, effacer --- */
+  $("ce-journal-exporter").addEventListener("click", function(){
+    var data = CE.journal.exporter();
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "journal-contre-espion.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    $("ce-journal-verdict").innerHTML = "<p>Journal exporté : " + data.entrees.length + " entrée(s), digest <code>" + esc(data.digest.slice(0, 16)) + "…</code> — gardez le fichier ; sa chaîne se revérifie ci-dessous ou à la réimportation.</p>";
+  });
+
+  async function verdictPour(entrees, digest, source){
+    var v = await CE.journal.verifier(entrees, digest);
+    if (v.ok) {
+      $("ce-journal-verdict").innerHTML = "<p><strong>MATCH</strong> — " + source + " : la chaîne se recalcule en entier, " + v.nombre + " entrée(s), digest <code>" + esc(v.digest.slice(0, 16)) + "…</code> Aucune entrée n’a été retouchée depuis son scellement.</p>";
+    } else {
+      $("ce-journal-verdict").innerHTML = "<p><strong>ÉCART</strong> — " + source + " : la chaîne casse à l’entrée nº " + v.seqEcart + " (" + esc(v.raison) + "). Ce journal n’est pas celui qui a été scellé.</p>";
+    }
+  }
+
+  $("ce-journal-verifier").addEventListener("click", function(){
+    verdictPour(CE.journal.entrees(), CE.journal.digest(), "le journal de cet appareil");
+  });
+
+  $("ce-journal-import").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var lecteur = new FileReader();
+    lecteur.onload = function(){
+      try {
+        var data = JSON.parse(String(lecteur.result));
+        if (!data || !Array.isArray(data.entrees)) throw new Error("format");
+        verdictPour(data.entrees, data.digest, "le journal importé (" + esc(f.name) + ")");
+      } catch (e) {
+        $("ce-journal-verdict").innerHTML = "<p><strong>ÉCART</strong> — le fichier choisi n’est pas un journal de contre-espion lisible.</p>";
+      }
+    };
+    lecteur.readAsText(f);
+    this.value = "";
+  });
+
+  $("ce-journal-effacer").addEventListener("click", function(){
+    if (!window.confirm("Effacer le journal chaîné de cet appareil ? Les entrées et leurs sceaux disparaîtront ; l’export, si vous en avez un, reste votre copie.")) return;
+    CE.journal.effacer();
+    $("ce-journal-verdict").innerHTML = "<p>Journal effacé. La chaîne repart de GENÈSE, à votre main.</p>";
+    rafraichirJournal();
+  });
+
+  /* --- V2 : la mémoire du test de blocage, relue du journal --- */
+  function afficherMemoireBlocage(){
+    var zone = $("ce-blocage-memoire");
+    if (!zone) return;
+    var relu = CE.journal.dernierTestBlocage();
+    if (!relu || !relu.resultats.length) {
+      zone.innerHTML = "<p><em>Aucun test de blocage consigné sur cet appareil pour l’instant.</em></p>";
+      return;
+    }
+    var html = "<h3>Dernier test consigné — relu du journal chaîné</h3>";
+    html += "<p>Le " + esc(relu.date) + " : <strong>" + relu.bloques + "/" + relu.total + " domaines bloqués ou injoignables.</strong> Ce tableau est reconstruit depuis les entrées du journal, pas depuis une mémoire de session : il a survécu à la fermeture de la page.</p>";
+    html += "<table><thead><tr><th>Domaine</th><th>Résultat consigné</th></tr></thead><tbody>";
+    relu.resultats.forEach(function(x){
+      html += "<tr><td><code>" + esc(x.domaine) + "</code></td><td><strong>" + esc(x.etat) + "</strong></td></tr>";
+    });
+    html += "</tbody></table>";
+    zone.innerHTML = html;
+  }
+
+  /* --- V2 : le profil de choix configure ce poste --- */
+  function appliquerBadges(etats){
+    var badges = document.querySelectorAll(".ce-badge[data-fonction]");
+    for (var i = 0; i < badges.length; i++) {
+      var f = badges[i].getAttribute("data-fonction");
+      if (!etats) { badges[i].hidden = true; continue; }
+      if (f === "profil") { badges[i].hidden = false; badges[i].textContent = " — appliqué, revérifié MATCH"; continue; }
+      var info = etats.parFonction[f];
+      if (!info) { badges[i].hidden = true; continue; }
+      badges[i].hidden = false;
+      badges[i].textContent = info.etat === "active" ? " — active selon ton profil" : " — offerte, pas dans ton profil";
+    }
+  }
+
+  function decrireProfil(r){
+    var zone = $("ce-profil-resultat");
+    if (!r.ok) {
+      appliquerBadges(null);
+      zone.innerHTML = "<p><strong>Profil refusé.</strong> " + esc(r.raison || "Ce profil n’a pas pu être revérifié.") + "</p>";
+      return;
+    }
+    var v = r.verification, etats = r.etats;
+    appliquerBadges(etats);
+    var nomsParId = {};
+    CE.profil.fonctionsPage().forEach(function(f){ nomsParId[f.id] = f.nom; });
+    var actives = CE.profil.fonctionsPage().filter(function(f){ return etats.parFonction[f.id] && etats.parFonction[f.id].etat === "active"; }).map(function(f){ return f.nom; });
+    var offertes = CE.profil.fonctionsPage().filter(function(f){ return etats.parFonction[f.id] && etats.parFonction[f.id].etat !== "active"; }).map(function(f){ return f.nom; });
+    var html = "<p><strong>MATCH — profil appliqué.</strong> Créé le " + esc(v.creeLe) + " · catalogue " + esc(v.versionCatalogue) + " · empreinte revérifiée <code>" + esc(v.empreinteRecalculee.slice(0, 16)) + "…</code></p>";
+    html += "<p><strong>Actives selon ton profil :</strong> " + (actives.length ? esc(actives.join(" ; ")) : "aucune fonction de cette page — tes options de l’espion cochées vivent à d’autres niveaux") + ".</p>";
+    html += "<p><strong>Offertes (pas dans ton profil, essayables) :</strong> " + (offertes.length ? esc(offertes.join(" ; ")) : "aucune") + ".</p>";
+    if (etats.cocheesEspion.length) {
+      html += "<p>Options de l’espion cochées : " + etats.cocheesEspion.map(function(o){ return esc(o.nom); }).join(" ; ") + ".</p>";
+    }
+    if (etats.sansPage.length) {
+      html += "<p>Cochées, mais leur terrain n’est pas cette page (extension, package ou autre page) : " + etats.sansPage.map(function(o){ return esc(o.nom); }).join(" ; ") + ".</p>";
+    }
+    if (etats.autresDomaines) {
+      html += "<p>Ton profil porte aussi " + etats.autresDomaines + " option(s) d’autres domaines : elles configurent leurs propres outils, pas celui-ci.</p>";
+    }
+    if (etats.inconnues && etats.inconnues.length) {
+      html += "<p>Options inconnues de ce catalogue (comptées dans l’empreinte, sans effet ici) : " + esc(etats.inconnues.join(", ")) + ".</p>";
+    }
+    zone.innerHTML = html;
+    rafraichirJournal();
+  }
+
+  $("ce-profil-appliquer").addEventListener("click", function(){
+    var texte = $("ce-profil-texte").value;
+    if (texte && texte.trim()) {
+      var profil;
+      try { profil = JSON.parse(texte); } catch (e) {
+        $("ce-profil-resultat").innerHTML = "<p><strong>Profil refusé.</strong> Le contenu collé n’est pas un profil JSON lisible.</p>";
+        return;
+      }
+      CE.profil.importer(profil).then(decrireProfil);
+      return;
+    }
+    $("ce-profil-resultat").innerHTML = "<p>Choisis le fichier de ton profil, ou colle son contenu, puis applique.</p>";
+  });
+
+  $("ce-profil-fichier").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var lecteur = new FileReader();
+    lecteur.onload = function(){
+      $("ce-profil-texte").value = String(lecteur.result || "");
+      var profil;
+      try { profil = JSON.parse(String(lecteur.result)); } catch (e) {
+        $("ce-profil-resultat").innerHTML = "<p><strong>Profil refusé.</strong> Le fichier choisi n’est pas un profil JSON lisible.</p>";
+        return;
+      }
+      CE.profil.importer(profil).then(decrireProfil);
+    };
+    lecteur.readAsText(f);
+    this.value = "";
+  });
+
+  $("ce-profil-retirer").addEventListener("click", function(){
+    CE.profil.oublier();
+    appliquerBadges(null);
+    $("ce-profil-texte").value = "";
+    $("ce-profil-resultat").innerHTML = "<p>Profil retiré de cet appareil : ce poste n’est plus configuré par un profil. Le journal, lui, garde la trace des applications passées.</p>";
+  });
+
+  /* --- V2 : le reçu-pièce --- */
+  $("ce-recu-emettre").addEventListener("click", async function(){
+    try {
+      var recu = await CE.recu.emettre();
+      var blob = new Blob([JSON.stringify(recu, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "recu-piece-contre-espion.json";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      var pre = $("ce-recu-texte");
+      pre.textContent = CE.recu.texte(recu);
+      pre.hidden = false;
+      $("ce-recu-verdict").innerHTML = "<p>Reçu-pièce émis : " + recu.journal.nombre + " entrée(s) couvertes, empreinte du reçu <code>" + esc(recu.empreinte_sha256.slice(0, 16)) + "…</code> — gardez le fichier ; sa revérification se fait ci-dessus, hors ligne.</p>";
+    } catch (e) {
+      $("ce-recu-verdict").innerHTML = "<p>L’émission du reçu a échoué dans ce navigateur (WebCrypto indisponible).</p>";
+    }
+    rafraichirJournal();
+  });
+
+  $("ce-recu-import").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var lecteur = new FileReader();
+    lecteur.onload = async function(){
+      var zone = $("ce-recu-verdict");
+      var recu;
+      try { recu = JSON.parse(String(lecteur.result)); } catch (e) {
+        zone.innerHTML = "<p><strong>ÉCART</strong> — le fichier choisi n’est pas un reçu JSON lisible.</p>";
+        return;
+      }
+      var v = await CE.recu.verifier(recu);
+      if (v.match) {
+        zone.innerHTML = "<p><strong>MATCH</strong> — ce reçu est intact : émis le " + esc(v.emisLe) + ", " + v.nombre + " entrée(s) de journal couvertes, empreinte recalculée <code>" + esc(v.empreinteRecalculee.slice(0, 16)) + "…</code>, digest recalculé depuis les seules empreintes. Rien n’a été retouché depuis l’émission.</p>";
+      } else {
+        zone.innerHTML = "<p><strong>ÉCART</strong> — " + esc(v.raison) + ". Ce reçu n’est pas celui qui a été émis.</p>";
+      }
+    };
+    lecteur.readAsText(f);
+    this.value = "";
+  });
+
+  rafraichirJournal();
+  afficherMemoireBlocage();
+  CE.profil.chargerStocke().then(function(r){
+    if (r && r.ok) { decrireProfil(r); }
+  });
+})();
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

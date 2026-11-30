@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Détecteur de collecte excessive — les formulaires qui demandent plus que le nécessaire | SoPHIa</title>
+<meta name="description" content="Analysez les formulaires et paramètres d’un site pour repérer les champs ou suivis qui semblent recueillir plus d’information que nécessaire. 100 % local, dans votre navigateur : chaque champ est jugé contre la finalité déclarée — nécessaire, discutable ou excessif, avec le pourquoi.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/detecteur-collecte.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="espion-dans-votre-poche.html">← L’espion dans votre poche</a></p>
+  <h1>Détecteur de collecte excessive</h1>
+  <p>La spécification, dans les mots de son auteur, Alexandre Vautour Gagnon : <strong>« analyser les formulaires et paramètres d’un site pour repérer les champs ou suivis qui semblent recueillir plus d’information que nécessaire »</strong>. C’est le contre-espion à l’œuvre : le même regard que l’espion porte sur vous, retourné vers ceux qui vous demandent vos données. Cette fonctionnalité est une <strong>option que l’utilisateur choisit</strong> — elle fait partie du package de la Trousse MCC — et elle est démontrée ici, en entier, dans votre navigateur.</p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : un formulaire devrait demander ce que sa finalité exige — pas plus</h2>
+    <p>Chaque jour, des formulaires demandent une date de naissance pour envoyer une infolettre, un numéro de téléphone pour répondre à une question, une adresse complète pour un service qui ne livrera jamais rien. Chaque champ de trop est une donnée de plus qui dort quelque part, qui peut fuir, être revendue, recoupée — et que vous ne reverrez jamais passer. La Loi 25 pose le principe : on ne recueille que les renseignements <strong>nécessaires</strong> à la finalité déclarée. Mais entre le principe et le formulaire devant vos yeux, il manquait un instrument simple : un détecteur qui lit le formulaire, champ par champ, et dit — au regard de ce que le formulaire prétend faire — <em>nécessaire, discutable, ou excessif</em>, avec le pourquoi.</p>
+    <p>Le manque est double. D’un côté, les champs visibles qui demandent trop. De l’autre, les <strong>suivis invisibles</strong> : pixels et scripts tiers cachés dans le code de la page, qui signalent votre visite à des entreprises que le formulaire ne nomme jamais. Le détecteur regarde les deux.</p>
+  </section>
+  <section>
+    <h2>Comment : deux voies d’entrée, et une borne dite honnêtement</h2>
+    <p><strong>La borne d’abord.</strong> Cet outil ne peut pas aller lire un site à partir de son adresse : votre navigateur l’interdit (les règles de partage entre sites, dites CORS), et c’est une protection, pas un obstacle à contourner. Le détecteur ne contourne rien. Il travaille sur ce que <em>vous</em> lui apportez, de deux façons :</p>
+    <ol>
+      <li><strong>Coller le code.</strong> Sur la page à examiner, affichez son code source (clic droit → « Afficher le code source de la page », ou le code du formulaire si vous l’avez), copiez-le et collez-le dans l’outil. Le détecteur y repère les champs, les champs cachés, les marqueurs de suivi connus et les domaines tiers chargés.</li>
+      <li><strong>Le parcours guidé.</strong> Pas de code sous la main ? Déclarez le type de formulaire, cochez les champs qu’il contient et les suivis que vous connaissez : le détecteur applique exactement les mêmes règles.</li>
+    </ol>
+    <p>Dans les deux cas, tout se passe <strong>sur votre appareil</strong> : rien de ce que vous collez ou cochez n’est transmis, enregistré ni envoyé. Fermez la page, tout s’efface.</p>
+  </section>
+  <section>
+    <h2>L’outil</h2>
+    <p>
+      <label for="finalite"><strong>Finalité déclarée du formulaire :</strong></label><br>
+      <select id="finalite">
+        <option value="contact">Formulaire de contact</option>
+        <option value="infolettre">Inscription à une infolettre</option>
+        <option value="compte">Création de compte</option>
+        <option value="commande">Commande / achat</option>
+        <option value="emploi">Candidature d’emploi</option>
+        <option value="sante">Service de santé</option>
+        <option value="autre">Autre / non déclarée</option>
+      </select>
+    </p>
+    <h3>Voie A — Coller le code de la page ou du formulaire</h3>
+    <p>
+      <label for="code-colle">Code source (HTML) :</label><br>
+      <textarea id="code-colle" rows="10" cols="80" spellcheck="false" placeholder="Collez ici le code source de la page ou du formulaire à analyser…"></textarea>
+    </p>
+    <p>
+      <button type="button" id="bouton-analyser-code">Analyser le code collé</button>
+      <button type="button" id="bouton-exemple-sobre">Charger un exemple proportionné</button>
+      <button type="button" id="bouton-exemple-gonfle">Charger un exemple gonflé, avec pixel</button>
+    </p>
+    <h3>Voie B — Parcours guidé</h3>
+    <p>Cochez les champs que le formulaire contient. Laissez « exigé » coché si le formulaire refuse de continuer sans ce champ ; décochez-le si le champ est optionnel.</p>
+    <div id="parcours-champs"></div>
+    <p><strong>Suivis présents sur la page, à votre connaissance :</strong></p>
+    <p>
+      <label><input type="checkbox" data-suivi="ga"> Google Analytics</label><br>
+      <label><input type="checkbox" data-suivi="meta"> Pixel Meta (Facebook)</label><br>
+      <label><input type="checkbox" data-suivi="autre"> Un autre outil d’analyse ou de suivi</label>
+    </p>
+    <p><button type="button" id="bouton-analyser-parcours">Analyser le parcours guidé</button></p>
+    <h3>Rapport</h3>
+    <div id="resultat-detecteur" aria-live="polite">
+      <p>Le rapport apparaîtra ici : chaque champ avec son verdict — nécessaire, discutable ou excessif — et son pourquoi en une phrase, puis les suivis détectés.</p>
+    </div>
+    <p><button type="button" id="bouton-copier" disabled>Copier le rapport en texte</button></p>
+  </section>
+  <section>
+    <h2>Preuve : les règles appliquées, et les épreuves</h2>
+    <p>Le détecteur ne donne pas une impression : il applique une <strong>règle de proportionnalité</strong>, la même pour tous — un champ n’est légitime que si la finalité déclarée l’exige. Les règles, en entier :</p>
+    <ul>
+      <li><strong>Le courriel suffit à joindre.</strong> Pour une infolettre, seul le courriel est nécessaire ; tout le reste doit se justifier, et presque rien ne se justifie.</li>
+      <li><strong>Une date de naissance n’est presque jamais nécessaire</strong> hors vérification d’âge ou d’identité réelle ; dans un contact ou une infolettre, elle est excessive.</li>
+      <li><strong>Le numéro d’assurance sociale n’a sa place qu’au moment où une loi l’exige</strong> (paie, impôt) — jamais dans un formulaire de candidature, de contact ou d’inscription.</li>
+      <li><strong>Un numéro de carte n’a sa place que dans un paiement.</strong> Partout ailleurs : excessif.</li>
+      <li><strong>Une adresse postale ne se justifie que si quelque chose se livre</strong> — une commande, oui ; un contact ou une infolettre, non.</li>
+      <li><strong>Les données de santé et la géolocalisation précise sont au sommet de la sensibilité</strong> : excessives partout où la finalité n’est pas, elle-même, la santé ou un service de localisation.</li>
+      <li><strong>Un champ excessif mais optionnel redescend à « discutable »</strong> : la personne peut le refuser — mais sa présence doit quand même s’expliquer.</li>
+      <li><strong>Les champs cachés sont listés, jamais ignorés</strong> : un champ caché au nom de suivi (pixel, identifiant publicitaire) est signalé discutable.</li>
+      <li><strong>Les suivis sont détectés par leurs marqueurs connus</strong> — Google Analytics et Tag Manager, pixel Meta, TikTok, Hotjar, Microsoft Clarity, LinkedIn, X, Pinterest, Snap, Segment, DoubleClick, Criteo, comScore, Mixpanel, Amplitude — plus le pixel invisible générique (image 1×1), et la liste des domaines tiers que la page charge.</li>
+    </ul>
+    <p><strong>Les épreuves, menées le 30 novembre 2026 sur le module même de cette page</strong> (harnais local, trois formulaires d’essai construits pour l’épreuve) :</p>
+    <ul>
+      <li><strong>(a) Contact minimal</strong> — nom, courriel, message : verdict <strong>rien d’excessif</strong>, trois champs nécessaires, aucun suivi. MATCH avec l’attendu.</li>
+      <li><strong>(b) Infolettre gonflée</strong> — courriel plus date de naissance, téléphone et adresse exigés : les <strong>trois excès signalés</strong>, champ par champ. MATCH avec l’attendu.</li>
+      <li><strong>(c) Code avec suivis</strong> — formulaire ordinaire, mais le code contient Google Tag Manager, le pixel Meta et une image 1×1 : les <strong>trois suivis détectés</strong> et nommés, domaines tiers listés. MATCH avec l’attendu.</li>
+    </ul>
+    <p>Vous pouvez refaire l’épreuve (a) et une partie de (b) et (c) vous-même, ci-dessus, avec les boutons d’exemples : les exemples chargés sont les formulaires mêmes de l’épreuve.</p>
+  </section>
+  <section>
+    <h2>Les bornes, dites honnêtement</h2>
+    <ul>
+      <li><strong>Pas un avis juridique.</strong> Le détecteur repère et explique ; il ne déclare aucun formulaire « illégal » et ne remplace ni un avocat, ni la Commission d’accès à l’information, ni le texte de la loi.</li>
+      <li><strong>Il voit le code que vous collez — seulement ce code.</strong> Un suivi fait côté serveur, ou chargé après coup par un autre script, peut ne laisser aucune trace dans le code collé. « Aucun suivi détecté » veut dire : aucun marqueur connu dans ce code, pas « ce site ne suit personne ».</li>
+      <li><strong>Il ne lit aucune adresse de site.</strong> Le navigateur l’interdit (CORS) et l’outil ne contourne pas cette protection : le collage est la voie, et elle suffit.</li>
+      <li><strong>Les verdicts jugent la proportion, pas l’intention.</strong> Un champ « excessif » peut venir d’un gabarit paresseux plutôt que d’une mauvaise intention ; le rapport donne de quoi poser la question au site, pas de quoi l’accuser.</li>
+      <li><strong>Une option choisie, dans un package.</strong> Cette fonctionnalité fait partie des options que l’utilisateur choisit dans le package de la Trousse MCC ; elle est démontrée ici gratuitement parce qu’un outil de preuve se montre. L’outil ne récolte rien : ce que vous collez reste dans votre navigateur.</li>
+    </ul>
+    <p>Le voisinage naturel de cet outil : <a href="espion-dans-votre-poche.html">L’espion dans votre poche</a>, pour les capacités de l’appareil lui-même, et <a href="agir-sur-mes-donnees.html">Agir sur mes données</a>, pour transformer un constat en demande écrite à l’organisation — le reçu que le détecteur ne peut pas vous donner, la demande, elle, le crée.</p>
+  </section>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-detecteur-collecte.js"></script>
+<script>
+(function () {
+  "use strict";
+  var zone = document.getElementById("resultat-detecteur");
+  var boutonCopier = document.getElementById("bouton-copier");
+  var dernierRapport = null;
+
+  function echapper(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function finalite() { return document.getElementById("finalite").value; }
+
+  var LIBELLES_VERDICT = { necessaire: "NÉCESSAIRE", discutable: "DISCUTABLE", excessif: "EXCESSIF" };
+
+  function afficher(r) {
+    dernierRapport = r;
+    boutonCopier.disabled = false;
+    var h = "";
+    h += "<p><strong>Finalité déclarée : " + echapper(r.finaliteLibelle) + ".</strong> ";
+    h += "Comptes : " + r.comptes.necessaire + " nécessaire(s), " + r.comptes.discutable +
+         " discutable(s), " + r.comptes.excessif + " excessif(s).</p>";
+    if (r.champs.length) {
+      h += "<h4>Champ par champ</h4><ul>";
+      r.champs.forEach(function (c) {
+        h += "<li><strong>" + echapper(LIBELLES_VERDICT[c.verdict]) + "</strong> — " + echapper(c.nomAffiche) +
+             " <em>(" + echapper(c.libelleCategorie) + ", sensibilité " + echapper(c.sensibilite) +
+             (c.requis ? ", exigé" : ", optionnel") + ")</em><br>" + echapper(c.raison) + "</li>";
+      });
+      h += "</ul>";
+    }
+    if (r.caches.length) {
+      h += "<h4>Champs cachés</h4><ul>";
+      r.caches.forEach(function (c) {
+        h += "<li>" + echapper(c.nomAffiche) + " — " + echapper(c.raison) + "</li>";
+      });
+      h += "</ul>";
+    }
+    if (r.suivis.length) {
+      h += "<h4>Suivis détectés</h4><ul>";
+      r.suivis.forEach(function (s) {
+        h += "<li><strong>" + echapper(s.nom) + "</strong> <em>(" + echapper(s.type) + ")</em> — " + echapper(s.note) + "</li>";
+      });
+      h += "</ul>";
+    } else {
+      h += "<p><strong>Suivis :</strong> aucun marqueur connu détecté dans ce qui a été fourni.</p>";
+    }
+    if (r.domainesTiers.length) {
+      h += "<p><strong>Domaines tiers chargés par la page :</strong> " + echapper(r.domainesTiers.join(", ")) + ".</p>";
+    }
+    h += "<p><strong>Conclusion :</strong> " + echapper(r.conclusion) + "</p>";
+    h += "<p><em>Borne : ce rapport repère et explique ; il n’est pas un avis juridique.</em></p>";
+    zone.innerHTML = h;
+  }
+
+  // Voie A — code collé
+  document.getElementById("bouton-analyser-code").addEventListener("click", function () {
+    var code = document.getElementById("code-colle").value;
+    if (!code.trim()) {
+      zone.innerHTML = "<p><strong>Collez d’abord le code source d’une page ou d’un formulaire</strong> — ou chargez un des exemples.</p>";
+      return;
+    }
+    afficher(DetecteurCollecte.analyserCode(code, finalite()));
+  });
+
+  var EXEMPLE_SOBRE = '<form action="/contact" method="post">\n' +
+    '  <label for="nom">Votre nom</label>\n' +
+    '  <input type="text" id="nom" name="nom" required>\n' +
+    '  <label for="courriel">Votre courriel</label>\n' +
+    '  <input type="email" id="courriel" name="courriel" required>\n' +
+    '  <label for="message">Votre message</label>\n' +
+    '  <textarea id="message" name="message" rows="5" required></textarea>\n' +
+    '  <input type="submit" value="Envoyer">\n</form>';
+
+  var EXEMPLE_GONFLE = '<script src="https://www.googletagmanager.com/gtag/js?id=G-EXEMPLE123"><\/script>\n' +
+    '<script>fbq("init","0000000000");fbq("track","PageView");<\/script>\n' +
+    '<script src="https://connect.facebook.net/en_US/fbevents.js"><\/script>\n' +
+    '<form action="/infolettre" method="post">\n' +
+    '  <label for="courriel2">Courriel</label>\n' +
+    '  <input type="email" id="courriel2" name="courriel" required>\n' +
+    '  <label for="naissance">Date de naissance</label>\n' +
+    '  <input type="date" id="naissance" name="date-naissance" required>\n' +
+    '  <label for="tel">Téléphone</label>\n' +
+    '  <input type="tel" id="tel" name="telephone" required>\n' +
+    '  <label for="adr">Adresse postale</label>\n' +
+    '  <input type="text" id="adr" name="adresse" autocomplete="street-address" required>\n' +
+    '  <button type="submit">S’inscrire</button>\n</form>\n' +
+    '<img src="https://exemple-tiers.ca/pixel.gif" width="1" height="1" alt="">';
+
+  document.getElementById("bouton-exemple-sobre").addEventListener("click", function () {
+    document.getElementById("code-colle").value = EXEMPLE_SOBRE;
+    document.getElementById("finalite").value = "contact";
+  });
+  document.getElementById("bouton-exemple-gonfle").addEventListener("click", function () {
+    document.getElementById("code-colle").value = EXEMPLE_GONFLE;
+    document.getElementById("finalite").value = "infolettre";
+  });
+
+  // Voie B — parcours guidé : construire les cases depuis le catalogue
+  var CATALOGUE = [
+    ["courriel", "Adresse courriel"], ["nom", "Nom / prénom"],
+    ["telephone", "Numéro de téléphone"], ["naissance", "Date de naissance"],
+    ["adresse", "Adresse postale"], ["carte", "Numéro de carte de paiement"],
+    ["nas", "Numéro d’assurance sociale (NAS)"], ["ramq", "Numéro d’assurance maladie (RAMQ)"],
+    ["sante", "Informations de santé"], ["localisation", "Géolocalisation"],
+    ["motdepasse", "Mot de passe"], ["message", "Message libre"],
+    ["fichier", "Envoi de fichier (CV, document…)"]
+  ];
+  var conteneur = document.getElementById("parcours-champs");
+  var lignes = "";
+  CATALOGUE.forEach(function (entree) {
+    lignes += '<p><label><input type="checkbox" data-champ="' + entree[0] + '"> ' + echapper(entree[1]) + "</label> " +
+      '<label><input type="checkbox" data-champ-req="' + entree[0] + '" checked> exigé</label></p>';
+  });
+  conteneur.innerHTML = lignes;
+
+  document.getElementById("bouton-analyser-parcours").addEventListener("click", function () {
+    var cles = [], requis = {};
+    conteneur.querySelectorAll("input[data-champ]").forEach(function (cb) {
+      if (cb.checked) {
+        var cle = cb.getAttribute("data-champ");
+        cles.push(cle);
+        var req = conteneur.querySelector('input[data-champ-req="' + cle + '"]');
+        requis[cle] = req ? req.checked : true;
+      }
+    });
+    var suivis = [];
+    document.querySelectorAll("input[data-suivi]").forEach(function (cb) {
+      if (cb.checked) suivis.push(cb.getAttribute("data-suivi"));
+    });
+    if (!cles.length && !suivis.length) {
+      zone.innerHTML = "<p><strong>Cochez au moins un champ ou un suivi</strong> pour lancer l’analyse du parcours guidé.</p>";
+      return;
+    }
+    afficher(DetecteurCollecte.analyserParcours(finalite(), cles, suivis, requis));
+  });
+
+  boutonCopier.addEventListener("click", function () {
+    if (!dernierRapport) return;
+    var texte = DetecteurCollecte.rapportTexte(dernierRapport);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texte).then(function () {
+        boutonCopier.textContent = "Rapport copié";
+        setTimeout(function () { boutonCopier.textContent = "Copier le rapport en texte"; }, 2000);
+      });
+    }
+  });
+})();
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>
