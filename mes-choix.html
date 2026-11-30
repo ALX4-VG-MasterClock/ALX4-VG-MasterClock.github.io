@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes choix — le configurateur de ton gardien : coche ce que ton espion effectuera | SoPHIa</title>
+<meta name="description" content="Une seule page pour décider, par cases à cocher, ce que ta mémoire cumulative chaînée — l’espion SoPHIa dans ton téléphone — effectuera pour tes données : observer, bloquer, brouiller, alerter, prouver. Tes choix deviennent un profil signé de ton geste, empreinte SHA-256 à l’appui, que le produit lira le jour de l’activation. Rien n’est envoyé ni gardé par le site.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/mes-choix.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .option-choix { border-top: 1px solid rgba(127,127,127,.35); padding: .8rem 0 .4rem; }
+  .option-choix ul { margin: .4rem 0 .4rem 1.2rem; }
+  .option-entete { font-size: 1.05rem; cursor: pointer; }
+  .option-entete input { width: 1.15rem; height: 1.15rem; vertical-align: -0.2rem; }
+  .points-depart { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
+  .points-depart button, .actions-profil button { font: inherit; padding: .55rem 1rem; cursor: pointer; border: 1px solid currentColor; border-radius: .4rem; background: transparent; }
+  #profil-empreinte { word-break: break-all; }
+  #recu-profil, #verification-resultat { white-space: pre-wrap; word-break: break-word; border: 1px solid rgba(127,127,127,.4); padding: 1rem; }
+  #verification-texte { width: 100%; min-height: 7rem; font: inherit; }
+  @media print {
+    body.impression-recu nav, body.impression-recu .bande-ancrage, body.impression-recu header,
+    body.impression-recu footer, body.impression-recu main > section:not(#section-recu) { display: none !important; }
+  }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="services.html">← Retour aux services</a></p>
+  <h1>Mes choix — le configurateur de ton gardien</h1>
+  <p>Le manque, d’abord : les choix sur tes données existent — observer ce qui part, bloquer les pisteurs, brouiller ton profil publicitaire, être alerté quand ça change — mais ils sont dispersés, page par page, réglage par réglage, et personne ne te les présente en un seul endroit pour que <strong>tu</strong> décides. Cette page est cet endroit : <strong>tu coches ce que tu veux que ta mémoire cumulative chaînée — l’espion SoPHIa, dans ton téléphone — effectue pour toi.</strong> Ni plus, ni autre chose.</p>
+  <p>Chaque option dit ce qu’elle fait, ce qu’elle ne fait pas, son niveau et son état — sans gonflage : ce qui est disponible sur le site se dit disponible, ce qui est en construction se dit en construction, ce qui s’activera au produit se dit au produit. Et le régime tient : <strong>on ajoute tout</strong> — c’est toi qui sais c’est quoi ton besoin.</p>
+</header>
+<main>
+  <section>
+    <h2>Comment ça marche — trois pas</h2>
+    <ol>
+      <li><strong>Pars d’un point de départ, ou de zéro.</strong> Trois jeux pré-cochés — La base, L’équilibré, Le maximum — que tu ajustes ensuite librement, case par case.</li>
+      <li><strong>Lis le résumé vivant.</strong> À chaque coche, la page te redit ce que ton gardien fera, et ce qu’il ne fera pas. Rien n’est activé en douce.</li>
+      <li><strong>Crée ton profil de choix.</strong> La page compose le document de tes choix, calcule son empreinte SHA-256, et te remet le fichier et le reçu. <strong>Rien n’est envoyé ni gardé par le site</strong> : tout se fait sur ton appareil, et le profil n’existe que chez toi.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Trois points de départ — modifiables</h2>
+    <p>Un point de départ n’est pas un forfait : c’est un premier geste. Tu ajustes ensuite chaque case à ton idée.</p>
+    <div class="points-depart">
+      <button type="button" data-preset="base">La base</button>
+      <button type="button" data-preset="equilibre">L’équilibré</button>
+      <button type="button" data-preset="maximum">Le maximum</button>
+    </div>
+    <ul>
+      <li><strong>La base</strong> — le minimum du gardien : voir ce qui part, garder le reçu, repérer l’excès, veiller les permissions, tenir les délais, réagir à une brèche.</li>
+      <li><strong>L’équilibré</strong> — la base, plus le blocage, les règles debout, l’alarme de changement, le bruit, le suivi complet des demandes et les départs propres.</li>
+      <li><strong>Le maximum</strong> — tout le catalogue, coché. Tu pourras toujours décocher : le profil ne vaut que par ton geste.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Le catalogue — coche tes choix</h2>
+    <div id="catalogue-choix"></div>
+    <noscript>
+      <p>Le configurateur a besoin de JavaScript pour cocher et composer ton profil — tout se fait alors sur ton appareil, rien n’est transmis. Sans JavaScript, chaque option reste lisible et éprouvable depuis les <a href="options-complementaires.html">options complémentaires</a>, le <a href="contre-espion.html">Contre-espion</a> et la page <a href="securiser-ses-donnees.html">Sécuriser ses données</a>.</p>
+    </noscript>
+  </section>
+
+  <section>
+    <h2>Résumé vivant — ce que ton gardien fera, et ne fera pas</h2>
+    <p id="resume-compte">0 option cochée.</p>
+    <h3>Ton gardien fera :</h3>
+    <ul id="resume-fera"></ul>
+    <h3>Il ne fera pas :</h3>
+    <ul id="resume-pas"></ul>
+  </section>
+
+  <section>
+    <h2>Créer mon profil de choix</h2>
+    <p>Le profil est un fichier simple (JSON) : la liste de tes options cochées, la date, la version du catalogue — et son empreinte SHA-256, calculée sur ton appareil. C’est le document de tes choix, signé de ton geste.</p>
+    <p id="profil-message" role="status"></p>
+    <p class="actions-profil"><button type="button" id="btn-creer-profil">Créer mon profil de choix</button></p>
+    <div id="resultat-profil" hidden>
+      <p id="profil-meta"></p>
+      <p>Empreinte SHA-256 du profil :<br><code id="profil-empreinte"></code></p>
+      <p class="actions-profil">
+        <button type="button" id="btn-telecharger">Télécharger le profil (.json)</button>
+        <button type="button" id="btn-imprimer">Imprimer le reçu</button>
+      </p>
+    </div>
+  </section>
+
+  <section id="section-recu" hidden>
+    <h2>Ton reçu</h2>
+    <pre id="recu-profil"></pre>
+  </section>
+
+  <section>
+    <h2>Vérifier un profil — le tien, plus tard, ou après un doute</h2>
+    <p>Recharge un fichier profil, ou colle son contenu : la page recalcule l’empreinte et compare. <strong>MATCH</strong> : le profil est intact, tel que tu l’as créé. <strong>ÉCART</strong> : quelque chose a changé depuis — un mot, une option — et ce profil ne doit configurer rien du tout.</p>
+    <p><input type="file" id="verification-fichier" accept=".json,application/json"></p>
+    <p><textarea id="verification-texte" placeholder="… ou colle ici le contenu du fichier profil (.json)"></textarea></p>
+    <p class="actions-profil"><button type="button" id="btn-verifier">Vérifier l’empreinte</button></p>
+    <pre id="verification-resultat" aria-live="polite"></pre>
+  </section>
+
+  <section>
+    <h2>Le déverrouillage — comment ce profil devient ton gardien</h2>
+    <p>Disons-le exactement : <strong>aujourd’hui, ce profil ne déverrouille rien.</strong> Le produit — la mémoire cumulative chaînée SoPHIa, dans ton téléphone — n’est pas encore activé sur ton appareil, et cette page ne prétend pas le contraire. Le profil est, dès maintenant, le document de tes choix : daté, empreinté, gardé par toi seul.</p>
+    <p>Le jour de l’activation, voici le mécanisme, tel qu’il est spécifié : tu présentes ce fichier à ta mémoire cumulative chaînée ; elle <strong>vérifie son empreinte</strong> (un profil modifié donne ÉCART et n’est pas appliqué) ; puis elle configure l’espion pour effectuer <strong>exactement les options cochées — rien de plus, rien d’autre</strong>. Une option non cochée n’existe pas pour lui. Une option cochée mais indisponible à son niveau te sera dite, jamais simulée.</p>
+    <p>Changer d’avis ne demande ni permission ni démarche : tu refais un profil, ici, quand tu veux. L’ancien reste dans ton journal — on ne revient jamais à la case départ, tes choix passés restent lisibles, et c’est le profil le plus récent, vérifié, qui configure ton gardien.</p>
+  </section>
+
+  <section>
+    <h2>Ce que cette page ne fait pas</h2>
+    <ul>
+      <li><strong>Elle ne garde rien.</strong> Aucune case cochée, aucun profil, aucune empreinte n’est envoyé au site ni conservé par lui. Ferme la page sans télécharger : tout disparaît.</li>
+      <li><strong>Elle n’active rien.</strong> Cocher une option « au produit » ne l’allume pas aujourd’hui ; ça inscrit ton choix pour le jour de l’activation, et l’étiquette de chaque option le dit.</li>
+      <li><strong>Elle ne décide pas pour toi.</strong> Les points de départ sont des propositions modifiables ; aucune option n’est requise, aucune n’est pré-cochée à ton arrivée.</li>
+      <li><strong>Elle ne vend pas tes droits.</strong> Ce qui relève d’un droit — les outils des demandes, des délais, des recours — est étiqueté « toujours gratuit » et le reste, sur ce site comme au produit.</li>
+    </ul>
+    <p>Le catalogue complet, pièce par pièce, se lit aussi aux <a href="options-complementaires.html">options complémentaires</a> ; l’outil qui agit déjà, au niveau du navigateur, est le <a href="contre-espion.html">Contre-espion</a> ; et les gestes à poser toi-même, par niveau, sont à <a href="securiser-ses-donnees.html">Sécuriser ses données</a>.</p>
+    <p>L’extension de navigateur « espion inverse », construite le 30 novembre 2026, applique déjà une partie de ces choix au niveau du navigateur — observation des requêtes, identification des pisteurs, règles debout, journal chaîné : <a href="extension-contre-espion.zip">télécharger l’extension (archive .zip)</a>. Installation en mode développeur, marche à suivre dans le dossier joint ; elle n’est ni signée ni publiée dans un magasin d’extensions, et c’est dit.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-mes-choix.js"></script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

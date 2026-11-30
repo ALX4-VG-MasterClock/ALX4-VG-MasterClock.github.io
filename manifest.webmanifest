@@ -5,6 +5,15 @@
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
+  "share_target": {
+    "action": "depose-empreinte.html",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
   "display": "standalone",
   "theme_color": "#0a1512",
   "background_color": "#0a1512",
