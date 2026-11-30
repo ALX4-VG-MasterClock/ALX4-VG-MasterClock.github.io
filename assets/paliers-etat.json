@@ -1,0 +1,216 @@
+{
+ "devise": "CAD",
+ "montant_atteint": 0,
+ "mis_a_jour": "2026-11-30",
+ "note": "Aucune contribution reçue au 30 novembre 2026 : le baromètre est à zéro, aucun grade n'est financé. Les montants des grades sont PROPOSÉS, à décider par Alex.",
+ "grades": [
+  {
+   "grade": 1,
+   "nom": "Le premier cran",
+   "montant_cumulatif": 100,
+   "debloque": "le reçu citoyen, première forme (toute demande produite sur le site se termine par un reçu scellé et daté)",
+   "gratuit_pour": "tous les citoyens",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 2,
+   "nom": "Les bornes affichées",
+   "montant_cumulatif": 250,
+   "debloque": "la page des bornes généralisée : chaque outil déclare ce qu'il ne peut pas prouver",
+   "gratuit_pour": "tous les utilisateurs",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 3,
+   "nom": "La voix des capsules",
+   "montant_cumulatif": 500,
+   "debloque": "les capsules « Le saviez-vous ? » en audio",
+   "gratuit_pour": "tous les utilisateurs",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 4,
+   "nom": "L'horloge qui compte",
+   "montant_cumulatif": 750,
+   "debloque": "l'horloge des délais attachée au reçu ; à l'échéance sans réponse, le brouillon de révision à la CAI est prêt",
+   "gratuit_pour": "tous les citoyens",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 5,
+   "nom": "Les cinq premières minutes",
+   "montant_cumulatif": 1250,
+   "debloque": "le parcours de première visite",
+   "gratuit_pour": "les nouveaux visiteurs",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 6,
+   "nom": "Vérifier par la main",
+   "montant_cumulatif": 1750,
+   "debloque": "le banc d'essai : recalculer un sceau soi-même, dans son navigateur",
+   "gratuit_pour": "tous les utilisateurs",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 7,
+   "nom": "Ce qui a changé",
+   "montant_cumulatif": 2500,
+   "debloque": "le comparateur de versions des conditions, adossé au registre des 19 plateformes",
+   "gratuit_pour": "tous les utilisateurs",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 8,
+   "nom": "Le miroir",
+   "montant_cumulatif": 3500,
+   "debloque": "le miroir des deux mémoires, première forme",
+   "gratuit_pour": "tous les utilisateurs",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 9,
+   "nom": "Un mois à temps plein",
+   "montant_cumulatif": 5000,
+   "debloque": "un mois de création à temps plein : la carte des flux vivante et le journal public des demandes (objectif de la campagne de lancement)",
+   "gratuit_pour": "tous les utilisateurs",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 10,
+   "nom": "Le retour du visiteur",
+   "montant_cumulatif": 7500,
+   "debloque": "« Depuis ta dernière visite » et le décodeur de réponse reçue",
+   "gratuit_pour": "tous les utilisateurs",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 11,
+   "nom": "Après nous",
+   "montant_cumulatif": 10000,
+   "debloque": "l'outil clause décès, le test de provenance pour les visiteurs, l'Observatoire citoyen des délais (première cohorte, Montérégie)",
+   "gratuit_pour": "tous les citoyens",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 12,
+   "nom": "Déposer une œuvre",
+   "montant_cumulatif": 15000,
+   "debloque": "le Registre d'antériorité des œuvres et de la propriété intellectuelle : le dépôt public gratuit",
+   "gratuit_pour": "créateurs et tous les utilisateurs",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 13,
+   "nom": "Les promesses du village",
+   "montant_cumulatif": 20000,
+   "debloque": "le Registre des promesses électorales, échantillon municipal",
+   "gratuit_pour": "les citoyens des municipalités",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 14,
+   "nom": "Votées, jamais appliquées",
+   "montant_cumulatif": 30000,
+   "debloque": "le Registre des lois dormantes et la première édition du Registre du suivi des recommandations",
+   "gratuit_pour": "tout le monde",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 15,
+   "nom": "Le carnet des bénévoles",
+   "montant_cumulatif": 40000,
+   "debloque": "le Carnet vivant de la Loi 16 en libre-service gratuit pour les petits syndicats bénévoles ; gabarits publics des registres d'anonymisation et de destructions",
+   "gratuit_pour": "petits syndicats et organisations",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 16,
+   "nom": "Six mois à temps plein",
+   "montant_cumulatif": 50000,
+   "debloque": "six mois de création : la traversée par l'arbre de Merkle et la rencontre des mémoires",
+   "gratuit_pour": "tous les utilisateurs",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 17,
+   "nom": "L'avocat",
+   "montant_cumulatif": 65000,
+   "debloque": "le fonds d'avis juridique constitué (propriété intellectuelle, droit municipal, accès à l'information)",
+   "gratuit_pour": "la plateforme, donc tout le monde",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 18,
+   "nom": "Les promesses du Québec",
+   "montant_cumulatif": 85000,
+   "debloque": "le Registre des promesses électorales à l'échelle du Québec et la première édition du Registre des promesses corporatives",
+   "gratuit_pour": "tout le monde",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 19,
+   "nom": "Une année à temps plein",
+   "montant_cumulatif": 100000,
+   "debloque": "une année de création : la trousse téléchargeable, le parcours accompagné pour les citoyens en difficulté numérique, la spécification ouverte du format d'export scellé de mémoire d'agent",
+   "gratuit_pour": "tout le monde, pour toujours",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 20,
+   "nom": "Ce que l'État déclare",
+   "montant_cumulatif": 135000,
+   "debloque": "le Registre vivant des systèmes publics d'IA et le Registre des fuites et des avis publics",
+   "gratuit_pour": "tout le monde",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 21,
+   "nom": "Le premier employé",
+   "montant_cumulatif": 185000,
+   "debloque": "un développeur à temps plein pendant un an",
+   "gratuit_pour": "la plateforme, donc tout le monde",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 22,
+   "nom": "La mémoire des organismes",
+   "montant_cumulatif": 250000,
+   "debloque": "le Registre de reddition en forme gratuite pour les petits OBNL et le Registre des assemblées en forme de base gratuite",
+   "gratuit_pour": "petits OBNL et syndicats",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 23,
+   "nom": "L'équipe du Journal",
+   "montant_cumulatif": 325000,
+   "debloque": "des recherchistes et des rédacteurs pour tenir le Journal quotidien et les registres",
+   "gratuit_pour": "tout le monde",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 24,
+   "nom": "La structure",
+   "montant_cumulatif": 425000,
+   "debloque": "la forme juridique retenue, l'infrastructure souveraine et redondante, le fonds juridique permanent",
+   "gratuit_pour": "la plateforme, donc tout le monde",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 25,
+   "nom": "Trois ans devant nous",
+   "montant_cumulatif": 550000,
+   "debloque": "trois années de création et d'exploitation assurées ; les registres restants de la carte construits et tenus dans leurs formes publiques",
+   "gratuit_pour": "tout le monde",
+   "etat": "verrouille"
+  },
+  {
+   "grade": 26,
+   "nom": "La plateforme complète",
+   "montant_cumulatif": 750000,
+   "debloque": "l'ensemble des 29 registres de la carte en service, l'équipe minimale en place, le fonds juridique permanent, la spécification ouverte complète",
+   "gratuit_pour": "tout le monde, pour toujours",
+   "etat": "verrouille"
+  }
+ ]
+}

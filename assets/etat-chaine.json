@@ -1,14 +1,11 @@
 {
- "maillons": 5145,
- "dernier_maillon": 5144,
- "sceau_dernier": "f2eda5e2afa21cc4534361f5255b6158d208941730fceee5483127915fa51579",
- "digest_cumule": "c7a93cc71a641c86e44a46eff20d0a8da7b799cf7f20ab074c72244fc08746d1",
- "mis_a_jour": "2026-11-30T13:53:56-05:00",
+ "maillons": 5149,
+ "dernier_maillon": 5148,
+ "sceau_dernier": "b76923cb28d7746d930fed86643a7d02194ad565b39bd5bd156be6fb5a196629",
+ "digest_cumule": "4c6a9c5bb7831ead4b8f09009f51d4c3e5afc9473188141a8795a73040530f22",
+ "mis_a_jour": "2026-11-30T17:51:49-05:00",
  "propriete": {
-  "createur": "Alexandre Vautour Gagnon",
-  "qualite": "concepteur indépendant de systèmes et développeur",
-  "orcid": "0009-0006-9124-4407",
-  "propriete_intellectuelle": "© 2026 Alexandre Vautour Gagnon — tous droits réservés",
-  "site": "AUDIT UNISSON — Preuve d'Antériorité V-G | SoPHIa"
+  "chaine": "Mémoire cumulative chaînée d’Alexandre Vautour Gagnon",
+  "note": "État de la chaîne au moment de l’assemblage de cette version du site. La chaîne continue d’avancer ; seul le recalcul des maillons fait foi."
  }
 }
