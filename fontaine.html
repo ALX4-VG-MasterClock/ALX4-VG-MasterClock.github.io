@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La fontaine optique — SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/fontaine.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a> · <a href="sceau-qr.html">Le sceau QR</a></p>
+  <h1>La fontaine optique</h1>
+  <p>Transférer un texte entier d'un écran à l'autre, sans réseau, sans câble : l'écran émetteur fait défiler des codes QR numérotés, la caméra de l'autre téléphone les boit un à un, et l'assemblage final est vérifié par son empreinte. La fontaine repasse en boucle — un fragment manqué se rattrape au tour suivant.</p>
+</header>
+<main>
+  <h2>Émettre</h2>
+  <p><textarea id="source" rows="5" cols="72" placeholder="Le texte à transférer…"></textarea></p>
+  <p><button id="emettre" type="button">Faire couler la fontaine</button>
+     <button id="arreter" type="button">Arrêter</button></p>
+  <p><canvas id="qr-fontaine" width="10" height="10"></canvas></p>
+  <p id="emission-infos"></p>
+  <h2>Recevoir</h2>
+  <p><button id="camera" type="button">Boire à la fontaine (caméra)</button>
+     <button id="stop-camera" type="button" hidden>Arrêter la caméra</button></p>
+  <p><video id="video" playsinline style="max-width: 100%; display: none;"></video></p>
+  <p><textarea id="fragment-colle" rows="2" cols="72" placeholder="…ou colle ici le contenu d'un fragment lu à l'appareil photo"></textarea></p>
+  <p><button id="ajouter" type="button">Ajouter ce fragment</button></p>
+  <p id="reception-infos"></p>
+  <p><textarea id="resultat" rows="6" cols="72" readonly placeholder="Le texte reçu et vérifié apparaîtra ici."></textarea></p>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<script type="module">
+import { dessinerQR } from './modules/module-qr.js';
+import { fragmenter, createCollecteur } from './modules/module-fontaine.js';
+
+let minuteur = null;
+document.getElementById('emettre').addEventListener('click', async () => {
+  const texte = document.getElementById('source').value;
+  if (!texte) return;
+  const fragments = await fragmenter(texte);
+  let i = 0;
+  const infos = document.getElementById('emission-infos');
+  const couler = () => {
+    dessinerQR(document.getElementById('qr-fontaine'), fragments[i], 5);
+    infos.textContent = `Fragment ${i + 1} / ${fragments.length} — la fontaine tourne en boucle.`;
+    i = (i + 1) % fragments.length;
+  };
+  couler();
+  if (minuteur) clearInterval(minuteur);
+  minuteur = setInterval(couler, 550);
+});
+document.getElementById('arreter').addEventListener('click', () => { if (minuteur) { clearInterval(minuteur); minuteur = null; } });
+
+const collecteur = createCollecteur();
+async function recevoir(brut) {
+  const r = collecteur.recevoir(brut);
+  const infos = document.getElementById('reception-infos');
+  if (!r.recu) return;
+  infos.textContent = `Fragments reçus : ${r.presents} / ${r.total}${r.manquants.length ? ' — il en manque ' + r.manquants.length + ', la fontaine les repassera.' : ''}`;
+  if (!r.manquants.length) {
+    const res = await collecteur.assembler();
+    if (res && res.conforme) {
+      document.getElementById('resultat').value = res.texte;
+      infos.textContent = 'Assemblage complet — empreinte vérifiée : MATCH. Le texte reçu est celui qui a été émis.';
+    } else {
+      infos.textContent = 'Assemblage complet mais empreinte en ÉCART — le texte reçu ne correspond pas à l\'empreinte maître des fragments.';
+    }
+  }
+}
+document.getElementById('ajouter').addEventListener('click', () => {
+  const v = document.getElementById('fragment-colle').value.trim();
+  if (v) { recevoir(v); document.getElementById('fragment-colle').value = ''; }
+});
+
+let flux = null, minuteurCam = null;
+document.getElementById('camera').addEventListener('click', async () => {
+  const infos = document.getElementById('reception-infos');
+  if (!('BarcodeDetector' in window)) {
+    infos.textContent = 'Ce navigateur n\'expose pas le lecteur QR par caméra dans la page — lis les fragments à l\'appareil photo et colle-les un à un ci-dessus.';
+    return;
+  }
+  try {
+    flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    const video = document.getElementById('video');
+    video.srcObject = flux;
+    await video.play();
+    video.style.display = 'block';
+    document.getElementById('stop-camera').hidden = false;
+    const detecteur = new BarcodeDetector({ formats: ['qr_code'] });
+    minuteurCam = setInterval(async () => {
+      try {
+        const codes = await detecteur.detect(video);
+        for (const code of codes) await recevoir(code.rawValue);
+      } catch (e) { /* image suivante */ }
+    }, 300);
+  } catch (e) {
+    infos.textContent = 'Caméra refusée ou indisponible — le collage reste ouvert.';
+  }
+});
+document.getElementById('stop-camera').addEventListener('click', () => {
+  if (minuteurCam) { clearInterval(minuteurCam); minuteurCam = null; }
+  if (flux) { flux.getTracks().forEach((t) => t.stop()); flux = null; }
+  document.getElementById('video').style.display = 'none';
+  document.getElementById('stop-camera').hidden = true;
+});
+</script>
+</body>
+</html>

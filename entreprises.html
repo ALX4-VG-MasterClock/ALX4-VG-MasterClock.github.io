@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solutions pour entreprises — le Coffre-Greffier Loi 25 | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/entreprises.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Pour les entreprises : la preuve, sans le nuage</h1>
+  <p>La Loi 25 demande à chaque organisation du Québec de prouver ses consentements, de tenir un registre des incidents de confidentialité et de répondre aux demandes d'accès dans les trente jours. Les outils habituels envoient les données de vos clients sur des serveurs étrangers — un risque de plus. Les outils d'ici fonctionnent autrement : tout se calcule dans l'appareil de l'utilisateur, les preuves sont des empreintes chaînées, et aucune donnée de client ne transite par nos serveurs — nous n'en avons pas.</p>
+</header>
+<main>
+  <h2>Le Bouclier de conformité</h2>
+  <p>Un module qui se pose sur votre site : chaque consentement et chaque demande produit un reçu cryptographique remis à la personne, et son empreinte est archivée dans une chaîne que vous conservez. En cas de question de la Commission d'accès à l'information, vous montrez des preuves qui se recalculent — pas des captures d'écran.</p>
+  <h2>Le Registre des incidents inaltérable</h2>
+  <p>Le registre que la Loi 25 exige, tenu dans une chaîne d'empreintes : chaque incident, chaque demande, chaque destruction y est gravé avec sa date, et toute réécriture après coup se voit au recalcul. Le compte à rebours des trente jours y veille en continu.</p>
+  <h2>Le Constat certifié à la source</h2>
+  <p>Pour les professionnels sur le terrain — inspecteurs, entrepreneurs, gestionnaires : la photo et le constat sont empreints au moment de la capture, avec la preuve de présence, et le certificat voyage en code QR. En cas de litige, l'intégrité se démontre au lieu de se discuter.</p>
+  <h2>Licences, sans serveur d'activation</h2>
+  <p>Chaque licence est un jeton signé que le logiciel vérifie hors ligne, sur place. Pas de compte à créer chez nous, pas de données de vos clients chez nous — par construction, pas par promesse.</p>
+  <h2>Le pré-audit gratuit, ici même</h2>
+  <p>Ouvre le code source de ta page d'accueil (affichage du code source dans ton navigateur), colle-le ci-dessous : le pré-audit signale ce qui s'y voit — la mention de ton responsable, ta politique, tes traceurs. Il lit la page que tu lui donnes ; il ne certifie pas une conformité, il te montre où regarder.</p>
+  <p><textarea id="source-page" rows="6" cols="72" placeholder="Colle ici le code source de ta page…"></textarea></p>
+  <p><button id="preauditer" type="button">Lancer le pré-audit</button></p>
+  <div id="preaudit-resultats"></div>
+  <p><strong>Demander une licence ou une intégration :</strong> par la page <a href="contact.html">Contact</a>. Les tarifs sont établis directement avec l'auteur.</p>
+  <p><small>Ces outils produisent des preuves et des registres ; ils ne constituent pas un avis juridique, et la conformité demeure la responsabilité de chaque organisation.</small></p>
+</main>
+<script type="module">
+import { preAuditer } from './modules/module-preaudit.js';
+document.getElementById('preauditer').addEventListener('click', () => {
+  const html = document.getElementById('source-page').value;
+  const div = document.getElementById('preaudit-resultats');
+  if (!html.trim()) { div.innerHTML = '<p>Colle d\'abord le code source d\'une page.</p>'; return; }
+  div.innerHTML = '<ul>' + preAuditer(html).map((t) => '<li><strong>' + t.point + '</strong> : ' + t.etat + '</li>').join('') + '</ul>';
+});
+</script>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+</body>
+</html>

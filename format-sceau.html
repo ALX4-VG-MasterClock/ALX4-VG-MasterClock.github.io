@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le format du sceau public — spécification | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/format-sceau.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Le format du sceau public</h1>
+  <p>Un sceau ne vaut que si n'importe qui peut le vérifier sans demander la permission. Cette page décrit le format ouvert par lequel un site publie l'état de sa chaîne — pour que les vérifieurs, les chercheurs et les autres sites puissent le contrôler de la même façon, partout.</p>
+</header>
+<main>
+  <h2>1. Le fichier public : /.well-known/sophia-sceau.json</h2>
+  <p>À l'adresse standard <code>/.well-known/sophia-sceau.json</code>, le site publie un petit document JSON :</p>
+  <pre>{
+  "format": "sophia-sceau/1",
+  "site": "https://alx4-vg-masterclock.github.io/",
+  "auteur": { "nom": "Alexandre Vautour Gagnon",
+              "orcid": "https://orcid.org/0009-0006-9124-4407" },
+  "genere": "date de génération",
+  "manifeste": { "fichier": "manifeste-v8.json",
+                 "racine": "racine de Merkle du manifeste",
+                 "sceau": "empreinte du manifeste" }
+}</pre>
+  <p>Le fichier de ce site est en ligne à l'adresse décrite ; il se lit sans compte et sans clé.</p>
+  <h2>2. L'enregistrement DNS de sceau</h2>
+  <p>Le même état peut être publié dans un enregistrement TXT du domaine, sous la forme <code>sophia-sceau=v1; racine=&lt;empreinte&gt;; sceau=&lt;empreinte&gt;</code>. L'ancre est alors chez le registraire du domaine : la vérification ne dépend plus de l'hébergeur du site.</p>
+  <h2>3. Les paquets VG1 (rencontre des preuves)</h2>
+  <p>Les échanges entre personnes utilisent des paquets courts, affichables en code QR : <code>VG1</code> (l'offre : nom, nombre de chambres, dernier sceau, racine), <code>VG1-NOEUD</code> (le sceau de la rencontre de deux empreintes, calculé sur les deux digests triés), <code>VG1-TRI</code> (la triangulation par un troisième témoin) et <code>VG1-F</code> (les fragments de la fontaine optique). Leurs pages d'outils — sceau QR, poignée de main, fontaine — les mettent en œuvre sur ce site même.</p>
+  <h2>Bornes</h2>
+  <p>Le format prouve la cohérence d'une chaîne et la date de ses ancrages ; il ne prouve ni l'identité civile d'une personne ni la vérité d'un contenu. Le format est publié pour être implémenté ; les œuvres et les textes du site demeurent tous droits réservés.</p>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+</body>
+</html>

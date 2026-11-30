@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+  PROJET : SoPHIa — Tes données et la Loi 25
+  AUTEUR : Alexandre Vautour Gagnon (Sainte-Martine, Québec, Canada)
+  ORCID  : https://orcid.org/0009-0006-9124-4407
+  © 2026 Alexandre Vautour Gagnon — TOUS DROITS RÉSERVÉS.
+  Page : Miroir de mon empreinte — audit local de l'exposition du navigateur.
+  Aucune donnée ne quitte l'appareil : le miroir regarde, il ne rapporte pas.
+-->
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miroir de mon empreinte — SoPHIa</title>
+<style>
+  body { font-family: Georgia, serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; line-height: 1.5; }
+  button { font-size: 1rem; padding: .6rem 1rem; margin: .3rem .2rem; cursor: pointer; }
+  code { word-break: break-all; }
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+  textarea { width: 100%; min-height: 8rem; }
+  dt { font-weight: bold; } dd { margin: 0 0 .4rem 0; }
+</style>
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/miroir-empreinte.html">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<h1>Miroir de mon empreinte</h1>
+<p>Voici ce que ton navigateur révèle à n'importe quel site, sans cookies et sans permission :
+la matière du pistage. L'audit se fait <strong>ici, dans ton appareil</strong> — rien n'est envoyé,
+rien n'est conservé par le site.</p>
+
+<p><button id="lancer" type="button">Lancer l'audit local</button></p>
+
+<div id="resultat" class="boite" style="display:none">
+  <h2>Ton exposition, en ce moment</h2>
+  <dl id="signaux"></dl>
+  <p>Ton identifiant de pistage probable (SHA-256 de l'ensemble) :<br><code id="identifiant"></code></p>
+  <h2>Ton refus du profilage, prêt à envoyer</h2>
+  <p>En vertu de la Loi 25 (article 8.1), tu peux exiger de ne pas faire l'objet d'un profilage
+  ni d'une identification par défaut. Ce texte est généré avec ton identifiant du moment :</p>
+  <textarea id="refus" readonly></textarea>
+</div>
+
+<script type="module">
+import { auditerExposition } from './modules/module-miroir-empreinte.js';
+document.getElementById('lancer').addEventListener('click', async () => {
+  const { signaux, identifiantPistage } = await auditerExposition();
+  const dl = document.getElementById('signaux');
+  dl.innerHTML = '';
+  for (const [cle, valeur] of Object.entries(signaux)) {
+    const dt = document.createElement('dt'); dt.textContent = cle;
+    const dd = document.createElement('dd'); dd.textContent = valeur;
+    dl.append(dt, dd);
+  }
+  document.getElementById('identifiant').textContent = identifiantPistage;
+  document.getElementById('refus').value =
+`À qui de droit,
+
+En vertu des droits que me confère la Loi sur la protection des renseignements personnels dans le secteur privé (Loi 25), notamment son article 8.1, je vous demande de ne pas utiliser de fonction permettant de m'identifier, de me localiser ou d'établir mon profil sans m'en informer et sans me donner la possibilité de désactiver cette fonction.
+
+Mon navigateur présente actuellement l'empreinte technique de pistage suivante (SHA-256) : ${identifiantPistage}
+
+Merci de confirmer la prise en charge de cette demande dans le délai prévu par la loi.`;
+  document.getElementById('resultat').style.display = 'block';
+});
+</script>
+</body>
+</html>
