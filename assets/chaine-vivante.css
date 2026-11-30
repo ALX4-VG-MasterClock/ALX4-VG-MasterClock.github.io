@@ -1,0 +1,361 @@
+/* ————————————————————————————————————————————————
+   Chaîne vivante — la couche d’art du système v10 « Chaîne et spirale ».
+   L’art EST la donnée : le cerveau-coquillage (l’emblème), la spirale qui
+   grandit par somme des prédécesseurs, le compteur de la chaîne, le sceau
+   du jour recalculé sous les yeux du visiteur, le tampon qui se pose sur
+   le MATCH. Aucune image plaquée : tout est géométrie, texte et calcul.
+   Chargée après theme-chaine.css (accueil) et registre-chaine.css
+   (registres) ; les traitements de familles (Journal, Oracle) y puisent
+   leurs composants. Aucune police chargée.
+   ———————————————————————————————————————————————— */
+
+:root{
+  --cv-greffe:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"Segoe UI",Arial,sans-serif;
+  --cv-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --cv-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  /* Le rideau : la bande marine profonde, la même dans les deux modes —
+     en clair, elle ouvre la page comme une nuit au-dessus du papier ;
+     en sombre, elle est plus profonde encore que le fond. */
+  --cv-bande:#081A2C; --cv-bande-profond:#050D18; --cv-bande-ligne:#27455F;
+  --cv-bande-encre:#EEF4F8; --cv-bande-doux:#ABC2D6; --cv-bande-muet:#93AECD;
+  --cv-bande-or:#C9A227; --cv-bande-or-clair:#E6C86A;
+}
+
+/* ===== L’emblème : le cerveau-coquillage =====
+   Une spirale logarithmique (le rayon ×φ par demi-tour) découpée en
+   chambres par des murs radiaux : chaque chambre est un maillon, sa
+   taille et sa lumière grandissent avec la somme des précédents.
+   Les chambres apparaissent une à une, de la genèse vers le présent. */
+.cq-embleme{display:block}
+.cq-petit{width:56px;height:56px}
+.bandeau10 .cq-petit{width:56px;height:56px}
+.en-tete-courant .cq-petit{width:52px;height:52px}
+.cq-chambre{
+  fill:var(--sp-noeud); fill-opacity:0;
+  animation:cq-chambre .55s ease forwards;
+  animation-delay:calc(.25s + var(--d)*.1s);
+}
+.cq-chambre.cq-present{fill:var(--sp-courant)}
+@keyframes cq-chambre{to{fill-opacity:var(--o)}}
+.cq-murs{fill:none;stroke:var(--sp-ligne);stroke-width:1.1;opacity:.85}
+.cq-contour{fill:none;stroke:var(--sp-ligne);stroke-width:1.6}
+.cq-genese{fill:var(--sp-courant)}
+.cq-courant{fill:var(--sp-courant)}
+.cq-halo{
+  fill:none;stroke:var(--sp-courant);stroke-width:1.2;opacity:.9;
+  transform-box:fill-box;transform-origin:center;
+  animation:cq-halo 2.8s ease-in-out infinite;
+}
+@keyframes cq-halo{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.55);opacity:.2}}
+.cq-etiquette{
+  font-family:var(--cv-mono);font-size:14.5px;font-weight:600;
+  text-anchor:middle;dominant-baseline:middle;fill:var(--cv-bande-doux);
+}
+.cq-hero .cq-murs{stroke-width:2}
+.cq-hero .cq-contour{stroke-width:2.6}
+
+/* ===== Le frontispice de l’accueil : l’ouverture ===== */
+.phi-ouverture{
+  --sp-ligne:#7E9BB8; --sp-noeud:#C9A227; --sp-courant:#E6C86A;
+  position:relative; z-index:2;
+  background:
+    radial-gradient(720px 480px at 24% 42%, rgba(201,162,39,.13), transparent 62%),
+    linear-gradient(180deg, var(--cv-bande-profond), var(--cv-bande) 78%, #0A1E33);
+  color:var(--cv-bande-encre);
+  border-bottom:1px solid var(--cv-bande-ligne);
+}
+.phi-ouverture-in{
+  max-width:1120px;margin:0 auto;padding:34px 20px 30px;
+  display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr);
+  gap:20px 46px;align-items:center;
+}
+.phi-coquillage{margin:0}
+.phi-coquillage .cq-hero{width:100%;height:auto}
+.phi-coquillage figcaption{
+  font-size:12.5px;line-height:1.55;color:var(--cv-bande-muet);margin-top:10px;max-width:36em;
+}
+.phi-compteur{margin:0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.phi-compteur-nombre{
+  font-family:var(--cv-greffe);font-size:clamp(52px,7.2vw,84px);font-weight:800;
+  letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;color:var(--cv-bande-encre);
+}
+.phi-compteur-unite{
+  font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--cv-bande-or-clair);font-weight:700;
+}
+.phi-compteur-detail{color:var(--cv-bande-doux);font-size:15.5px;line-height:1.55;max-width:38em;margin:10px 0 0}
+.phi-sceau{
+  margin-top:22px;border:1px solid var(--cv-bande-ligne);
+  background:rgba(238,244,248,.04);padding:16px 18px;
+}
+.phi-sceau-etiquette{
+  margin:0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cv-bande-or-clair);font-weight:700;font-family:var(--cv-greffe);
+}
+.phi-sceau-texte{font-size:17px;line-height:1.45;margin:8px 0 0}
+.phi-sceau-empreinte{
+  display:block;margin-top:10px;font-family:var(--cv-mono);font-size:13.5px;
+  color:var(--cv-bande-or-clair);word-break:break-all;
+  background:rgba(5,13,24,.55);
+  border:1px solid #1D3A56;padding:9px 11px;
+}
+.phi-sceau-empreinte.phi-sceau-flash{animation:phi-flash .7s ease}
+@keyframes phi-flash{0%{background:rgba(201,162,39,.35)}100%{background:rgba(5,13,24,.55)}}
+.phi-sceau-actions{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
+.phi-recalculer{
+  font-family:var(--cv-greffe);font-size:13.5px;font-weight:700;cursor:pointer;
+  background:transparent;color:var(--cv-bande-or-clair);
+  border:1px solid var(--cv-bande-or);padding:9px 15px;
+}
+.phi-recalculer:hover{background:var(--cv-bande-or);color:#081A2C}
+.phi-recalculer:focus-visible{outline:2px solid var(--cv-bande-or-clair);outline-offset:2px}
+.phi-sceau-formule{font-size:12.5px;color:var(--cv-bande-muet)}
+.phi-ancrage{
+  display:flex;gap:6px 22px;flex-wrap:wrap;margin:20px 0 0;
+  font-family:var(--cv-mono);font-size:12.5px;color:var(--cv-bande-muet);
+}
+.phi-ancrage strong{color:var(--cv-bande-encre);font-weight:400}
+.phi-ancrage-lieu{font-family:var(--cv-greffe);font-weight:700;color:var(--cv-bande-encre);letter-spacing:.05em}
+.phi-descente{
+  display:inline-block;margin-top:16px;color:var(--cv-bande-or-clair);
+  font-weight:700;text-decoration:none;font-size:15px;font-family:var(--cv-greffe);
+}
+.phi-descente:hover{text-decoration:underline;text-underline-offset:3px}
+.phi-fleche{display:inline-block;animation:phi-descente 1.8s ease-in-out infinite}
+@keyframes phi-descente{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (max-width:820px){
+  .phi-ouverture-in{grid-template-columns:minmax(0,1fr);padding:26px 16px 24px}
+  .phi-coquillage{max-width:248px;margin:0 auto}
+  .phi-coquillage figcaption{text-align:center}
+}
+
+/* ===== Le Registre : le tampon retrouvé, le baromètre qui grandit =====
+   Le chantier posait un tampon « Vérifié » quand le recalcul rendait
+   MATCH ; la réécriture l’avait perdu. La couche le rapporte — et le
+   pose, comme un tampon se pose : d’un geste, légèrement de travers. */
+.tampon-verifie{
+  display:inline-block;padding:5px 11px 6px;margin-right:10px;
+  border:1.5px solid currentColor;outline:1px solid currentColor;outline-offset:2.5px;
+  color:#1E6B2E;font-family:var(--cv-greffe);font-weight:700;font-size:13px;
+  letter-spacing:.13em;text-transform:uppercase;vertical-align:middle;
+  transform:rotate(-4deg);
+  animation:phi-tampon .45s cubic-bezier(.2,2.2,.4,1) both;
+}
+[data-theme="sombre"] .tampon-verifie{color:#5FD08A}
+@keyframes phi-tampon{
+  from{opacity:0;transform:rotate(-14deg) scale(1.7)}
+  to{opacity:1;transform:rotate(-4deg) scale(1)}
+}
+.barometre .barre > div{
+  transform-origin:left center;
+  animation:phi-seg .85s cubic-bezier(.2,.7,.3,1) both;
+}
+.barometre .barre > div:nth-child(2){animation-delay:.12s}
+.barometre .barre > div:nth-child(3){animation-delay:.24s}
+.barometre .barre > div:nth-child(4){animation-delay:.36s}
+@keyframes phi-seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ===== Traitements de familles — composants partagés ===== */
+.traitement{background:var(--fond);color:var(--texte)}
+.trait-bande{
+  --sp-ligne:#7E9BB8; --sp-noeud:#C9A227; --sp-courant:#E6C86A;
+  background:
+    radial-gradient(640px 380px at 16% 30%, rgba(201,162,39,.12), transparent 62%),
+    linear-gradient(180deg, var(--cv-bande-profond), var(--cv-bande));
+  color:var(--cv-bande-encre);border-bottom:1px solid var(--cv-bande-ligne);
+}
+.trait-bande-in{
+  max-width:1120px;margin:0 auto;padding:22px 20px;
+  display:flex;gap:20px;align-items:center;flex-wrap:wrap;
+}
+.trait-bande .cq-petit{width:60px;height:60px}
+.trait-bande-textes{min-width:0;flex:1 1 320px}
+.trait-sur{margin:0;font-family:var(--cv-greffe);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cv-bande-or-clair);font-weight:700}
+.trait-titre{margin:4px 0 0;font-family:var(--cv-greffe);font-size:clamp(26px,4.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.trait-sous{margin:8px 0 0;color:var(--cv-bande-doux);font-size:15.5px;line-height:1.5;max-width:44em}
+.phi-bascule{
+  font-family:var(--cv-greffe);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;color:var(--cv-bande-encre);border:1px solid var(--cv-bande-ligne);
+  padding:8px 14px;cursor:pointer;flex:none;
+}
+.phi-bascule:hover{border-color:var(--cv-bande-or);color:var(--cv-bande-or-clair)}
+.trait-corps{max-width:1120px;margin:0 auto;padding:28px 20px 44px}
+.trait-note{
+  max-width:1120px;margin:0 auto;padding:0 20px 30px;
+  font-size:13px;color:var(--texte-doux);font-family:var(--cv-greffe);
+}
+
+/* — Le Journal : la une, les trois regards, la récolte, les archives — */
+.tj-une{border-bottom:3px solid var(--texte);padding-bottom:22px}
+.tj-une .tj-kicker{
+  margin:0;font-family:var(--cv-greffe);font-size:12px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--or-clair);font-weight:700;
+}
+.tj-une h2{
+  font-family:var(--cv-serif);font-size:clamp(30px,5vw,50px);line-height:1.08;
+  font-weight:700;margin:10px 0 0;max-width:18em;letter-spacing:-.01em;
+}
+.tj-une .tj-chapo{font-size:18.5px;line-height:1.55;color:var(--texte);max-width:42em;margin:14px 0 0}
+.tj-une .tj-meta{
+  margin:14px 0 0;font-family:var(--cv-mono);font-size:12.5px;color:var(--texte-doux);
+  display:flex;gap:6px 22px;flex-wrap:wrap;
+}
+.tj-regards{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;margin-top:26px;
+}
+.tj-regard{border-top:2px solid var(--texte);padding-top:12px}
+.tj-regard .tj-regard-titre{
+  margin:0 0 10px;font-family:var(--cv-greffe);font-size:13px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.tj-regard .tj-regard-titre .tj-sigle{color:var(--or-clair)}
+.tj-regard article{margin:0 0 16px}
+.tj-regard h3{font-size:17.5px;line-height:1.3;margin:0 0 5px;font-family:var(--cv-serif)}
+.tj-regard p{margin:0;font-size:14.5px;line-height:1.55;color:var(--texte)}
+.tj-regard .tj-source{margin-top:5px;font-family:var(--cv-mono);font-size:11.5px;color:var(--texte-doux)}
+.tj-recolte{margin-top:30px;border-top:1px solid var(--ligne);padding-top:16px}
+.tj-recolte h2,.tj-archives h2{
+  font-family:var(--cv-greffe);font-size:14px;letter-spacing:.13em;
+  text-transform:uppercase;margin:0 0 6px;
+}
+.tj-recolte-liste{list-style:none;margin:0;padding:0}
+.tj-recolte-liste li{
+  display:flex;gap:16px;align-items:baseline;padding:9px 0;
+  border-bottom:1px solid var(--ligne);font-size:15.5px;
+}
+.tj-recolte-liste .tj-heure{font-family:var(--cv-mono);font-size:12.5px;color:var(--or-clair);flex:none;width:52px}
+.tj-recolte-liste .tj-regard-tag{
+  margin-left:auto;flex:none;font-family:var(--cv-greffe);font-size:11px;font-weight:700;
+  letter-spacing:.1em;color:var(--texte-doux);
+}
+.tj-archives{margin-top:30px}
+.tj-archives-liste{list-style:none;margin:0;padding:0}
+.tj-archives-liste li{
+  display:flex;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--ligne);
+}
+.tj-archives-liste .tj-no{font-family:var(--cv-mono);font-size:13px;color:var(--or-clair);flex:none}
+.tj-archives-liste a{font-family:var(--cv-serif);font-size:18px;color:var(--texte);text-decoration:none}
+.tj-archives-liste a:hover{text-decoration:underline;text-underline-offset:3px}
+.tj-archives-liste .tj-date{margin-left:auto;font-family:var(--cv-mono);font-size:12px;color:var(--texte-doux);flex:none}
+@media (max-width:820px){
+  .tj-regards{grid-template-columns:minmax(0,1fr)}
+  .tj-regard{margin-bottom:20px}
+}
+
+/* — L’Oracle : le seuil, la consultation, la chaîne de la conversation — */
+.to-disposition{
+  display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:0 40px;align-items:start;
+}
+.to-fil{display:flex;flex-direction:column;gap:0}
+.to-maillon{position:relative;padding:0 0 26px 30px;border-left:2px solid var(--ligne)}
+.to-maillon::before{
+  content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;
+  background:var(--fond);border:2.5px solid var(--or);
+}
+.to-maillon.to-present::before{background:var(--or);animation:cq-halo 2.8s ease-in-out infinite}
+.to-maillon .to-qui{
+  margin:0 0 6px;font-family:var(--cv-greffe);font-size:11.5px;font-weight:800;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--texte-doux);
+}
+.to-maillon.to-reponse .to-qui{color:var(--or-clair)}
+.to-maillon .to-texte{font-size:17px;line-height:1.6;max-width:40em;margin:0}
+.to-maillon .to-texte p{margin:0 0 10px}
+.to-maillon .to-texte p:last-child{margin-bottom:0}
+.to-faits{list-style:none;margin:6px 0 0;padding:0}
+.to-faits li{
+  padding:8px 0 8px 14px;border-left:3px solid var(--or);
+  font-size:15.5px;line-height:1.5;margin:0 0 8px;
+}
+.to-faits .to-fait-date{font-family:var(--cv-mono);font-size:12px;color:var(--or-clair);display:block}
+.to-sceau{
+  margin-top:12px;border:1px solid var(--ligne);background:var(--puit2);padding:11px 13px;
+  font-size:13px;max-width:44em;
+}
+.to-sceau .to-sceau-etiquette{
+  font-family:var(--cv-greffe);font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--texte-doux);display:block;margin-bottom:5px;
+}
+.to-sceau code{font-family:var(--cv-mono);font-size:12.5px;word-break:break-all;color:var(--texte)}
+.to-match{
+  display:inline-block;margin-top:10px;padding:5px 11px 6px;
+  border:1.5px solid currentColor;outline:1px solid currentColor;outline-offset:2.5px;
+  color:#1E6B2E;font-family:var(--cv-greffe);font-weight:700;font-size:13px;
+  letter-spacing:.13em;text-transform:uppercase;transform:rotate(-3deg);
+}
+[data-theme="sombre"] .to-match{color:#5FD08A}
+.to-rail{
+  border:1px solid var(--ligne);background:var(--carte);padding:16px 18px;
+  font-family:var(--cv-greffe);font-size:13.5px;
+}
+.to-rail h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin:0 0 10px;color:var(--texte)}
+.to-rail .to-rail-nombre{
+  font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--or-clair);
+  font-variant-numeric:tabular-nums;
+}
+.to-rail p{color:var(--texte-doux);line-height:1.55;margin:8px 0 0}
+.to-composer{
+  margin-top:6px;border:1px solid var(--ligne);background:var(--carte);
+  display:flex;gap:10px;padding:10px;align-items:center;
+}
+.to-composer input{
+  flex:1 1 auto;min-width:0;font:inherit;font-size:15.5px;padding:11px 12px;
+  background:var(--puit);color:var(--texte);border:1px solid var(--ligne);border-radius:8px;
+}
+.to-composer button{
+  font-family:var(--cv-greffe);font-weight:700;font-size:14.5px;cursor:pointer;
+  background:var(--or);color:var(--encre-sur-or);border:1px solid var(--or);
+  padding:11px 18px;border-radius:8px;flex:none;
+}
+@media (max-width:820px){
+  .to-disposition{grid-template-columns:minmax(0,1fr)}
+  .to-rail{margin-top:8px}
+  .to-composer{flex-wrap:wrap}
+  .to-composer button{width:100%}
+}
+
+/* ===== Le logotype : le nom en lettrage, la matière dedans =====
+   Le signe du site n'est pas une image : c'est SoPHIa composé en
+   Bodoni Moda (contours tracés main, voir le rapport). So et a en
+   encre portent la matière — la texture de chaîne en réserve dans
+   leurs contours ; PHI en or ombré, perceptible séparément ; l'anneau
+   du phi dessiné sur la hampe du I ; la lecture IA à la jonction I–a.
+   Déclinaison compacte (bandeaux) : aplats nets, sans matière — la
+   lisibilité aux petits corps est un réglage, pas un oubli. */
+.lk-svg{display:block;height:auto}
+.lk-encre{fill:var(--texte)}
+.lk-or{fill:url(#lk-or-degrade);filter:url(#lk-relief)}
+.lk-anneau{stroke:url(#lk-or-degrade)}
+.lk-sig{fill:#5E4A08}
+.lk-fonc{fill:var(--texte-doux)}
+.lk-filet{stroke:var(--or);stroke-width:1;opacity:.55}
+.lk-ombre{flood-color:#3A2E05;flood-opacity:.30}
+.lk-matiere{fill:url(#lk-chaine);opacity:.30}
+.lk-chaine-c{stroke:var(--fond)}
+.lk-compact .lk-or{fill:url(#lkc-or-degrade);filter:url(#lkc-relief)}
+.lk-compact .lk-anneau{stroke:url(#lkc-or-degrade)}
+/* L'or ombré : clair = or profond qui roule vers la lumière ;
+   sombre = or lumineux qui roule vers l'ombre. Cinq paliers. */
+.lk-s1{stop-color:#8A6D1F}.lk-s2{stop-color:#B08D2E}.lk-s3{stop-color:#E3C566}
+.lk-s4{stop-color:#B08D2E}.lk-s5{stop-color:#7A5C00}
+[data-theme="sombre"] .lk-s1{stop-color:#C9A227}
+[data-theme="sombre"] .lk-s2{stop-color:#E9CE7A}
+[data-theme="sombre"] .lk-s3{stop-color:#F6E3A1}
+[data-theme="sombre"] .lk-s4{stop-color:#D9B64A}
+[data-theme="sombre"] .lk-s5{stop-color:#A8871F}
+[data-theme="sombre"] .lk-sig{fill:#CBB98A}
+[data-theme="sombre"] .lk-ombre{flood-color:#020A14;flood-opacity:.38}
+/* Le logotype complet : en tête du frontispice (accueil) et en
+   en-tête d'acte (registre) — centré, jamais plus large que 430 px. */
+.phi-logotype{display:flex;justify-content:center;padding:6px 0 2px}
+.phi-logotype .lk-svg{width:min(430px,86vw)}
+/* Le compact des bandeaux : la hauteur d'une ligne de bandeau. */
+.bandeau10 .lk-compact,.en-tete-courant .lk-compact{width:118px;flex:none}
+.en-tete-courant .lk-compact{width:104px}
+
+/* ===== Mouvement réduit : tout est là, rien ne bouge ===== */
+@media (prefers-reduced-motion:reduce){
+  .cq-chambre{animation:none !important;fill-opacity:var(--o) !important}
+  .cq-halo,.phi-fleche,.to-maillon.to-present::before{animation:none !important}
+  .tampon-verifie{animation:none !important}
+  .barometre .barre > div{animation:none !important}
+}
