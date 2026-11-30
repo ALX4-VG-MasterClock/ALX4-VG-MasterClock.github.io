@@ -1,0 +1,29 @@
+/* Thème visuel — prochaine version du site SoPHIa.
+   © 2026 Alexandre Vautour Gagnon — Tous droits réservés.
+   Direction : le magazine, raffiné. Fond crème chaud conservé (#FAF6ED),
+   encre profonde, accent or vieilli, filets fins, titres serif affirmés,
+   onglets en pilules lisibles. Ce fichier se charge APRÈS les styles du site :
+   il ne casse rien, il accorde l'ensemble. */
+:root {
+  --sophia-creme: #FAF6ED;
+  --sophia-encre: #1C1A17;
+  --sophia-or: #B8860B;
+  --sophia-or-doux: #E8DCC0;
+  --sophia-gris: #5A554D;
+}
+body { background: var(--sophia-creme); color: var(--sophia-encre); }
+h1, h2, h3 { color: var(--sophia-encre); letter-spacing: .01em; }
+a { color: #7A5C00; text-underline-offset: 2px; }
+a:hover { color: var(--sophia-or); }
+nav.onglets button, .onglets button {
+  border: 1px solid var(--sophia-or);
+  border-radius: 999px;
+  padding: .35rem .9rem;
+  background: #FFFDF6;
+  color: var(--sophia-encre);
+  font-weight: 600;
+}
+nav.onglets button:hover, .onglets button:hover { background: var(--sophia-or-doux); }
+button { border-radius: 6px; }
+hr { border: none; border-top: 1px solid var(--sophia-or-doux); }
+code { background: #F1EAD8; padding: 0 .25rem; border-radius: 3px; }
