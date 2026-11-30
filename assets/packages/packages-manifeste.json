@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "emis": "2026-11-30",
+  "note": "Manifeste des packages débloqués par code d'activation. Chaque fichier porte son empreinte SHA-256, recalculable par le client après téléchargement.",
+  "produits": [
+    {
+      "id": "trousse-mcc",
+      "nom": "Trousse MCC — mémoire cumulative chaînée (outils, guide, gabarits, démonstration)",
+      "fichiers": [
+        {
+          "fichier": "trousse-mcc.zip",
+          "nom": "Trousse MCC complète (archive ZIP)",
+          "taille": 42266,
+          "sha256": "55b07f2631434a66f1bbf952512b58a9f766d3180ec1c9e0d7defc7855e340cb"
+        }
+      ]
+    },
+    {
+      "id": "site-vitrine",
+      "nom": "Palier (a) — Site vitrine créé proprement",
+      "fichiers": [
+        {
+          "fichier": "demarrage-site-vitrine.html",
+          "nom": "Document de démarrage — palier (a)",
+          "taille": 2402,
+          "sha256": "3275555530e72b893af7e2656abe5d78553963c1cefd973c30121d36fd538415"
+        }
+      ]
+    },
+    {
+      "id": "site-securise",
+      "nom": "Palier (b) — Site sécurisé",
+      "fichiers": [
+        {
+          "fichier": "demarrage-site-securise.html",
+          "nom": "Document de démarrage — palier (b)",
+          "taille": 2368,
+          "sha256": "035963b95cfe901d98b46272ed011765fab8f5c27b1fcbfc31f48d48475d82cf"
+        }
+      ]
+    },
+    {
+      "id": "site-loi25",
+      "nom": "Palier (c) — Site conforme Loi 25 par construction",
+      "fichiers": [
+        {
+          "fichier": "demarrage-site-loi25.html",
+          "nom": "Document de démarrage — palier (c)",
+          "taille": 2885,
+          "sha256": "70df8540f8c26eda34fde3d3b0afd0b76a7d767f8888294220becd2889292d66"
+        }
+      ]
+    },
+    {
+      "id": "visibilite",
+      "nom": "Palier (d) — Visibilité : indexation et référencement de base",
+      "fichiers": [
+        {
+          "fichier": "demarrage-visibilite.html",
+          "nom": "Document de démarrage — palier (d)",
+          "taille": 2420,
+          "sha256": "bde9f8a7e6749eb817d060cf73647c212ba01926bf29f3c49ee6c7e6c3c9fca5"
+        }
+      ]
+    },
+    {
+      "id": "entretien",
+      "nom": "Palier (e) — Entretien et veille",
+      "fichiers": [
+        {
+          "fichier": "demarrage-entretien.html",
+          "nom": "Document de démarrage — palier (e)",
+          "taille": 2316,
+          "sha256": "83c7c5532e2736d5759a044fd8c6a837adc5be391998a68f8b237f8213de0bec"
+        }
+      ]
+    }
+  ]
+}
