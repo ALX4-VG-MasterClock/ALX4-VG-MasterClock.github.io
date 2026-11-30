@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Registre d'antériorité — dépose l'empreinte de ton œuvre, reçois ton reçu scellé | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/registre-anteriorite.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+  .maillon { border: 1px solid #b8860b; border-radius: 6px; padding: .7rem; margin: .5rem 0; }
+  .ok { color: #1a7a1a; } .ko { color: #b00020; }
+  code { word-break: break-all; }
+  label { display: block; margin: .5rem 0 .2rem; font-weight: 600; }
+  input[type="text"], select, textarea { font-size: 1rem; padding: .4rem; max-width: 100%; }
+  button { font-size: 1rem; padding: .55rem 1rem; margin: .3rem .2rem; cursor: pointer; }
+  pre.recu { white-space: pre-wrap; background: #fffdf6; border: 1px solid #b8860b; border-radius: 6px; padding: 1rem; font-family: Georgia, serif; }
+  table.reg { border-collapse: collapse; width: 100%; }
+  table.reg td, table.reg th { border: 1px solid #b8860b; padding: .4rem; vertical-align: top; }
+  @media print {
+    body.impression-recu header,
+    body.impression-recu footer,
+    body.impression-recu main > section:not(#section-recu),
+    body.impression-recu .ne-pas-imprimer { display: none !important; }
+  }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Le Registre d'antériorité : le jour où on conteste que c'est toi qui l'as créé, qu'est-ce que tu montres ?</h1>
+  <p>Tu as écrit ce texte, composé cette image, bâti ce document, ce code, ce concept. Un jour, quelqu'un le reprend — ou prétend l'avoir eu avant toi. Qu'est-ce que tu montres ? Ton fichier ? Sa date est celle de ta copie, pas de ta création, et elle se change en deux clics. Ses métadonnées ? Elles s'arrachent au premier voyage : l'analyse formelle indépendante des spécifications C2PA — la norme que l'industrie oppose à ce problème — conclut qu'elles « n'atteignent pas leurs objectifs de sécurité déclarés », et les métadonnées signées disparaissent dès que le fichier traverse un système qui ne les supporte pas (Golaszewski et al., avril 2026). La provenance attachée au fichier meurt avec le fichier.</p>
+  <p>Ce qui survit, c'est une empreinte déposée ailleurs, à une date, dans un registre que personne ne peut réécrire en silence. C'est ce registre-ci.</p>
+</header>
+<main>
+  <section>
+    <h2>Le geste : une minute, et ton œuvre ne quitte pas ton appareil</h2>
+    <p>Tu choisis ton œuvre — un fichier, ou un texte que tu colles. Ton navigateur calcule son <strong>empreinte SHA-256</strong> : 64 caractères qui la désignent sans la montrer. <strong>Le fichier ne quitte jamais ton appareil</strong> : aucun envoi, aucun serveur, aucune copie chez nous — seule l'empreinte entre dans le maillon de dépôt, avec le titre et le type que tu déclares, et la date. Le maillon est <strong>scellé</strong> dans une chaîne — sceau = SHA-256(maillon précédent + dépôt) — et tu repars avec un <strong>reçu de dépôt</strong> : l'empreinte complète, le numéro du maillon, le moyen de tout revérifier sans nous.</p>
+    <p>Le dépôt simple est gratuit. Le dépôt vit d'abord dans <strong>ton navigateur, sur cet appareil</strong> (voir « Mes dépôts » plus bas) : exporte-le, conserve ton reçu — et, si tu veux qu'il devienne public et opposable, propose ton maillon au registre public tenu par Alex (le geste est décrit à la section des bornes : c'est toi qui l'envoies, rien ne part tout seul).</p>
+  </section>
+
+  <section id="section-depot">
+    <h2>Déposer une œuvre</h2>
+    <label for="depot-fichier">Ton œuvre en fichier (texte, image, document, code…) — lu ici même, jamais envoyé</label>
+    <input id="depot-fichier" type="file">
+    <label for="depot-texte">… ou ton œuvre en texte (si un fichier est choisi, c'est lui qui est déposé)</label>
+    <textarea id="depot-texte" rows="5" cols="72" placeholder="Colle ici le texte de ton œuvre, si tu ne déposes pas de fichier."></textarea>
+    <label for="depot-titre">Titre de l'œuvre (déclaré par toi)</label>
+    <input id="depot-titre" type="text" size="52" placeholder="Ex. : Mon poème « La rivière », première version">
+    <label for="depot-type">Type d'œuvre</label>
+    <select id="depot-type">
+      <option>Texte</option>
+      <option>Image</option>
+      <option>Document</option>
+      <option>Code</option>
+      <option>Audio</option>
+      <option>Vidéo</option>
+      <option>Autre</option>
+    </select>
+    <label for="depot-auteur">Ton nom d'auteur (déclaré par toi, facultatif)</label>
+    <input id="depot-auteur" type="text" size="52" placeholder="Ex. : Marie Exemple">
+    <p><button id="deposer" type="button">Calculer l'empreinte et sceller mon dépôt</button> <span id="info-depot"></span></p>
+  </section>
+
+  <section id="section-recu" style="display:none">
+    <h2 class="ne-pas-imprimer">Ton reçu de dépôt</h2>
+    <pre id="recu-texte" class="recu"></pre>
+    <p class="ne-pas-imprimer">
+      <button id="imprimer-recu" type="button">Imprimer le reçu</button>
+      <button id="telecharger-recu" type="button">Télécharger le reçu (.txt)</button>
+      <button id="telecharger-maillon" type="button">Télécharger le maillon (.json)</button>
+      <a id="proposer-maillon" href="#">Proposer ce maillon au registre public (ouvre ton courriel — rien n'est envoyé automatiquement)</a>
+    </p>
+  </section>
+
+  <section id="section-registre-public">
+    <h2>La preuve : le registre public, vérifiable par tous</h2>
+    <p>Le registre public est un simple fichier, tenu par Alex, dont chaque dépôt est un maillon chaîné. N'importe qui peut le <strong>recalculer en entier</strong> — ici même, dans son navigateur : si un seul maillon avait été réécrit après coup, le recalcul le nomme. Ses trois premiers dépôts sont les œuvres publiques d'Alex lui-même, hachées depuis les fichiers de ce site au jour du dépôt.</p>
+    <p id="etat-registre-public">Chargement du registre public…</p>
+    <p><button id="verifier-registre-public" type="button">Revérifier le registre public au complet (recalcul)</button> <span id="verdict-registre-public"></span></p>
+    <div id="liste-registre-public"></div>
+    <h3>Chercher une œuvre dans le registre public</h3>
+    <p>Choisis le fichier de l'œuvre (ou colle son texte) : son empreinte se calcule ici, puis se cherche dans le registre.</p>
+    <label for="recherche-fichier">Fichier de l'œuvre</label>
+    <input id="recherche-fichier" type="file">
+    <label for="recherche-texte">… ou son texte</label>
+    <textarea id="recherche-texte" rows="3" cols="72"></textarea>
+    <p><button id="chercher-registre" type="button">Calculer l'empreinte et chercher</button> <span id="verdict-recherche"></span></p>
+  </section>
+
+  <section id="section-mes-depots">
+    <h2>Mes dépôts, sur cet appareil</h2>
+    <p>Tes dépôts vivent dans le navigateur de cet appareil (IndexedDB) et forment ta propre chaîne. Exporte-les : le fichier exporté est ta sauvegarde et ta preuve transportable. Si tu changes d'appareil, importe-le là-bas — sa chaîne est revérifiée avant l'adoption.</p>
+    <p id="etat-mes-depots"></p>
+    <p>
+      <button id="verifier-mes-depots" type="button">Vérifier ma chaîne de dépôts (recalcul intégral)</button>
+      <button id="exporter-depots" type="button">Exporter mes dépôts (.json)</button>
+      <button id="effacer-depots" type="button">Tout effacer de cet appareil</button>
+      <span id="verdict-mes-depots"></span>
+    </p>
+    <h3>Restaurer des dépôts exportés</h3>
+    <p>Choisis un fichier de dépôts (.json) exporté depuis cet outil : sa chaîne est revérifiée avant l'adoption, et il remplace les dépôts de cet appareil.
+    <input id="import-fichier" type="file" accept=".json,application/json">
+    <span id="import-verdict"></span></p>
+    <div id="liste-mes-depots"></div>
+  </section>
+
+  <section id="section-verifier-oeuvre">
+    <h2>Vérifier une œuvre contre un dépôt</h2>
+    <p>Tu as un reçu, et l'œuvre sous la main ? Colle l'empreinte du reçu, présente l'œuvre : le recalcul dit <strong>MATCH</strong> si c'est bien cette œuvre-là, <strong>ÉCART</strong> sinon — un seul caractère de différence suffit.</p>
+    <label for="verif-empreinte">Empreinte SHA-256 inscrite au dépôt (64 caractères)</label>
+    <input id="verif-empreinte" type="text" size="72" placeholder="Ex. : 058e445ab6c37f94e642588c5166aaf9fdbd7803855a5971054af6709a22f704">
+    <label for="verif-fichier">Fichier de l'œuvre présentée</label>
+    <input id="verif-fichier" type="file">
+    <label for="verif-texte">… ou son texte</label>
+    <textarea id="verif-texte" rows="3" cols="72"></textarea>
+    <p><button id="verifier-oeuvre" type="button">Recalculer et comparer</button> <span id="verdict-oeuvre"></span></p>
+  </section>
+
+  <section>
+    <h2>Les bornes, écrites</h2>
+    <p><strong>Ton œuvre ne quitte jamais ton appareil.</strong> Le calcul de l'empreinte se fait dans ton navigateur ; le fichier n'est ni envoyé, ni copié, ni conservé par ce site. Seule l'empreinte — 64 caractères qui ne permettent pas de reconstruire l'œuvre — entre dans le maillon, avec le titre, le type et le nom que tu déclares. Ce site ne reçoit rien de tes dépôts tant que tu ne choisis pas toi-même de proposer un maillon.</p>
+    <p><strong>La borne du sans-serveur, dite franchement.</strong> Ce site n'a pas de serveur pour recevoir les dépôts : ton dépôt naît donc dans ta propre chaîne, sur ton appareil, et ton reçu le prouve dans cette chaîne-là. Il devient <strong>public et opposable</strong> quand son maillon est versé au registre public tenu par Alex — celui affiché ci-dessus, recalculable par tous et ancré publiquement à cadence régulière (OpenTimestamps, RFC 3161). Le geste : après un dépôt, le bouton « Proposer ce maillon au registre public » ouvre <em>ton</em> courriel avec le maillon déjà écrit, adressé à l'équipe du registre — <strong>rien n'est envoyé automatiquement</strong> ; c'est toi qui lis et qui appuies sur Envoyer. Alex verse alors le maillon à la suite du registre, et ton reçu gagne sa place publique.</p>
+    <p><strong>Ce que le dépôt prouve, et ce qu'il ne tranche pas.</strong> Le dépôt prouve qu'une empreinte exacte — donc une œuvre exacte, octet par octet — existait à la date inscrite dans la chaîne qui le porte, et que ni l'œuvre ni le maillon n'ont été modifiés depuis sans que ça se voie. Il ne tranche pas, à lui seul, la qualité d'auteur au sens juridique, ni un litige de création : il donne à ta parole une pièce datée et recalculable, là où il n'y en avait aucune. Ce n'est <strong>pas un avis juridique</strong>. Conserve l'œuvre elle-même : c'est elle qui, recalculée, fait la preuve — sans elle, l'empreinte ne désigne plus rien.</p>
+    <p><small>Le manque auquel ce registre répond est documenté dans la carte des registres de SoPHIa (30 novembre 2026, registre A1) : la provenance attachée au fichier meurt au premier voyage du fichier. Le dépôt simple est hébergé gratuitement par ce site ; les dépôts continus et les certificats pour créateurs professionnels et agences vivent sur la page <a href="entreprises.html">Entreprises</a>.</small></p>
+  </section>
+</main>
+<script type="module">
+import {
+  empreinterOctets, empreinterTexte, creerDepot,
+  verifierChaine, verifierRegistrePublic, chercherEmpreinte,
+  genererRecu, exporterDepots, importerDepots,
+  sauverDepotsLocaux, chargerDepotsLocaux, effacerDepotsLocaux
+} from './modules/module-registre-anteriorite.js';
+
+let mesDepots = [];
+let registrePublic = null;
+let dernierDepot = null;
+const $ = (id) => document.getElementById(id);
+const echapper = (t) => String(t || '').replace(/</g, '&lt;');
+
+async function empreinteDepuis(fichierInput, texteInput) {
+  const f = fichierInput.files && fichierInput.files[0];
+  if (f) return { empreinte: await empreinterOctets(new Uint8Array(await f.arrayBuffer())), taille: f.size };
+  const texte = texteInput.value;
+  if (texte) return { empreinte: await empreinterTexte(texte), taille: null };
+  return null;
+}
+
+function afficherMesDepots() {
+  $('etat-mes-depots').textContent = mesDepots.length
+    ? `${mesDepots.length} dépôt(s) scellé(s) sur cet appareil — tête de chaîne : ${mesDepots[mesDepots.length - 1].sceau.slice(0, 16)}…`
+    : 'Aucun dépôt sur cet appareil pour l\u2019instant.';
+  $('liste-mes-depots').innerHTML = mesDepots.slice().reverse().map((d) =>
+    `<div class="maillon"><strong>Dépôt nº ${d.seq} — ${echapper(d.titre)}</strong> — ${echapper(d.typeOeuvre)} — ${echapper(d.dateISO.slice(0, 10))}<br>Empreinte de l\u2019œuvre : <code>${d.empreinte}</code><br>Sceau du maillon : <code>${d.sceau}</code></div>`
+  ).join('');
+}
+
+function afficherRegistrePublic() {
+  if (!registrePublic) {
+    $('etat-registre-public').textContent = 'Le registre public n\u2019a pas pu être chargé depuis ce navigateur (fichier registre-anteriorite-public.json introuvable) : ses dépôts restent recalculables depuis le fichier lui-même, publié avec le site.';
+    return;
+  }
+  const tete = registrePublic.tete;
+  $('etat-registre-public').innerHTML = `${registrePublic.depots.length} dépôt(s) au registre — tête : maillon nº ${tete.seq}, sceau <code>${tete.sceau.slice(0, 16)}…</code>`;
+  $('liste-registre-public').innerHTML = '<table class="reg"><tr><th>Nº</th><th>Œuvre déposée</th><th>Empreinte (début)</th><th>Date</th></tr>' +
+    registrePublic.depots.map((d) =>
+      `<tr><td>${d.seq}</td><td><strong>${echapper(d.titre)}</strong><br>${echapper(d.typeOeuvre)} — auteur déclaré : ${echapper(d.auteur)}</td><td><code>${d.empreinte.slice(0, 16)}…</code></td><td>${echapper(d.dateISO.slice(0, 10))}</td></tr>`
+    ).join('') + '</table>';
+}
+
+$('deposer').addEventListener('click', async () => {
+  const info = $('info-depot');
+  const titre = $('depot-titre').value.trim();
+  if (!titre) { info.textContent = 'Un titre est nécessaire pour déposer.'; return; }
+  const source = await empreinteDepuis($('depot-fichier'), $('depot-texte'));
+  if (!source) { info.textContent = 'Choisis un fichier, ou colle le texte de ton œuvre.'; return; }
+  const depot = await creerDepot({
+    empreinte: source.empreinte,
+    typeOeuvre: $('depot-type').value,
+    titre,
+    auteur: $('depot-auteur').value,
+    taille: source.taille
+  }, mesDepots);
+  mesDepots.push(depot);
+  dernierDepot = depot;
+  await sauverDepotsLocaux(mesDepots);
+  $('recu-texte').textContent = genererRecu(depot);
+  $('section-recu').style.display = 'block';
+  const maillon = JSON.stringify(depot, null, 2);
+  $('proposer-maillon').href = 'mailto:agent.ia.sophia@gmail.com'
+    + '?subject=' + encodeURIComponent('Maillon pour le registre public d\u2019antériorité — dépôt nº ' + depot.seq)
+    + '&body=' + encodeURIComponent('Bonjour,\n\nVoici mon maillon de dépôt, à verser au registre public d\u2019antériorité :\n\n' + maillon + '\n\nMon reçu porte la même empreinte et le même sceau.\n');
+  info.textContent = `Dépôt nº ${depot.seq} scellé : ${depot.sceau.slice(0, 16)}… Ton reçu est ci-dessous.`;
+  $('verdict-mes-depots').textContent = '';
+  afficherMesDepots();
+  $('section-recu').scrollIntoView({ behavior: 'smooth' });
+});
+
+$('imprimer-recu').addEventListener('click', () => {
+  document.body.classList.add('impression-recu');
+  window.print();
+});
+window.addEventListener('afterprint', () => document.body.classList.remove('impression-recu'));
+
+$('telecharger-recu').addEventListener('click', () => {
+  if (!dernierDepot) return;
+  const blob = new Blob([genererRecu(dernierDepot)], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `recu-depot-${dernierDepot.seq}.txt`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+$('telecharger-maillon').addEventListener('click', () => {
+  if (!dernierDepot) return;
+  const blob = new Blob([JSON.stringify(dernierDepot, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `maillon-depot-${dernierDepot.seq}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+$('verifier-registre-public').addEventListener('click', async () => {
+  const verdict = $('verdict-registre-public');
+  if (!registrePublic) { verdict.innerHTML = '<span class="ko">Registre public non chargé : rien à recalculer ici.</span>'; return; }
+  const v = await verifierRegistrePublic(registrePublic);
+  verdict.innerHTML = v.conforme
+    ? `<span class="ok"><strong>MATCH</strong> — les ${v.nombre} dépôts du registre public se recalculent de la genèse à la tête, sans écart.</span>`
+    : `<span class="ko"><strong>ÉCART</strong> — le dépôt nº ${v.seqEcart} ne recalcule pas (${echapper(v.raison)}). Le registre a été modifié hors de la chaîne.</span>`;
+});
+
+$('chercher-registre').addEventListener('click', async () => {
+  const verdict = $('verdict-recherche');
+  if (!registrePublic) { verdict.innerHTML = '<span class="ko">Registre public non chargé : la recherche est impossible ici.</span>'; return; }
+  const source = await empreinteDepuis($('recherche-fichier'), $('recherche-texte'));
+  if (!source) { verdict.textContent = 'Choisis un fichier, ou colle le texte de l\u2019œuvre.'; return; }
+  const trouve = chercherEmpreinte(registrePublic.depots, source.empreinte);
+  verdict.innerHTML = trouve
+    ? `<span class="ok"><strong>TROUVÉE</strong> — cette œuvre est le dépôt nº ${trouve.seq} du registre public : « ${echapper(trouve.titre)} », déposé le ${echapper(trouve.dateISO.slice(0, 10))}.</span>`
+    : '<span class="ko"><strong>ABSENTE</strong> — aucune empreinte du registre public ne correspond à cette œuvre, octet par octet.</span>';
+});
+
+$('verifier-mes-depots').addEventListener('click', async () => {
+  const v = await verifierChaine(mesDepots);
+  $('verdict-mes-depots').innerHTML = v.conforme
+    ? `<span class="ok"><strong>MATCH</strong> — tes ${v.nombre} dépôt(s) se recalculent de la genèse à la tête, sans écart.</span>`
+    : `<span class="ko"><strong>ÉCART</strong> — le dépôt nº ${v.seqEcart} ne recalcule pas (${echapper(v.raison)}). La chaîne de cet appareil a été modifiée hors de l\u2019outil.</span>`;
+});
+
+$('exporter-depots').addEventListener('click', () => {
+  const blob = new Blob([exporterDepots(mesDepots)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mes-depots-anteriorite.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+$('import-fichier').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const verdict = $('import-verdict');
+  try {
+    const { depots: importes, verification } = await importerDepots(await f.text());
+    if (!verification.conforme) {
+      verdict.innerHTML = `<span class="ko">Chaîne rompue au dépôt nº ${verification.seqEcart} : ce fichier n'a pas été adopté.</span>`;
+      return;
+    }
+    if (!confirm(`Importer ces ${importes.length} dépôts (chaîne intègre) ? Ils remplacent les dépôts de cet appareil.`)) return;
+    mesDepots = importes;
+    await sauverDepotsLocaux(mesDepots);
+    verdict.innerHTML = '<span class="ok">Dépôts importés et vérifiés : MATCH.</span>';
+    afficherMesDepots();
+  } catch (err) {
+    verdict.innerHTML = '<span class="ko">Fichier illisible comme registre d\u2019antériorité.</span>';
+  }
+  e.target.value = '';
+});
+
+$('effacer-depots').addEventListener('click', async () => {
+  if (!confirm('Effacer tes dépôts de cet appareil ? Sans fichier exporté ni reçu conservé, ils seront perdus.')) return;
+  if (!confirm('Confirme une deuxième fois : les dépôts disparaissent de cet appareil.')) return;
+  await effacerDepotsLocaux();
+  mesDepots = [];
+  dernierDepot = null;
+  $('section-recu').style.display = 'none';
+  $('verdict-mes-depots').textContent = '';
+  afficherMesDepots();
+});
+
+$('verifier-oeuvre').addEventListener('click', async () => {
+  const verdict = $('verdict-oeuvre');
+  const empreinte = $('verif-empreinte').value.trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(empreinte)) { verdict.textContent = 'L\u2019empreinte doit compter 64 caractères hexadécimaux.'; return; }
+  const source = await empreinteDepuis($('verif-fichier'), $('verif-texte'));
+  if (!source) { verdict.textContent = 'Choisis un fichier, ou colle le texte de l\u2019œuvre présentée.'; return; }
+  verdict.innerHTML = source.empreinte === empreinte
+    ? `<span class="ok"><strong>MATCH</strong> — l\u2019œuvre présentée recalcule exactement l\u2019empreinte du dépôt : <code>${source.empreinte}</code></span>`
+    : `<span class="ko"><strong>ÉCART</strong> — l\u2019œuvre présentée donne <code>${source.empreinte}</code>, le dépôt inscrit <code>${empreinte}</code> : ce n\u2019est pas la même œuvre, octet par octet.</span>`;
+});
+
+(async () => {
+  mesDepots = await chargerDepotsLocaux();
+  afficherMesDepots();
+  try {
+    const r = await fetch('registre-anteriorite-public.json');
+    if (r.ok) registrePublic = await r.json();
+  } catch (e) { /* le registre reste recalculable depuis son fichier publié */ }
+  afficherRegistrePublic();
+})();
+</script>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

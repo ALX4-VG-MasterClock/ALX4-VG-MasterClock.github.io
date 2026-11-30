@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Répertoire public des empreintes — ta trace publique, sans ton contenu | SoPHIa</title>
+<meta name="description" content="Le registre ouvert où chacun dépose une empreinte — SHA-256, SHA-512, peu importe le format — comme preuve publique datée. On ne publie rien de toi : seulement l’empreinte. Le site cumule des empreintes, jamais des identités, et devient la trace publique de tous.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/repertoire-empreintes.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .bloc-outil { border-top: 1px solid rgba(127,127,127,.35); padding: .8rem 0 .4rem; }
+  .actions-outil button { font: inherit; padding: .55rem 1rem; cursor: pointer; border: 1px solid currentColor; border-radius: .4rem; background: transparent; margin: .2rem .3rem .2rem 0; }
+  .actions-outil input[type="text"] { font: inherit; padding: .45rem .6rem; width: min(34rem, 100%); }
+  .entree-registre { border-left: 3px solid rgba(127,127,127,.4); padding-left: .8rem; margin: .9rem 0; }
+  .entree-registre p { margin: .25rem 0; }
+  .empreinte-ligne { word-break: break-all; }
+  .meta-ligne { opacity: .85; }
+  #registre-racine { word-break: break-all; }
+  #registre-verdict, #bon-depot, #recu-depot, #recu-demo, #bon-lot { white-space: pre-wrap; word-break: break-word; border: 1px solid rgba(127,127,127,.4); padding: 1rem; }
+  #depot-texte, #lot-texte { width: 100%; min-height: 6rem; font: inherit; }
+  #champ-recherche { width: min(44rem, 100%); }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="chercheur.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="registre.html">← Retour au registre</a></p>
+  <h1>Répertoire public des empreintes — la trace publique de tous</h1>
+  <p>Le manque, d’abord : pour prouver qu’une chose existait — un texte, un choix, une œuvre, un événement — le réflexe d’aujourd’hui, c’est de la publier : un profil Facebook, un message public, une capture. On prouve en donnant : le contenu part chez une plateforme, il y reste, il s’y commente, il s’y perd. Et le jour où il faut vraiment prouver, la plateforme a changé ses règles, fermé le compte, ou noyé la publication.</p>
+  <p>Il existe un autre geste, plus ancien que les plateformes et plus fort qu’elles : <strong>déposer l’empreinte</strong>. Une empreinte — un SHA-256, un SHA-512, peu importe le format — ne contient rien de la chose : on ne peut ni la lire, ni la reconstruire. Mais elle la désigne sans erreur possible : un seul caractère différent, et l’empreinte est entièrement autre. Déposée dans un registre public daté et chaîné, elle devient une preuve : <em>cette chose exacte existait à cette date</em>. <strong>Ici, on ne publie rien de toi — on publie seulement ton empreinte.</strong> Ce site cumule des empreintes, jamais des identités : ni nom, ni compte, ni contenu. Il devient, pour qui le veut, sa trace publique.</p>
+</header>
+<main>
+  <section>
+    <h2>Comment ça marche — quatre pas</h2>
+    <ol>
+      <li><strong>Tu calcules ton empreinte chez toi.</strong> Un fichier, un texte : son empreinte se calcule sur ton appareil (section 3). Rien ne voyage.</li>
+      <li><strong>Tu la déposes.</strong> Le registre reçoit l’empreinte, l’algorithme, une date et, si tu veux, une étiquette de quelques mots — jamais un nom.</li>
+      <li><strong>Le registre la chaîne.</strong> Chaque entrée est scellée dans la précédente : <em>sceau = SHA-256(prev + entrée)</em>. Réécrire une entrée briserait tous les sceaux suivants — et tout le monde peut le revérifier.</li>
+      <li><strong>Elle te sert quand tu en as besoin.</strong> Tu représentes ta chose et son empreinte : la recherche (section 2) répond « au registre depuis le [date] ». Et ton <strong>reçu de dépôt</strong> — le chemin de preuve complet de ton entrée — te permet de revérifier l’inscription hors ligne, contre la racine publiée, des années plus tard et sans ce site. La preuve est publique, datée, et ne t’a jamais rien coûté en contenu.</li>
+    </ol>
+    <p>Le répertoire s’ouvre avec les <strong>entrées fondatrices</strong> du fondateur du site — ses propres racines et sceaux publics, déjà publiés dans ses pièces. Les dépôts de tous s’y ajouteront quand le service de dépôt ouvrira (sa spécification est écrite ; sa mise en service est une décision du fondateur). En attendant, la mécanique complète se lit, se revérifie et s’essaie ici même.</p>
+  </section>
+
+  <section>
+    <h2>1) Le registre — les entrées fondatrices</h2>
+    <p>Entrées au registre : <strong id="registre-compte">…</strong>. Racine du répertoire — la tête de sa propre chaîne, le sceau de sa dernière entrée :</p>
+    <p><code id="registre-racine">…</code></p>
+    <p>Revérification en direct, dans ton navigateur, à l’instant :</p>
+    <pre id="registre-verdict" aria-live="polite">Recalcul en cours…</pre>
+    <div id="registre-liste"></div>
+    <h3>Le reçu de dépôt — ta preuve portable</h3>
+    <p>Chaque entrée du registre peut rendre son <strong>reçu de dépôt</strong> : un texte structuré qui porte le chemin de preuve complet de l’entrée — son empreinte, son algorithme, sa date, le sceau qui la chaîne, et la tête du répertoire au moment de l’émission. Garde-le où tu veux : il se revérifie <strong>hors ligne</strong>, contre la racine publiée ci-dessus, en trois pas écrits sur le reçu lui-même. Le bouton sous chaque entrée compose le sien.</p>
+    <pre id="recu-depot" aria-live="polite">Le reçu d’une entrée apparaîtra ici — choisis « Émettre le reçu de dépôt » sous l’entrée qui t’intéresse.</pre>
+    <p class="actions-outil"><button type="button" id="btn-telecharger-recu">Télécharger ce reçu (.txt)</button></p>
+    <h3>La racine ancrée — le répertoire hérite de l’ancrage du fondateur</h3>
+    <p>La racine du répertoire ne vit pas que sur ce site. À chaque publication, la tête du répertoire entre dans l’<strong>ancrage hebdomadaire du fondateur</strong> — le même geste qui scelle sa chaîne de mémoire cumulative : dépôt sur <strong>Bitcoin</strong> et horodatage <strong>RFC 3161</strong> — et elle est versée <strong>comme maillon à sa chaîne</strong>. Réécrire le passé du répertoire contredirait alors des ancres que même le fondateur ne contrôle plus : la trace publique des autres est gardée par la même infrastructure que la sienne.</p>
+    <h3>Le répertoire miroir — la trace ne dépend pas de ce site</h3>
+    <p>Le fichier du registre est public et plat : <a href="assets/repertoire-empreintes.jsonl" download><strong>télécharge le répertoire complet (.jsonl)</strong></a>. N’importe qui peut le copier, le conserver et le revérifier sans le site — un miroir du répertoire vaut le répertoire, parce que la chaîne se revérifie partout où elle se trouve, pour toujours. C’est la forme de la trace : elle ne dépend d’aucune plateforme, pas même de celle-ci. Les sauvegardes externes quotidiennes (section 6) ajoutent à ces miroirs volontaires une copie datée par un tiers.</p>
+  </section>
+
+  <section>
+    <h2>2) Chercher une empreinte</h2>
+    <p>Colle une empreinte — la tienne, ou celle d’une entrée que tu veux retrouver. La recherche se fait ici, dans la copie du registre chargée par ton navigateur.</p>
+    <p class="actions-outil"><input type="text" id="champ-recherche" placeholder="Colle une empreinte (hexadécimal)"></p>
+    <p class="actions-outil"><button type="button" id="btn-chercher">Chercher au registre</button></p>
+    <p id="recherche-resultat" role="status"></p>
+  </section>
+
+  <section>
+    <h2>3) Préparer ton dépôt</h2>
+    <p>Dépose un fichier, ou colle un texte : son empreinte est calculée <strong>sur ton appareil</strong>, par ton navigateur. Le fichier et le texte ne quittent jamais ton appareil — seule l’empreinte est faite pour voyager.</p>
+    <div class="bloc-outil">
+      <p><input type="file" id="depot-fichier"></p>
+      <p><textarea id="depot-texte" placeholder="… ou colle ici un texte dont l’empreinte sera calculée"></textarea></p>
+      <p>
+        Algorithme :
+        <label><input type="radio" name="algo-depot" value="SHA-256" checked> SHA-256</label>
+        <label><input type="radio" name="algo-depot" value="SHA-512"> SHA-512</label>
+      </p>
+      <p class="actions-outil"><input type="text" id="depot-etiquette" maxlength="60" placeholder="Étiquette libre — un mot ou deux, jamais ton nom (optionnel)"></p>
+      <p class="actions-outil"><button type="button" id="btn-calculer-depot">Calculer l’empreinte et composer mon bon de dépôt</button></p>
+      <pre id="bon-depot" aria-live="polite">Ton bon de dépôt apparaîtra ici.</pre>
+      <p class="actions-outil">
+        <button type="button" id="btn-telecharger-bon">Télécharger mon bon de dépôt (.txt)</button>
+        <button type="button" id="btn-verser-demo" disabled>Verser à la démonstration locale</button>
+      </p>
+      <p><strong>Dite honnêtement :</strong> l’inscription publique au registre s’ouvrira avec le service de dépôt — sa spécification est prête, sa mise en service reste la décision du fondateur. Aujourd’hui, ton bon de dépôt est ta pièce : il porte ton empreinte, son algorithme et sa date, prêts à être inscrits tels quels. Le bouton « démonstration locale » te laisse essayer le versement et le chaînage sur ton appareil seulement : ce n’est <strong>pas</strong> une inscription publique, et le registre ci-dessus n’en est jamais touché.</p>
+      <p id="demo-message" role="status"></p>
+      <h3>Démonstration locale — sur ton appareil seulement</h3>
+      <div id="demo-liste"></div>
+      <h3>Le reçu de ta démonstration</h3>
+      <p>Quand tu verses un dépôt à la démonstration, son <strong>reçu de dépôt</strong> s’émet ici : même forme que le reçu d’une inscription publique — empreinte, sceau de l’entrée, chaîne de preuve, tête au moment de l’émission — mais il vaut pour la chaîne de démonstration, sur ton appareil seulement, et le reçu le dit. C’est la pièce exacte que le service de dépôt rendra, le jour de son ouverture, pour une inscription publique.</p>
+      <pre id="recu-demo" aria-live="polite">Aucun reçu de démonstration pour l’instant — verse un dépôt ci-dessus.</pre>
+      <p class="actions-outil"><button type="button" id="btn-telecharger-recu-demo">Télécharger ce reçu (.txt)</button></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>4) Déposer par lot — un catalogue entier, une seule entrée</h2>
+    <p>Un photographe dépose son catalogue, un artiste ses œuvres, une entreprise ses versions : coller une empreinte à la fois ne tient pas. Le dépôt par lot prend la liste entière — une empreinte par ligne, collée ou lue depuis un fichier texte — et la scelle en <strong>une seule entrée</strong> : l’empreinte versée est la <strong>sous-racine de Merkle du lot</strong>, calculée selon une règle publique, écrite ici même :</p>
+    <ul>
+      <li>les <strong>feuilles</strong> de l’arbre sont les empreintes du lot, <strong>triées</strong> ;</li>
+      <li>chaque <strong>nœud</strong> vaut SHA-256 de l’hexadécimal du gauche suivi de l’hexadécimal du droite ;</li>
+      <li>si un niveau compte un nombre <strong>impair</strong> d’éléments, le dernier est <strong>dupliqué</strong> ;</li>
+      <li>un lot d’une seule empreinte a pour sous-racine cette empreinte même.</li>
+    </ul>
+    <p>Chaque empreinte est validée par son format — 64 caractères hexadécimaux (SHA-256), 128 (SHA-512) ou 40 (SHA-1). <strong>Une seule empreinte invalide refuse le lot entier</strong>, et elle est nommée — ligne, valeur, motif : un lot ne se verse jamais en partie. Le bon de lot porte la liste triée au complet : avec elle, n’importe qui recalcule la sous-racine à l’identique.</p>
+    <div class="bloc-outil">
+      <p><input type="file" id="lot-fichier" accept=".txt,.jsonl,.list,text/plain"></p>
+      <p><textarea id="lot-texte" placeholder="… ou colle ici tes empreintes, une par ligne"></textarea></p>
+      <p class="actions-outil"><input type="text" id="lot-etiquette" maxlength="60" placeholder="Étiquette du lot — le catalogue, la série, l’année (optionnel)"></p>
+      <p class="actions-outil">
+        <button type="button" id="btn-composer-lot">Composer le bon de lot</button>
+        <button type="button" id="btn-verser-lot" disabled>Verser le lot à la démonstration locale</button>
+        <button type="button" id="btn-telecharger-lot">Télécharger le bon de lot (.txt)</button>
+      </p>
+      <pre id="bon-lot" aria-live="polite">Ton bon de lot apparaîtra ici.</pre>
+      <p id="lot-message" role="status"></p>
+      <p><strong>Borne, dite comme pour le dépôt simple :</strong> le versement du lot se fait ici en démonstration locale ; l’entrée unique du lot entrera au registre public quand le service de dépôt ouvrira.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>5) Institutions — la preuve publique des actes adoptés</h2>
+    <p>Une municipalité adopte un procès-verbal, des résolutions, un règlement. Le document publié ensuite — sur son site, en PDF — est-il bien celui qui a été adopté, mot pour mot ? Aujourd’hui, le citoyen doit le croire. Avec le répertoire, il peut le <strong>vérifier</strong> :</p>
+    <ol>
+      <li><strong>L’institution dépose l’empreinte</strong> du procès-verbal et de chaque résolution adoptés — le document lui-même ne voyage pas, seule son empreinte entre au registre, datée du jour de l’adoption ou du dépôt.</li>
+      <li><strong>Le citoyen télécharge le document</strong> publié par l’institution, calcule son empreinte (section 3 — sur son appareil, le document ne quitte pas ses mains) et la cherche au registre (section 2).</li>
+      <li><strong>Si l’empreinte y est, le document lu est le document adopté</strong> : un seul caractère changé — une virgule, un montant, une date — donnerait une empreinte entièrement autre, absente du registre.</li>
+    </ol>
+    <p>C’est la forme publique et générale d’un geste déjà éprouvé ici : le <a href="registre-promesses.html">Registre des promesses</a> suit les 97 engagements du conseil municipal de Sainte-Martine, et sa démonstration a chaîné les 19 résolutions du procès-verbal du 18 novembre 2025 — une copie altérée y produit un ÉCART nommé, au maillon près. Le répertoire ouvre ce même pouvoir à toute institution qui veut que ses actes se vérifient au lieu de se croire : conseils municipaux, commissions scolaires, ordres professionnels, assemblées d’organismes.</p>
+  </section>
+
+  <section>
+    <h2>6) Sauvegardes externes — la Wayback Machine, chaque jour</h2>
+    <p>Un registre gardé par un seul site reste à la merci de ce site. Alors le répertoire ne dépend pas que d’ici : <strong>dès sa publication, et ensuite chaque jour</strong>, la page du répertoire et le fichier du registre sont sauvegardés à la <strong>Wayback Machine</strong> d’Internet Archive — une copie datée par un tiers, hébergée hors de ce site, que personne ici ne peut modifier. Si le site change, tombe ou disparaît, la capture du jour continue de témoigner de l’état du répertoire à cette date ; et si le fichier servi un jour contredisait la dernière capture, c’est la capture qui ferait foi de l’état antérieur.</p>
+    <p><a href="https://web.archive.org/web/*/https://alx4-vg-masterclock.github.io/repertoire-empreintes.html">Voir les captures de cette page à la Wayback Machine</a> — le lien devient actif dès la publication du répertoire et la première sauvegarde.</p>
+    <p><strong>Dite honnêtement :</strong> la sauvegarde réelle commence à la publication. À l’heure où cette page se construit au chantier, aucune capture du répertoire n’existe encore — cette section décrit le mécanisme en vigueur dès le premier jour public, elle ne simule pas une capture qui n’a pas eu lieu.</p>
+  </section>
+
+  <section>
+    <h2>Ce que l’inscription prouve — et ce qu’elle ne prouve pas</h2>
+    <ul>
+      <li><strong>Elle prouve l’existence à une date.</strong> L’empreinte de cette chose exacte figurait au registre à cette date : la chose existait donc au plus tard à cette date, sous cette forme exacte.</li>
+      <li><strong>Elle prouve l’intégrité.</strong> Représente la chose : si son empreinte recalcule à l’identique, elle n’a pas changé d’un caractère.</li>
+      <li><strong>Elle ne prouve pas la vérité.</strong> Un registre d’empreintes scelle des existences, il ne juge pas des contenus.</li>
+      <li><strong>Elle ne prouve pas, à elle seule, la propriété.</strong> Elle est une pièce — souvent la première — d’une démonstration d’antériorité ; le <a href="registre-anteriorite.html">Registre d’antériorité</a> montre comment les pièces s’assemblent.</li>
+      <li><strong>Elle ne révèle rien.</strong> D’une empreinte, on ne peut remonter ni au contenu, ni à la personne : c’est pour cela qu’elle peut être publique sans danger.</li>
+    </ul>
+    <p>Les pièces voisines : <a href="identite-temoin.html">Identité et témoin</a> — ton identité-somme et la poignée de main MATCH ; <a href="depose-empreinte.html">Dépose ton empreinte</a> — le dépôt guidé pas à pas ; <a href="preuve-merkle.html">La preuve Merkle</a> — prouver un élément sans livrer l’ensemble.</p>
+    <noscript>
+      <p>Cette page a besoin de JavaScript pour charger le registre, le revérifier et calculer les empreintes — tout se fait sur ton appareil, rien n’est transmis. Sans JavaScript, le fichier du registre reste lisible tel quel à <code>assets/repertoire-empreintes.jsonl</code>.</p>
+    </noscript>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-repertoire-empreintes.js"></script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

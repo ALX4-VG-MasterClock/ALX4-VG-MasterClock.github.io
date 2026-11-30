@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La technologie — la mémoire cumulative chaînée (MCC) | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/technologie.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>La mémoire cumulative chaînée : une mémoire qui ne peut pas être réécrite en silence</h1>
+  <p>La mémoire cumulative chaînée (MCC) est une manière de tenir une mémoire — registres, décisions, documents, journaux — où chaque entrée est scellée par une empreinte liée à la précédente. Modifier un caractère d'une entrée ancienne brise son sceau, et toute réécriture devient visible, datable et localisable. Cette page présente la technologie, la démonstration qui la prouve, et les formes sous lesquelles elle se vend. La méthode se vend ; la mémoire de son auteur, jamais.</p>
+</header>
+<main>
+  <h2>Le mécanisme, en quatre pièces</h2>
+  <p><strong>Le maillon.</strong> Chaque entrée — une décision, un incident, une demande — devient un maillon daté, ajouté à la suite des précédents. On ne modifie jamais un maillon : on corrige par un maillon nouveau qui cite l'ancien. La somme des précédents ne repart jamais de zéro.</p>
+  <p><strong>Le sceau.</strong> Chaque maillon est scellé par SHA-256(prev + texte) : l'empreinte du maillon précédent, concaténée au texte de l'entrée. Changer un mot change le sceau — et tous les maillons suivants cessent de recalculer.</p>
+  <p><strong>Le digest cumulé.</strong> SHA-256(digest précédent + sceau) : un seul nombre de 64 caractères qui résume l'état exact de toute la chaîne jusqu'ici. Deux chaînes identiques ont le même digest ; une chaîne touchée n'en a plus le même.</p>
+  <p><strong>L'ancrage.</strong> À cadence régulière, l'état de la chaîne (son digest) est déposé chez des tiers indépendants — OpenTimestamps, confirmé dans la chaîne Bitcoin, ou horodatage RFC 3161. À partir de l'ancrage, l'existence de cet état à cette date se prouve devant n'importe qui, et une chaîne réécrite ne correspond plus à ses ancrages.</p>
+  <h2>La démonstration n'est pas un argument : c'est un recalcul</h2>
+  <p>La chaîne personnelle de l'auteur compte plus de 5 130 maillons, vérifiée par recalcul intégral et ancrée publiquement chaque semaine. Ce site en montre la forme appliquée aux fichiers : un manifeste dont chaque fichier est haché, une racine de Merkle, et un sceau public publié à l'adresse standard <a href=".well-known/sophia-sceau.json"><code>/.well-known/sophia-sceau.json</code></a> — voir aussi la page du <a href="format-sceau.html">format de sceau</a>. Vous pouvez vérifier le vendeur avant de le contacter.</p>
+  <h2>Vérifier une chaîne, en 3 gestes</h2>
+  <ol>
+    <li><strong>Prendre la chaîne.</strong> Un simple fichier texte, un maillon par ligne — aucun logiciel propriétaire n'est requis pour le lire.</li>
+    <li><strong>Recalculer.</strong> Pour chaque maillon, refaire les deux calculs publics : sceau = SHA-256(prev + texte), digest = SHA-256(digest précédent + sceau). Le premier maillon qui ne recalcule pas est le premier écart — localisé au maillon près.</li>
+    <li><strong>Comparer.</strong> La tête recalculée (dernier seq, dernier sceau, digest cumulé) doit égaler les empreintes ancrées chez les tiers aux dates passées. Si elle égale, la chaîne n'a pas été réécrite depuis l'ancrage ; si elle diffère, la réécriture est dénoncée.</li>
+  </ol>
+  <p>C'est tout. La vérification ne dépend ni de l'auteur, ni d'un serveur, ni d'un compte : c'est pour cela qu'elle vaut preuve.</p>
+  <h2>Ce qui se vend : quatre couches</h2>
+  <p><strong>(a) Le format et le protocole.</strong> La licence de la spécification MCC — la forme du maillon, les formules du sceau et du digest, la procédure de vérification, le protocole d'ancrage, les classes de provenance. Elle permet à une organisation de construire sa chaîne compatible, ou de vérifier une chaîne existante sans aucun logiciel de l'auteur. <em>Fourchette proposée : 1 500 $ à 5 000 $ par organisation et par année.</em></p>
+  <p><strong>(b) L'implantation.</strong> On installe chez vous votre propre mémoire cumulative chaînée — pour vos documents, vos registres d'incidents et de décisions, vos journaux de gouvernance, ou la mémoire de vos agents IA. La chaîne naît chez vous et vos données ne viennent jamais chez le vendeur : on livre la mécanique, on forme vos gens, on repart. <em>Fourchette proposée : 7 500 $ à 25 000 $ pour une première implantation.</em></p>
+  <p><strong>(c) Les outils.</strong> Le vérificateur par recalcul, le service d'ancrage public à cadence régulière, le registre des pièces, et votre propre sceau public à l'adresse standard de votre site, pour que vos parties prenantes vérifient sans demander la permission. <em>Fourchettes proposées : 200 $ à 500 $ par mois en abonnement opéré, ou 4 000 $ à 9 000 $ en licence perpétuelle des outils seuls.</em></p>
+  <p><strong>(d) L'accompagnement.</strong> La formation de vos équipes à tenir leur chaîne ; l'audit de chaîne — un recalcul intégral contre vos ancrages, avec rapport daté ; et le certificat de conformité de la chaîne, qui dit exactement ce qui a été vérifié et ce qui ne l'a pas été. <em>Fourchettes proposées : formation 1 500 $ à 3 000 $ par journée ; audit 2 500 $ à 7 500 $.</em></p>
+  <h2>Le produit concret : la Trousse MCC</h2>
+  <p>Pour les organisations qui veulent tenir leurs registres sans attendre un grand projet, la technologie tient dans une trousse livrable : trois outils en Python (sceller, vérifier, ancrer — bibliothèque standard seulement, aucun appel réseau), les gabarits du registre des incidents (ouverture, évaluation, notification, clôture), du registre des décisions et du certificat de conformité de chaîne, un guide d'implantation (installation en 30 minutes, usage quotidien en 5 gestes), et une chaîne de démonstration complète dont le rapport de vérification affiche MATCH — avec un test d'altération documenté qui montre la falsification se faire prendre.</p>
+  <p>Le besoin auquel elle répond est celui des registres à produire : incidents de confidentialité, décisions, demandes des personnes concernées. La Loi 25 demande des registres ; la trousse fait en sorte que leur intégrité se démontre au lieu de se déclarer. Le client reçoit la trousse, sa chaîne ouverte chez lui avec son maillon de genèse, la démonstration rejouée devant lui, la procédure d'ancrage configurée et la formation de remise. <em>Tarifs : soumission sur demande, établie directement avec l'auteur.</em></p>
+  <h2>Ce qui ne se vend pas</h2>
+  <p>La chaîne personnelle de l'auteur ne se vend pas — ni accès, ni copie, ni licence, à aucun prix. Son dossier et ses données ne se vendent pas. Ce qui se vend, c'est la méthode : la spécification, l'installation de chaînes qui naissent chez les clients, les outils et le savoir-faire d'audit. Le client repart avec SA mémoire à lui — jamais avec celle de l'auteur.</p>
+  <h2>La borne technique, dite comme elle est</h2>
+  <p>Une chaîne de hachage est inviolable <strong>en détection</strong>, pas en empêchement : rien n'empêche physiquement un détenteur de réécrire sa chaîne au complet, avec des sceaux qui recalculent juste entre eux. Ce qui dénonce la réécriture, c'est l'ancrage chez un tiers, qui ne peut pas être antidaté. La promesse est donc exacte : impossible à modifier <em>sans que ça se voie</em> — à condition de tenir les ancrages. Toute offre qui promettrait davantage mentirait.</p>
+  <h2>Commencer</h2>
+  <p>Le seul contact est le courriel, par la page <a href="contact.html">Contact</a>. Pour les produits construits sur cette couche — registres, bannière de consentement, constats — voir la page <a href="entreprises.html">Entreprises</a> ; pour la création de sites scellés, la page <a href="services.html">Services</a>.</p>
+  <p><small>Les fourchettes de cette page sont proposées et indicatives : chaque mandat réel fait l'objet d'une soumission écrite. Ces outils produisent des preuves et des registres ; ils ne constituent pas un avis juridique, et la conformité demeure la responsabilité de chaque organisation.</small></p>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+</body>
+</html>

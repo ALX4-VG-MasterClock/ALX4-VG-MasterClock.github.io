@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surveillance de permissions sur téléphone — l’inventaire chaîné qui signale les changements | SoPHIa</title>
+<meta name="description" content="Résumer les permissions accordées à vos applications et signaler les changements ou accès inhabituels — dans les limites permises par iOS et Android : un inventaire que vous saisissez, scellé dans une chaîne locale SHA-256, comparé à chaque nouvel état. Rien ne quitte votre appareil.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/surveillance-permissions.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .borne-outil { border: 2px solid var(--rv-vermillon, #C23B22); background: var(--sophia-or-doux, #F0D9CF); padding: 1em 1.2em; border-radius: 8px; }
+  .app-ligne { border: 1px solid var(--sophia-gris, #5A5348); border-radius: 8px; padding: .8em 1em; margin: .8em 0; }
+  .app-ligne .entete { display: flex; flex-wrap: wrap; gap: .6em; align-items: center; }
+  .app-ligne input[type="text"] { flex: 1 1 12em; padding: .4em; }
+  .app-ligne select { padding: .4em; }
+  .app-ligne fieldset { border: none; margin: .6em 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4em 1.2em; }
+  .app-ligne label { display: inline-flex; gap: .35em; align-items: center; }
+  .retirer { margin-left: auto; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6em; margin: 1em 0; }
+  .ok { color: #1d6b1d; font-weight: bold; }
+  .ko { color: var(--rv-vermillon-fonce, #8F2D14); font-weight: bold; }
+  .signal-inhabituel { border-left: 4px solid var(--rv-vermillon, #C23B22); padding-left: .6em; }
+  .recu { white-space: pre-wrap; word-break: break-word; border: 1px solid var(--sophia-gris, #5A5348); border-radius: 8px; padding: 1em; font-size: .92em; }
+  .journal-maillon { border-bottom: 1px solid var(--sophia-or-doux, #F0D9CF); padding: .5em 0; }
+  .journal-maillon code { word-break: break-all; }
+  table.justif { border-collapse: collapse; width: 100%; }
+  table.justif th, table.justif td { border: 1px solid var(--sophia-gris, #5A5348); padding: .4em .6em; text-align: left; vertical-align: top; }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="espion-dans-votre-poche.html">← L’espion dans votre poche</a></p>
+  <h1>Surveillance de permissions sur téléphone</h1>
+  <p>La page <a href="espion-dans-votre-poche.html">L’espion dans votre poche</a> vous a montré l’espion qui travaille dans votre téléphone. Celle-ci met un espion de l’autre bord au même poste : <strong>votre mémoire cumulative chaînée, qui surveille pour vous</strong>. Elle résume les permissions accordées à vos applications, scelle chaque état dans une chaîne que personne ne peut réécrire en silence, et signale les changements et les accès inhabituels entre deux états. C’est une fonctionnalité que vous choisissez — une option, qui fait partie du package de la Trousse MCC — jamais quelque chose qui s’active dans votre dos : le contre-espion travaille à visage découvert, pour le propriétaire de l’appareil, et pour personne d’autre.</p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : les permissions changent, et personne ne vous le dit</h2>
+    <p>Vous avez fait la revue de vos permissions — le geste 1 de la page Espion. Très bien. Mais une revue est une photographie ; le téléphone, lui, continue de vivre. Une mise à jour d’application peut demander une permission nouvelle. Une application rachetée par un courtier peut changer de conduite. Un réglage touché un soir fatigué reste touché. Et pendant ce temps, <strong>personne ne vous signale le changement</strong> : ni le système, qui considère chaque permission comme un fait isolé, ni l’application, qui n’a aucun intérêt à annoncer ce qu’elle vient de gagner.</p>
+    <p>Le manque est le même que partout ailleurs dans l’œuvre du gardien : <strong>pas de mémoire, pas de reçu, pas de comparaison.</strong> Ce qui manque, c’est un état daté et scellé — « voici les permissions de mon téléphone, ce jour-là » — auquel l’état suivant se compare, ligne par ligne, avec les changements nommés. C’est exactement ce que fait la mémoire cumulative chaînée, et c’est ce que l’outil ci-dessous met dans votre téléphone : un inventaire chaîné. Chaque inventaire devient un maillon ; chaque maillon dit ce qui a changé depuis le précédent ; et la chaîne entière se revérifie par recalcul, comme toutes les chaînes de ce site.</p>
+  </section>
+  <section>
+    <h2>Comment : les gestes, et les règles du signalement</h2>
+    <h3>Les gestes, dans l’ordre</h3>
+    <ol>
+      <li><strong>Ouvrez vos réglages de permissions</strong> — sur iPhone : Réglages → Confidentialité et sécurité ; sur Android : Paramètres → Confidentialité → Gestionnaire d’autorisations. C’est là, et seulement là, que l’état réel se lit.</li>
+      <li><strong>Saisissez l’état dans l’outil</strong> : pour chaque application, son nom, sa catégorie, et les permissions sensibles qu’elle détient — les cases portent le libellé de votre système, pour que vous cochiez ce que vous lisez, sans traduire.</li>
+      <li><strong>Scellez l’inventaire.</strong> L’outil calcule l’empreinte de l’état, le date, le compare au précédent et vous remet le résumé, les signalements et un reçu. Tout reste dans ce navigateur, sur votre appareil.</li>
+      <li><strong>Revenez plus tard</strong> — après une mise à jour, une installation, un doute — et refaites l’inventaire. Le nouvel état se compare au dernier maillon : ce qui a changé est signalé, ce qui n’a pas changé est dit aussi.</li>
+    </ol>
+    <h3>Les règles du signalement — simples, et dites</h3>
+    <ul>
+      <li><strong>Règle 1.</strong> Toute permission sensible <em>nouvelle</em> — absente à l’inventaire précédent, présente à celui-ci — est signalée.</li>
+      <li><strong>Règle 2.</strong> Toute permission sensible accordée à une application dont la catégorie ne la justifie pas est signalée <em>inhabituelle</em> — par exemple une lampe de poche (utilitaire simple) qui reçoit la localisation. La table des justifications est ci-dessous ; elle fait partie de l’outil, elle ne se cache pas.</li>
+      <li><strong>Règle 3.</strong> Toute permission <em>disparue</em> est signalée : un retrait est aussi un événement, et il mérite sa ligne au journal.</li>
+      <li><strong>Règle 4.</strong> Toute application <em>ajoutée</em> à l’inventaire est signalée, avec ses permissions sensibles une à une (règles 1 et 2) ; toute application <em>retirée</em> est signalée.</li>
+      <li>Si rien n’a changé, l’outil le dit : <strong>« Aucun changement par rapport à l’inventaire précédent. »</strong> Le silence n’est jamais un verdict ; le verdict est écrit.</li>
+    </ul>
+    <table class="justif">
+      <caption>Table des justifications — les permissions sensibles qu’une catégorie d’application justifie (règle 2)</caption>
+      <thead><tr><th>Catégorie</th><th>Permissions justifiées</th></tr></thead>
+      <tbody>
+        <tr><td>Messagerie / appels</td><td>Micro ; Caméra ; Contacts ; Photos</td></tr>
+        <tr><td>Navigation / cartes</td><td>Localisation</td></tr>
+        <tr><td>Photo / vidéo</td><td>Caméra ; Photos ; Micro</td></tr>
+        <tr><td>Musique / balados</td><td>Réseau local</td></tr>
+        <tr><td>Météo</td><td>Localisation</td></tr>
+        <tr><td>Réseau social</td><td>Caméra ; Micro ; Photos ; Contacts ; Localisation</td></tr>
+        <tr><td>Banque / finance</td><td>Caméra</td></tr>
+        <tr><td>Santé / forme</td><td>Localisation</td></tr>
+        <tr><td>Navigateur Web</td><td>Localisation</td></tr>
+        <tr><td>Jeu</td><td>Aucune présumée justifiée</td></tr>
+        <tr><td>Recettes / cuisine</td><td>Aucune présumée justifiée</td></tr>
+        <tr><td>Utilitaire simple (lampe, calculatrice, notes…)</td><td>Aucune présumée justifiée</td></tr>
+        <tr><td>Autre / je ne sais pas</td><td>Aucune présumée justifiée — chaque permission sensible est signalée inhabituelle, à vous de juger</td></tr>
+      </tbody>
+    </table>
+    <p>Ces règles sont des <strong>heuristiques de vigilance</strong>, pas des verdicts : une permission « inhabituelle » peut avoir une raison que la table ne connaît pas — c’est vous qui jugez, avec le signalement sous les yeux. Ce que l’outil garantit, ce n’est pas le jugement ; c’est que le changement ne passe pas en silence.</p>
+  </section>
+  <section>
+    <h2>L’outil : votre inventaire chaîné</h2>
+    <div class="borne-outil">
+      <p><strong>La borne, dite d’abord : ni iOS ni Android n’exposent les permissions des autres applications au Web. Aucune page — celle-ci pas plus qu’une autre — ne peut lire les permissions installées sur votre téléphone.</strong> Cet outil ne lit donc rien tout seul : vous saisissez vos permissions vous-même, guidé par les listes ci-dessous, et l’outil fait le travail qu’un système peut faire honnêtement — sceller chaque état, le dater, le comparer au précédent et signaler ce qui change. Tout reste sur votre appareil : aucun envoi, aucun compte, aucune lecture automatique.</p>
+    </div>
+    <form id="form-inventaire">
+      <p>Votre appareil :
+        <label><input type="radio" name="appareil" value="iphone" checked> iPhone</label>
+        <label><input type="radio" name="appareil" value="android"> Android</label>
+        <br><small>Les cases portent le libellé de votre système. Trois applications d’exemple sont pré-remplies pour montrer la forme — remplacez-les par les vôtres.</small>
+      </p>
+      <div id="apps"></div>
+      <div class="actions">
+        <button type="button" id="ajouter-app">+ Ajouter une application</button>
+        <button type="submit" id="sceller">Sceller cet inventaire</button>
+      </div>
+    </form>
+    <div id="resultat" hidden>
+      <h3>Résumé de l’état scellé</h3>
+      <ul id="resume-liste"></ul>
+      <h3>Signalements</h3>
+      <ul id="signaux-liste"></ul>
+      <h3>Le reçu de ce maillon</h3>
+      <pre class="recu" id="recu"></pre>
+    </div>
+    <h3>Le journal de vos inventaires</h3>
+    <div id="journal-liste"><p>Aucun inventaire scellé pour l’instant, dans ce navigateur.</p></div>
+    <div class="actions">
+      <button type="button" id="reverifier">Revérifier la chaîne</button>
+      <button type="button" id="exporter">Exporter la chaîne (JSON)</button>
+      <label>Importer une chaîne <input type="file" id="importer" accept="application/json,.json"></label>
+      <button type="button" id="effacer">Tout effacer</button>
+    </div>
+    <p id="verdict-chaine" role="status"></p>
+  </section>
+  <section>
+    <h2>Preuve : ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>Le sceau de chaque maillon</strong> — SHA-256 du maillon précédent et du texte canonique de l’état : modifiez une seule permission dans un état conservé, et le recalcul ne concorde plus. Le bouton « Revérifier la chaîne » refait ce calcul devant vous, de la genèse à la tête, et nomme le premier écart s’il y en a un.</li>
+      <li><strong>Le journal des changements se re-dérive</strong> — les signalements d’un maillon ne sont pas une opinion stockée : la revérification les recalcule en comparant deux états voisins. Si le journal et les états ne concordent pas, c’est un ÉCART, nommé.</li>
+      <li><strong>Votre chaîne vous appartient</strong> — elle vit dans ce navigateur ; l’export JSON la sort en texte clair, recalculable partout, sans ce site. C’est la même convention de chaîne que le <a href="registre-anteriorite.html">Registre d’antériorité</a> et que la chaîne d’Alex : sceau = SHA-256(prev + texte), digest = SHA-256(digest précédent + sceau).</li>
+      <li><strong>L’état réel reste dans vos réglages</strong> — la source de vérité d’une permission, c’est l’écran de votre téléphone. L’outil scelle ce que vous y avez lu ; il ne prétend pas l’avoir lu lui-même (voir la borne, dans l’outil).</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Les bornes, dites honnêtement</h2>
+    <ul>
+      <li><strong>Pas un avis juridique.</strong> Cette page informe et accompagne ; elle ne remplace ni un avocat, ni la Commission d’accès à l’information, ni le texte de la loi.</li>
+      <li><strong>L’inventaire vaut ce que vous y saisissez.</strong> L’outil compare des états déclarés : une permission oubliée à la saisie ne sera ni résumée ni signalée. La revue complète, application par application, reste le geste qui rend l’inventaire vrai.</li>
+      <li><strong>« Inhabituel » n’est pas « coupable ».</strong> Les règles de signalement sont simples, publiques et imprimées plus haut ; elles désignent ce qui mérite votre regard, jamais un verdict sur une application.</li>
+      <li><strong>Votre chaîne vit dans ce navigateur.</strong> Effacer les données de ce navigateur efface la chaîne qu’il conserve. Exportez-la (bouton ci-dessus) pour la garder ailleurs — un fichier texte, recalculable sans ce site.</li>
+      <li><strong>Une option choisie, pas une surveillance subie.</strong> Cette fonctionnalité fait partie des options du package de la Trousse MCC : elle ne s’active que si vous la choisissez, elle ne lit rien toute seule, et elle travaille pour le propriétaire de l’appareil — c’est la définition du contre-espion.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+<script type="module">
+import {
+  PERMISSIONS, CATEGORIES, creerInventaireScelle, verifierChaineInventaires,
+  resumeInventaire, signalements, genererRecuInventaire,
+  exporterChaine, importerChaine,
+  sauverChaineLocale, chargerChaineLocale, effacerChaineLocale
+} from './modules/module-surveillance-permissions.js';
+
+const $ = (id) => document.getElementById(id);
+let chaine = chargerChaineLocale();
+
+function appareilChoisi() {
+  const coché = document.querySelector('input[name="appareil"]:checked');
+  return coché ? coché.value : 'iphone';
+}
+
+function ligneApplication(app) {
+  const div = document.createElement('div');
+  div.className = 'app-ligne';
+  const entete = document.createElement('div');
+  entete.className = 'entete';
+  const nom = document.createElement('input');
+  nom.type = 'text';
+  nom.className = 'app-nom';
+  nom.placeholder = 'Nom de l’application';
+  nom.value = app ? app.nom : '';
+  const sel = document.createElement('select');
+  sel.className = 'app-categorie';
+  for (const c of CATEGORIES) {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.nom;
+    if (app && app.categorie === c.id) opt.selected = true;
+    sel.appendChild(opt);
+  }
+  const retirer = document.createElement('button');
+  retirer.type = 'button';
+  retirer.className = 'retirer';
+  retirer.textContent = 'Retirer';
+  retirer.addEventListener('click', () => div.remove());
+  entete.append(nom, sel, retirer);
+  const fs = document.createElement('fieldset');
+  fs.className = 'app-permissions';
+  const legende = document.createElement('legend');
+  legende.textContent = 'Permissions sensibles détenues :';
+  fs.appendChild(legende);
+  for (const p of PERMISSIONS) {
+    const lab = document.createElement('label');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = p.id;
+    cb.className = 'app-perm';
+    if (app && app.permissions.includes(p.id)) cb.checked = true;
+    const span = document.createElement('span');
+    span.className = 'perm-libelle';
+    span.dataset.perm = p.id;
+    lab.append(cb, span);
+    fs.appendChild(lab);
+  }
+  div.append(entete, fs);
+  return div;
+}
+
+function majLibelles() {
+  const os = appareilChoisi();
+  document.querySelectorAll('.perm-libelle').forEach((span) => {
+    const p = PERMISSIONS.find((x) => x.id === span.dataset.perm);
+    if (p) span.textContent = `${p.nom} — « ${os === 'android' ? p.android : p.ios} »`;
+  });
+}
+
+function ajouterLigne(app) {
+  $('apps').appendChild(ligneApplication(app));
+  majLibelles();
+}
+
+function lireFormulaire() {
+  const applications = [];
+  document.querySelectorAll('.app-ligne').forEach((div) => {
+    const nom = div.querySelector('.app-nom').value.trim();
+    const categorie = div.querySelector('.app-categorie').value;
+    const permissions = [...div.querySelectorAll('.app-perm:checked')].map((cb) => cb.value);
+    if (nom) applications.push({ nom, categorie, permissions });
+  });
+  return { appareil: appareilChoisi(), applications };
+}
+
+function remplirListe(ul, lignes, inhabituelles) {
+  ul.textContent = '';
+  lignes.forEach((ligne, i) => {
+    const li = document.createElement('li');
+    li.textContent = ligne;
+    if (inhabituelles && inhabituelles[i]) li.className = 'signal-inhabituel';
+    ul.appendChild(li);
+  });
+}
+
+function afficherJournal() {
+  const cont = $('journal-liste');
+  cont.textContent = '';
+  if (!chaine.length) {
+    const p = document.createElement('p');
+    p.textContent = 'Aucun inventaire scellé pour l’instant, dans ce navigateur.';
+    cont.appendChild(p);
+    return;
+  }
+  for (const m of chaine) {
+    const div = document.createElement('div');
+    div.className = 'journal-maillon';
+    const titre = document.createElement('strong');
+    titre.textContent = `Maillon nº ${m.seq} — ${new Date(m.dateISO).toLocaleString('fr-CA')}`;
+    const detail = document.createElement('div');
+    detail.textContent = `${m.nombreApplications} application(s), ${m.nombrePermissionsSensibles} permission(s) sensible(s) — ${m.premier ? 'état de référence' : (m.changements.length ? `${m.changements.length} changement(s) signalé(s)` : 'aucun changement')}`;
+    const code = document.createElement('code');
+    code.textContent = `sceau : ${m.sceau}`;
+    div.append(titre, detail, code);
+    cont.appendChild(div);
+  }
+}
+
+function afficherResultat(maillon) {
+  $('resultat').hidden = false;
+  remplirListe($('resume-liste'), resumeInventaire(maillon.etat), null);
+  const lignes = signalements(maillon);
+  const inhabituelles = maillon.premier || !maillon.changements.length
+    ? lignes.map(() => false)
+    : maillon.changements.map((c) => !!c.inhabituelle);
+  remplirListe($('signaux-liste'), lignes, inhabituelles);
+  $('recu').textContent = genererRecuInventaire(maillon);
+}
+
+$('ajouter-app').addEventListener('click', () => ajouterLigne(null));
+document.querySelectorAll('input[name="appareil"]').forEach((r) => r.addEventListener('change', majLibelles));
+
+$('form-inventaire').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const inv = lireFormulaire();
+  if (!inv.applications.length) {
+    $('verdict-chaine').textContent = 'Saisissez au moins une application avant de sceller.';
+    return;
+  }
+  const maillon = await creerInventaireScelle(inv, chaine);
+  chaine.push(maillon);
+  sauverChaineLocale(chaine);
+  afficherResultat(maillon);
+  afficherJournal();
+  $('verdict-chaine').textContent = '';
+});
+
+$('reverifier').addEventListener('click', async () => {
+  const v = await verifierChaineInventaires(chaine);
+  const el = $('verdict-chaine');
+  if (!chaine.length) { el.textContent = 'Aucune chaîne à revérifier pour l’instant.'; el.className = ''; return; }
+  if (v.conforme) {
+    el.textContent = `MATCH — la chaîne entière se recalcule : ${v.nombre} maillon(s), aucun écart, digest cumulé ${v.digest}.`;
+    el.className = 'ok';
+  } else {
+    el.textContent = `ÉCART au maillon nº ${v.seqEcart} (${v.raison}) — inscrit : ${v.inscrit || ''} ; recalculé : ${v.recalcule || ''}.`;
+    el.className = 'ko';
+  }
+});
+
+$('exporter').addEventListener('click', () => {
+  if (!chaine.length) { $('verdict-chaine').textContent = 'Rien à exporter pour l’instant.'; return; }
+  const blob = new Blob([exporterChaine(chaine)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'surveillance-permissions-chaine.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+$('importer').addEventListener('change', async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try {
+    const maillons = importerChaine(await f.text());
+    const v = await verifierChaineInventaires(maillons);
+    if (!v.conforme) {
+      $('verdict-chaine').textContent = `Import refusé : la chaîne importée ne se revérifie pas (ÉCART au maillon nº ${v.seqEcart}, ${v.raison}).`;
+      $('verdict-chaine').className = 'ko';
+      return;
+    }
+    chaine = maillons;
+    sauverChaineLocale(chaine);
+    afficherJournal();
+    if (chaine.length) afficherResultat(chaine[chaine.length - 1]);
+    $('verdict-chaine').textContent = `Chaîne importée et revérifiée : MATCH, ${chaine.length} maillon(s).`;
+    $('verdict-chaine').className = 'ok';
+  } catch (err) {
+    $('verdict-chaine').textContent = 'Import refusé : fichier illisible ou forme inattendue.';
+    $('verdict-chaine').className = 'ko';
+  }
+  e.target.value = '';
+});
+
+$('effacer').addEventListener('click', () => {
+  if (!chaine.length) return;
+  if (!window.confirm('Effacer toute la chaîne d’inventaires conservée dans ce navigateur ? Exportez-la d’abord si vous voulez la garder.')) return;
+  chaine = [];
+  effacerChaineLocale();
+  $('resultat').hidden = true;
+  afficherJournal();
+  $('verdict-chaine').textContent = 'Chaîne effacée de ce navigateur.';
+  $('verdict-chaine').className = '';
+});
+
+// État initial : les exemples de la page Espion, ou le dernier état scellé.
+if (chaine.length) {
+  const dernier = chaine[chaine.length - 1];
+  for (const app of dernier.etat.applications) ajouterLigne(app);
+  afficherResultat(dernier);
+} else {
+  ajouterLigne({ nom: 'Lampe de poche', categorie: 'utilitaire', permissions: [] });
+  ajouterLigne({ nom: 'Cartes', categorie: 'navigation', permissions: ['localisation'] });
+  ajouterLigne({ nom: 'Messages', categorie: 'messagerie', permissions: ['micro', 'camera', 'contacts', 'photos'] });
+}
+afficherJournal();
+</script>
+</body>
+</html>

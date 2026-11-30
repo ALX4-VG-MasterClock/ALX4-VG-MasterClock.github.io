@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sécuriser ses données — la base, le médium, le plus poussé | SoPHIa</title>
+<meta name="description" content="Comment sécuriser ses données, quoi regarder, quoi auditer — en trois niveaux : la base que tout le monde fait cette semaine, le médium pour regarder et auditer chez soi, et le plus poussé pour tenir son propre registre. Chaque geste se termine par ce que vous pouvez vérifier vous-même. Gratuit, toujours.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/securiser-ses-donnees.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Sécuriser ses données</h1>
+  <p>Comment sécuriser ses données, quoi regarder, quoi auditer — au complet, dans l’ordre, et en langage clair. Cette page est le parcours du <strong>gardien des données</strong> pour les gens ordinaires : pas des experts, pas des entreprises — vous, avec votre téléphone, vos comptes et vos fichiers. Elle est gratuite et le restera : aider tout le monde est le mandat, et les moyens de se protéger ne se vendent pas.</p>
+  <nav aria-label="Sommaire des trois niveaux">
+    <p><strong>Les trois niveaux — commencez où vous êtes, montez à votre rythme :</strong></p>
+    <ul>
+      <li><a href="#niveau-1"><strong>Niveau 1 — La base</strong></a> : ce que tout le monde fait cette semaine. Sept gestes, aucun outil à acheter.</li>
+      <li><a href="#niveau-2"><strong>Niveau 2 — Le médium</strong></a> : regarder et auditer chez soi — permissions, comptes dormants, sessions oubliées, partages jamais revus, et ce que les entreprises détiennent.</li>
+      <li><a href="#niveau-3"><strong>Niveau 3 — Le plus poussé</strong></a> : tenir son propre registre — antériorité, preuve de Merkle, départ propre, parcours de brèche, réseau segmenté.</li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : personne ne vous a montré quoi regarder</h2>
+    <p>Le manque n’est pas votre faute, et il est simple à nommer : <strong>personne n’a jamais montré à l’utilisateur ordinaire quoi regarder, dans quel ordre, ni comment savoir si c’est fait.</strong> Les conseils de cybersécurité existent en trois formes, et aucune ne vous aide au complet : le silence (vos réglages ne disent rien), le jargon (des experts qui parlent à des experts), ou la peur (des vendeurs qui ont besoin que vous ayez peur pour que vous achetiez).</p>
+    <p>Ici, la forme est différente. Chaque point de cette page suit le même micro-format, lisible en une minute :</p>
+    <ul>
+      <li><strong>Quoi regarder</strong> — le point exact, nommé.</li>
+      <li><strong>Le geste</strong> — concret, dans l’ordre, sans outil payant.</li>
+      <li><strong>Ce que vous vérifiez</strong> — la preuve, par vous-même, sur votre appareil ou dans vos mains.</li>
+    </ul>
+    <p>Et à la fin de chaque niveau, un court bloc vous dit ce que vous pouvez maintenant <strong>énoncer</strong> — pas croire, pas espérer : énoncer, parce que vous l’avez vérifié. C’est la méthode du gardien : le manque réel, démontré — jamais la peur générique.</p>
+  </section>
+
+  <section id="niveau-1">
+    <p><em>Niveau 1 sur 3</em></p>
+    <h2>Niveau 1 — La base : ce que tout le monde fait cette semaine</h2>
+    <p>Sept gestes. Aucun n’exige d’acheter quoi que ce soit, et chacun ferme une porte que presque tous les incidents ordinaires utilisent.</p>
+
+    <h3>1. Des mots de passe longs, et jamais le même deux fois</h3>
+    <p><strong>Quoi regarder :</strong> si le même mot de passe — ou une variante proche — protège plusieurs de vos comptes. Quand un site fuit (ça arrive aux plus grands), les voleurs essaient la paire courriel + mot de passe partout ailleurs. Un seul mot de passe partout, c’est une seule clé pour toutes vos portes.</p>
+    <p><strong>Le geste :</strong> prenez un <strong>gestionnaire de mots de passe</strong> (un coffre chiffré qui retient des mots de passe longs et différents à votre place — celui de votre téléphone ou de votre navigateur suffit pour commencer). Pour chaque compte important, laissez le gestionnaire générer un mot de passe unique. Pour ceux que vous devez taper de mémoire, utilisez une <strong>phrase de passe</strong> : quatre mots sans rapport entre eux valent mieux qu’un mot court plein de symboles.</p>
+    <p><strong>Ce que vous vérifiez :</strong> dans le gestionnaire, vos comptes importants — courriel, banque, réseaux sociaux — ont chacun un mot de passe différent, et aucun ne vous est familier.</p>
+
+    <h3>2. Le double facteur, partout où il existe</h3>
+    <p><strong>Quoi regarder :</strong> le <strong>double facteur</strong> (aussi appelé authentification à deux facteurs : en plus du mot de passe, un deuxième code, envoyé ou généré sur votre téléphone — donc quelqu’un qui vole votre mot de passe n’a toujours pas la clé complète). Le compte à protéger en premier : <strong>votre courriel</strong> — c’est lui qui reçoit les liens de réinitialisation de tous les autres.</p>
+    <p><strong>Le geste :</strong> activez le double facteur sur le courriel d’abord, puis la banque, puis les réseaux sociaux. Quand le choix existe, préférez une <strong>application d’authentification</strong> (qui génère les codes sur votre appareil) au texto : le texto peut être détourné, l’application reste chez vous. Gardez les codes de secours proposés à l’activation, imprimés, dans un tiroir.</p>
+    <p><strong>Ce que vous vérifiez :</strong> déconnectez-vous d’un compte protégé et reconnectez-vous : le deuxième code vous est demandé. La porte a bien deux serrures.</p>
+
+    <h3>3. Les mises à jour automatiques, activées</h3>
+    <p><strong>Quoi regarder :</strong> la plupart des attaques ordinaires n’utilisent pas des failles nouvelles : elles utilisent des failles <strong>déjà corrigées</strong>, chez des gens qui n’ont pas installé la correction. Une mise à jour en retard, c’est une porte dont le correctif existe mais n’est pas posé.</p>
+    <p><strong>Le geste :</strong> activez les mises à jour automatiques du système (téléphone et ordinateur) et des applications. Laissez l’appareil branché la nuit : c’est souvent là qu’elles s’installent.</p>
+    <p><strong>Ce que vous vérifiez :</strong> dans les réglages, « mises à jour automatiques » est activé, et la version installée est récente — pas « à faire plus tard » depuis des mois.</p>
+
+    <h3>4. Le verrouillage d’écran, court et réel</h3>
+    <p><strong>Quoi regarder :</strong> le délai avant que votre téléphone et votre ordinateur se verrouillent tout seuls — et s’ils demandent un code, une empreinte ou votre visage pour rouvrir. Un appareil déverrouillé sur une table est un appareil ouvert : courriels, banque, photos, tout y est.</p>
+    <p><strong>Le geste :</strong> mettez un code d’au moins six chiffres (ou la biométrie — empreinte ou visage) et un délai de verrouillage court : trente secondes à une minute. Même chose sur l’ordinateur.</p>
+    <p><strong>Ce que vous vérifiez :</strong> posez l’appareil et attendez : il se verrouille seul, vite, et exige votre code ou votre visage pour rouvrir.</p>
+
+    <h3>5. Les sauvegardes — la règle 3-2-1, dite simplement</h3>
+    <p><strong>Quoi regarder :</strong> si vos photos et vos fichiers importants n’existent qu’à un seul endroit, ils sont à un accident — vol, bris, rançongiciel (un logiciel qui chiffre vos fichiers et demande une rançon) — de disparaître.</p>
+    <p><strong>Le geste :</strong> visez <strong>trois copies, sur deux supports différents, dont une hors de la maison</strong>. La forme simple qui tient : la sauvegarde automatique du téléphone (première copie, hors de la maison si elle va dans un nuage chiffré), l’ordinateur (deuxième support), et un disque externe que vous branchez pour copier puis que vous <strong>débranchez</strong> (un disque débranché ne peut pas être chiffré par un rançongiciel).</p>
+    <p><strong>Ce que vous vérifiez :</strong> la restauration d’essai — retrouvez une photo ou un fichier depuis la sauvegarde, sans toucher à l’original. Une sauvegarde jamais testée est un espoir, pas une sauvegarde.</p>
+
+    <h3>6. L’hameçonnage — les trois signes</h3>
+    <p><strong>Quoi regarder :</strong> l’<strong>hameçonnage</strong> (un message qui imite votre banque, un service, un proche, pour vous faire cliquer ou donner vos codes) reste la première porte d’entrée — parce qu’il ne casse pas une serrure : il vous demande la clé. Trois signes le trahissent presque toujours :</p>
+    <ul>
+      <li><strong>L’urgence fabriquée</strong> — « votre compte sera fermé », « action requise dans les 24 heures ». La pression sert à vous empêcher de regarder.</li>
+      <li><strong>L’expéditeur qui imite</strong> — un nom rassurant, mais une adresse presque juste : une lettre changée, un domaine qui n’est pas celui de l’entreprise.</li>
+      <li><strong>Le lien qui presse</strong> — « cliquez ici pour vous connecter ». Le lien mène à une copie du site, faite pour recevoir votre mot de passe.</li>
+    </ul>
+    <p><strong>Le geste :</strong> ne vous connectez jamais depuis le lien d’un message. Ouvrez vous-même l’application ou le site officiel, ou appelez au numéro que vous connaissez déjà (celui au dos de votre carte, par exemple). Le vrai service vous attendra ; l’urgence, elle, est le signe.</p>
+    <p><strong>Ce que vous vérifiez :</strong> vous savez énoncer les trois signes — et, sur le dernier message suspect reçu, afficher l’adresse complète de l’expéditeur et la lire jusqu’au bout.</p>
+
+    <h3>7. Les Wi-Fi publics — la prudence de base</h3>
+    <p><strong>Quoi regarder :</strong> les réseaux ouverts des cafés, des aéroports, des hôtels : vous ne savez ni qui les tient, ni qui d’autre y est branché. Ce qui y passe peut y être observé.</p>
+    <p><strong>Le geste :</strong> sur un Wi-Fi public, évitez la banque et les achats ; préférez vos données cellulaires pour ce qui compte. Désactivez la connexion automatique aux réseaux ouverts, pour que l’appareil choisisse avec vous, pas sans vous. Si vous devez absolument passer par un réseau public pour un geste sensible, un <strong>VPN</strong> (réseau privé virtuel : un tunnel chiffré entre votre appareil et un serveur de confiance) referme le passage — c’est un outil du niveau 2, pas une obligation du niveau 1.</p>
+    <p><strong>Ce que vous vérifiez :</strong> dans les réglages Wi-Fi, la connexion automatique aux réseaux ouverts est désactivée, et la liste des réseaux connus ne contient que ceux que vous reconnaissez.</p>
+
+    <p><strong>Fin du niveau 1 — ce que vous pouvez maintenant énoncer :</strong> « Mes comptes importants ont chacun leur mot de passe. Mon courriel a un deuxième facteur. Mes appareils se mettent à jour tout seuls et se verrouillent vite. Mes données existent en trois copies, et j’en ai restauré une pour preuve. Je connais les trois signes d’un hameçonnage. » Si une phrase manque, le geste correspondant est juste au-dessus. <a href="#niveau-2">Passer au niveau 2 →</a></p>
+  </section>
+
+  <section id="niveau-2">
+    <p><em>Niveau 2 sur 3</em></p>
+    <h2>Niveau 2 — Le médium : regarder et auditer chez soi</h2>
+    <p>La base ferme les portes. Le médium ouvre les yeux : il s’agit de <strong>regarder ce qui est déjà accordé, ouvert, partagé</strong> — et de l’auditer, c’est-à-dire le passer en revue avec une question simple pour chaque ligne : <em>est-ce encore justifié ?</em></p>
+
+    <h3>1. L’audit des permissions du téléphone</h3>
+    <p><strong>Quoi regarder :</strong> ce que chaque application peut atteindre : localisation, micro, caméra, contacts, photos, réseau local. Une permission accordée il y a trois ans, vite, pour que ça fonctionne, travaille encore aujourd’hui — et une permission n’est pas un regard : c’est une <strong>capacité</strong>.</p>
+    <p><strong>Le geste :</strong> la page <a href="espion-dans-votre-poche.html"><strong>L’espion dans votre poche</strong></a> pose les gestes dans l’ordre, réglage par réglage, pour iPhone et Android. Et pour que l’audit vive dans le temps plutôt qu’une fois, l’outil <a href="surveillance-permissions.html"><strong>Surveillance de permissions</strong></a> tient votre inventaire comme une mémoire cumulative chaînée : chaque état est daté et scellé, et l’outil <strong>signale les changements et les accès inhabituels</strong> entre deux inventaires, dans les limites permises par iOS et Android.</p>
+    <p><strong>Ce que vous vérifiez :</strong> la liste des permissions relue comme une liste de capacités — pour chaque ligne : « est-ce que je veux que cette application puisse faire ça ? » — et un premier inventaire daté, gardé.</p>
+
+    <h3>2. L’identifiant publicitaire et le suivi</h3>
+    <p><strong>Quoi regarder :</strong> l’<strong>identifiant publicitaire</strong> (le numéro attaché à votre appareil qui relie vos usages entre applications pour bâtir un profil) et les applications autorisées à vous suivre d’une application à l’autre.</p>
+    <p><strong>Le geste :</strong> réinitialisez l’identifiant — l’ancien profil perd son fil — et refusez le suivi entre applications <strong>par défaut</strong>, sans exception à justifier. Les chemins exacts, pour les deux mondes, sont au geste 2 et au geste 3 de la page <a href="espion-dans-votre-poche.html">L’espion dans votre poche</a>. Et le moteur de recherche lui-même se choisit : la porte <strong>DuckDuckGo</strong> — chercher sans nourrir la récolte, en faire le moteur par défaut du téléphone, et les intelligences artificielles anonymes de Duck.ai — est posée, avec son pas-à-pas, à la page <a href="recherche.html#recherche-web">Rechercher</a>. Et pour brouiller activement le profil que ce suivi compose, l’outil <a href="contre-espion.html"><strong>Contre-espion</strong></a> émet, à votre demande seulement, de vraies requêtes de recherche leurres vers DuckDuckGo — le profil se dilue sous des intérêts qui ne sont pas les vôtres ; jamais un clic publicitaire — et consigne chaque émission dans un journal chaîné que vous gardez.</p>
+    <p><strong>Ce que vous vérifiez :</strong> l’identifiant affiché après réinitialisation n’est plus le même qu’avant, et la liste des applications autorisées à suivre est vide — ou ne contient que ce que vous avez décidé en connaissance de cause.</p>
+
+    <h3>3. Les comptes dormants</h3>
+    <p><strong>Quoi regarder :</strong> les vieux comptes jamais fermés : un forum de 2015, une boutique essayée une fois, un service disparu puis revendu. Un compte dormant garde vos données, souvent avec un vieux mot de passe réutilisé — et s’il fuit, vous ne l’apprendrez peut-être jamais.</p>
+    <p><strong>Le geste :</strong> partez de votre gestionnaire de mots de passe et de votre boîte courriel (cherchez « bienvenue », « confirmez votre compte ») pour dresser la liste. Pour chaque compte : fermez ce qui ne sert plus ; pour ce qui reste, mot de passe unique et double facteur (niveau 1). La fermeture fait partie de l’hygiène : un compte fermé ne peut plus fuir.</p>
+    <p><strong>Ce que vous vérifiez :</strong> la liste des comptes qui restent ouverts est une liste que vous reconnaissez au complet — chaque nom a une raison d’exister encore.</p>
+
+    <h3>4. Les sessions ouvertes oubliées</h3>
+    <p><strong>Quoi regarder :</strong> une <strong>session</strong>, c’est un appareil connecté à votre compte qui n’a pas à redemander le mot de passe. Vos comptes gardent des sessions d’appareils anciens, d’ordinateurs d’ailleurs, parfois d’appareils que vous ne possédez plus — chacune est une porte restée ouverte.</p>
+    <p><strong>Le geste :</strong> dans les réglages de sécurité de vos comptes principaux (courriel, réseaux sociaux, banque), ouvrez la liste des appareils connectés. Fermez toute session inconnue, ancienne ou d’un appareil que vous n’avez plus. En cas de doute : fermez tout, et reconnectez vos appareils actuels — dix minutes d’inconfort valent mieux qu’une porte inconnue.</p>
+    <p><strong>Ce que vous vérifiez :</strong> la liste des sessions ne montre que vos appareils actuels, que vous pouvez nommer un par un.</p>
+
+    <h3>5. Les partages jamais revus</h3>
+    <p><strong>Quoi regarder :</strong> les albums photos partagés, les dossiers partagés « avec le lien » (toute personne qui tient le lien peut ouvrir), les localisations partagées en continu avec d’anciens proches, les calendriers ouverts. Un partage ne vieillit pas tout seul : il reste exactement aussi ouvert que le jour où vous l’avez fait.</p>
+    <p><strong>Le geste :</strong> passez en revue les partages de vos photos, de vos fichiers et de votre localisation. Retirez les personnes qui n’ont plus à y être, fermez les liens publics devenus inutiles, éteignez les localisations en continu qui n’ont plus de raison. Ce qui doit rester partagé reste — mais choisi, pas oublié.</p>
+    <p><strong>Ce que vous vérifiez :</strong> chaque partage restant a un nom et une raison actuels. Si vous ne pouvez pas dire pourquoi il existe, il n’existe plus.</p>
+
+    <h3>6. Auditer un formulaire avant de le remplir</h3>
+    <p><strong>Quoi regarder :</strong> ce qu’un formulaire vous demande, comparé à ce que le service a réellement besoin de savoir. Une infolettre a besoin d’un courriel — pas de votre date de naissance, de votre adresse et de votre téléphone. Chaque champ de trop est une donnée qui pourra fuir, être revendue ou être exigée un jour contre vous.</p>
+    <p><strong>Le geste :</strong> avant de remplir, jugez chaque champ contre la finalité. Le <a href="detecteur-collecte.html"><strong>Détecteur de collecte excessive</strong></a> fait ce travail avec vous : vous lui collez le code de la page — ou vous suivez son parcours guidé — et il classe chaque champ <strong>nécessaire, discutable ou excessif</strong>, avec le pourquoi, en plus de nommer les suivis cachés dans la page. Cent pour cent local : rien de ce que vous y collez ne quitte votre appareil.</p>
+    <p><strong>Ce que vous vérifiez :</strong> pour le dernier formulaire rempli, vous savez dire ce qui était nécessaire, ce qui était excessif — et ce que vous avez refusé de donner.</p>
+
+    <h3>7. Ce que les entreprises détiennent — et les conditions qui comptent</h3>
+    <p><strong>Quoi regarder :</strong> au Québec, la <strong>Loi 25</strong> vous donne le droit de savoir si une entreprise détient des renseignements personnels vous concernant, d’y accéder, de connaître à qui ils ont été communiqués et de faire rectifier ce qui est inexact. Et les <strong>conditions</strong> des plateformes — ces contrats que personne ne lit — disent ce qu’elles s’accordent sur vos données : ce qui est promis, ce qui est passé sous silence.</p>
+    <p><strong>Le geste :</strong> la page <a href="agir-sur-mes-donnees.html"><strong>Agir sur mes données</strong></a> assemble votre demande dans votre navigateur, à partir des modèles du site — rien n’est transmis par le site. Commencez par une entreprise qui compte pour vous. Et pour savoir ce que les plateformes disent elles-mêmes, le <a href="conditions.html"><strong>Registre des conditions</strong></a> les lit en entier et tient le registre de ce qu’elles disent de vos droits.</p>
+    <p><strong>Ce que vous vérifiez :</strong> la réponse écrite de l’entreprise — datée, gardable, comparable à votre demande. C’est un reçu. S’il ne vient pas dans le délai, le recours existe : la Commission d’accès à l’information du Québec.</p>
+
+    <p><strong>Fin du niveau 2 — ce que vous pouvez maintenant énoncer :</strong> « Je sais ce que mon téléphone accorde, et mon inventaire est daté. Mes comptes ouverts sont ceux que je reconnais ; mes sessions sont mes appareils actuels ; mes partages ont chacun un nom et une raison. Je sais juger un formulaire avant de le remplir, et j’ai au moins un reçu écrit d’une entreprise. » <a href="#niveau-3">Passer au niveau 3 →</a></p>
+  </section>
+
+  <section id="niveau-3">
+    <p><em>Niveau 3 sur 3</em></p>
+    <h2>Niveau 3 — Le plus poussé : tenir son propre registre</h2>
+    <p>Le niveau 1 ferme les portes, le niveau 2 ouvre les yeux. Le niveau 3 change de camp : au lieu de seulement vous défendre dans les systèmes des autres, vous tenez <strong>votre propre registre</strong> — daté, scellé, recalculable par vous. C’est le métier du gardien, mis à votre échelle.</p>
+
+    <h3>1. Votre registre d’antériorité — prouver que c’était à vous, et quand</h3>
+    <p><strong>Quoi regarder :</strong> ce que vous créez — textes, images, idées, documents — ne porte, par défaut, aucune preuve de sa date ni de son auteur qu’un tiers puisse vérifier. Le jour où c’est contesté, il reste votre parole contre une autre.</p>
+    <p><strong>Le geste :</strong> le <a href="registre-anteriorite.html"><strong>Registre d’antériorité</strong></a> de ce site vous laisse déposer l’empreinte (le résumé chiffré unique) de vos créations dans un registre chaîné : chaque dépôt est daté et scellé à partir de la somme des précédents. L’ensemble des outils tient dans la <a href="technologie.html"><strong>Trousse MCC</strong></a> — la mémoire cumulative chaînée, chez vous.</p>
+    <p><strong>Ce que vous vérifiez :</strong> recalculez l’empreinte de votre fichier et comparez-la au dépôt : si les deux concordent, votre dépôt prouve que ce contenu existait, sous cette forme, à cette date.</p>
+
+    <h3>2. La preuve par arbre de Merkle — prouver une pièce sans tout livrer</h3>
+    <p><strong>Quoi regarder :</strong> parfois, prouver qu’un élément appartient à un ensemble (un registre, un lot de documents) sans avoir à livrer tout l’ensemble : c’est exactement ce que fait un <strong>arbre de Merkle</strong> (une construction où chaque élément est haché, les hachages combinés deux à deux jusqu’à une seule racine — la racine engage l’ensemble entier, et un court chemin de hachages prouve qu’un élément y appartient).</p>
+    <p><strong>Le geste :</strong> la page <a href="preuve-merkle.html"><strong>Preuve par arbre de Merkle</strong></a> le démontre en direct sur un registre réel du site : vous y produisez la preuve d’une pièce, vous la revérifiez, et vous altérez la pièce pour voir le verdict passer à ÉCART.</p>
+    <p><strong>Ce que vous vérifiez :</strong> la preuve d’une pièce se recalcule jusqu’à la racine consignée — et une pièce altérée donne ÉCART, nommément.</p>
+
+    <h3>3. Le départ propre — quitter une plateforme avec ses preuves</h3>
+    <p><strong>Quoi regarder :</strong> fermer un compte ne suffit pas : sans méthode, vous partez sans vos données, sans reçu de votre demande d’effacement, et sans savoir ce que la plateforme conserve ni pour combien de temps.</p>
+    <p><strong>Le geste :</strong> le <a href="depart-propre.html"><strong>Départ propre</strong></a> suit les cinq étapes dans l’ordre : exporter d’abord, vérifier l’export, demander l’effacement par écrit, fermer, puis garder le <strong>reçu de sortie scellé</strong> — la trace datée de ce que vous avez fait et demandé, scellée de façon à ne pas pouvoir être réécrite en silence.</p>
+    <p><strong>Ce que vous vérifiez :</strong> votre export s’ouvre et contient ce que la plateforme promettait, et votre reçu de sortie se recalcule — avant même de fermer quoi que ce soit.</p>
+
+    <h3>4. Le parcours brèche 24 h — le jour où ça arrive</h3>
+    <p><strong>Quoi regarder :</strong> une <strong>brèche</strong> (des données détenues par une entreprise qui ont été exposées ou volées) ne se gère pas dans la panique : les premières heures décident de ce que les voleurs pourront faire de vos données. Savoir d’avance quoi faire, dans quel ordre, change l’issue.</p>
+    <p><strong>Le geste :</strong> le <a href="parcours-breche.html"><strong>Parcours brèche 24 h</strong></a> découpe la réponse en trois fenêtres — la première heure, les heures 1 à 4, les heures 4 à 24 — alimenté par le Registre des conditions : ce que la plateforme détient sur vous, ce qu’elle promet, et la demande « mes données sont-elles touchées ? » déjà rédigée.</p>
+    <p><strong>Ce que vous vérifiez :</strong> vous pouvez énoncer, sans ouvrir la page, vos trois premiers gestes de la première heure. Le parcours se lit avant la brèche, pas pendant.</p>
+
+    <h3>5. Segmenter son réseau domestique</h3>
+    <p><strong>Quoi regarder :</strong> à la maison, tout est branché au même réseau : vos ordinateurs, vos téléphones — et la télévision, les caméras, les objets connectés d’origine incertaine, les appareils des invités. Sur un réseau plat, un appareil faible ou compromis peut atteindre les autres.</p>
+    <p><strong>Le geste :</strong> la <strong>segmentation élémentaire</strong> : branchez les invités et les objets connectés sur le <strong>réseau invité</strong> du routeur, et gardez le réseau principal pour vos appareils de confiance. Sur les téléphones, retirez l’accès au <strong>réseau local</strong> (la capacité d’atteindre les autres appareils autour) aux applications qui n’en ont pas besoin.</p>
+    <p><strong>Ce que vous vérifiez :</strong> la liste des appareils connectés à votre routeur — vous pouvez nommer chacun d’eux, et dire sur quel réseau il se trouve.</p>
+
+    <h3>6. Les options de brouillage — choisies, jamais imposées</h3>
+    <p><strong>Quoi regarder :</strong> au-delà de fermer et de vérifier, certaines personnes choisissent aussi de <strong>brouiller ce qu’elles exposent elles-mêmes</strong> : du bruit ajouté à leur propre profilage, des variations dans leurs propres textes publics, un mode intimité qui soustrait leurs chambres au regard.</p>
+    <p><strong>Le geste :</strong> les <a href="options-brouillage.html"><strong>Options de brouillage</strong></a> de ce site portent ces trois formes — <strong>désactivées par défaut</strong>, ouvertes seulement par la personne, et <strong>étiquetées honnêtement</strong> : leur efficacité contre le profilage n’est ni mesurée ni garantie, et aucune ne produit jamais un faux sceau ni un contenu présenté comme vrai.</p>
+    <p><strong>Ce que vous vérifiez :</strong> les interrupteurs sont fermés à votre arrivée sur la page, et chaque option dit en toutes lettres ce qu’elle fait — et ce qu’elle ne fait pas.</p>
+
+    <h3>7. Le relais maillé — communiquer sans passer par le centre</h3>
+    <p><strong>Quoi regarder :</strong> vos messages ordinaires passent par les serveurs des plateformes, qui les voient transiter et en gardent la trace. Il existe une autre forme : le <strong>relais maillé</strong>, où les appareils de confiance se parlent directement, de pair à pair, sans serveur central.</p>
+    <p><strong>Le geste :</strong> le <a href="relais-maille.html"><strong>Relais maillé</strong></a> du site appaire deux appareils par <strong>codes QR</strong> (le jeton de session voyage d’écran à caméra, jamais par un serveur) et ouvre un canal direct entre eux. Ses bornes sont dites sur sa page : première forme, même réseau local seulement, et l’appairage entre deux appareils distincts reste à éprouver en main.</p>
+    <p><strong>Ce que vous vérifiez :</strong> l’épreuve intégrée à la page — deux pairs, une seule page — établit le canal sous vos yeux, sans qu’aucun serveur soit appelé.</p>
+
+    <p><strong>Fin du niveau 3 — ce que vous pouvez maintenant énoncer :</strong> « Ce que je crée porte une date que je peux prouver. Je sais prouver une pièce sans livrer l’ensemble, quitter une plateforme avec un reçu, et quoi faire dans les vingt-quatre heures d’une brèche. Mon réseau distingue les invités de mes appareils de confiance, et ce que je brouille, je l’ai choisi en sachant ce que ça vaut. »</p>
+  </section>
+
+  <section>
+    <h2>Les outils qui travaillent pour vous — depuis les vrais problèmes</h2>
+    <p>Le parcours ci-dessus vous a appris quoi regarder et quoi auditer. Quatre outils construits depuis des problèmes réels documentés prennent le relais, chacun gratuit, chacun local, chacun avec son journal chaîné :</p>
+    <ul>
+      <li><strong><a href="interfaces-truquees.html">Le Détecteur d’interfaces truquées</a></strong> — huit écrans reconstitués pour entraîner l’œil aux ruses du consentement, puis la capture guidée qui documente une interface réelle, compte rendu scellé à l’appui.</li>
+      <li><strong><a href="prix-de-surveillance.html">Le Révélateur de prix</a></strong> — le prix qu’on vous montre, comparé à celui d’un contexte neutre, l’écart consigné, et la demande à l’entreprise composée.</li>
+      <li><strong><a href="horloge-de-demande.html">L’Horloge de demande</a></strong> — vos demandes suivies jour par jour jusqu’à l’échéance des 30 jours, la relance écrite, et le reçu de dépassement scellé quand le silence dure trop.</li>
+      <li><strong><a href="veilleur-conditions.html">Le Veilleur de changements</a></strong> — deux lectures d’une même condition comparées passage par passage : ce qui a été ajouté, retiré, reformulé, en langage clair.</li>
+    </ul>
+    <p>Et pour situer chaque outil dans l’ensemble — l’appareil, les comptes, le réseau, les données, la famille —, la carte du périmètre : <a href="cybersecurite-totale.html"><strong>La cybersécurité totale</strong></a>.</p>
+  </section>
+
+  <section>
+    <h2>Preuve : la fin du parcours s’énonce</h2>
+    <p>Le gardien ne demande jamais d’être cru sur parole — et cette page ne fait pas exception. Son épreuve n’est pas un examen : c’est la lecture à voix haute des trois blocs de fin de niveau. Si vous pouvez énoncer, sans rouvrir la page, ce que le niveau 1 vous a fait vérifier, puis le niveau 2, puis le niveau 3, alors le parcours a fait son travail : <strong>vous savez quoi regarder, quoi auditer, et vous l’avez prouvé sur vos propres appareils.</strong></p>
+    <p>Et si un niveau vous reste à faire, il vous attend ici, au même endroit, dans le même ordre. On ne revient jamais à la case départ : chaque geste fait reste fait, chaque inventaire daté s’ajoute au précédent — c’est, à votre échelle, la même accumulation que le gardien tient pour le dossier tout entier.</p>
+  </section>
+  <section>
+    <h2>Les bornes, dites honnêtement</h2>
+    <ul>
+      <li><strong>Pas un avis juridique.</strong> Cette page informe et accompagne ; elle ne remplace ni un avocat, ni la Commission d’accès à l’information, ni le texte de la loi.</li>
+      <li><strong>Cette page ne récolte rien.</strong> Elle est statique : aucun traqueur, aucun outil d’analyse, aucun formulaire qui transmet. Les seuls scripts qu’elle charge font vivre la bande d’ancrage en haut de page — l’heure, rien d’autre. Un site qui apprend à chasser l’espion ne peut pas en héberger un.</li>
+      <li><strong>iPhone et Android, sans fausse uniformité.</strong> Les gestes sont décrits pour les deux mondes, mais les libellés et les chemins varient selon les versions et les fabricants. Si un chemin nommé ici ne correspond pas exactement à votre appareil, cherchez la même fonction dans vos réglages de confidentialité ou de sécurité : la fonction existe presque toujours, c’est son adresse qui déménage.</li>
+      <li><strong>La sécurité est un état qu’on entretient, pas un diplôme.</strong> Aucun niveau de cette page ne rend un appareil invulnérable, et aucun ne le promet : ils ferment les portes ordinaires, ouvrent les yeux sur ce qui reste accordé, et laissent des preuves de ce qui a été fait. Le reste — les failles inconnues, les attaques ciblées — relève d’autres métiers, et cette page ne se fait pas passer pour eux.</li>
+      <li><strong>Gratuit, toujours.</strong> Cette page fait partie de ce qui ne se vend pas : les moyens de se protéger et d’exercer ses droits. Elle le restera, don ou pas — c’est la clause du site, et le gardien la tient.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Registre des promesses — les engagements du conseil de Sainte-Martine, suivis et scellés | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/registre-promesses.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<!-- VISAGE design-v10 (direction 3, double mode) — POINT D’INSERTION DOCUMENTÉ, couche non posée sur cette page : la couche du Registre (assets/registre-chaine.css + assets/chaine-vivante.css, script assets/chaine-vivante.js en fin de page) a été écrite pour la page-étalon du design ; posée telle quelle sur la page réelle, son mode sombre casse le titre (capture de contrôle du 30 novembre 2026, rapport d’assemblage v9). Elle se posera ici, par ce point, quand le design l’aura portée à cette page. -->
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+  .engagement { border: 1px solid #b8860b; border-radius: 6px; padding: .7rem; margin: .5rem 0; }
+  .engagement h3 { margin: .1rem 0 .3rem; font-size: 1.02rem; }
+  .meta { color: #555; font-size: .9rem; margin: .1rem 0; }
+  .piece { font-size: .92rem; background: #fffdf6; border-left: 3px solid #b8860b; padding: .45rem .6rem; margin: .45rem 0 .1rem; }
+  .badge { display: inline-block; font-weight: 700; font-size: .82rem; padding: .08rem .5rem; border-radius: 999px; border: 1.5px solid; vertical-align: middle; }
+  .v-tenue { color: #1a7a1a; border-color: #1a7a1a; }
+  .v-encours { color: #8a5f00; border-color: #b8860b; }
+  .v-rompue { color: #b00020; border-color: #b00020; }
+  .v-jamais { color: #5e2a84; border-color: #5e2a84; }
+  .v-sanssuite { color: #555; border-color: #777; }
+  .barre { display: flex; height: 1.6rem; border: 1px solid #888; border-radius: 4px; overflow: hidden; margin: .6rem 0; }
+  .barre > div { height: 100%; }
+  .seg-tenue { background: #1a7a1a; } .seg-encours { background: #d9a72e; }
+  .seg-rompue { background: #b00020; } .seg-jamais { background: #5e2a84; } .seg-sanssuite { background: #999; }
+  code { word-break: break-all; }
+  .ok { color: #1a7a1a; } .ko { color: #b00020; }
+  table.barometre { border-collapse: collapse; margin: .5rem 0; }
+  table.barometre td, table.barometre th { border: 1px solid #b8860b; padding: .3rem .6rem; text-align: left; }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Le Registre des promesses : une promesse de conseil, qui la suit ?</h1>
+  <p><strong>Une promesse de conseil, qui la suit ? Personne — jusqu'ici.</strong> La Municipalité de Sainte-Martine publie ses procès-verbaux : chaque séance ajoute ses résolutions, ses contrats, ses demandes aux gouvernements. Puis plus rien ne suit. Aucun lieu ne dit, engagement par engagement, ce qui a été tenu, ce qui suit son cours, ce qui a été abandonné — et ce dont on n'a tout simplement plus jamais entendu parler. Pour les gouvernements du Québec et du Canada, une équipe universitaire fait ce suivi depuis 2013. Pour les 1 108 municipalités du Québec — là où se décident les rues, l'eau, les taxes et les loisirs — il n'existe à peu près rien. Ce registre comble ce manque, en commençant par un conseil, au complet : celui de Sainte-Martine, élu le 2 novembre 2025.</p>
+  <p>Chaque engagement du conseil est versé une fois, avec sa source — le procès-verbal officiel — et scellé dans une chaîne SHA-256 : ni l'engagement, ni son verdict, ni sa date ne peuvent être réécrits en silence ensuite. Chaque verdict est daté et rattaché à la pièce qui le fonde. Et n'importe qui peut recalculer la chaîne entière : il n'y a personne à croire sur parole.</p>
+</header>
+<main>
+  <section id="section-barometre">
+    <h2>Le baromètre des promesses</h2>
+    <p>Le baromètre n'est jamais écrit à la main : il est <strong>recalculé depuis le registre</strong> — sur cette page, dans ton navigateur, au moment où tu la lis ; et hors ligne, par le vérificateur publié avec le registre.</p>
+    <div id="barometre">
+      <p><strong>97 engagements</strong> versés au registre (séances du 18 novembre 2025 au 13 octobre 2026, état au 30 novembre 2026) :</p>
+      <div class="barre" role="img" aria-label="Baromètre : 6 engagements tenus, 90 en cours, 1 sans suite mesurable, 0 rompu, 0 jamais appliqué">
+        <div class="seg-tenue" style="width:6.2%"></div>
+        <div class="seg-encours" style="width:92.8%"></div>
+        <div class="seg-sanssuite" style="width:1.0%"></div>
+      </div>
+      <table class="barometre">
+        <tr><th>Verdict</th><th>Nombre</th><th>Part</th></tr>
+        <tr><td><span class="badge v-tenue">tenue</span></td><td>6</td><td>6,2 %</td></tr>
+        <tr><td><span class="badge v-encours">en cours</span></td><td>90</td><td>92,8 %</td></tr>
+        <tr><td><span class="badge v-rompue">rompue</span></td><td>0</td><td>0 %</td></tr>
+        <tr><td><span class="badge v-jamais">jamais appliquée</span></td><td>0</td><td>0 %</td></tr>
+        <tr><td><span class="badge v-sanssuite">sans suite mesurable</span></td><td>1</td><td>1,0 %</td></tr>
+      </table>
+      <p>Empreinte de tête du registre : <code>0061f8f0eff60030c3795e84fa3985ed9cac8ee9bbdc5e94e8d38bf3986ff2cb</code></p>
+      <p id="etat-chaine">Recalcul de la chaîne dans ton navigateur : en cours…</p>
+    </div>
+    <p>Un conseil dans sa première année a, pour l'essentiel, des engagements <em>en cours</em> — c'est la photographie honnête du 30 novembre 2026. Le baromètre bougera à mesure que les pièces arriveront : fins de contrats, avis de promulgation, bilans de projets pilotes, réponses des gouvernements. Un verdict ne change jamais en silence : il change par un nouveau versement, daté et sourcé.</p>
+  </section>
+
+  <section>
+    <h2>Les cinq verdicts</h2>
+    <p><span class="badge v-tenue">tenue</span> — le résultat promis est atteint et mesuré par une pièce officielle. Pour un règlement versé à ce registre, la pièce est son avis de promulgation : le règlement est en vigueur.</p>
+    <p><span class="badge v-encours">en cours</span> — des jalons réels existent, ou l'échéance n'est pas passée. C'est le verdict de la plupart des engagements d'un conseil en exercice : contrats en exécution, demandes en attente de réponse, projets en chantier.</p>
+    <p><span class="badge v-rompue">rompue</span> — le conseil a fait le contraire, a annoncé l'abandon ou a retiré la mesure ; la pièce de l'abandon fonde le verdict. Aucun engagement de cet échantillon ne porte ce verdict au 30 novembre 2026.</p>
+    <p><span class="badge v-jamais">jamais appliquée</span> — l'engagement a pris forme officielle (loi adoptée, programme créé, fonds votés) mais n'a jamais produit son effet. C'est le verdict signature de ce registre — celui que ni les plateformes électorales ni les suivis existants ne laissent voir. Aucun engagement de cet échantillon ne le porte encore : il faudra, pour le décerner, une échéance passée et la preuve que l'effet n'est jamais venu.</p>
+    <p><span class="badge v-sanssuite">sans suite mesurable</span> — à l'échéance, aucun jalon officiel publié ne permet de trancher : rien n'a été publié qui mesure l'engagement. Le verdict dit l'absence de preuve, pas l'échec.</p>
+  </section>
+
+  <section id="section-engagements">
+    <h2>Les engagements du conseil, séance par séance</h2>
+    <p>Un engagement est une résolution qui engage l'avenir : contrat accordé, projet adopté, étude commandée, échéance annoncée, demande à un gouvernement, règlement adopté, budget et programme triennal d'immobilisations. Les gestes de procédure (ordre du jour, approbation de procès-verbaux, nominations) et les cas individuels (dérogations mineures, PPCMOI) n'y figurent pas. Le texte de chaque engagement est la citation de son dispositif dans le procès-verbal — ou un résumé, alors marqué « Résumé » — et chaque carte renvoie au procès-verbal officiel complet.</p>
+    <div id="liste-engagements">
+      <p>Chargement du registre… Si la liste ne s'affiche pas (par exemple en ouvrant ce fichier hors du site), le registre lui-même est le fichier <code>assets/registre-engagements-sainte-martine.jsonl</code>, lisible et revérifiable hors ligne avec le programme <code>verifie-registre-promesses.mjs</code> publié à la racine du site.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ce que ce registre n'est pas — et le crédit qui revient au Polimètre</h2>
+    <p>Le suivi des promesses électorales au Québec et au Canada est l'œuvre du <strong>Polimètre</strong>, du Centre d'analyse des politiques publiques (CAPP) de l'Université Laval, depuis 2013 : une méthodologie publiée et rigoureuse, adaptée du Comparative Party Pledge Project, des verdicts de chercheurs — pour le deuxième mandat de la CAQ, 150 promesses suivies, avec un bilan publié le 21 avril 2026 (48 % réalisées, 25 % partiellement, 17 % rompues). C'est un instrument scientifique ; ce registre ne prétend ni le remplacer ni refaire son travail. <a href="https://idjs.ca/fr/polimetre">Le Polimètre, à l'Institut Donald J. Savoie / Université Laval</a>.</p>
+    <p>Ce que ce registre ajoute, et qui n'existe pas dans le Polimètre :</p>
+    <ul>
+      <li><strong>Le municipal.</strong> Le Polimètre suit les gouvernements fédéral, provinciaux et de l'Atlantique. Les 1 108 municipalités du Québec n'ont aucun suivi : c'est le terrain d'entrée de ce registre.</li>
+      <li><strong>Le scellement.</strong> L'engagement et sa source sont hachés (SHA-256) et chaînés au versement : ni le texte, ni un verdict, ni sa date ne peuvent être réécrits en silence — toute correction devient un nouveau maillon visible. Le Polimètre est une base de données d'équipe de recherche ; ceci est une chaîne que n'importe qui peut recalculer.</li>
+      <li><strong>Le verdict « jamais appliquée ».</strong> Le registre distingue le cas où l'engagement a été formellement adopté puis n'a jamais produit son effet.</li>
+      <li><strong>La contestation par pièce contraire.</strong> Les pièces sont montrées ; un verdict peut être contesté en versant une pièce contraire, et la contestation fait partie du registre.</li>
+    </ul>
+    <p>Il faut le dire aussi : le Polimètre a treize ans d'avance, une légitimité scientifique et une équipe. Ce registre commence à zéro, avec un conseil, et devra gagner sa crédibilité verdict par verdict.</p>
+  </section>
+
+  <section>
+    <h2>Les bornes de cet échantillon, écrites</h2>
+    <p><strong>Périmètre.</strong> Les engagements sont extraits des procès-verbaux publics du conseil élu le 2 novembre 2025, pour les séances dont le procès-verbal était publié au 30 novembre 2026 : du 18 novembre 2025 au 13 octobre 2026 (16 séances, ordinaires et extraordinaires). Le procès-verbal de la séance du 10 novembre 2026 n'était pas encore publié à cette date ; il sera versé à sa publication. La séance extraordinaire du 5 mai 2026 ne contenait aucun engagement au sens de la définition ci-dessus (un PPCMOI et un projet de règlement) : elle compte pour zéro, et c'est écrit.</p>
+    <p><strong>Des verdicts prudents, par règle.</strong> Aucun verdict n'est décerné sans pièce lue. Les règlements ne sont marqués « tenue » que lorsqu'un avis de promulgation publié par la Municipalité constate leur entrée en vigueur ou leur approbation finale ; les autres règlements adoptés restent « en cours » en attendant cette pièce — même si, dans les faits, la plupart sont sans doute déjà en vigueur. Une demande à un gouvernement reste « en cours » tant qu'aucune réponse n'est publiée. Les verdicts « rompue » et « jamais appliquée » exigent des pièces fortes (un abandon constaté ; une échéance passée et un effet jamais venu) : aucun engagement de la première année de ce conseil n'y répond au 30 novembre 2026, et le registre le dit plutôt que de forcer le spectacle.</p>
+    <p><strong>Les textes.</strong> Le texte officiel complet de chaque résolution demeure celui du procès-verbal publié par la Municipalité, à l'adresse indiquée sur chaque carte. Les citations du dispositif peuvent être abrégées aux clauses opératives (coupures marquées « […] ») ; les résumés sont marqués comme tels.</p>
+    <p><strong>Qui tient ce registre.</strong> Ce registre est tenu par un tiers — Alexandre Vautour Gagnon, citoyen de Sainte-Martine — à partir de documents publics de la Municipalité. Il n'engage pas la Municipalité, ne remplace aucun de ses registres officiels, et ne constitue pas un avis juridique. Pour le tenir à jour : à chaque nouveau procès-verbal publié, ses engagements sont versés et les jalons des engagements antérieurs sont rattachés — la veille municipale qui alimente ce site passe déjà sur ces publications. Si tu détiens une pièce qui contredit un verdict — un avis, un bilan, une réponse — elle peut être versée au registre : la contestation y a sa place, datée et sourcée comme le reste.</p>
+  </section>
+
+  <section>
+    <h2>Prouver un engagement sans tout livrer</h2>
+    <p>Ce registre est un ensemble scellé : ses 97 sceaux se résument en une racine de Merkle. La page <a href="preuve-merkle.html">La preuve partielle par arbre de Merkle</a> s’en sert comme démonstration : elle prouve qu’un engagement précis appartient au registre — sa feuille et quelques empreintes sœurs, recalculées dans ton navigateur — sans avoir à transmettre les 96 autres.</p>
+  </section>
+</main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const echapper = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const GENESE = '0'.repeat(64);
+const CLASSES = { 'tenue': 'v-tenue', 'en cours': 'v-encours', 'rompue': 'v-rompue', 'jamais appliquée': 'v-jamais', 'sans suite mesurable': 'v-sanssuite' };
+const SEGMENTS = { 'tenue': 'seg-tenue', 'en cours': 'seg-encours', 'rompue': 'seg-rompue', 'jamais appliquée': 'seg-jamais', 'sans suite mesurable': 'seg-sanssuite' };
+const ORDRE = ['tenue', 'en cours', 'rompue', 'jamais appliquée', 'sans suite mesurable'];
+
+function propre(v) {
+  if (v === null || v === undefined || v === '') return '—';
+  return String(v).replace(/\s*\|\s*/g, ' / ').replace(/\s+/g, ' ').trim();
+}
+function texteCanonique(m) {
+  return [m.id, m.resolution, m.date_seance, m.titre, m.engagement, propre(m.echeance), propre(m.montant), m.source, m.verdict].join(' | ');
+}
+async function sha256hex(texte) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+const pct = (n, total) => (n / total * 100).toFixed(1).replace('.', ',') + ' %';
+
+async function charger() {
+  const reponse = await fetch('assets/registre-engagements-sainte-martine.jsonl');
+  if (!reponse.ok) throw new Error('registre introuvable');
+  const texte = await reponse.text();
+  const maillons = texte.split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
+
+  // Recalcul intégral de la chaîne, ici, dans le navigateur du visiteur.
+  let prev = GENESE;
+  let conforme = true;
+  for (const m of maillons) {
+    if (m.prev !== prev) { conforme = false; break; }
+    const recalcule = await sha256hex(prev + texteCanonique(m));
+    if (recalcule !== m.sceau) { conforme = false; break; }
+    prev = recalcule;
+  }
+  const verdictChaine = conforme
+    ? `<span class="ok"><strong>MATCH</strong> — la chaîne entière (${maillons.length} maillons) vient d'être recalculée dans ton navigateur : aucun engagement, aucun verdict n'a été modifié depuis son scellement.</span>`
+    : '<span class="ko"><strong>ÉCART</strong> — le recalcul ne concorde pas : le registre présenté ici a été altéré.</span>';
+  $('etat-chaine').innerHTML = verdictChaine;
+
+  // Baromètre recalculé depuis le registre.
+  const total = maillons.length;
+  const compte = {};
+  for (const m of maillons) compte[m.verdict] = (compte[m.verdict] || 0) + 1;
+  let html = `<p><strong>${total} engagements</strong> versés au registre (séances du 18 novembre 2025 au 13 octobre 2026, état au 30 novembre 2026) :</p><div class="barre" role="img" aria-label="Baromètre des promesses recalculé depuis le registre">`;
+  for (const v of ORDRE) if (compte[v]) html += `<div class="${SEGMENTS[v]}" style="width:${(compte[v] / total * 100).toFixed(1)}%"></div>`;
+  html += '</div><table class="barometre"><tr><th>Verdict</th><th>Nombre</th><th>Part</th></tr>';
+  for (const v of ORDRE) html += `<tr><td><span class="badge ${CLASSES[v]}">${v}</span></td><td>${compte[v] || 0}</td><td>${pct(compte[v] || 0, total)}</td></tr>`;
+  html += `</table><p>Empreinte de tête du registre : <code>${prev}</code></p><p>${verdictChaine}</p>`;
+  $('barometre').innerHTML = html;
+
+  // Liste des engagements, séance par séance, en ordre chronologique.
+  const parSeance = new Map();
+  for (const m of maillons) {
+    if (!parSeance.has(m.date_seance)) parSeance.set(m.date_seance, []);
+    parSeance.get(m.date_seance).push(m);
+  }
+  const dateLisible = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
+  let liste = '';
+  for (const [date, items] of [...parSeance.entries()].sort()) {
+    const genres = [...new Set(items.map((m) => m.seance))].join(' et ');
+    liste += `<h3>Séance ${genres === 'ordinaire' ? 'ordinaire' : genres} du ${dateLisible(date)} — ${items.length} engagement${items.length > 1 ? 's' : ''}</h3>`;
+    for (const m of items) {
+      liste += `<article class="engagement"><h3>${echapper(m.titre)}</h3>` +
+        `<p class="meta">Résolution ${echapper(m.resolution)} · ${dateLisible(m.date_seance)} · <span class="badge ${CLASSES[m.verdict]}">${echapper(m.verdict)}</span></p>` +
+        `<p>${echapper(m.engagement)}</p>` +
+        (m.echeance ? `<p class="meta">Échéance : ${echapper(m.echeance)}</p>` : '') +
+        (m.montant ? `<p class="meta">Montant : ${echapper(m.montant)}</p>` : '') +
+        `<div class="piece"><strong>Pièce du verdict :</strong> ${echapper(m.verdict_piece)}</div>` +
+        `<p class="meta">Maillon ${echapper(m.id)} · sceau <code>${echapper(m.sceau)}</code><br>` +
+        `<a href="${echapper(m.source)}" rel="noopener">Procès-verbal officiel (sainte-martine.ca)</a></p></article>`;
+    }
+  }
+  $('liste-engagements').innerHTML = liste;
+}
+
+charger().catch(() => {
+  const e = $('etat-chaine');
+  if (e) e.textContent = 'Le recalcul en ligne n\'a pas pu charger le registre ; les chiffres ci-dessus sont ceux du registre au 30 novembre 2026, revérifiables hors ligne avec le programme publié.';
+});
+</script>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+<script>
+(function(){ "use strict";
+  var zone = document.getElementById("etat-chaine");
+  if (!zone || !window.MutationObserver) return;
+  var obs = new MutationObserver(function(){
+    if (zone.textContent.indexOf("MATCH") !== -1 && !zone.querySelector(".tampon-verifie")) {
+      var t = document.createElement("span");
+      t.className = "tampon-verifie"; t.textContent = "Vérifié";
+      zone.insertBefore(t, zone.firstChild);
+      zone.insertBefore(document.createTextNode(" "), t.nextSibling);
+    }
+  });
+  obs.observe(zone, { childList: true, characterData: true, subtree: true });
+})();
+</script>
+</body>
+</html>

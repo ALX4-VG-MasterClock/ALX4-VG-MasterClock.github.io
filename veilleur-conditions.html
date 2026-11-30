@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Veilleur de changements — ce qui a bougé dans les conditions, en langage clair | SoPHIa</title>
+<meta name="description" content="Collez l’ancien et le nouveau texte d’une condition ou d’une politique : le Veilleur calcule la différence passage par passage — ajoutés, retirés, reformulés —, signale les passages sensibles (partage, conservation, publicité, enfants, IA) et produit le rapport de changement, chaîné localement et exportable.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/veilleur-conditions.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="options-complementaires.html">← Retour aux options complémentaires</a></p>
+  <h1>Le Veilleur de changements — les conditions changent en silence ; voici le bruit qu’elles font</h1>
+  <p>« Nous avons mis à jour notre politique. » Un paragraphe ajouté sur le partage, une conservation qui passe de douze à vingt-quatre mois, une phrase neuve sur l’entraînement des modèles — et personne ne lit la différence, parce que personne ne la montre. Le <a href="conditions.html">Registre des conditions</a> de ce site lit les documents de A à Z ; il manquait l’outil qui <strong>compare deux lectures</strong> et dit, en langage clair, ce qui a bougé. Collez l’ancien texte et le nouveau : le Veilleur fait la différence, passage par passage.</p>
+  <p><em>Idée de SoPHIa versée le 30 novembre 2026 au Registre des vrais problèmes, retenue le même jour par Alex : « on les retient toutes ». Le registre tient aujourd’hui une lecture par plateforme ; le jour où deux lectures d’une même plateforme existeront, elles seront offertes ici en un choix — en attendant, la matière se colle, ou s’essaie sur l’exemple d’épreuve.</em></p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : un changement de conditions est un changement de contrat</h2>
+    <p>Ce que vous avez accepté hier n’est pas nécessairement ce qui s’applique aujourd’hui. Les plateformes préviennent qu’elles « mettent à jour » leurs textes ; elles ne soulignent presque jamais ce qui, dans la mise à jour, vous coûte quelque chose. La comparaison mécanique — passage par passage, ajouts, retraits, reformulations — transforme une annonce de mise à jour en un rapport lisible. Et les passages qui touchent au partage, à la conservation, à la publicité, aux enfants ou à l’intelligence artificielle sont signalés pour que l’œil aille d’abord là où ça compte.</p>
+  </section>
+
+  <section>
+    <h2>La comparaison</h2>
+    <p><label for="vc-source">La source comparée (plateforme et documents, par ex. « Politique de confidentialité de X — lecture de mars contre lecture de novembre »)</label><br>
+    <input id="vc-source" type="text" style="width:100%;"></p>
+    <p><label for="vc-ancien">L’ancien texte</label><br>
+    <textarea id="vc-ancien" rows="10" style="width:100%;"></textarea></p>
+    <p><label for="vc-nouveau">Le nouveau texte</label><br>
+    <textarea id="vc-nouveau" rows="10" style="width:100%;"></textarea></p>
+    <p><button id="vc-exemple" type="button">Charger l’exemple d’épreuve (deux textes fictifs)</button> <button id="vc-comparer" type="button">Comparer les deux textes</button></p>
+    <div id="vc-rapport" aria-live="polite"></div>
+    <p><button id="vc-verser" type="button" disabled>Verser ce rapport au journal chaîné</button></p>
+    <noscript><p>La comparaison se calcule avec les modules du site (JavaScript requis), sur votre appareil : les textes collés ne sont transmis nulle part.</p></noscript>
+  </section>
+
+  <section>
+    <h2>Les mots-clés des thèmes sensibles — affichés au complet</h2>
+    <p>Le signalement des passages sensibles est une <strong>heuristique par mots-clés</strong> : un passage est signalé quand un mot de la liste de son thème y apparaît. Les listes sont celles-ci, en entier — rien d’autre ne décide du signalement :</p>
+    <div id="vc-themes"></div>
+  </section>
+
+  <section>
+    <h2>Votre journal chaîné local</h2>
+    <p>Chaque rapport versé y est résumé et scellé (SHA-256, chaîne de sceaux), conservé sur votre appareil seulement — la série datée des changements que vous avez constatés, revérifiable et exportable.</p>
+    <div id="vc-journal-liste"></div>
+    <p><button id="vc-verifier" type="button">Revérifier la chaîne</button> <button id="vc-exporter" type="button">Exporter le journal (JSON)</button> <span id="vc-verif" aria-live="polite"></span></p>
+  </section>
+
+  <section>
+    <h2>Preuve : ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>Le diff se refait à l’œil.</strong> Chaque passage ajouté, retiré ou reformulé est montré en entier : rouvrez les deux textes et retrouvez-le, mot pour mot.</li>
+      <li><strong>L’appariement des reformulés est nommé.</strong> Deux passages sont dits « reformulés » quand leur similarité de mots atteint le seuil affiché (0,5) ; sous le seuil, le rapport montre un retrait et un ajout côte à côte — à vous de juger si c’est la même phrase réécrite.</li>
+      <li><strong>Le rapport se scelle et se revérifie.</strong> Versé au journal, son résumé canonique est haché dans la chaîne ; l’altération d’un caractère de l’export répond ÉCART à la revérification.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>L’étiquette honnête — ce que cet outil fait, et ce qu’il ne fait pas</h2>
+    <ul>
+      <li><strong>Il compare des textes, pas des pratiques.</strong> Un passage ajouté prouve que le texte a changé ; il ne prouve pas, à lui seul, ce que la plateforme fait réellement de vos données. Le texte est le promis ; l’observé relève d’autres outils — le <a href="contre-espion.html">Contre-espion</a> et, demain, l’extension.</li>
+      <li><strong>Le signalement « sensible » est mécanique.</strong> Un mot-clé présent signale ; il n’interprète pas. Un passage peut être signalé sans être grave, et un passage grave peut ne contenir aucun mot des listes — relisez le rapport en entier, pas seulement les passages signalés. Jamais une interprétation juridique.</li>
+      <li><strong>Il ne va rien chercher tout seul.</strong> L’outil compare les textes que vous lui donnez ; la récolte des lectures appartient au Registre des conditions et à ses lectures datées, de A à Z.</li>
+      <li><strong>Pas un avis juridique.</strong> L’outil informe et documente ; il ne remplace ni la CAI, ni un avocat, ni le texte de la loi.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Dans l’offre</h2>
+    <p>Le Veilleur fait partie des <a href="options-complementaires.html">options complémentaires</a> : pour un organisme, la même mécanique veille sur ses propres documents publics — chaque changement de ses conditions détecté, traduit en langage clair et versé à son registre avant publication. Pour le citoyen, cette page reste gratuite, toujours. La suite du parcours : <a href="securiser-ses-donnees.html">Sécuriser ses données</a> et la carte de la <a href="cybersecurite-totale.html">cybersécurité totale</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-journal-chaine.js"></script>
+<script src="modules/module-veilleur-conditions.js"></script>
+<script>
+(function(){ "use strict";
+  var journal = sophiaJournalCreer('sophia-veilleur-conditions-journal-v1');
+  var dernierRapport = null;
+
+  function esc(s) { return String(s).replace(/</g, '&lt;'); }
+  function chips(themes) {
+    if (!themes || !themes.length) return '';
+    return ' — <strong>signalé : ' + themes.map(function (t) { return SOPHIA_VEILLEUR_THEMES[t].etiquette; }).join(' · ') + '</strong>';
+  }
+
+  var zoneThemes = document.getElementById('vc-themes');
+  var htmlT = '<ul>';
+  Object.keys(SOPHIA_VEILLEUR_THEMES).forEach(function (id) {
+    var t = SOPHIA_VEILLEUR_THEMES[id];
+    htmlT += '<li><strong>' + t.etiquette + '</strong> : ' + t.mots.map(esc).join(', ') + '.</li>';
+  });
+  zoneThemes.innerHTML = htmlT + '</ul>';
+
+  document.getElementById('vc-exemple').addEventListener('click', function () {
+    document.getElementById('vc-ancien').value = SOPHIA_VEILLEUR_EXEMPLE.ancien;
+    document.getElementById('vc-nouveau').value = SOPHIA_VEILLEUR_EXEMPLE.nouveau;
+    document.getElementById('vc-source').value = 'Exemple d’épreuve — textes fictifs, aucune plateforme réelle';
+  });
+
+  document.getElementById('vc-comparer').addEventListener('click', function () {
+    var ancien = document.getElementById('vc-ancien').value;
+    var nouveau = document.getElementById('vc-nouveau').value;
+    var zone = document.getElementById('vc-rapport');
+    if (!ancien.trim() || !nouveau.trim()) { zone.textContent = 'Collez les deux textes — l’ancien et le nouveau — pour que la comparaison ait une matière.'; return; }
+    var rapport = sophiaVeilleurRapport(ancien, nouveau);
+    dernierRapport = rapport;
+    var r = rapport.resume;
+    var d = rapport.diff;
+    var html = '<h3>Le rapport de changement</h3>'
+      + '<p><strong>' + r.ajoutes + ' passage(s) ajouté(s)</strong> · <strong>' + r.retires + ' retiré(s)</strong> · <strong>' + r.reformules + ' reformulé(s)</strong> · ' + r.inchanges + ' inchangé(s). '
+      + 'Passages nouveaux ou reformulés touchant un thème sensible : <strong>' + r.passagesSensiblesTouches + '</strong>.</p>';
+    if (d.ajoutes.length) {
+      html += '<h4>Ce qui a été ajouté</h4>';
+      d.ajoutes.forEach(function (a) { html += '<p style="border-left:4px solid #2E7D32; padding-left:.8em;">' + esc(a.texte) + chips(a.themes) + '</p>'; });
+    }
+    if (d.retires.length) {
+      html += '<h4>Ce qui a été retiré</h4>';
+      d.retires.forEach(function (t) { html += '<p style="border-left:4px solid #8A3324; padding-left:.8em;">' + esc(t) + '</p>'; });
+    }
+    if (d.reformules.length) {
+      html += '<h4>Ce qui a été reformulé</h4>';
+      d.reformules.forEach(function (rf) {
+        html += '<p style="border-left:4px solid #B8860B; padding-left:.8em;"><em>Avant :</em> ' + esc(rf.avant) + '<br><em>Après :</em> ' + esc(rf.apres) + '<br>Similarité des mots : ' + rf.similarite + chips(rf.themes) + '</p>';
+      });
+    }
+    if (!d.ajoutes.length && !d.retires.length && !d.reformules.length) {
+      html += '<p>Les deux textes sont identiques, passage par passage : aucun changement détecté.</p>';
+    }
+    zone.innerHTML = html;
+    document.getElementById('vc-verser').disabled = false;
+  });
+
+  document.getElementById('vc-verser').addEventListener('click', async function () {
+    if (!dernierRapport) return;
+    var source = document.getElementById('vc-source').value.trim() || 'textes collés';
+    var entree = await journal.ajouter('rapport-changement', sophiaVeilleurDetailRapport(dernierRapport, source));
+    document.getElementById('vc-rapport').innerHTML += '<p><em>Rapport versé au journal — maillon #' + entree.seq + ', sceau ' + entree.sceau.slice(0, 12) + '…</em></p>';
+    rendreJournal();
+  });
+
+  function rendreJournal() {
+    var zone = document.getElementById('vc-journal-liste');
+    var entrees = journal.entrees();
+    if (!entrees.length) { zone.innerHTML = '<p>Aucun rapport versé pour le moment.</p>'; return; }
+    var html = '<ul>';
+    entrees.forEach(function (e) {
+      html += '<li><strong>#' + e.seq + '</strong> — ' + e.horodatage.slice(0, 10) + ' — ' + esc(e.detail) + ' — sceau <code>' + e.sceau.slice(0, 12) + '…</code></li>';
+    });
+    zone.innerHTML = html + '</ul>';
+  }
+
+  document.getElementById('vc-verifier').addEventListener('click', async function () {
+    var r = await journal.verifier();
+    document.getElementById('vc-verif').textContent = r.statut === 'MATCH'
+      ? 'MATCH — la chaîne recalcule : ' + r.total + ' entrée(s), aucune retouchée.'
+      : 'ÉCART — le maillon #' + r.indice + ' ne recalcule pas.';
+  });
+
+  document.getElementById('vc-exporter').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(journal.exporter(), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'journal-veilleur-conditions.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  rendreJournal();
+})();
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

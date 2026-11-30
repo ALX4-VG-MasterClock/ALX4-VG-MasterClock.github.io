@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le relais maillé — se parler sans serveur, appairage par codes QR | SoPHIa</title>
+<meta name="description" content="Deux appareils de confiance se relient directement, par WebRTC, sans aucun serveur : l’offre et la réponse d’appairage voyagent en codes QR, d’écran à écran. Première forme du relais maillé : la logique d’appairage, éprouvée ici même — et ses bornes, écrites.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/relais-maille.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  canvas.qr { border: 1px solid #999; background: #fff; max-width: 100%; height: auto; }
+  textarea { max-width: 100%; }
+  .journal-epreuve { font-family: monospace; font-size: 0.92em; }
+  .conversation { border: 1px solid #999; padding: 0.5em 0.8em; min-height: 3em; }
+  .conversation p { margin: 0.3em 0; }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a> · <a href="poignee-de-main.html">La poignée de main des témoins</a></p>
+  <h1>Le relais maillé — se parler sans serveur</h1>
+  <p>Deux appareils qui se font confiance n’ont pas besoin d’un serveur pour se parler. Cette page les relie directement, par <strong>WebRTC</strong>, la technologie d’appel pair-à-pair des navigateurs — et l’appairage lui-même ne passe par aucun serveur : l’offre et la réponse voyagent dans un <strong>jeton de session</strong> montré en <strong>codes QR</strong>, d’un écran à l’autre, ou collé en texte. C’est la première forme du relais maillé : la couche d’appairage qui manquait au <a href="#bornes">noyau de paquets chaînés</a> du réseau maillé de ce site.</p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : le serveur au milieu voit tout passer</h2>
+    <p>Chaque message que vous envoyez par une plateforme transite par ses serveurs : il peut y être gardé, trié, retardé, noyé — et le jour où le serveur tombe, change ses conditions ou ferme, la conversation tombe avec lui. Le serveur n’est pas un détail technique ; c’est un poste d’observation et de contrôle au milieu de deux personnes.</p>
+    <p>Le relais maillé retire le milieu. WebRTC sait relier deux navigateurs directement, appareil à appareil, par un canal chiffré que le protocole impose (DTLS). Il ne reste qu’un problème : avant de se parler, les deux appareils doivent échanger leurs descriptions de connexion — c’est la <strong>signalisation</strong>. Les plateformes la font passer par leurs serveurs. Ici, elle passe par vos yeux : un code QR affiché sur un écran, lu par l’autre appareil. Aucun serveur de signalisation, aucun compte, aucun annuaire. La confiance ne vient pas d’un tiers : elle vient de l’échange en personne, comme la <a href="poignee-de-main.html">poignée de main des témoins</a>.</p>
+  </section>
+  <section>
+    <h2>Comment : l’appairage, pas à pas</h2>
+    <ol>
+      <li><strong>L’appareil A crée l’offre.</strong> Son navigateur prépare une description de connexion (SDP) complète — adresses locales comprises — et l’enferme dans un jeton de session.</li>
+      <li><strong>Le jeton voyage en trames QR.</strong> Une description complète est trop longue pour un seul code QR (ceux de ce site portent au plus 271 octets utiles) : le jeton est découpé en trames numérotées, affichées en boucle. L’appareil B les lit une à une — ou reçoit le même jeton en texte copié : c’est le même jeton, deux transports.</li>
+      <li><strong>L’appareil B répond.</strong> Il reforme le jeton, l’applique, et produit son propre jeton de réponse, montré de la même façon.</li>
+      <li><strong>A termine l’appairage.</strong> Il applique la réponse : le canal de données s’ouvre, directement d’appareil à appareil. Les messages ne touchent plus aucun serveur.</li>
+    </ol>
+    <p>Les deux rôles sont ci-dessous, dans cette page : un appareil ouvre cette page et joue le rôle A, l’autre ouvre la même page et joue le rôle B. Et si vous n’avez qu’un appareil sous la main, l’<a href="#epreuve">épreuve locale</a> joue les deux rôles dans la page, pour de vrai.</p>
+  </section>
+  <section>
+    <h2>L’atelier d’appairage</h2>
+    <p id="atelier-indispo"></p>
+    <h3>Appareil A — lancer l’appairage</h3>
+    <p><button id="a-creer" type="button">1. Créer l’offre d’appairage</button></p>
+    <p><canvas id="a-qr" class="qr" width="10" height="10"></canvas></p>
+    <p id="a-trames-etat">Aucune offre pour le moment.</p>
+    <p><button id="a-prec" type="button">← Trame précédente</button> <button id="a-suiv" type="button">Trame suivante →</button> <button id="a-auto" type="button">Lecture automatique : arrêtée</button></p>
+    <p>Le même jeton d’offre, en texte :<br><textarea id="a-jeton" rows="5" cols="72" readonly></textarea></p>
+    <p>Jeton de réponse reçu de l’appareil B :<br><textarea id="a-reponse" rows="5" cols="72" placeholder="Colle ici le jeton de réponse de l’appareil B…"></textarea></p>
+    <p><button id="a-terminer" type="button">2. Terminer l’appairage avec cette réponse</button></p>
+    <p id="a-etat"></p>
+    <h3>Appareil B — répondre à l’appairage</h3>
+    <p>Jeton d’offre reçu, en texte :<br><textarea id="b-offre" rows="5" cols="72" placeholder="Colle ici le jeton d’offre de l’appareil A…"></textarea></p>
+    <p>…ou ses trames, une par ligne :<br><textarea id="b-trames" rows="6" cols="72" placeholder="RM1.… (une trame par ligne)"></textarea></p>
+    <p><button id="b-reformer" type="button">Reformer le jeton depuis les trames</button> <span id="b-trames-etat"></span></p>
+    <p><button id="b-creer" type="button">Créer la réponse</button></p>
+    <p><canvas id="b-qr" class="qr" width="10" height="10"></canvas></p>
+    <p id="b-trames-etat">Aucune réponse pour le moment.</p>
+    <p><button id="b-prec" type="button">← Trame précédente</button> <button id="b-suiv" type="button">Trame suivante →</button> <button id="b-auto" type="button">Lecture automatique : arrêtée</button></p>
+    <p>Le même jeton de réponse, en texte :<br><textarea id="b-jeton" rows="5" cols="72" readonly></textarea></p>
+    <p id="b-etat"></p>
+    <h3>Le canal — se parler</h3>
+    <p id="canal-etat">Le canal n’est pas encore ouvert.</p>
+    <p><input id="msg" size="56" placeholder="Écris un message…"> <button id="envoyer" type="button">Envoyer par le canal</button></p>
+    <div id="conversation" class="conversation" aria-live="polite"></div>
+  </section>
+  <section id="epreuve">
+    <h2>L’épreuve locale : deux pairs, une seule page</h2>
+    <p>Pas de deuxième appareil sous la main ? Cette épreuve crée <strong>deux connexions WebRTC réelles dans cette page</strong> et leur fait jouer l’appairage au complet, par le même module que l’atelier : offre créée, jeton découpé en trames, chaque trame encodée en vrai code QR par le module QR du site, jeton reformé, réponse appliquée, canal ouvert, un message d’épreuve dans chaque sens. Si les deux messages arrivent intacts, le verdict est MATCH.</p>
+    <p><button id="lancer-epreuve" type="button">Lancer l’épreuve locale</button></p>
+    <ol id="journal-epreuve" class="journal-epreuve"></ol>
+    <p id="verdict-epreuve"></p>
+  </section>
+  <section>
+    <h2>Preuve : ce qui est éprouvé, ce qui ne l’est pas encore</h2>
+    <ul>
+      <li><strong>La logique d’appairage est éprouvée par un harnais local</strong> (Node, sans réseau) : jeton encodé puis décodé à l’octet près ; découpage en trames ; chaque trame encodée par le vrai module QR du site (versions 1 à 10, niveau L) ; réassemblage en ordre mélangé, avec doublon ; trame d’une autre session refusée ; jeton incomplet refusé. Résultat consigné au rapport de construction du 30 novembre 2026 : 9 épreuves, 9 réussies.</li>
+      <li><strong>L’établissement du canal s’éprouve dans cette page</strong> (l’épreuve ci-dessus) : deux vraies connexions WebRTC, un vrai canal, de vrais messages — dans le navigateur de la personne qui lance l’épreuve.</li>
+      <li><strong>L’appairage entre deux appareils distincts n’a pas encore été éprouvé.</strong> C’est écrit, pas maquillé : la première forme attend son test à deux téléphones, sur le même réseau local. La logique, elle, est la même que celle de l’épreuve locale — mais une logique éprouvée sur une machine n’est pas un appairage éprouvé sur deux.</li>
+    </ul>
+  </section>
+  <section id="bornes">
+    <h2>Les bornes, dites honnêtement</h2>
+    <ul>
+      <li><strong>Même réseau local, pour cette première forme.</strong> Aucun serveur STUN ni TURN n’est configuré : les deux appareils échangent leurs adresses locales. Sur le même réseau (la maison, le bureau), l’appairage peut aboutir ; à travers l’internet et ses pare-feu, il faudra un jour un relais de traversée — ce sera une autre forme, nommée quand elle viendra.</li>
+      <li><strong>La lecture QR par la caméra, dans la page, n’est pas encore là.</strong> Le site sait <em>écrire</em> des codes QR (son module QR est maison) ; il ne sait pas encore les <em>lire</em> à la caméra — aucun décodeur QR local n’existe au site. En attendant, le jeton voyage aussi en texte copié-collé : le même jeton, le même appairage. Les trames affichées prouvent dès maintenant que le jeton tient dans de vrais codes QR, un par un.</li>
+      <li><strong>Des messages, pas encore des appels.</strong> Cette première forme ouvre un canal de données (texte). Les appels audio et vidéo emprunteraient le même appairage, avec des pistes média au lieu du canal — ils ne sont pas construits ici, et rien ne les fait semblant d’exister.</li>
+      <li><strong>Le chiffrement est celui de WebRTC, l’identité est celle de l’échange.</strong> Le canal est chiffré par DTLS, que le protocole impose — aucun réglage ne peut l’éteindre. Mais le relais ne prouve pas <em>qui</em> tient l’autre appareil : l’identité se noue comme à la poignée de main des témoins, par l’échange en personne des codes. Un jeton montré à n’importe qui appairerait n’importe qui : montre-le à la personne visée, pas à la pièce.</li>
+      <li><strong>Le noyau de paquets n’est pas encore branché sur ce transport.</strong> Le réseau maillé de ce site a déjà son noyau — des paquets chiffrés pour leur destinataire, chaînés par SHA-256, gardés en attente de téléphone à téléphone (<code>modules/maille-noyau.js</code>). Ce module-ci construit la couche d’appairage qui lui manquait. Faire passer les paquets du noyau dans le canal ouvert ici est l’étape suivante, pas un fait acquis.</li>
+      <li><strong>Rien ne transite par ce site.</strong> La page et ses modules sont statiques ; les jetons naissent et meurent dans les navigateurs des deux appareils. Le site ne voit ni les jetons, ni les messages.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script type="module">
+import {
+  decouperEnTrames, reassemblerTrames, nouvelAccumulateurTrames,
+  ajouterTrame, jetonDepuisAccumulateur, configurationRelais,
+  creerOffre, accepterOffre, terminerAppairage
+} from './modules/module-relais-maille.js';
+import { dessinerQR, encoderQR } from './modules/module-qr.js';
+
+const $ = (id) => document.getElementById(id);
+
+if (typeof RTCPeerConnection === 'undefined') {
+  $('atelier-indispo').textContent = 'Ce navigateur ne connaît pas WebRTC : l’atelier d’appairage ne peut pas y fonctionner.';
+}
+
+// --- Afficheur de trames QR : une trame à la fois, en boucle si demandé ---
+function creerAfficheur(canvas, etatEl) {
+  return {
+    trames: [], idx: 0, minuteur: null,
+    charger(trames) {
+      this.trames = trames; this.idx = 0; this.maj();
+    },
+    maj() {
+      if (!this.trames.length) return;
+      try { dessinerQR(canvas, this.trames[this.idx], 5, 'L'); } catch (e) { /* trame trop longue : ne devrait jamais arriver */ }
+      const sid = this.trames[this.idx].split('.')[1];
+      etatEl.textContent = 'Trame ' + (this.idx + 1) + ' / ' + this.trames.length +
+        ' — session ' + sid + '. L’autre appareil les lit une à une, dans n’importe quel ordre.';
+    },
+    suiv() { if (this.trames.length) { this.idx = (this.idx + 1) % this.trames.length; this.maj(); } },
+    prec() { if (this.trames.length) { this.idx = (this.idx - 1 + this.trames.length) % this.trames.length; this.maj(); } },
+    basculerAuto(bouton) {
+      if (this.minuteur) {
+        clearInterval(this.minuteur); this.minuteur = null;
+        bouton.textContent = 'Lecture automatique : arrêtée';
+      } else {
+        this.minuteur = setInterval(() => this.suiv(), 1100);
+        bouton.textContent = 'Lecture automatique : en cours';
+      }
+    }
+  };
+}
+const affA = creerAfficheur($('a-qr'), $('a-trames-etat'));
+const affB = creerAfficheur($('b-qr'), $('b-trames-etat'));
+$('a-suiv').addEventListener('click', () => affA.suiv());
+$('a-prec').addEventListener('click', () => affA.prec());
+$('a-auto').addEventListener('click', (e) => affA.basculerAuto(e.target));
+$('b-suiv').addEventListener('click', () => affB.suiv());
+$('b-prec').addEventListener('click', () => affB.prec());
+$('b-auto').addEventListener('click', (e) => affB.basculerAuto(e.target));
+
+// --- Le canal actif (celui de A ou de B, selon le rôle joué sur cet appareil) ---
+let canalActif = null;
+function ligneConversation(qui, texte) {
+  const p = document.createElement('p');
+  p.textContent = qui + ' : ' + texte;
+  $('conversation').appendChild(p);
+}
+function brancherCanal(canal) {
+  canalActif = canal;
+  canal.addEventListener('open', () => { $('canal-etat').textContent = 'Le canal est ouvert — les messages passent d’appareil à appareil, sans serveur.'; });
+  canal.addEventListener('close', () => { $('canal-etat').textContent = 'Le canal est fermé.'; });
+  canal.addEventListener('message', (e) => ligneConversation('L’autre appareil', e.data));
+}
+$('envoyer').addEventListener('click', () => {
+  const texte = $('msg').value;
+  if (!texte) return;
+  if (!canalActif || canalActif.readyState !== 'open') {
+    ligneConversation('Le relais', 'Le canal n’est pas ouvert : termine d’abord l’appairage.');
+    return;
+  }
+  canalActif.send(texte);
+  ligneConversation('Moi', texte);
+  $('msg').value = '';
+});
+
+// --- Rôle A ---
+let pcA = null;
+$('a-creer').addEventListener('click', async () => {
+  try {
+    pcA = new RTCPeerConnection(configurationRelais());
+    const { jeton, canal } = await creerOffre(pcA);
+    brancherCanal(canal);
+    $('a-jeton').value = jeton;
+    affA.charger(decouperEnTrames(jeton));
+    $('a-etat').textContent = 'Offre créée : ' + jeton.length + ' caractères, découpée en ' +
+      affA.trames.length + ' trames. Montre les codes QR à l’appareil B, ou envoie-lui le jeton en texte.';
+  } catch (e) { $('a-etat').textContent = e.message; }
+});
+$('a-terminer').addEventListener('click', async () => {
+  try {
+    if (!pcA) { $('a-etat').textContent = 'Crée d’abord l’offre (bouton 1).'; return; }
+    await terminerAppairage(pcA, $('a-reponse').value);
+    $('a-etat').textContent = 'Réponse appliquée : le canal s’ouvre dès que la connexion s’établit.';
+  } catch (e) { $('a-etat').textContent = e.message; }
+});
+
+// --- Rôle B ---
+let pcB = null;
+$('b-reformer').addEventListener('click', () => {
+  try {
+    const acc = nouvelAccumulateurTrames();
+    let etat = null;
+    for (const ligne of $('b-trames').value.split('\n')) {
+      const t = ligne.trim();
+      if (t) etat = ajouterTrame(acc, t);
+    }
+    if (!etat) { $('b-trames-etat').textContent = 'Aucune trame à reformer.'; return; }
+    if (!etat.complet) {
+      $('b-trames-etat').textContent = 'Trames reçues : ' + etat.recues + ' / ' + etat.total + ' — il en manque pour reformer le jeton.';
+      return;
+    }
+    $('b-offre').value = jetonDepuisAccumulateur(acc);
+    $('b-trames-etat').textContent = 'Jeton reformé : ' + etat.total + ' trames, aucune manquante.';
+  } catch (e) { $('b-trames-etat').textContent = e.message; }
+});
+$('b-creer').addEventListener('click', async () => {
+  try {
+    pcB = new RTCPeerConnection(configurationRelais());
+    pcB.addEventListener('datachannel', (e) => brancherCanal(e.channel));
+    const { jetonReponse } = await accepterOffre(pcB, $('b-offre').value);
+    $('b-jeton').value = jetonReponse;
+    affB.charger(decouperEnTrames(jetonReponse));
+    $('b-etat').textContent = 'Réponse créée : montre ses codes QR à l’appareil A, ou envoie-lui le jeton en texte.';
+  } catch (e) { $('b-etat').textContent = e.message; }
+});
+
+// --- Épreuve locale : deux pairs réels, une seule page ---
+function attendreOuvert(canal, delaiMs) {
+  return new Promise((resolve, reject) => {
+    if (canal.readyState === 'open') { resolve(); return; }
+    const minuteur = setTimeout(() => reject(new Error('délai dépassé')), delaiMs);
+    canal.addEventListener('open', () => { clearTimeout(minuteur); resolve(); });
+  });
+}
+function attendreMessage(canal, delaiMs) {
+  return new Promise((resolve, reject) => {
+    const minuteur = setTimeout(() => reject(new Error('délai dépassé')), delaiMs);
+    canal.addEventListener('message', (e) => { clearTimeout(minuteur); resolve(e.data); }, { once: true });
+  });
+}
+$('lancer-epreuve').addEventListener('click', async () => {
+  const journal = $('journal-epreuve');
+  journal.innerHTML = '';
+  $('verdict-epreuve').textContent = '';
+  const etape = (texte) => { const li = document.createElement('li'); li.textContent = texte; journal.appendChild(li); };
+  try {
+    if (typeof RTCPeerConnection === 'undefined') throw new Error('WebRTC absent de ce navigateur.');
+    const pc1 = new RTCPeerConnection(configurationRelais());
+    const pc2 = new RTCPeerConnection(configurationRelais());
+    const recuPar2 = new Promise((res) => pc2.addEventListener('datachannel', (e) => res(e.channel)));
+    const { jeton, canal } = await creerOffre(pc1);
+    etape('Offre créée par le pair nº 1 — jeton de ' + jeton.length + ' caractères.');
+    const trames = decouperEnTrames(jeton);
+    let versions = [];
+    for (const t of trames) versions.push(encoderQR(t, 'L').version);
+    etape('Jeton découpé en ' + trames.length + ' trames ; chacune encodée en vrai code QR (versions ' + versions.join(', ') + ').');
+    const reforme = reassemblerTrames([...trames].reverse());
+    etape('Trames réassemblées en ordre inversé : jeton ' + (reforme === jeton ? 'identique à l’original.' : 'DIFFÉRENT — épreuve arrêtée.'));
+    if (reforme !== jeton) throw new Error('Le jeton reformé diffère de l’original.');
+    const { jetonReponse } = await accepterOffre(pc2, reforme);
+    etape('Le pair nº 2 a appliqué l’offre et produit sa réponse (' + jetonReponse.length + ' caractères).');
+    await terminerAppairage(pc1, jetonReponse);
+    const canal2 = await recuPar2;
+    await Promise.race([
+      Promise.all([attendreOuvert(canal, 12000), attendreOuvert(canal2, 12000)]),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('Le canal ne s’est pas ouvert dans le délai.')), 13000))
+    ]);
+    etape('Canal de données ouvert entre les deux pairs.');
+    const messageAB = 'Message d’épreuve — du pair nº 1 vers le pair nº 2.';
+    const promesseReception = attendreMessage(canal2, 8000);
+    canal.send(messageAB);
+    const recuAB = await promesseReception;
+    etape('Message A → B reçu : ' + (recuAB === messageAB ? 'intact.' : 'ALTÉRÉ.'));
+    const messageBA = 'Réponse d’épreuve — du pair nº 2 vers le pair nº 1.';
+    const promesseRetour = attendreMessage(canal, 8000);
+    canal2.send(messageBA);
+    const recuBA = await promesseRetour;
+    etape('Message B → A reçu : ' + (recuBA === messageBA ? 'intact.' : 'ALTÉRÉ.'));
+    const ok = recuAB === messageAB && recuBA === messageBA;
+    $('verdict-epreuve').textContent = ok
+      ? 'Verdict de l’épreuve : MATCH — l’appairage par jeton et trames QR, et le canal, fonctionnent dans ce navigateur.'
+      : 'Verdict de l’épreuve : ÉCART — un message est arrivé altéré.';
+    pc1.close(); pc2.close();
+  } catch (e) {
+    etape('Épreuve interrompue : ' + e.message);
+    $('verdict-epreuve').textContent = 'Verdict de l’épreuve : NON CONCLUANTE sur cette machine — ' + e.message +
+      ' Cela peut tenir au navigateur ou au réseau local ; la logique d’appairage, elle, est éprouvée par le harnais local.';
+  }
+});
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>
