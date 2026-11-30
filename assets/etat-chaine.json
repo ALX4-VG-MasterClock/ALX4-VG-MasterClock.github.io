@@ -1,9 +1,9 @@
 {
- "maillons": 5143,
- "dernier_maillon": 5142,
- "sceau_dernier": "546f6c55d8c8bcf9ce5a0c383e5ebd451b58c638f1434671d04d5fc2bdd381d7",
- "digest_cumule": "2ec4975bfdbbd9f92cd1402e1c389c8a5133bcea621c472fdce6d1fba15f8c0c",
- "mis_a_jour": "2026-11-30T11:46:27-05:00",
+ "maillons": 5145,
+ "dernier_maillon": 5144,
+ "sceau_dernier": "f2eda5e2afa21cc4534361f5255b6158d208941730fceee5483127915fa51579",
+ "digest_cumule": "c7a93cc71a641c86e44a46eff20d0a8da7b799cf7f20ab074c72244fc08746d1",
+ "mis_a_jour": "2026-11-30T13:53:56-05:00",
  "propriete": {
   "createur": "Alexandre Vautour Gagnon",
   "qualite": "concepteur indépendant de systèmes et développeur",

@@ -1,0 +1,120 @@
+/* ==========================================================================
+   VISAGE V13 — « LES IMAGES SONT LA SPEC » (30 novembre 2026)
+   Couche posée APRÈS visage-images-v12.css. Correction de mandat d'Alex
+   (30 nov. 13 h 58) : les images approuvées au live sont la spécification
+   littérale des pages — reproduire leurs compositions, fidèlement, sans
+   élaborer au-delà. La v13 ne rajoute aucun élément : elle RECOMPOSE ce
+   que la v12 avait construit, par déplacements d'éléments existants
+   (accueil) et par la matière exacte des images de famille.
+   1. Accueil : le premier écran devient la composition de l'image —
+      bandeau de navigation en haut avec le logotype en lettrage à
+      gauche, maxime à gauche, la ligne de la chaîne (le détail du
+      compteur) en sous-titre à sa place, l'appel à l'action dessous,
+      la ligne d'ancrage et la descente en ligne fine au bas de
+      l'écran ; la spirale est à droite, dans l'art (hero13, écrans
+      approuvés dont le texte cuit est DISSOUS — voir le rapport).
+      Le coquillage, le compteur et le sceau vivent sous le premier
+      écran, dans la suite du héros.
+   2. Journal : la bande de l'image, à son ratio natif et sans cadre,
+      posée sur le champ étoilé de l'image ; titre réel centré dessous.
+   3. Conversation : la page ENTIÈRE composée comme son image — fond
+      cristallin marine plein cadre (mode sombre), médaillon-spirale
+      en haut au centre, la conversation posée sur la matière dans un
+      panneau translucide bordé d'or, comme la fenêtre de l'image.
+   4. Registre : le traitement v12 tient, inchangé.
+   Double mode toujours. Aucun contenu retiré : voir le verdict de
+   densité au rapport v13.
+   ========================================================================== */
+
+/* ---------- 1. ACCUEIL — le premier écran de l'image ---------- */
+/* L'art ne couvre que le premier écran ; la suite du héros porte sa
+   propre matière (dégradé marine / crème), en continuité de ton. */
+.visage-hero .v12-art{height:100svh;bottom:auto;}
+.visage-hero .v12-art-img{object-position:50% 50%;}
+@media (max-width:719px){
+  .visage-hero .v12-art-clair.v12-art-mobile,
+  :root[data-theme="sombre"] .visage-hero .v12-art-sombre.v12-art-mobile{object-position:50% 50%;}
+}
+
+/* Le bandeau de l'image : voile de tête derrière la navigation posée */
+.v12-nav{
+  background:linear-gradient(180deg, rgba(250,246,238,.55) 0%, rgba(250,246,238,0) 100%);
+  padding-bottom:26px;
+}
+:root[data-theme="sombre"] .v12-nav{
+  background:linear-gradient(180deg, rgba(3,10,19,.50) 0%, rgba(3,10,19,0) 100%);
+}
+/* Le logotype en lettrage, à gauche du bandeau — la marque de l'image */
+.v12-nav .phi-logotype{margin:0;line-height:0;flex:none;}
+.v12-nav .phi-logotype .lk-svg{height:46px;width:auto;display:block;}
+@media (max-width:719px){
+  .v12-nav .phi-logotype .lk-svg{height:36px;}
+}
+
+/* La pile du premier écran : maxime, sous-titre, action, ligne de bas */
+body > section.visage-hero{padding-top:0;}
+.visage-hero .phi-ouverture-in{
+  min-height:100svh;margin-top:0;
+  padding:104px clamp(20px,5.5vw,84px) 14px;
+}
+.visage-hero .visage-maxime{margin-top:clamp(140px,19svh,190px);}
+.visage-hero .phi-compteur-detail{
+  margin:10px 0 0 6px;max-width:35em;
+  font-size:1.1rem;line-height:1.55;color:#42596B;
+}
+:root[data-theme="sombre"] .visage-hero .phi-compteur-detail{color:#B9C9D9;}
+.visage-hero .v12-cta-ligne{margin-top:20px;}
+.visage-hero .phi-ancrage{
+  margin-top:auto;align-self:center;text-align:center;padding-top:14px;
+  font-size:.93rem;line-height:1.35;
+}
+.visage-hero .phi-descente{align-self:center;margin-top:6px;}
+
+@media (max-width:719px){
+  .visage-hero .phi-ouverture-in{padding-top:84px;}
+  .visage-hero .visage-maxime{margin-top:12svh;}
+}
+
+/* La suite du héros : coquillage, compteur et sceau, sous le premier écran */
+.v13-suite{
+  position:relative;z-index:2;
+  padding:72px clamp(20px,5.5vw,84px) 80px;
+  background:linear-gradient(180deg,#0B2136 0%,#081A2C 34%);
+}
+:root:not([data-theme="sombre"]) .v13-suite{
+  background:linear-gradient(180deg,#EDE6D6 0%,#F4F1EA 34%);
+}
+.v13-suite .phi-coquillage{margin-top:0;}
+
+/* ---------- 2. JOURNAL — la bande sur son champ étoilé ---------- */
+.v12-masthead{
+  margin:0 0 30px;padding:0 0 42px;text-align:center;
+  background:#081A2C url("art/champ13-journal.webp") center top/cover no-repeat;
+  border-radius:18px;overflow:hidden;
+}
+:root:not([data-theme="sombre"]) .v12-masthead{background:#FAF6EE;}
+.v12-masthead .v12-masthead-bande{
+  width:100%;height:auto;object-fit:initial;
+  border:0;border-radius:0;box-shadow:none;
+}
+:root:not([data-theme="sombre"]) .v12-masthead .v12-bande-clair{box-shadow:none;}
+.v12-masthead-titre{text-align:center;margin-top:26px;}
+.v12-masthead-sous{text-align:center;}
+
+/* ---------- 3. CONVERSATION — la page entière de l'image ---------- */
+:root[data-theme="sombre"] body{
+  background:#050D18 url("art/fond13-conversation.webp") center top/cover fixed no-repeat;
+}
+:root[data-theme="sombre"] #p-cerveau{
+  background:rgba(6,15,27,.60);
+  border:1px solid rgba(201,162,39,.38);border-radius:20px;
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+  backdrop-filter:blur(4px);
+}
+:root:not([data-theme="sombre"]) #p-cerveau{
+  background:rgba(255,253,246,.68);
+  border:1px solid rgba(138,100,20,.35);border-radius:20px;
+  box-shadow:0 30px 80px rgba(21,46,77,.14);
+  backdrop-filter:blur(4px);
+}
+.oracle-entete .v12-medaillon{width:min(330px,72vw);}

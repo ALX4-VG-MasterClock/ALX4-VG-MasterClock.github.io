@@ -1,0 +1,191 @@
+/* ==========================================================================
+   VISAGE V12 — « POUSSE ENCORE » (30 novembre 2026)
+   Couche posée APRÈS visage-images.css (v11) : elle ne retire rien de la v11,
+   elle change la COMPOSITION.
+   1. Accueil : le héros sort du <main>, devient le premier enfant du <body>,
+      plein cadre (100vw) dès le premier pixel. La matière du fond n'est plus
+      une approximation SVG : c'est l'image approuvée par Alex en live
+      (direction 3 élaborée), recadrée depuis le diptyque des deux écrans et
+      traitée (voir le rapport v12) — écran sombre pour le mode sombre, écran
+      clair pour le mode clair, déclinaisons portrait pour le mobile.
+      Le texte reste du texte réel par-dessus : logotype en lettrage, maxime
+      Bodoni, compteur et sceau calculés en direct.
+      Des couches SVG de la v11, les strates et la spirale se retirent du
+      héros (la photographie les porte, en mieux) ; la poussière d'or reste,
+      en appoint animé.
+   2. Navigation minimale POSÉE SUR l'image (boutons réels du routeur +
+      le vrai bouton Menu par procuration) — jamais un bloc avant le héros.
+   3. Journal : la bande de l'image de famille (arc de chaîne d'or, spirale
+      centrale, constellations) ouvre l'édition, titre réel dessous.
+   4. Conversation : le médaillon-spirale lumineux de son image de famille
+      devient le sceau de l'en-tête, au-dessus du logotype en lettrage.
+   5. Registre : les chiffres RÉELS du registre, recalculés depuis le même
+      fichier que le baromètre, présentés en cartes d'acte sous le titre —
+      la composition de son image (fioriture, titre, cartes), sans aucune
+      donnée inventée.
+   Double mode toujours. Aucun contenu retiré : voir le verdict de densité
+   au rapport v12.
+   ========================================================================== */
+
+/* ---------- 1 à 2. ACCUEIL — le héros plein cadre ---------- */
+/* Note de chantier : la page porte un bloc de style hérité
+   (body{margin:2.2cm}, reste d'un export de document) qui décale TOUT le
+   site de 83,15 px — la v11 vivait dedans. Le héros v12 s'en extrait par
+   marges négatives symétriques, sans toucher à la marge du reste de la
+   page : quand le héros se replie (autre panneau), la page retrouve
+   exactement sa géométrie v11. */
+body > section.visage-hero{
+  position:relative;z-index:45;
+  width:100vw!important;max-width:none!important;
+  margin:-83.15px -83.15px 0!important;
+  min-height:100svh;
+  border-bottom:1px solid rgba(201,162,39,.35);
+  overflow:hidden;
+  background:#081A2C;
+}
+/* À partir de 1280 px, le site réserve sa colonne à l'arbre
+   (body{padding-left:266px} — la règle qui gagne dans style.css) :
+   le héros la recouvre entièrement, l'arbre réapparaît après lui. */
+@media (min-width:1280px){
+  body > section.visage-hero{margin-left:-349.15px!important;}
+}
+:root:not([data-theme="sombre"]) body > section.visage-hero{background:#F4F1EA;}
+
+/* L'art approuvé, en couche de fond */
+.visage-hero .v12-art{position:absolute;inset:0;z-index:0;overflow:hidden;}
+.visage-hero .v12-art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:none;}
+.visage-hero .v12-art-clair.v12-art-bureau{display:block;}
+:root[data-theme="sombre"] .visage-hero .v12-art-clair{display:none;}
+:root[data-theme="sombre"] .visage-hero .v12-art-sombre.v12-art-bureau{display:block;}
+@media (max-width:719px){
+  .visage-hero .v12-art-bureau{display:none!important;}
+  .visage-hero .v12-art-clair.v12-art-mobile{display:block;object-position:50% 8%;}
+  :root[data-theme="sombre"] .visage-hero .v12-art-clair.v12-art-mobile{display:none;}
+  :root[data-theme="sombre"] .visage-hero .v12-art-sombre.v12-art-mobile{display:block;object-position:50% 8%;}
+}
+/* Voiles de lisibilité, par mode */
+.visage-hero .v12-art::after{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg, rgba(244,241,234,.38) 0%, rgba(244,241,234,0) 55%),
+    linear-gradient(180deg, rgba(244,241,234,.30) 0%, rgba(244,241,234,0) 26%, rgba(244,241,234,0) 78%, rgba(244,241,234,.55) 100%);}
+:root[data-theme="sombre"] .visage-hero .v12-art::after{
+  background:
+    linear-gradient(90deg, rgba(3,10,19,.52) 0%, rgba(3,10,19,0) 58%),
+    linear-gradient(180deg, rgba(3,10,19,.42) 0%, rgba(3,10,19,0) 26%, rgba(3,10,19,0) 74%, rgba(3,10,19,.62) 100%);}
+
+/* Les couches SVG v11 se retirent du héros ; la poussière d'or reste en appoint */
+.visage-hero .visage-strates,
+.visage-hero .visage-spirale{display:none!important;}
+.visage-hero .visage-poussiere{opacity:.85;}
+
+/* La pile de contenu : à gauche, comme le titre de l'image approuvée */
+.visage-hero .phi-ouverture-in{
+  position:relative;z-index:2;
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+  padding:104px clamp(20px,5.5vw,84px) 54px;
+}
+.visage-hero .phi-logotype{margin:0;}
+.visage-hero .visage-maxime{text-align:left;margin-top:20px;text-shadow:0 2px 34px rgba(0,0,0,.38);}
+:root:not([data-theme="sombre"]) .visage-hero .visage-maxime{text-shadow:0 1px 0 rgba(255,255,255,.45),0 2px 26px rgba(250,246,238,.6);}
+.visage-hero .visage-maxime-filet{margin-left:6px;}
+.visage-hero .phi-coquillage{margin:26px 0 0;}
+.visage-hero .phi-donnees{align-items:flex-start;text-align:left;margin-top:30px;}
+.visage-hero .phi-sceau{align-items:flex-start;text-align:left;}
+.visage-hero .phi-descente{align-self:flex-start;}
+
+/* L'appel à l'action, dans la langue du bouton de l'image */
+.v12-cta-ligne{margin:26px 0 0;}
+.v12-cta{
+  display:inline-block;padding:.95rem 2.1rem;border-radius:10px;
+  font:600 1.06rem/1 var(--cv-greffe,inherit);letter-spacing:.01em;text-decoration:none;
+  color:#0B2136;background:linear-gradient(180deg,#E7CD85,#C9A227);
+  box-shadow:0 10px 30px rgba(138,100,20,.35),inset 0 1px 0 rgba(255,255,255,.55);
+}
+:root[data-theme="sombre"] .v12-cta{
+  color:#F2E7C8;background:rgba(5,14,25,.42);
+  border:1px solid rgba(231,205,133,.85);
+  box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 22px rgba(201,162,39,.22);
+  backdrop-filter:blur(3px);
+}
+.v12-cta:hover,.v12-cta:focus-visible{filter:brightness(1.07);}
+
+/* Navigation minimale posée SUR l'image */
+.v12-nav{
+  position:absolute;top:0;left:0;right:0;z-index:5;
+  display:flex;align-items:center;gap:14px;
+  padding:16px clamp(16px,4vw,44px);
+}
+.v12-nav-liens{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end;}
+.v12-nav button{
+  appearance:none;border:1px solid transparent;background:transparent;cursor:pointer;
+  font:600 .98rem/1 var(--cv-greffe,inherit);letter-spacing:.01em;
+  color:#152E4D;padding:.62rem .8rem;border-radius:999px;
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+:root[data-theme="sombre"] .v12-nav button{color:#EFE7D2;text-shadow:0 1px 10px rgba(0,0,0,.65);}
+.v12-nav button:hover,.v12-nav button:focus-visible{border-color:rgba(201,162,39,.65);background:rgba(201,162,39,.12);}
+.v12-nav .v12-nav-menu{border-color:rgba(138,100,20,.45);}
+:root[data-theme="sombre"] .v12-nav .v12-nav-menu{border-color:rgba(231,205,133,.5);}
+@media (max-width:860px){ .v12-nav-liens{display:none;} .v12-nav{justify-content:flex-start;} }
+
+/* ---------- 3. JOURNAL — la bande de l'image de famille ouvre l'édition ---------- */
+.v12-masthead{margin:0 0 30px;}
+.v12-masthead-bande{
+  display:block;width:100%;height:clamp(120px,17vw,190px);object-fit:cover;object-position:50% 42%;
+  border-radius:16px;border:1px solid rgba(201,162,39,.4);
+  box-shadow:0 16px 44px rgba(3,10,19,.35);
+}
+.v12-masthead .v12-bande-clair{display:none;}
+:root:not([data-theme="sombre"]) .v12-masthead .v12-bande-sombre{display:none;}
+:root:not([data-theme="sombre"]) .v12-masthead .v12-bande-clair{display:block;box-shadow:0 16px 44px rgba(21,46,77,.16);}
+.v12-masthead-titre{
+  font-family:"Bodoni Moda","Playfair Display",serif;font-optical-sizing:none;
+  font-weight:600;font-size:clamp(2.4rem,5.4vw,3.9rem);line-height:1.04;
+  margin:22px 0 0;color:var(--or-clair,#E9C766);letter-spacing:.01em;
+}
+:root:not([data-theme="sombre"]) .v12-masthead-titre{color:#152E4D;}
+.v12-masthead-sous{margin:8px 0 0;font-size:1.06rem;color:var(--cv-attenue,#9FB4C4);}
+:root:not([data-theme="sombre"]) .v12-masthead-sous{color:#42596B;}
+
+/* ---------- 4. CONVERSATION — le médaillon de l'image de famille ---------- */
+.oracle-entete .v12-medaillon{
+  display:block;width:min(292px,64vw);aspect-ratio:1/1;border-radius:50%;object-fit:cover;
+  margin:4px auto 14px;
+  box-shadow:0 22px 55px rgba(0,0,0,.5),0 0 0 1px rgba(201,162,39,.45),0 0 95px rgba(201,162,39,.30);
+}
+:root:not([data-theme="sombre"]) .oracle-entete .v12-medaillon{
+  box-shadow:0 22px 50px rgba(21,46,77,.35),0 0 0 1px rgba(138,100,20,.5),0 0 70px rgba(201,162,39,.25);
+}
+/* La petite spirale SVG de l'en-tête se retire : le médaillon EST la spirale. */
+.oracle-entete .oracle-spirale{display:none;}
+
+/* ---------- 5. REGISTRE — les cartes de l'acte, chiffres réels ---------- */
+.acte .titre-acte,.acte .devise{text-align:center;}
+.acte .phi-logotype{display:flex;justify-content:center;}
+.v12-cartes-acte{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin:28px 0 4px;
+}
+.v12-carte-acte{
+  background:var(--formule);border:1px solid var(--filet);border-top:3px solid var(--seg-encours);
+  border-radius:10px;padding:16px 12px 13px;text-align:center;
+}
+.v12-ca-etiquette{
+  margin:0;font:700 .74rem/1.25 var(--greffe);letter-spacing:.14em;text-transform:uppercase;color:var(--attenue);
+}
+.v12-ca-chiffre{
+  margin:6px 0 2px;font-family:"Bodoni Moda",var(--serif);font-optical-sizing:none;
+  font-weight:600;font-size:2.7rem;line-height:1;color:var(--encre);
+}
+.v12-ca-sous{margin:0;font-size:.82rem;color:var(--attenue);}
+.v12-carte-acte.v12-tenue{border-top-color:var(--v-tenue);}
+.v12-carte-acte.v12-tenue .v12-ca-chiffre{color:var(--v-tenue);}
+.v12-carte-acte.v12-encours .v12-ca-chiffre{color:var(--v-encours);}
+.v12-carte-acte.v12-sanssuite{border-top-color:var(--v-sanssuite);}
+.v12-carte-acte.v12-sanssuite .v12-ca-chiffre{color:var(--v-sanssuite);}
+@media (max-width:760px){ .v12-cartes-acte{grid-template-columns:1fr 1fr;} }
+
+@media (prefers-reduced-motion: reduce){
+  .visage-hero .visage-poussiere{display:none;}
+}
