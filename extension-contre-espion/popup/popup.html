@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Espion inverse</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1>Espion inverse</h1>
+  <p class="sous-titre">Le chemin inverse : ce qui est parti de la page que vous regardez, vers qui, quand, pourquoi — et ce que vous pouvez faire.</p>
+</header>
+
+<section id="resume" aria-live="polite">
+  <p id="resume-texte">Observation en cours…</p>
+  <p id="resume-page" class="page"></p>
+</section>
+
+<section id="zone-nouveaux" hidden>
+  <h2>⚠ Changement silencieux sur ce site</h2>
+  <p>Ce site a déjà été visité. Les destinataires suivants n'y avaient <strong>jamais</strong> été vus avant cette visite — ni le site ni eux n'ont prévenu :</p>
+  <div id="liste-nouveaux"></div>
+</section>
+
+<section>
+  <h2>Destinataires observés</h2>
+  <div id="liste-destinataires"></div>
+  <p id="aucun" class="discret" hidden>Aucune requête tierce observée pour cette page pour l'instant. Rechargez la page, puis rouvrez cette fenêtre.</p>
+</section>
+
+<section>
+  <h2>Journal chaîné local</h2>
+  <p class="discret">Le reçu de visite : date, site, destinataires observés. Il reste sur votre appareil, scellé entrée par entrée (SHA-256 chaîné). Rien ne part nulle part.</p>
+  <div class="boutons">
+    <button id="btn-verser" type="button">Verser cette page au journal</button>
+    <button id="btn-verifier" type="button">Vérifier le journal</button>
+    <button id="btn-exporter" type="button">Exporter le journal (JSON)</button>
+    <button id="btn-piece" type="button">Exporter la pièce (relevé lisible)</button>
+    <button id="btn-regles" type="button">Mes règles debout…</button>
+  </div>
+  <p id="journal-etat" class="discret" aria-live="polite"></p>
+</section>
+
+<footer>
+  <p class="discret">Observation seulement : l'extension lit les adresses des requêtes, jamais le contenu des pages. Le blocage est éteint par défaut — chaque interrupteur est votre geste, réversible en tout temps.</p>
+</footer>
+
+<script src="../lib/logique.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
