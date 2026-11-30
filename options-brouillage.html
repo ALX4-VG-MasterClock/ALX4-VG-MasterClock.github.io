@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trois options de brouillage — désactivées par défaut | SoPHIa</title>
+<meta name="description" content="Le bruit actif, le brouilleur sémantique et le mode intimité : trois options de brouillage construites à la demande, désactivées par défaut, étiquetées honnêtement — ce qu’elles font, ce qu’elles ne font pas, et ce que vous pouvez vérifier vous-même.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/options-brouillage.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Trois options de brouillage — désactivées par défaut</h1>
+  <p>Ces trois outils existent parce qu'ils ont été demandés, puis décidés : le 29 novembre 2026, la règle a été posée — <strong>tout se construit</strong>, et ce qui brouille devient une <strong>option</strong> : on demande aux gens ce qu'ils veulent, on ne leur impose rien. Chacune des trois options ci-dessous est donc <strong>désactivée par défaut</strong> — l'interrupteur est sous vos yeux, à OFF, et rien ne se passe tant que vous ne l'ouvrez pas vous-même. Chacune porte son étiquette honnête : ce qu'elle fait, ce qu'elle ne fait pas, et ce qu'elle ne promet pas. Elles prolongent la page <a href="espion-dans-votre-poche.html">L'espion dans votre poche</a> : là où l'espion travaille sur vos capacités, ces options travaillent sur ce que <em>vous</em> exposez.</p>
+</header>
+<main>
+  <section>
+    <h2>Option 1 — Le Bruit actif</h2>
+    <p><em>Source : proposition de la série du 29 novembre 2026 (texte 22) — « livraison de données synthétiques "bruit" pour empoisonner le profilage ». D'abord écartée par posture, puis construite comme option sur la décision du même soir.</em></p>
+    <h3>Pourquoi</h3>
+    <p>Le profilage se nourrit de signaux : vos recherches, vos visites, vos centres d'intérêt apparents. Si ces signaux sont les seuls qu'un pisteur reçoit, le profil est net. L'idée du bruit est simple : la personne qui le choisit ajoute, à ce qu'elle expose elle-même, des signaux synthétiques variés qui rendent le profil moins lisible. C'est un geste que certains posent déjà à la main — chercher des sujets qui ne les concernent pas. Cet outil le rend délibéré, mesuré et consigné.</p>
+    <h3>Comment</h3>
+    <p>Vous choisissez une graine (un mot ou une phrase à vous) et un nombre d'entrées. Le module génère alors, <strong>sur votre appareil</strong>, un journal de requêtes et d'intérêts synthétiques — variés, datés, dérivés de votre graine : la même graine redonne le même journal. Vous pouvez l'exporter (fichier JSON) ou l'effacer. Le journal porte son étiquette dans son en-tête même : <em>synthétique</em>, généré localement, à votre demande.</p>
+    <h3>L'étiquette honnête</h3>
+    <ul>
+      <li><strong>Ce module n'envoie rien, à personne.</strong> Aucune requête vers un tiers, aucun clic publicitaire, aucune diffusion automatique. Depuis une page web, le bruit reste local ; la forme qui diffuse réellement vers les plateformes exigerait une extension de navigateur — un terrain occupé depuis 2014 (AdNauseam) — et ce n'est pas celle-ci.</li>
+      <li><strong>Jamais au nom d'autrui, jamais un faux sceau.</strong> Le bruit ne porte que sur ce que vous exposez vous-même ; il ne fabrique ni preuve, ni chambre, ni activité présentée comme réelle.</li>
+      <li><strong>Efficacité non garantie.</strong> Aucune mesure ne permet de promettre que ce bruit dégradera un profil réel. C'est un geste posé en connaissance de cause, pas une promesse de résultat.</li>
+    </ul>
+    <p><label><input type="checkbox" id="opt-bruit"> J'active l'option Bruit actif (désactivée par défaut)</label></p>
+    <p>
+      <label>Graine <input type="text" id="bruit-graine" value="ma graine à moi" disabled></label>
+      <label>Nombre d'entrées <input type="number" id="bruit-nombre" value="25" min="1" max="100" disabled></label>
+      <button type="button" id="bruit-generer" disabled>Générer le journal de bruit</button>
+      <button type="button" id="bruit-exporter" disabled>Exporter (JSON)</button>
+      <button type="button" id="bruit-effacer" disabled>Effacer</button>
+    </p>
+    <p id="bruit-compteur" role="status"></p>
+    <ol id="bruit-journal"></ol>
+    <h3>Preuve</h3>
+    <p>Ce que vous pouvez vérifier vous-même : le journal généré est sous vos yeux, entrée par entrée ; régénérez avec la même graine — les contenus reviennent à l'identique ; exportez le fichier et lisez son en-tête : il dit « synthétique ». Et pendant la génération, rien ne part : l'onglet réseau de votre navigateur reste vide, parce que le module ne fait aucun appel.</p>
+  </section>
+  <section>
+    <h2>Option 2 — Le Brouilleur sémantique</h2>
+    <p><em>Source : proposition de la série du 29 novembre 2026 (texte 36) — « empoisonnement sémantique », brouilleur actif anti-profilage. D'abord écartée par posture, puis construite comme option sur la décision du même soir.</em></p>
+    <h3>Pourquoi</h3>
+    <p>Vos textes publics — un commentaire, une annonce, une publication — sont lus par des machines avant d'être lus par des gens : segmentation en mots-clés, indexation, classement, profilage d'intérêts. Cette lecture automatique a des repères fragiles : les mots exacts et leur découpage. Une variante contrôlée de votre propre texte — synonymes, caractères invisibles dans les mots, apostrophes alternées — garde le sens entier pour un lecteur humain et fait perdre ses repères à la lecture par mots-clés.</p>
+    <h3>Comment</h3>
+    <p>Collez votre texte, choisissez vos leviers : <strong>synonymes</strong> (un dictionnaire local et borné remplace certains mots courants), <strong>caractères invisibles</strong> (des espaces à largeur nulle insérés dans les mots, au taux que vous réglez), <strong>apostrophes</strong> (alternance des formes droite et typographique). Le résultat s'affiche avec ses comptes : combien de substitutions, combien de caractères invisibles. Le bouton « Retirer les invisibles » prouve la réversibilité sur-le-champ.</p>
+    <h3>L'étiquette honnête</h3>
+    <ul>
+      <li><strong>Vos textes seulement.</strong> Cet outil sert à varier ce que vous publiez vous-même — jamais à déguiser le texte d'un autre, ni à usurper quoi que ce soit.</li>
+      <li><strong>Le sens reste le vôtre.</strong> Les substitutions sont des variations, pas des équivalences parfaites : relisez le résultat avant de le publier, il sort sous votre nom.</li>
+      <li><strong>Le canal peut défaire le brouillage.</strong> Plusieurs plateformes retirent les caractères invisibles à la publication ; les synonymes, eux, voyagent avec le texte. Efficacité anti-profilage non garantie, ici non plus.</li>
+      <li><strong>Aucun sceau, aucune preuve.</strong> Ce module ne touche à aucune chaîne et ne signe rien : il varie un texte, il ne l'atteste pas.</li>
+    </ul>
+    <p><label><input type="checkbox" id="opt-semantique"> J'active l'option Brouilleur sémantique (désactivée par défaut)</label></p>
+    <p><textarea id="sem-source" rows="4" cols="72" disabled>Il est important de garder la main sur ses données : ce texte utilise des mots que les machines classent rapidement, et je veux décider moi-même de ce qu'elles en retiennent.</textarea></p>
+    <p>
+      <label><input type="checkbox" id="sem-synonymes" checked disabled> Synonymes</label>
+      <label><input type="checkbox" id="sem-apostrophes" disabled> Apostrophes</label>
+      <label>Caractères invisibles <input type="range" id="sem-taux" min="0" max="1" step="0.1" value="0.5" disabled></label>
+      <label>Graine <input type="text" id="sem-graine" value="ma graine à moi" disabled></label>
+      <button type="button" id="sem-brouiller" disabled>Brouiller mon texte</button>
+      <button type="button" id="sem-nettoyer" disabled>Retirer les invisibles</button>
+    </p>
+    <p><textarea id="sem-sortie" rows="4" cols="72" readonly placeholder="La variante apparaîtra ici."></textarea></p>
+    <p id="sem-comptes" role="status"></p>
+    <h3>Preuve</h3>
+    <p>Ce que vous pouvez vérifier vous-même : les comptes affichés correspondent au résultat (les caractères invisibles se comptent en retirant, puis en comparant les longueurs) ; « Retirer les invisibles » appliqué à une variante sans synonymes redonne votre texte d'origine, caractère pour caractère ; et le texte brouillé, lu à voix haute, dit exactement ce que vous vouliez dire.</p>
+  </section>
+  <section>
+    <h2>Option 3 — Le Mode intimité (la forme qui tient du « Caméléon »)</h2>
+    <p><em>Source : proposition de la série du 29 novembre 2026 (texte 39) — le « Bouclier Caméléon ». La forme demandée présentait un leurre ; la forme construite est celle qui tient : cacher, oui — fabriquer, jamais.</em></p>
+    <h3>Pourquoi</h3>
+    <p>Il y a des moments où l'on veut que son écran ne montre rien : un appareil prêté, un regard par-dessus l'épaule, un téléphone posé sur la table. Le réflexe « Caméléon » serait de montrer un faux contenu plausible. Ce site refuse cette forme-là, et dit pourquoi : un leurre présenté comme vrai est un mensonge, et de fausses chambres porteraient de faux sceaux — exactement le geste que la mémoire cumulative chaînée existe pour dénoncer. La forme qui tient est plus simple et plus forte : <strong>chiffrer le réel, et montrer un écran neutre et vide</strong>. L'écran neutre ne dit rien. Il ne ment pas.</p>
+    <h3>Comment</h3>
+    <p>Vous écrivez ou collez une chambre d'essai, vous choisissez une phrase secrète — la vôtre, qu'aucun serveur ne voit jamais — et vous verrouillez : la chambre est chiffrée (AES-GCM, clé dérivée de votre phrase), l'affichage devient l'écran neutre, et seul le coffre chiffré subsiste. Pour rouvrir, la même phrase régénère la même clé. Une phrase fausse ne donne pas un contenu faux : elle donne un refus net, parce que le chiffrement authentifié ne s'ouvre pas à moitié.</p>
+    <h3>L'étiquette honnête</h3>
+    <ul>
+      <li><strong>Aucun leurre, aucune fausse chambre, aucun faux sceau.</strong> Quand le mode est fermé, l'écran est vide — pas déguisé. Rien de ce qui s'affiche en mode intimité ne prétend être un contenu.</li>
+      <li><strong>Votre phrase est la seule clé.</strong> Elle n'est ni envoyée, ni conservée par la page. Perdue, elle est perdue : le coffre ne se rouvrira pas, et personne — pas même ce site — ne peut le rouvrir à votre place.</li>
+      <li><strong>Cacher n'efface pas.</strong> Le mode intimité soustrait vos chambres au regard ; il ne détruit rien et ne change aucun sceau. Au déverrouillage, la chaîne se revérifie comme avant.</li>
+    </ul>
+    <p><label><input type="checkbox" id="opt-intimite"> J'active l'option Mode intimité (désactivée par défaut)</label></p>
+    <p><textarea id="int-chambre" rows="3" cols="72" disabled>Chambre d'essai — ceci est un contenu réel, à moi, que je choisis de cacher quand je verrouille.</textarea></p>
+    <p>
+      <label>Phrase secrète <input type="password" id="int-phrase" autocomplete="off" disabled></label>
+      <button type="button" id="int-verrouiller" disabled>Verrouiller (écran neutre)</button>
+      <button type="button" id="int-deverrouiller" disabled>Déverrouiller avec ma phrase</button>
+    </p>
+    <div id="int-affichage"><p>Votre chambre d'essai s'affichera ici. Au verrouillage, cette zone devient l'écran neutre et vide du mode intimité.</p></div>
+    <p id="int-statut" role="status"></p>
+    <h3>Preuve</h3>
+    <p>Ce que vous pouvez vérifier vous-même : au verrouillage, le contenu disparaît et l'écran ne montre <em>rien</em> — pas un faux contenu, un vide assumé ; essayez une mauvaise phrase : le coffre refuse de s'ouvrir, sans rien révéler ; retapez la bonne : la chambre revient, identique. Le mécanisme marche sous vos yeux ; ce qu'il protège, c'est le regard des autres, pas la vérité de vos preuves — celles-là restent scellées, jamais maquillées.</p>
+  </section>
+  <section>
+    <h2>Les bornes, dites honnêtement</h2>
+    <ul>
+      <li><strong>Désactivées par défaut, toutes les trois.</strong> C'est écrit dans la construction même : chaque option porte son interrupteur, fermé à l'arrivée, et ses contrôles sont inactifs tant que vous ne l'ouvrez pas. Recharger la page referme tout.</li>
+      <li><strong>Ce site ne récolte rien.</strong> Les trois modules calculent localement, dans votre navigateur. Aucun envoi, aucun traqueur, aucun compte. La graine et la phrase que vous tapez ne quittent pas votre appareil.</li>
+      <li><strong>Le mécanisme est prouvé, l'efficacité ne l'est pas.</strong> Chaque option démontre ce qu'elle fait — générer, varier, chiffrer — et vous pouvez le vérifier sur cette page. Aucune ne promet un résultat contre le profilage réel des plateformes : ce serait exactement le genre de promesse que ce site refuse d'écrire.</li>
+      <li><strong>Brouiller n'est pas un droit, c'est un choix.</strong> Les droits, eux, sont à la page <a href="droits.html">Tes droits</a> et s'exercent au grand jour — demandes, reçus, réponses écrites. Ces options sont un complément que chacun décide pour soi, en connaissance de cause.</li>
+      <li><strong>Pas un avis juridique.</strong> Cette page informe et outille ; elle ne remplace ni un avocat, ni la Commission d'accès à l'information, ni le texte de la loi.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+<script type="module">
+import { genererJournal, exporterJournal } from './modules/module-bruit-profilage.js';
+import { brouiller, retirerInvisibles } from './modules/module-brouilleur-semantique.js';
+import { verrouiller, deverrouiller, ECRAN_NEUTRE } from './modules/module-mode-intimite.js';
+
+function bascule(idInterrupteur, ids) {
+  const inter = document.getElementById(idInterrupteur);
+  inter.addEventListener('change', () => {
+    ids.forEach((id) => { document.getElementById(id).disabled = !inter.checked; });
+  });
+}
+bascule('opt-bruit', ['bruit-graine', 'bruit-nombre', 'bruit-generer', 'bruit-exporter', 'bruit-effacer']);
+bascule('opt-semantique', ['sem-source', 'sem-synonymes', 'sem-apostrophes', 'sem-taux', 'sem-graine', 'sem-brouiller', 'sem-nettoyer']);
+bascule('opt-intimite', ['int-chambre', 'int-phrase', 'int-verrouiller', 'int-deverrouiller']);
+
+// --- Option 1 : le Bruit actif ---
+let journalBruit = [];
+document.getElementById('bruit-generer').addEventListener('click', async () => {
+  const graine = document.getElementById('bruit-graine').value;
+  const nombre = Math.max(1, Math.min(100, parseInt(document.getElementById('bruit-nombre').value, 10) || 25));
+  journalBruit = await genererJournal(graine, nombre);
+  const ol = document.getElementById('bruit-journal');
+  ol.innerHTML = '';
+  journalBruit.forEach((e) => {
+    const li = document.createElement('li');
+    li.textContent = '[' + e.type + '] ' + e.contenu + ' — ' + e.horodatage + ' (synthétique)';
+    ol.appendChild(li);
+  });
+  document.getElementById('bruit-compteur').textContent = journalBruit.length + ' entrées synthétiques générées localement. Rien n\u2019a été envoyé.';
+});
+document.getElementById('bruit-exporter').addEventListener('click', () => {
+  if (!journalBruit.length) return;
+  const texte = exporterJournal(journalBruit, document.getElementById('bruit-graine').value);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([texte], { type: 'application/json' }));
+  a.download = 'journal-de-bruit.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById('bruit-effacer').addEventListener('click', () => {
+  journalBruit = [];
+  document.getElementById('bruit-journal').innerHTML = '';
+  document.getElementById('bruit-compteur').textContent = 'Journal effacé.';
+});
+
+// --- Option 2 : le Brouilleur sémantique ---
+document.getElementById('sem-brouiller').addEventListener('click', async () => {
+  const r = await brouiller(document.getElementById('sem-source').value, {
+    graine: document.getElementById('sem-graine').value,
+    synonymes: document.getElementById('sem-synonymes').checked,
+    apostrophes: document.getElementById('sem-apostrophes').checked,
+    invisibles: parseFloat(document.getElementById('sem-taux').value)
+  });
+  document.getElementById('sem-sortie').value = r.texte;
+  document.getElementById('sem-comptes').textContent = 'Substitutions : ' + r.substitutions + ' — caractères invisibles insérés : ' + r.invisibles + '.';
+});
+document.getElementById('sem-nettoyer').addEventListener('click', () => {
+  const sortie = document.getElementById('sem-sortie');
+  if (!sortie.value) return;
+  sortie.value = retirerInvisibles(sortie.value);
+  document.getElementById('sem-comptes').textContent = 'Caractères invisibles retirés — comparez avec votre texte d\u2019origine.';
+});
+
+// --- Option 3 : le Mode intimité ---
+let coffreIntimite = null;
+document.getElementById('int-verrouiller').addEventListener('click', async () => {
+  const phrase = document.getElementById('int-phrase').value;
+  const statut = document.getElementById('int-statut');
+  if (!phrase) { statut.textContent = 'Choisissez une phrase secrète avant de verrouiller.'; return; }
+  const chambre = document.getElementById('int-chambre').value;
+  coffreIntimite = await verrouiller([{ titre: 'Chambre d\u2019essai', contenu: chambre }], phrase);
+  document.getElementById('int-affichage').innerHTML = ECRAN_NEUTRE;
+  document.getElementById('int-chambre').value = '';
+  statut.textContent = 'Verrouillé. L\u2019écran est neutre et vide — aucun leurre, aucun faux contenu. Le coffre chiffré est gardé en mémoire de cette page seulement.';
+});
+document.getElementById('int-deverrouiller').addEventListener('click', async () => {
+  const statut = document.getElementById('int-statut');
+  if (!coffreIntimite) { statut.textContent = 'Aucun coffre à ouvrir : verrouillez d\u2019abord.'; return; }
+  try {
+    const chambres = await deverrouiller(coffreIntimite, document.getElementById('int-phrase').value);
+    document.getElementById('int-chambre').value = chambres[0].contenu;
+    document.getElementById('int-affichage').innerHTML = '<p>Chambre rouverte — le contenu réel, jamais un leurre.</p>';
+    statut.textContent = 'Déverrouillé : votre chambre est revenue, identique.';
+  } catch (e) {
+    statut.textContent = 'Phrase refusée — le coffre ne s\u2019ouvre pas, et ne révèle rien.';
+  }
+});
+</script>
+</body>
+</html>

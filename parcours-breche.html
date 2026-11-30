@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brèche annoncée : le parcours des premières 24 heures | SoPHIa</title>
+<meta name="description" content="Une plateforme annonce un incident de confidentialité. Pas de panique : un chemin daté et sourcé pour les premières 24 heures — ce que cette plateforme détient selon sa politique, les gestes immédiats dans l’ordre, et la demande qui s’applique : mes données sont-elles touchées ?">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/parcours-breche.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="agir-sur-mes-donnees.html">← Retour à T’accompagner</a></p>
+  <h1>Brèche annoncée : les premières 24 heures</h1>
+  <p>Une plateforme annonce un incident de confidentialité. La nouvelle fait peur, les conseils fusent, et l’essentiel se perd : quoi faire, dans quel ordre, et quelle question poser. Cette page tient le chemin — calme, daté, sourcé — pour la plateforme que vous choisissez.</p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : c’est au moment de la panique qu’un chemin accompagne le mieux</h2>
+    <p>Une brèche annoncée déclenche deux réflexes contraires : tout fermer dans la précipitation — et perdre les traces —, ou attendre en se disant que « ça ne doit pas être grave ». Entre les deux, il y a un parcours : constater et dater d’abord, demander et verrouiller ensuite, consigner et suivre enfin. Chaque geste a son heure parce que certains faits ne se récupèrent pas : un avis supprimé ne se réécrit pas, une question jamais posée ne reçoit jamais de réponse.</p>
+  </section>
+  <section>
+    <h2>Comment : la plateforme, ses données, vos gestes, votre demande</h2>
+    <label for="pb-plateforme">La plateforme qui a annoncé l’incident</label>
+    <select id="pb-plateforme"></select>
+    <div id="pb-donnees"></div>
+    <div id="pb-gestes"></div>
+    <h3>La demande : « mes données sont-elles touchées ? »</h3>
+    <p>Elle se génère ici, avec vos dates. Vous l’envoyez vous-même, par le canal officiel de la plateforme — rien ne part par ce site.</p>
+    <label for="pb-date-avis">Date de réception de l’avis d’incident</label>
+    <input id="pb-date-avis" type="date">
+    <label for="pb-compte">Votre compte ou identifiant chez la plateforme (facultatif)</label>
+    <input id="pb-compte" type="text" size="52">
+    <label for="pb-nom">Votre nom (facultatif — pour signer)</label>
+    <input id="pb-nom" type="text" size="52" autocomplete="name">
+    <p><button id="pb-generer" type="button">Générer la demande</button></p>
+    <pre id="pb-lettre" class="recu">La demande préparée s’affichera ici.</pre>
+    <p>
+      <button id="pb-copier" type="button" disabled>Copier la demande</button>
+      <button id="pb-telecharger" type="button" disabled>Télécharger la demande (.txt)</button>
+    </p>
+  </section>
+  <section>
+    <h2>Preuve : ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>L’avis gardé tel quel</strong> — sa date et son canal sont le point zéro de votre dossier ; comparez-y tout ce qui suivra.</li>
+      <li><strong>Les données détenues</strong> — elles viennent du <a href="conditions.html">Registre des conditions</a>, qui a lu les politiques en entier et nomme le niveau de chaque fait.</li>
+      <li><strong>La demande datée</strong> — envoyée par écrit, elle transforme une inquiétude en démarche : la réponse, ou son absence, devient un fait de dossier.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Les bornes, dites honnêtement</h2>
+    <ul>
+      <li><strong>Pas une procédure d’urgence.</strong> Si une fraude est en cours — argent qui bouge, compte déjà détourné —, la banque et les autorités passent avant cette page. Si un mot de passe a fui, le changer ne souffre aucune lecture préalable.</li>
+      <li><strong>Pas un avis juridique.</strong> Ce parcours accompagne les premières 24 heures ; il ne remplace ni la plateforme, ni la Commission d’accès à l’information, ni un professionnel.</li>
+      <li><strong>La portée des données détenues.</strong> Pour TikTok, Snapchat, Discord, Meta et X, elles viennent de la passe 1 du Registre des conditions (documents lus en entier le 3 novembre 2026). Pour les autres plateformes, ce sont les catégories de leurs outils et politiques publics, sans fait de contrat — le registre les lira à sa passe 2.</li>
+      <li><strong>Rien ne quitte votre appareil ; gratuit, toujours.</strong> Les moyens d’exercer ses droits ne se vendent pas.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-donnees-plateformes.js"></script>
+<script src="modules/module-parcours-breche.js"></script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

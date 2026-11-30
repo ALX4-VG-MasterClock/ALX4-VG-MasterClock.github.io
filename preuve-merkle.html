@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La preuve partielle par arbre de Merkle — prouver un élément sans tout livrer | SoPHIa</title>
+<meta name="description" content="Prouver qu’un engagement appartient à un registre scellé, sans livrer les 97 autres : une feuille, un court chemin d’empreintes, une racine publique — et le calcul se refait dans votre navigateur. Démonstration sur le Registre des promesses de Sainte-Martine.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/preuve-merkle.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  textarea { max-width: 100%; }
+  code { word-break: break-all; }
+  .chemin { font-family: monospace; font-size: 0.92em; }
+</style>
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a> · <a href="registre-promesses.html">Le Registre des promesses</a> · <a href="ancrage.html">Preuves et ancrages</a></p>
+  <h1>La preuve partielle par arbre de Merkle</h1>
+  <p>Pour prouver qu’<strong>un</strong> élément appartient à un ensemble scellé, il n’est pas nécessaire de livrer tout l’ensemble. Une feuille, un court chemin d’empreintes, et la racine publique de l’arbre suffisent : quiconque refait le calcul aboutit à la même racine — ou à un écart. Cette page le démontre sur un registre réel de ce site, dans votre navigateur, sans rien envoyer nulle part.</p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : tout livrer pour prouver une chose, c’est le réflexe des plateformes</h2>
+    <p>Le réflexe ordinaire est binaire : ou bien on garde tout, ou bien on montre tout. Pour prouver qu’un engagement figure bien au <a href="registre-promesses.html">Registre des promesses</a>, faudrait-il transmettre les 97 engagements, leurs textes, leurs pièces ? Pour prouver qu’un de vos documents était dans un ensemble scellé à une date donnée, faudrait-il ouvrir l’ensemble entier — y compris ce qui ne regarde pas la personne en face ?</p>
+    <p>L’arbre de Merkle casse ce faux choix. L’ensemble est résumé par une seule empreinte publique — sa <strong>racine</strong> — calculée en hachant les éléments deux à deux, niveau par niveau. Prouver un élément, c’est alors fournir cet élément et les quelques empreintes sœurs qui permettent de remonter jusqu’à la racine : pour 97 éléments, sept empreintes au plus. Le reste de l’ensemble ne voyage pas, ne s’expose pas, et n’a pas besoin d’être cru : le calcul tranche.</p>
+  </section>
+  <section>
+    <h2>Comment : la feuille, le chemin, la racine</h2>
+    <p>Les conventions, énoncées une fois pour toutes — c’est elles qui rendent le calcul refaisable par n’importe qui :</p>
+    <ul>
+      <li>Une <strong>feuille</strong> est une donnée de l’ensemble — ici, le sceau hexadécimal d’un engagement, tel qu’inscrit au registre. Son empreinte = SHA-256 du texte du sceau.</li>
+      <li>Un <strong>nœud</strong> = SHA-256 de la concaténation binaire des empreintes de ses deux enfants. Un niveau à nombre impair d’empreintes : la dernière est <strong>promue</strong> telle quelle au niveau suivant, sans duplication.</li>
+      <li>La <strong>racine</strong> est l’unique empreinte du sommet : elle résume l’ensemble entier, dans l’ordre.</li>
+      <li>La <strong>preuve</strong> d’une feuille = la feuille, son indice, la racine, et son <strong>chemin</strong> : à chaque niveau, l’empreinte sœur et son côté (gauche ou droite). Vérifier = refaire la remontée et comparer à la racine. Égalité : <strong>MATCH</strong>. Différence : <strong>ÉCART</strong>.</li>
+    </ul>
+    <p>Tout se calcule ici, dans la page, par WebCrypto (SHA-256) : le module ne fait aucun appel réseau. Le registre lui-même est un fichier de ce site, chargé depuis la même origine.</p>
+  </section>
+  <section>
+    <h2>La démonstration : le Registre des promesses, en entier, chez vous</h2>
+    <p id="demo-etat">Chargement du registre…</p>
+    <p>Racine calculée par votre navigateur :<br><code id="demo-racine">…</code></p>
+    <p>Racine consignée par le harnais local du dossier, le 30 novembre 2026, sur ce même fichier :<br><code>1a8df19097cd8f6454a33a47b8a4e55fd15712dd92a0fd54d6c387968e0982ec</code><br><span id="demo-racine-verdict"></span></p>
+    <p><label>Choisis un engagement du registre :<br><select id="demo-choix"></select></label></p>
+    <p id="demo-engagement"></p>
+    <p><button id="demo-produire" type="button">Produire la preuve de cet engagement</button></p>
+    <div id="demo-preuve-vue"></div>
+    <p>La preuve, en JSON — c’est elle qui voyage, elle seule :<br><textarea id="demo-preuve-json" rows="12" cols="72" placeholder="La preuve produite s’affichera ici. Tu peux aussi coller une preuve reçue d’ailleurs, puis la vérifier."></textarea></p>
+    <p><button id="demo-verifier" type="button">Vérifier la preuve affichée</button> <button id="demo-alterer" type="button">Altérer la feuille d’un caractère, puis revérifier</button></p>
+    <p id="demo-verdict"></p>
+  </section>
+  <section>
+    <h2>Preuve : l’épreuve consignée du module</h2>
+    <p>Avant d’arriver à cette page, le module a été éprouvé par un harnais local (Node, sans réseau), sur le jeu d’essai réel des 97 sceaux du Registre des promesses. Résultats du 30 novembre 2026, consignés au rapport de construction :</p>
+    <ul>
+      <li>Arbre construit : 97 → 49 → 25 → 13 → 7 → 4 → 2 → 1 ; racine <code>1a8df19097cd8f6454a33a47b8a4e55fd15712dd92a0fd54d6c387968e0982ec</code>, reproductible à l’identique par un deuxième calcul.</li>
+      <li>Les <strong>97 preuves d’inclusion</strong>, une par engagement : 97/97 <strong>MATCH</strong>. Chemins de 2 à 7 étapes selon la position dans l’arbre.</li>
+      <li>Feuille altérée d’un caractère : <strong>ÉCART</strong>. Racine altérée d’un caractère : <strong>ÉCART</strong>. Chemin tronqué d’une étape : <strong>ÉCART</strong>. Feuille échangée contre sa voisine : <strong>ÉCART</strong>.</li>
+      <li>Preuve sérialisée en JSON puis relue : <strong>MATCH</strong> — la preuve survit au transport.</li>
+      <li>Au total : 11 épreuves, 11 réussies. Et la démonstration ci-dessus refait le même calcul dans votre navigateur : votre racine doit égaler celle du harnais, sur le même fichier.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Les bornes, dites honnêtement</h2>
+    <ul>
+      <li><strong>La preuve prouve l’appartenance, rien de plus.</strong> Elle établit que cette feuille fait partie de l’ensemble dont la racine est celle-là. Elle ne prouve ni que le contenu de l’engagement est vrai, ni sa date, ni son auteur : c’est le travail du registre lui-même, de ses pièces et de ses ancrages.</li>
+      <li><strong>La racine doit être connue par un canal de confiance.</strong> Une preuve vérifiée contre une racine fournie par la même personne que la preuve ne vaut que ce que vaut cette racine. C’est pour cela que les racines se publient et s’<a href="ancrage.html">ancrent chez des tiers</a> : la preuve partielle s’appuie sur une racine publique, pas sur une racine racontée.</li>
+      <li><strong>L’ordre compte.</strong> La racine résume l’ensemble <em>dans l’ordre du registre</em> : réordonner les feuilles change la racine. La preuve porte donc l’indice de sa feuille.</li>
+      <li><strong>Si le registre grandit, la racine change.</strong> Chaque nouveau versement au Registre des promesses produit une nouvelle racine ; les anciennes racines restent l’histoire des états passés de l’ensemble, et les preuves se revérifient contre la racine de leur état.</li>
+      <li><strong>Rien ne quitte votre appareil.</strong> Le calcul est local ; la preuve que vous produisez ici ne regarde que vous, jusqu’à ce que vous choisissiez de la transmettre.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script type="module">
+import { construireArbre, genererPreuve, verifierPreuve } from './modules/module-preuve-merkle.js';
+
+const RACINE_CONSIGNEE = '1a8df19097cd8f6454a33a47b8a4e55fd15712dd92a0fd54d6c387968e0982ec';
+const $ = (id) => document.getElementById(id);
+let registres = [];
+let feuilles = [];
+
+function decrireEngagement(r) {
+  $('demo-engagement').textContent = r
+    ? ('Engagement ' + r.id + ' — résolution ' + r.resolution + ' (séance du ' + r.date_seance + ') : ' + r.titre)
+    : '';
+}
+
+async function charger() {
+  try {
+    const reponse = await fetch('assets/registre-engagements-sainte-martine.jsonl');
+    if (!reponse.ok) throw new Error('Le registre n’a pas répondu (HTTP ' + reponse.status + ').');
+    const texte = await reponse.text();
+    registres = texte.split('\n').map(s => s.trim()).filter(Boolean).map(s => JSON.parse(s));
+    feuilles = registres.map(r => r.sceau);
+    const arbre = await construireArbre(feuilles);
+    $('demo-racine').textContent = arbre.racine;
+    $('demo-racine-verdict').textContent = arbre.racine === RACINE_CONSIGNEE
+      ? 'MATCH — votre navigateur retrouve la racine consignée : le calcul est le même, l’ensemble est le même.'
+      : 'ÉCART avec la racine consignée — le fichier du registre a changé depuis le 30 novembre 2026 (un nouveau versement produit une nouvelle racine), ou le calcul diffère.';
+    $('demo-etat').textContent = 'Registre chargé : ' + feuilles.length + ' engagements, arbre construit en ' +
+      arbre.niveaux.length + ' niveaux (' + arbre.niveaux.map(n => n.length).join(' → ') + '), entièrement dans votre navigateur.';
+    const choix = $('demo-choix');
+    registres.forEach((r, i) => {
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = r.id + ' — résolution ' + r.resolution;
+      choix.appendChild(opt);
+    });
+    decrireEngagement(registres[0]);
+  } catch (e) {
+    $('demo-etat').textContent = 'La démonstration n’a pas pu charger le registre : ' + e.message +
+      ' (Cette page doit être ouverte depuis le site, pas comme un fichier local.)';
+  }
+}
+$('demo-choix').addEventListener('change', () => decrireEngagement(registres[Number($('demo-choix').value)]));
+
+$('demo-produire').addEventListener('click', async () => {
+  try {
+    if (!feuilles.length) { $('demo-verdict').textContent = 'Le registre n’est pas encore chargé.'; return; }
+    const indice = Number($('demo-choix').value);
+    const preuve = await genererPreuve(feuilles, indice);
+    $('demo-preuve-json').value = JSON.stringify(preuve, null, 2);
+    const vue = $('demo-preuve-vue');
+    vue.innerHTML = '';
+    const p1 = document.createElement('p');
+    p1.innerHTML = 'Feuille (sceau de l’engagement) :<br><code></code>';
+    p1.querySelector('code').textContent = preuve.feuille;
+    const p2 = document.createElement('p');
+    p2.textContent = 'Indice ' + preuve.indice + ' sur ' + preuve.nombreFeuilles + ' feuilles — chemin de ' + preuve.chemin.length + ' étape(s) :';
+    const ol = document.createElement('ol');
+    ol.className = 'chemin';
+    preuve.chemin.forEach((etape, i) => {
+      const li = document.createElement('li');
+      li.textContent = 'étape ' + (i + 1) + ' — sœur à ' + etape.cote + ' : ' + etape.empreinte;
+      ol.appendChild(li);
+    });
+    const p3 = document.createElement('p');
+    p3.innerHTML = 'Racine portée par la preuve :<br><code></code>';
+    p3.querySelector('code').textContent = preuve.racine;
+    vue.append(p1, p2, ol, p3);
+    $('demo-verdict').textContent = 'Preuve produite. Vérifie-la — puis altère la feuille et revérifie : le calcul doit basculer à ÉCART.';
+  } catch (e) { $('demo-verdict').textContent = e.message; }
+});
+
+async function verifierAffichee() {
+  try {
+    const preuve = JSON.parse($('demo-preuve-json').value);
+    const ok = await verifierPreuve(preuve);
+    $('demo-verdict').textContent = ok
+      ? 'MATCH — la remontée depuis la feuille aboutit à la racine : cet élément appartient à l’ensemble scellé, et la preuve n’a livré que lui.'
+      : 'ÉCART — la remontée depuis la feuille n’aboutit pas à la racine portée par la preuve : la feuille, le chemin ou la racine a été altéré, ou la preuve vise un autre ensemble.';
+    return ok;
+  } catch (e) {
+    $('demo-verdict').textContent = 'Preuve illisible : ' + e.message;
+    return null;
+  }
+}
+$('demo-verifier').addEventListener('click', verifierAffichee);
+$('demo-alterer').addEventListener('click', async () => {
+  try {
+    const preuve = JSON.parse($('demo-preuve-json').value);
+    if (typeof preuve.feuille !== 'string' || !preuve.feuille.length) throw new Error('La preuve affichée n’a pas de feuille à altérer.');
+    preuve.feuille = (preuve.feuille[0] === '0' ? '1' : '0') + preuve.feuille.slice(1);
+    $('demo-preuve-json').value = JSON.stringify(preuve, null, 2);
+    $('demo-verdict').textContent = 'Feuille altérée d’un caractère — revérification : ';
+    const ok = await verifierAffichee();
+    if (ok === false) $('demo-verdict').textContent = 'Feuille altérée d’un caractère → ÉCART. Un seul caractère suffit : c’est exactement ce que la preuve partielle sait voir.';
+  } catch (e) { $('demo-verdict').textContent = 'Altération impossible : ' + e.message; }
+});
+
+charger();
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire cumulative chaînée, les textes de ce site, son code, ses outils et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Révélateur de prix — comparer le prix qu’on vous montre à celui qu’on montre aux autres | SoPHIa</title>
+<meta name="description" content="Un protocole guidé de comparaison : le même produit, dans votre contexte habituel puis dans un contexte neutre. L’écart calculé est consigné dans un journal chaîné daté, et l’outil compose la demande à l’entreprise — quels renseignements ont servi à déterminer le prix qui vous a été présenté.">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/prix-de-surveillance.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="6a5d94d876a5e80ba91e7e1d0498f67ccfe8767a5a17e3a7e9714475d768a237">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="options-complementaires.html">← Retour aux options complémentaires</a></p>
+  <h1>Le Révélateur de prix — le prix qu’on vous montre n’est peut-être pas le prix</h1>
+  <p>Le prix affiché peut être calculé pour vous : votre historique, votre appareil, votre quartier — et jusqu’à une déduction sur votre capacité de payer. Le 23 novembre 2026, le Commissaire à la protection de la vie privée du Canada l’a déclaré devant le comité ETHI : la tarification algorithmique personnalisée — les <strong>« prix de surveillance »</strong> — relève de la LPRPDE, avec ses exigences de consentement valide et de finalités raisonnables, et une consultation exploratoire s’en vient. En attendant, la personne peut relever, comparer, consigner — et demander. C’est ce que cet outil conduit, pas à pas.</p>
+  <p><em>Idée de SoPHIa versée le 30 novembre 2026 au Registre des vrais problèmes, retenue le même jour par Alex : « on les retient toutes ». L’outil est guidé et manuel, et il le dit : aucun outil Web ne peut relever les prix partout à votre place.</em></p>
+</header>
+<main>
+  <section>
+    <h2>Pourquoi : un prix calculé sur vous est une décision prise avec vos données</h2>
+    <p>Un prix n’est plus seulement une étiquette : c’est de plus en plus une sortie d’algorithme, nourrie de renseignements personnels. Si le vôtre diffère de celui du voisin pour le même produit, au même moment, la différence a une matière — et cette matière, ce sont vos données. Le droit vous donne accès à vos renseignements et le moyen de demander à quoi ils servent. Encore faut-il une observation propre : deux relevés, les variables tenues, l’écart daté. Sans ça, il ne reste qu’un soupçon ; avec ça, il y a une demande.</p>
+  </section>
+
+  <section>
+    <h2>Le protocole — deux relevés, un écart</h2>
+    <p><strong>Relevé 1 — votre contexte habituel.</strong> Comme d’ordinaire : votre compte connecté, votre appareil, votre navigateur. Relevez le prix du produit visé.</p>
+    <p><strong>Relevé 2 — le contexte neutre.</strong> Le même produit, aussitôt après : fenêtre privée du navigateur, compte déconnecté — et si vous le pouvez, un autre appareil ou un autre réseau. Relevez le prix.</p>
+    <p><strong>Tenez les variables, ou notez-les.</strong> Un écart ne dit quelque chose que si le reste n’a pas bougé :</p>
+    <ul id="rp-variables"></ul>
+    <noscript><p>Le calcul d’écart se fait avec les modules du site (JavaScript requis). Le protocole, lui, tient sans script : même produit, même moment, deux contextes, variables notées.</p></noscript>
+    <form id="rp-form">
+      <p><label for="rp-produit">Le produit (nom exact, modèle, options)</label><br>
+      <input id="rp-produit" type="text" style="width:100%;"></p>
+      <p><label for="rp-vendeur">Le vendeur</label><br>
+      <input id="rp-vendeur" type="text" style="width:100%;"></p>
+      <p><label for="rp-prix-contexte">Prix relevé — contexte habituel ($)</label><br>
+      <input id="rp-prix-contexte" type="number" step="0.01" min="0"></p>
+      <p><label for="rp-prix-neutre">Prix relevé — contexte neutre ($)</label><br>
+      <input id="rp-prix-neutre" type="number" step="0.01" min="0"></p>
+      <p><label for="rp-notes">Conditions et variables notées (moment, taxes, livraison, promotions visibles)</label><br>
+      <textarea id="rp-notes" rows="2" style="width:100%;"></textarea></p>
+      <p><button id="rp-calculer" type="submit">Calculer l’écart et le consigner au journal</button></p>
+    </form>
+    <div id="rp-resultat" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>La demande à l’entreprise</h2>
+    <p>Après une comparaison consignée, ce texte se compose depuis vos relevés : quels renseignements ont servi à déterminer le prix qui vous a été présenté, et selon quelle logique. Copiez-le, complétez les crochets, envoyez-le au responsable de la protection des renseignements personnels de l’entreprise — le <a href="repertoire-rprp.html">Répertoire des RPRP</a> aide à l’adresser. Et l’<a href="horloge-de-demande.html">Horloge de demande</a> suivra le délai de réponse, jour par jour.</p>
+    <p><button id="rp-demande" type="button" disabled>Composer le texte de la demande</button></p>
+    <textarea id="rp-texte" rows="18" style="width:100%;" readonly></textarea>
+  </section>
+
+  <section>
+    <h2>Votre journal chaîné local</h2>
+    <p>Chaque comparaison consignée y est versée, scellée (SHA-256, chaîne de sceaux), conservée sur votre appareil seulement — la série datée de vos observations, revérifiable et exportable.</p>
+    <div id="rp-journal-liste"></div>
+    <p><button id="rp-verifier" type="button">Revérifier la chaîne</button> <button id="rp-exporter" type="button">Exporter le journal (JSON)</button> <span id="rp-verif" aria-live="polite"></span></p>
+  </section>
+
+  <section>
+    <h2>Preuve : ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>L’écart se recalcule à la main.</strong> Deux prix, une soustraction, un pourcentage contre le prix neutre : l’outil n’ajoute rien à l’arithmétique, il la consigne datée et scellée.</li>
+      <li><strong>La chaîne se revérifie.</strong> Modifiez un caractère du journal exporté et la revérification répondra ÉCART, au maillon fautif près.</li>
+      <li><strong>Le fondement est public.</strong> La déclaration du Commissaire fédéral du 23 novembre 2026 sur les prix de surveillance est un fait de la veille du site ; le texte de la demande nomme les droits qu’il invoque, sans les gonfler.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>L’étiquette honnête — ce que cet outil fait, et ce qu’il ne fait pas</h2>
+    <ul>
+      <li><strong>Un écart consigné est une observation datée, pas une preuve de discrimination.</strong> Un prix bouge aussi pour des raisons ordinaires — promotion, stock, moment, livraison. C’est pour cela que l’outil oblige à noter les variables : la demande qu’il compose demande une explication, elle n’accuse pas.</li>
+      <li><strong>La comparaison est manuelle.</strong> C’est vous qui relevez les deux prix ; l’outil ne navigue pas, ne se connecte à aucun compte, ne relève rien tout seul. Toute automatisation promise ailleurs devrait être regardée avec la même méfiance que les prix eux-mêmes.</li>
+      <li><strong>Le contexte « neutre » est relatif.</strong> Une fenêtre privée efface beaucoup, pas tout (l’adresse réseau demeure, par exemple). L’outil compare deux contextes nommés, pas un contexte « vrai » et un contexte « faux ».</li>
+      <li><strong>Pas un avis juridique.</strong> L’outil informe et prépare une demande ; il ne remplace ni le Commissaire, ni la CAI, ni un avocat.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Dans l’offre</h2>
+    <p>Le Révélateur fait partie des <a href="options-complementaires.html">options complémentaires</a> : pour un organisme qui vend en ligne, la même mécanique retournée devient son auto-épreuve — ses propres prix relevés sous plusieurs profils, ses écarts documentés avant qu’un régulateur ou un client ne les relève. Pour le citoyen, cette page reste gratuite, toujours. La suite du parcours : <a href="securiser-ses-donnees.html">Sécuriser ses données</a>, le <a href="contre-espion.html">Contre-espion</a>, et la carte de la <a href="cybersecurite-totale.html">cybersécurité totale</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-signature-console.js"></script>
+<script src="modules/module-journal-chaine.js"></script>
+<script src="modules/module-revelateur-prix.js"></script>
+<script>
+(function(){ "use strict";
+  var journal = sophiaJournalCreer('sophia-revelateur-prix-journal-v1');
+  var derniere = null;
+
+  var ul = document.getElementById('rp-variables');
+  SOPHIA_PRIX_VARIABLES.forEach(function (v) {
+    var li = document.createElement('li');
+    li.textContent = v;
+    ul.appendChild(li);
+  });
+
+  function rendreJournal() {
+    var zone = document.getElementById('rp-journal-liste');
+    var entrees = journal.entrees();
+    if (!entrees.length) { zone.innerHTML = '<p>Aucune comparaison consignée pour le moment.</p>'; return; }
+    var html = '<ul>';
+    entrees.forEach(function (e) {
+      html += '<li><strong>#' + e.seq + '</strong> — ' + e.horodatage.slice(0, 10) + ' — ' + e.detail.replace(/</g, '&lt;') + ' — sceau <code>' + e.sceau.slice(0, 12) + '…</code></li>';
+    });
+    zone.innerHTML = html + '</ul>';
+  }
+
+  document.getElementById('rp-form').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var c = {
+      produit: document.getElementById('rp-produit').value.trim(),
+      vendeur: document.getElementById('rp-vendeur').value.trim(),
+      prixContexte: parseFloat(document.getElementById('rp-prix-contexte').value),
+      prixNeutre: parseFloat(document.getElementById('rp-prix-neutre').value),
+      notes: document.getElementById('rp-notes').value.trim(),
+      dateReleve: new Date().toISOString().slice(0, 10)
+    };
+    var zone = document.getElementById('rp-resultat');
+    var e = sophiaPrixEcart(c.prixContexte, c.prixNeutre);
+    if (!e) { zone.textContent = 'Relevez les deux prix (des nombres, en dollars) pour calculer l’écart.'; return; }
+    var detail = sophiaPrixDetailComparaison(c);
+    var entree = await journal.ajouter('comparaison-prix', detail + (c.notes ? ' | notes=' + c.notes.replace(/[\r\n|]+/g, ' ') : ''));
+    derniere = c;
+    var phrase = e.direction === 'egal'
+      ? 'Aucun écart : les deux contextes montrent le même prix pour cette observation.'
+      : 'Écart observé : ' + Math.abs(e.absolu).toFixed(2) + ' $ ' + (e.direction === 'plus-cher' ? 'de plus' : 'de moins') + ' dans votre contexte habituel' + (e.pourcent === null ? '' : ' (' + Math.abs(e.pourcent).toFixed(2) + ' % contre le prix neutre)') + '. C’est une observation datée — les variables notées diront ce qu’elle peut porter.';
+    zone.innerHTML = '<p><strong>' + phrase + '</strong></p><p>Consignée au journal — maillon #' + entree.seq + ', sceau <code>' + entree.sceau.slice(0, 12) + '…</code></p>';
+    document.getElementById('rp-demande').disabled = false;
+    rendreJournal();
+  });
+
+  document.getElementById('rp-demande').addEventListener('click', function () {
+    if (!derniere) return;
+    document.getElementById('rp-texte').value = sophiaPrixTexteDemande(derniere) || '';
+  });
+
+  document.getElementById('rp-verifier').addEventListener('click', async function () {
+    var r = await journal.verifier();
+    document.getElementById('rp-verif').textContent = r.statut === 'MATCH'
+      ? 'MATCH — la chaîne recalcule : ' + r.total + ' entrée(s), aucune retouchée.'
+      : 'ÉCART — le maillon #' + r.indice + ' ne recalcule pas.';
+  });
+
+  document.getElementById('rp-exporter').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(journal.exporter(), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'journal-revelateur-prix.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  rendreJournal();
+})();
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

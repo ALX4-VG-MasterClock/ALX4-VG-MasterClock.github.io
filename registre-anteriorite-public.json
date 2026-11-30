@@ -1,0 +1,49 @@
+{
+  "outil": "Registre d’antériorité (SoPHIa)",
+  "version": 1,
+  "creeISO": "2026-11-30T08:55:00-05:00",
+  "description": "Registre public d’antériorité — démonstration. Les trois premiers dépôts sont des œuvres publiques d’Alexandre Vautour Gagnon, hachées depuis les fichiers mêmes du site au jour du dépôt. Seules les empreintes voyagent : jamais le contenu des œuvres des déposants.",
+  "depots": [
+    {
+      "seq": 0,
+      "dateISO": "2026-11-30T08:55:00-05:00",
+      "typeOeuvre": "Texte",
+      "titre": "Conditions d’utilisation des données d’un utilisateur — page publique du site (version 8)",
+      "auteur": "Alexandre Vautour Gagnon",
+      "empreinte": "058e445ab6c37f94e642588c5166aaf9fdbd7803855a5971054af6709a22f704",
+      "taille": 112888,
+      "prev": "GENESE",
+      "sceau": "4cf504925ae8e74854e85876cd860137e361c5fb39df5e138abc74838a058d1f",
+      "digest": "8fd0c8a4dbfcf055a8256a56f3ed838a03c5fcaf2b6f792246f19120d6e91f54"
+    },
+    {
+      "seq": 1,
+      "dateISO": "2026-11-30T08:56:00-05:00",
+      "typeOeuvre": "Texte",
+      "titre": "La mémoire cumulative chaînée — la technologie (page publique du site)",
+      "auteur": "Alexandre Vautour Gagnon",
+      "empreinte": "6c61c079501d9e23c4312bd25be10b5f2f10e814e7337ae34048cab17798b056",
+      "taille": 9658,
+      "prev": "4cf504925ae8e74854e85876cd860137e361c5fb39df5e138abc74838a058d1f",
+      "sceau": "ee0398c84ff57cb18a3fc855af9201d72325549a568d5c4473b12dd7d9181810",
+      "digest": "e173538b1737c2df9ff51d2dd92b83752679b791a59e2906103bf2aa6dde92d7"
+    },
+    {
+      "seq": 2,
+      "dateISO": "2026-11-30T08:57:00-05:00",
+      "typeOeuvre": "Document",
+      "titre": "Droits d’auteur — site et code source (avis de droits du site)",
+      "auteur": "Alexandre Vautour Gagnon",
+      "empreinte": "62860a90546867f4beef95632e4829ffd7e559e1e92a62ad2e473f53ad8afda8",
+      "taille": 1030,
+      "prev": "ee0398c84ff57cb18a3fc855af9201d72325549a568d5c4473b12dd7d9181810",
+      "sceau": "9a3df0421ffa8ef2e4996b6bef2ca161acf8bb5f9af4b511a59965053026d4b8",
+      "digest": "a24306af1536594dea50858904860d25add3537988ce48dfbc39f3d8c55b89cf"
+    }
+  ],
+  "tete": {
+    "seq": 2,
+    "sceau": "9a3df0421ffa8ef2e4996b6bef2ca161acf8bb5f9af4b511a59965053026d4b8",
+    "digest": "a24306af1536594dea50858904860d25add3537988ce48dfbc39f3d8c55b89cf"
+  }
+}
