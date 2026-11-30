@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--
+  PROJET : SoPHIa — Tes données et la Loi 25
+  AUTEUR : Alexandre Vautour Gagnon (Sainte-Martine, Québec, Canada)
+  ORCID  : https://orcid.org/0009-0006-9124-4407
+  © 2026 Alexandre Vautour Gagnon — TOUS DROITS RÉSERVÉS.
+  Page : Atelier d'écriture certifiée — le processus d'écriture est chaîné
+  au fur et à mesure (état du brouillon + condensé des rythmes de frappe),
+  pour produire un Certificat d'Origine Humaine du texte.
+  Tout est local : aucun envoi. Le certificat porte des agrégats et la
+  chaîne des micro-maillons — jamais les rythmes bruts.
+-->
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier d'écriture certifiée — SoPHIa</title>
+<style>
+  body { font-family: Georgia, serif; margin: 2rem auto; max-width: 46rem; padding: 0 1rem; line-height: 1.5; }
+  textarea { width: 100%; min-height: 14rem; font-size: 1.05rem; padding: .6rem; }
+  button { font-size: 1rem; padding: .6rem 1rem; margin: .3rem .2rem; cursor: pointer; }
+  code { word-break: break-all; }
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+</style>
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/atelier-ecriture-certifiee.html">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<h1>Atelier d'écriture certifiée</h1>
+<p>Écris ici. Pendant que tu écris, l'atelier enchaîne le <strong>processus</strong> — l'état du
+brouillon et le condensé de tes rythmes de frappe — en micro-maillons SHA-256, toutes les dix
+secondes et à chaque phrase terminée. À la fin, tu reçois un <strong>Certificat d'Origine
+Humaine</strong> : la durée réelle, le nombre de révisions, les collages détectés, et la chaîne
+qui permet de tout recalculer. Tout reste dans ton appareil.</p>
+
+<textarea id="zone" placeholder="Écris ton texte ici, mot à mot…"></textarea>
+
+<p>
+  <button id="terminer" type="button">Terminer et produire le certificat</button>
+  <span id="etat"></span>
+</p>
+
+<div id="resultat" class="boite" style="display:none">
+  <p><strong>Certificat produit.</strong><br>
+  Durée d'écriture : <span id="duree"></span> · Révisions (retours arrière) : <span id="revisions"></span> ·
+  Collages détectés : <span id="collages"></span> · Micro-maillons : <span id="nbmaillons"></span><br>
+  Sceau du texte final :<br><code id="sceauFinal"></code><br>
+  Sceau de la chaîne du processus :<br><code id="sceauChaine"></code></p>
+  <p><button id="dl-cert" type="button">Télécharger certificat-origine-humaine.json</button></p>
+</div>
+
+<script>
+const zone = document.getElementById('zone');
+const debut = Date.now();
+let dernierEvenement = debut;
+let intervalles = [];        // écarts entre frappes (ms), condensés puis jetés
+let revisions = 0, collages = 0;
+let chaine = [];             // micro-maillons { horodatageISO, sceauBrouillon, condenséRythme, sceau }
+let prevSceau = 'GENÈSE';
+let enCours = false;
+
+async function sha256Hex(texte) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function microMaillon(motif) {
+  if (enCours) return;
+  enCours = true;
+  const sceauBrouillon = await sha256Hex(zone.value);
+  const condenséRythme = await sha256Hex(intervalles.join(','));
+  intervalles = [];
+  const horodatageISO = new Date().toISOString();
+  const sceau = await sha256Hex([prevSceau, horodatageISO, motif, sceauBrouillon, condenséRythme].join('|'));
+  chaine.push({ horodatageISO, motif, sceauBrouillon, condenséRythme, prevSceau, sceau });
+  prevSceau = sceau;
+  document.getElementById('etat').textContent = `Chaîne du processus : ${chaine.length} micro-maillon(s), dernier scellé à ${new Date().toLocaleTimeString('fr-CA')}.`;
+  enCours = false;
+}
+
+zone.addEventListener('keydown', (e) => {
+  const maintenant = performance.now();
+  intervalles.push(Math.round(maintenant - dernierEvenement));
+  dernierEvenement = maintenant;
+  if (e.key === 'Backspace' || e.key === 'Delete') revisions++;
+  if (['.', '!', '?'].includes(e.key)) setTimeout(() => microMaillon('phrase'), 50);
+});
+zone.addEventListener('paste', () => { collages++; microMaillon('collage'); });
+setInterval(() => { if (zone.value.length) microMaillon('intervalle-10s'); }, 10000);
+
+let certificat = null;
+document.getElementById('terminer').addEventListener('click', async () => {
+  await microMaillon('final');
+  const sceauTexte = await sha256Hex(zone.value);
+  certificat = {
+    version: 1,
+    outil: 'Atelier d\u2019écriture certifiée — SoPHIa',
+    auteurDuSite: 'Alexandre Vautour Gagnon',
+    orcid: 'https://orcid.org/0009-0006-9124-4407',
+    debutISO: new Date(debut).toISOString(),
+    finISO: new Date().toISOString(),
+    dureeSecondes: Math.round((Date.now() - debut) / 1000),
+    revisions,
+    collagesDetectes: collages,
+    regime: collages === 0 ? 'Écriture au fil de la frappe, aucun collage détecté' : 'Texte assemblé en partie par collage — déclaré tel quel',
+    sceauTexteFinal: sceauTexte,
+    chaineDuProcessus: chaine,
+    verification: 'Recalculer chaque micro-maillon : SHA-256(prevSceau|horodatage|motif|sceauBrouillon|condenséRythme). Le dernier sceau est la tête de la chaîne du processus.'
+  };
+  document.getElementById('duree').textContent = `${certificat.dureeSecondes} s`;
+  document.getElementById('revisions').textContent = revisions;
+  document.getElementById('collages').textContent = collages;
+  document.getElementById('nbmaillons').textContent = chaine.length;
+  document.getElementById('sceauFinal').textContent = sceauTexte;
+  document.getElementById('sceauChaine').textContent = prevSceau;
+  document.getElementById('resultat').style.display = 'block';
+});
+
+document.getElementById('dl-cert').addEventListener('click', () => {
+  if (!certificat) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(certificat, null, 2)], { type: 'application/json' }));
+  a.download = 'certificat-origine-humaine.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+</script>
+</body>
+</html>

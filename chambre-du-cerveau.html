@@ -3,11 +3,11 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="manifeste-sceau" content="a57347c9abab1c9bf3533f582aea34b651342cf565c68e7003fa7e749da5bd78">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FAF6ED">
 <title>La chambre du cerveau — parler à la mémoire du site</title>
-<meta name="description" content="La chambre du cerveau du site web SoPHIa : la pièce où la mémoire cumulative du site devient son cerveau. Posez une question : la recherche du site retrouve les passages en lien et les présente comme sa réponse, avec leur provenance, leur empreinte SHA-256 et leur chemin de Merkle ; ce que le site ne tient pas, il le dit. La conversation est chaînée par SHA-256 et vit dans l’appareil seulement.">
+<meta name="description" content="La chambre du cerveau du site web SoPHIa : la pièce où la mémoire cumulative du site devient son cerveau. Un petit modèle de langage, dans l’appareil du visiteur seulement, cherche dans tous les passages du site et répond à partir d’eux, sources montrées avec leur empreinte SHA-256 et leur chemin de Merkle ; la conversation est chaînée par SHA-256 et vit dans l’appareil seulement.">
 <meta name="author" content="Alexandre Vautour Gagnon">
 <meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
 <meta name="rights" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés. Sont réservés : la méthode de mémoire conversationnelle vérifiable (chaîne de sceaux SHA-256 à mémoire cumulative), le registre, les textes de ce site et le personnage SoPHIa, propriété intellectuelle d’Alexandre Vautour Gagnon. La consultation du site et la revérification publique des sceaux restent libres ; elles ne transfèrent aucun droit.">
@@ -22,7 +22,14 @@ try{if(localStorage.getItem('sophia-theme')==='sombre'){document.documentElement
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/magazine-composition.css">
+<script type="importmap">
+{
+  "imports": {
+    "onnxruntime-web/webgpu": "./assets/etage-ia/vendor/transformers/ort/ort.webgpu.min.mjs",
+    "onnxruntime-common": "./assets/etage-ia/vendor/transformers/ort-common/esm/index.js"
+  }
+}
+</script>
 <style>/* Chambre du cerveau — styles du harnais de conversation, portés à #etage-ia pour ne rien heurter du style du site. */
   #etage-ia { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 880px; padding: 16px; line-height: 1.45; }
   #etage-ia h1 { font-size: 1.35rem; margin: 0 0 4px; }
@@ -63,22 +70,16 @@ try{if(localStorage.getItem('sophia-theme')==='sombre'){document.documentElement
   #etage-ia .sources .outil:last-child { margin-bottom: 0; }
   #etage-ia .sources .outil a { font-weight: 600; }
   #etage-ia .sources .outil .outil-desc { opacity: .9; }
-  #etage-ia .propositions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 4px; }
-  #etage-ia .propositions .prop-titre { font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
-  #etage-ia .propositions button { margin: 0; background: #2ea44f14; }
 </style>
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/chambre-du-cerveau.html">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<link rel="stylesheet" href="theme-sophia-v8.css">
 </head>
-<body class="page-mag">
-<nav class="mag-nav" aria-label="Le numéro"><a href="index.html">Couverture</a><a href="chambre-du-cerveau.html" class="actif">Le dossier</a><a href="droits.html">Tes droits</a><a href="depose-empreinte.html">L'atelier</a></nav>
-<p class="rattachement-manifeste petite">Page rattachée au manifeste du site — sceau du manifeste : <span class="mono">a57347c9abab1c9bf3533f582aea34b651342cf565c68e7003fa7e749da5bd78</span> · <a href="index.html#manifeste">le manifeste et les favoris, au noyau</a></p>
+<body>
+<p class="rattachement-manifeste petite"><a href="index.html">← Accueil — le noyau</a> · <a href="cerveau.html">Parle avec le site web SoPHIa</a> · <a href="index.html#manifeste">le manifeste et les favoris, au noyau</a></p>
 <main id="etage-ia">
-
-<div class="mag-article-head">
-  <p class="mag-kicker">Parler à la mémoire du site</p>
-  <h1>La chambre du cerveau</h1>
-<p class="sous-titre">Cette chambre est la pièce du cerveau du site : la mémoire cumulative du site — toutes ses chambres, tous ses passages — y devient son cerveau. Vous posez une question, et la recherche du site — calculée sur place, dans votre appareil — retrouve les passages en lien avec elle et vous les présente comme sa réponse, avec leur provenance, leur empreinte SHA-256 et leur chemin de Merkle. Il n’y a ni modèle de langage ni texte inventé ici : le site montre ce qu’il tient, tel qu’il le tient. Le champ de la chambre est le site entier ; ce que le site ne tient pas, elle le dit — et la porte du courriel est là : <a href="ecrire.html">Écrire à SoPHIa</a>. Rien ne part de votre appareil : la conversation est chaînée (SHA-256) et gardée localement, dans ce navigateur seulement ; le site ne garde rien. <strong>Chargement dès le départ :</strong> les données de la recherche (les passages du site et leur index, environ 2,3 Mo hébergés ici) se chargent à l’ouverture de la page, avec leur progression dans la section Conversation ; dès qu’elles sont là, la chambre est prête — aucun autre téléchargement, aucun modèle à attendre.</p>
-</div>
-<figure class="mag-figure"><img src="assets/magazine/mag-cerveau.webp" alt="Le cerveau coquillage : un profil tissé de racines, de circuits et d'une spirale de nacre, enchaîné d'or au-dessus du village et de la rivière" width="1080" height="1911"><figcaption>Le cerveau coquillage : un profil tissé de racines, de circuits et d'une spirale de nacre, enchaîné d'or au-dessus du village et de la rivière</figcaption></figure>
+<h1>La chambre du cerveau</h1>
+<p class="sous-titre">Cette chambre est la pièce du cerveau du site : la mémoire cumulative du site — toutes ses chambres, tous ses passages — y devient son cerveau. Un petit modèle de langage tourne entièrement dans votre appareil, cherche dans cette mémoire et répond à partir d’elle ; les passages retrouvés sont affichés avec leur empreinte SHA-256 et leur chemin de Merkle. Le champ de la chambre est le site entier ; ce que le site ne tient pas, elle le dit — et la porte du courriel est là : <a href="ecrire.html">Écrire à SoPHIa</a>. Rien ne part de votre appareil : la conversation est chaînée (SHA-256) et gardée localement, dans ce navigateur seulement ; le site ne garde rien. <strong>Chargement automatique et déclaré :</strong> le modèle choisi ci-dessous se charge dès l’ouverture de la page — le fichier (environ 0,49 Go pour le petit modèle) vient du dépôt de l’éditeur (Hugging Face), une seule fois ; ensuite, le cache local de l’appareil prend le relais. La progression est visible ci-dessous, et rien d’autre n’est téléchargé. <strong>Recherche dans la mémoire du site :</strong> avant chaque réponse, la page retrouve les passages pertinents de la mémoire du site (recherche hybride : sens + mots exacts, calculée sur place) et les donne au modèle, qui doit répondre à partir d’eux. Pour cela, à la première question, la page charge aussi depuis Hugging Face le petit modèle d’embeddings quantifié (environ 135 Mo, une seule fois) — la progression s’affiche dans la section Conversation. Si ce moteur vectoriel ne peut pas charger, la recherche continue en mode lexical seul, et la page le dit.</p>
 
 <div id="zone-erreur" role="alert"></div>
 
@@ -105,26 +106,49 @@ try{if(localStorage.getItem('sophia-theme')==='sombre'){document.documentElement
   <p><strong>Ce que cette chambre fait différemment.</strong> Elle répond depuis les passages du site et montre ses sources — empreinte et chemin de Merkle à l’appui. Elle ne devient ni ton ami, ni ton juge, ni ton confident exclusif. Si tu la contestes, elle réexamine ses sources, pas ton humeur ; elle ne change de réponse que pour un élément nouveau. Et quand elle ne sait pas, elle le dit. Si une conversation — ici ou ailleurs — prend une place qui t’inquiète, la porte humaine de ce site est là : <a href="ecrire.html">Écrire à SoPHIa</a>.</p>
 </section>
 
+<section id="cerveau-modele" aria-labelledby="t-modele">
+  <h2 id="t-modele">1. Modèle</h2>
+  <label for="select-modele">Modèle à charger (le fichier GGUF est chargé depuis le dépôt de l'éditeur, rien n'est hébergé ici)</label>
+  <select id="select-modele">
+    <option value="qwen">Qwen2.5-0.5B-Instruct — Q4_K_M (≈ 0,49 Go) — modèle léger, la chaîne complète dans l’appareil</option>
+    <option value="smollm3">SmolLM3-3B — Q4_K_M (≈ 1,92 Go) — candidat français</option>
+    <option value="libre">URL libre d'un fichier GGUF…</option>
+  </select>
+  <label for="url-modele">URL du fichier GGUF</label>
+  <input type="url" id="url-modele" spellcheck="false">
+  <div>
+    <button id="btn-charger" class="principal">Charger le modèle</button>
+    <span id="etat-modele" class="petit">Chargement automatique du modèle dès l'ouverture de la page…</span>
+  </div>
+  <progress id="progres" value="0" max="100" hidden></progress>
+  <p id="detail-progres" class="petit"></p>
+</section>
+
 <section id="cerveau-mesures" aria-labelledby="t-mesures">
-  <h2 id="t-mesures">1. Mesures</h2>
+  <h2 id="t-mesures">2. Mesures</h2>
   <dl class="mesures">
+    <div><dt>Téléchargement du modèle</dt><dd id="m-telechargement">—</dd></div>
+    <div><dt>Chargement total du modèle</dt><dd id="m-chargement">—</dd></div>
+    <div><dt>Temps au premier jeton</dt><dd id="m-ttft">—</dd></div>
+    <div><dt>Vitesse de génération</dt><dd id="m-vitesse">—</dd></div>
+    <div><dt>Jetons (invite / générés)</dt><dd id="m-jetons">—</dd></div>
     <div><dt>Temps de recherche</dt><dd id="m-recherche">—</dd></div>
     <div><dt>Passages retrouvés</dt><dd id="m-sources">—</dd></div>
     <div><dt>Mémoire JS (tas)</dt><dd id="m-memoire">—</dd></div>
     <div><dt>Isolation cross-origin</dt><dd id="m-isolation">—</dd></div>
     <div><dt>Cœurs logiques</dt><dd id="m-coeurs">—</dd></div>
+    <div><dt>WebGPU présent</dt><dd id="m-webgpu">—</dd></div>
   </dl>
   <p class="petit" id="m-navigateur"></p>
 </section>
 
 <section id="cerveau-conversation" aria-labelledby="t-conv">
-  <h2 id="t-conv">2. Conversation</h2>
-  <p class="petit" id="verite-mecanisme">Vous parlez au site : il répond de sa mémoire — les passages qu’il tient, avec leurs preuves — et de rien d’autre. La conversation s’accumule ici, dans votre appareil, échange par échange, chaînée par SHA-256 ; le site ne garde rien.</p>
+  <h2 id="t-conv">3. Conversation</h2>
   <p class="petit" id="etat-recherche">Recherche dans la mémoire du site : chargement des données…</p>
   <progress id="progres-recherche" value="0" max="100" hidden></progress>
   <div id="conversation"></div>
   <label for="saisie">Votre message</label>
-  <textarea id="saisie" placeholder="Posez votre question : le site cherche dans sa mémoire et vous montre les passages en lien."></textarea>
+  <textarea id="saisie" placeholder="Écrivez un message, puis envoyez. Le modèle répond en français."></textarea>
   <div>
     <button id="btn-envoyer" class="principal" disabled>Envoyer</button>
     <span id="etat-generation" class="petit"></span>
@@ -132,7 +156,7 @@ try{if(localStorage.getItem('sophia-theme')==='sombre'){document.documentElement
 </section>
 
 <section id="cerveau-chaine" aria-labelledby="t-chaine">
-  <h2 id="t-chaine">3. Chaîne locale (SHA-256, IndexedDB)</h2>
+  <h2 id="t-chaine">4. Chaîne locale (SHA-256, IndexedDB)</h2>
   <p class="petit">Chaque échange (question + réponse + identifiants des passages sources retrouvés) devient une entrée chaînée : données normalisées + hachage de l'entrée précédente, recalculable en entier. Base IndexedDB « chambre-du-cerveau ». La sauvegarde vous appartient : exportez la conversation dans un fichier à vous, gardez-le où vous voulez, et réinstallez-le en revenant — la discussion continue alors avec le contexte déjà établi.</p>
   <p>Entrées : <strong id="nb-entrees">0</strong> — Tête de chaîne : <code id="tete-chaine">—</code></p>
   <p>État : <span id="etat-chaine">non vérifié</span></p>
@@ -144,46 +168,34 @@ try{if(localStorage.getItem('sophia-theme')==='sombre'){document.documentElement
     <button id="btn-effacer">Effacer la mémoire locale</button>
     <input type="file" id="fichier-import" accept=".json,application/json" hidden>
   </div>
-  <div id="confirmer-effacement" hidden>
-    <p>Effacer toute la conversation chaînée gardée dans ce navigateur ? Cette action est définitive.</p>
-    <div>
-      <button id="btn-effacer-confirmer">Confirmer l'effacement</button>
-      <button id="btn-effacer-annuler">Annuler</button>
-    </div>
-  </div>
-  <div id="confirmer-import" hidden>
-    <p id="confirmer-import-texte"></p>
-    <div>
-      <button id="btn-import-remplacer">Remplacer la conversation</button>
-      <button id="btn-import-annuler">Annuler</button>
-    </div>
-  </div>
   <p class="petit">Deux exports, deux usages : le fichier structuré (JSON) est le fichier de réinstallation — c'est le seul que l'import relit ; le texte simple est votre copie de lecture et d'archivage, il n'est pas relu par l'import. À l'import, la chaîne du fichier est revérifiée en entier (sceaux recalculés et liens vérifiés) avant d'être installée : un fichier qui ne revérifie pas est refusé, avec le motif. Si une conversation existe déjà ici, l'import ne l'écrase jamais en silence : il vous demande de choisir — remplacer, ou annuler. Il n'y a pas de fusion de deux conversations.</p>
   <p class="petit" id="etat-import"></p>
 </section>
 </main>
-<p class="rattachement-manifeste petite">Page rattachée au manifeste du site — sceau du manifeste : <span class="mono">a57347c9abab1c9bf3533f582aea34b651342cf565c68e7003fa7e749da5bd78</span> · <a href="index.html#manifeste">le manifeste et les favoris, au noyau</a></p>
+<p class="rattachement-manifeste petite">Page rattachée au manifeste du site — sceau du manifeste : <span class="mono">6c86ea9847b475cb49237822016879a0ccb932a878c1daed4d1dc1097803d3d4</span> · <a href="index.html#manifeste">le manifeste et les favoris, au noyau</a></p>
 <script type="module">
+import { Wllama } from './assets/etage-ia/vendor/esm/index.js';
+
 /* ============================================================
    Constantes
    ============================================================ */
+const MODELES = {
+  qwen: 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf',
+  smollm3: 'https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/resolve/main/SmolLM3-Q4_K_M.gguf',
+  libre: ''
+};
 const ZERO = '0'.repeat(64); // prev de la première entrée (genèse)
 const NOM_BASE = 'chambre-du-cerveau';
 const NOM_STORE = 'chaine';
 const FORMAT_EXPORT = 'chambre-du-cerveau/conversation-chainee'; // identifiant du format d'export structuré (le seul que l'import relit)
 const VERSION_EXPORT = 2; // version du format d'export — l'import refuse toute autre version, en le disant
+const SYSTEME = "Tu es la voix de la chambre du cerveau du site web SoPHIa. Avec la question de l'utilisateur, on te joint des extraits de la mémoire du site : réponds en français, de façon brève et claire, À PARTIR de ces extraits. Si la réponse ne se trouve pas dans les extraits, dis-le franchement au lieu d'inventer — le site répond de ce qu'il tient, et ce qu'il ne tient pas, il le dit. Pour une simple salutation, réponds simplement.";
+const MAX_HISTORIQUE_ENVOYE = 10; // derniers échanges inclus dans le contexte envoyé au modèle
+const N_CTX = 4096; // taille du contexte du modèle, en jetons — passée à wllama au chargement via le paramètre « n_ctx » de loadModelFromUrl (défaut 1 024 dans le code vendoré : « n_ctx: params.n_ctx ?? 1024 » ; les invites ancrées mesurées à 1 073 et 1 025 jetons le dépassaient — voir RAPPORT-INTEGRATION.md, section 8)
+const BUDGET_EXTRAIT_CARACTERES = 500; // budget par extrait source donné au modèle, en caractères (voir extraitPourModele)
 const URL_DONNEES_RECHERCHE = 'assets/etage-ia/recherche-donnees.json';
 const URL_REPERTOIRE_OUTILS = 'assets/etage-ia/repertoire-outils.json';
-// Seuil « probant » de la recherche lexicale : BM25 brut du meilleur segment
-// du passage nº 1. Calibré le 26 novembre 2026 sur le bundle des 352 passages
-// (module du paquet, mode lexical) : les 21 questions de la batterie du chantier
-// donnent un meilleur segment entre 8,6 et 29,6 — une seule sous 10 (« Pourquoi
-// ce site-là existe ? », 8,6 : son passage attendu arrive 3e, mais sous le seuil,
-// la chambre y répond qu’elle ne tient pas la réponse — coût nommé) ; les 8
-// questions hors corpus sondées donnent au plus 9,4. Sous le seuil, la chambre
-// dit qu’elle ne tient pas la réponse et montre la porte du courriel — jamais
-// un passage sans lien probant présenté comme une réponse.
-const SEUIL_LEX_PROBANT = 10;
+const MODELE_EMBEDDINGS = 'Xenova/paraphrase-multilingual-MiniLM-L12-v2'; // même modèle que l'index (phase 2), chargé en version quantifiée (q8)
 
 /* ============================================================
    Utilitaires d'affichage
@@ -510,7 +522,7 @@ function construireExportTexte() {
     lignes.push('');
     lignes.push('Vous : ' + e.question);
     lignes.push('');
-    lignes.push('Le site : ' + e.reponse);
+    lignes.push('Modèle : ' + e.reponse);
     lignes.push('');
     if (Array.isArray(e.sources) && e.sources.length) {
       const noms = e.sources.map((id) => {
@@ -581,10 +593,10 @@ function analyserImport(texte) {
 // Installe une chaîne importée DÉJÀ revérifiée comme chaîne courante :
 // la mémoire est remplacée, la base est réécrite en entier (effacement
 // puis persistance complète), l'affichage de la conversation est
-// restauré depuis « chaine » — la discussion reprend avec ses échanges
-// sous les yeux, et la chaîne continue. Si la persistance échoue, même
-// dégradation honnête que pour un échange ordinaire : avertissement,
-// chaîne en mémoire.
+// restauré — et, l'historique de génération étant construit depuis
+// « chaine » (voir construireMessages), la discussion reprend avec ce
+// contexte. Si la persistance échoue, même dégradation honnête que
+// pour un échange ordinaire : avertissement, chaîne en mémoire.
 async function installerImport(entrees) {
   chaine = entrees;
   if (baseLue) {
@@ -628,30 +640,22 @@ function restaurerAffichage() {
     if (Array.isArray(e.sources) && e.sources.length && donneesRecherche) {
       $('conversation').appendChild(creerPanneauSourcesRestaurees(e.sources));
     }
-    ajouterMessageAffichage('Le site', e.reponse);
+    ajouterMessageAffichage('Modèle', e.reponse);
   }
-  proposerApresRestauration();
 }
 
 /* ============================================================
-   Recherche dans la mémoire du site — LE mécanisme de réponse de
-   la chambre (décision d'Alex, 26 novembre 2026 : la barre de
-   recherche du site fonctionne comme le modèle de langage — on
-   pose une question, elle amène les choses en lien avec ça).
-   Le cœur de calcul est dans ./assets/etage-ia/recherche.js
-   (recherche éprouvée au chantier : BM25 sur les segments, titres
-   des passages indexés, ponts de vocabulaire, agrégation « max »).
-   Les données (segments + preuves) sont dans
-   ./assets/etage-ia/recherche-donnees.json, hébergé ici.
-   Aucun modèle n'est chargé : ni le modèle génératif tiers (le
-   GGUF d'environ 0,49 Go, retiré), ni le moteur d'embeddings
-   (environ 135 Mo depuis Hugging Face, retiré aussi) — sans
-   vecteur de question, recherche.js tourne dans son mode lexical
-   documenté (qVec = null) et le retourne dans le résultat : la
-   page affiche le mode effectif, rien n'est simulé. Les passages
-   retrouvés SONT la réponse du site ; sous le seuil probant, la
-   chambre dit qu'elle ne tient pas la réponse et montre la porte
-   du courriel.
+   Recherche dans la mémoire du site (hybride : sens + mots exacts)
+   — le cœur de calcul est dans ./assets/etage-ia/recherche.js (port fidèle de la
+   recherche hybride éprouvée en phase 2 ; agrégation « max » arbitrée
+   par les mesures). Les données (segments + vecteurs int8 + preuves)
+   sont dans ./assets/etage-ia/recherche-donnees.json, hébergé ici.
+   — le vecteur de la question est produit sur place par le même modèle
+   d'embeddings que l'index (Transformers.js vendoré, poids quantifiés
+   chargés depuis Hugging Face à la première question).
+   Si le moteur vectoriel ne peut pas charger (bibliothèque, réseau,
+   mémoire), la recherche continue en mode LEXICAL SEUL et la page le
+   dit : aucun vectoriel n'est simulé.
    ============================================================ */
 let moduleRecherche = null;      // { preparerDonnees, rechercher } (import dynamique)
 let donneesRecherche = null;     // données préparées par recherche.js
@@ -659,59 +663,34 @@ let donneesPromesse = null;
 let moduleRepertoire = null;     // { preparerRepertoire, trouverOutils } (import dynamique)
 let repertoirePrepare = null;    // répertoire des outils préparé par repertoire.js
 let repertoirePromesse = null;
+let extracteurPromesse = null;   // pipeline d'embeddings, ou null si échec définitif
+let extracteurEchoue = false;
 
 const LIBELLES_MODE = {
-  lexical: 'lexicale (mots exacts, titres des passages et ponts de vocabulaire)',
+  hybride: 'hybride (sens + mots exacts)',
+  lexical: 'lexicale seule (moteur vectoriel indisponible)',
   aucun: 'indisponible'
 };
 
 async function chargerDonneesRecherche() {
   if (donneesPromesse) return donneesPromesse;
   donneesPromesse = (async () => {
-    const barre = $('progres-recherche');
     try {
       moduleRecherche = await import('./assets/etage-ia/recherche.js');
       const reponse = await fetch(URL_DONNEES_RECHERCHE);
       if (!reponse.ok) throw new Error('HTTP ' + reponse.status);
-      let bundle;
-      const total = Number(reponse.headers.get('content-length')) || 0;
-      if (reponse.body && typeof reponse.body.getReader === 'function' && total > 0) {
-        // Progression réelle de l'arrivée des données (hébergées ici) :
-        // l'état de chargement bref et visible demandé dès le départ.
-        barre.hidden = false;
-        barre.max = 100;
-        barre.value = 0;
-        const lecteur = reponse.body.getReader();
-        const morceaux = [];
-        let recus = 0;
-        for (;;) {
-          const morceau = await lecteur.read();
-          if (morceau.done) break;
-          morceaux.push(morceau.value);
-          recus += morceau.value.length;
-          barre.value = Math.round((recus / total) * 100);
-        }
-        const tampon = new Uint8Array(recus);
-        let pos = 0;
-        for (const m of morceaux) { tampon.set(m, pos); pos += m.length; }
-        bundle = JSON.parse(new TextDecoder().decode(tampon));
-      } else {
-        bundle = await reponse.json();
-      }
-      barre.hidden = true;
+      const bundle = await reponse.json();
       donneesRecherche = moduleRecherche.preparerDonnees(bundle);
       $('etat-recherche').textContent = 'Recherche dans la mémoire du site : prête — '
         + bundle.nombre_passages + ' passages, ' + bundle.nombre_segments_uniques
-        + ' segments. Posez votre question : le site cherche dans ce qu\u2019il tient et vous montre les passages en lien, avec leur provenance et leurs preuves.';
-      $('btn-envoyer').disabled = false;
+        + ' segments. Le moteur vectoriel se chargera à la première question (environ 135 Mo, depuis Hugging Face).';
       // Les échanges restaurés gagnent leurs panneaux de sources (sauf si
-      // un échange est en cours : ne pas reconstruire sous ses pieds).
-      if (!echangeEnCours) restaurerAffichage();
+      // une génération est en cours : ne pas reconstruire sous ses pieds).
+      if (!generationEnCours) restaurerAffichage();
       return donneesRecherche;
     } catch (e) {
-      barre.hidden = true;
       $('etat-recherche').textContent = 'Recherche dans la mémoire du site : données introuvables ou illisibles ('
-        + String(e && e.message || e) + '). La chambre ne peut pas chercher — rechargez la page ; si le problème persiste, la porte du courriel est là (lien « Écrire à SoPHIa » en haut de la page).';
+        + String(e && e.message || e) + '). Le modèle répondra sans sources.';
       return null;
     }
   })();
@@ -739,210 +718,131 @@ async function chargerRepertoire() {
   return repertoirePromesse;
 }
 
-/* ============================================================
-   LE CONTEXTE DU FIL — parler AVEC l'accumulation
-   (ajout du 26 novembre 2026 — correction d'Alex, le même jour :
-   « tu as juste construit mon moteur de recherche […] mais tu
-   n'as pas construit l'interface […] parler avec le modèle,
-   avec le cerveau du site Web, avec l'accumulation »).
-
-   Doctrine (Alex, 23 novembre 2026) : on parle AU SITE ; la
-   conversation est signée et mémorisée dans l'appareil du
-   visiteur ; le site ne garde rien ; le site peut aussi
-   questionner. Le fil chaîné existait ; ce bloc lui donne la
-   mémoire d'un échange à l'autre.
-
-   LE CONTEXTE : le dernier échange PROBANT du fil (le dernier
-   dont les sources sont non vides — un refus n'efface pas le
-   sujet, il n'en est pas un). Il porte : la question posée,
-   les passages amenés, la chambre du passage en tête, un
-   vocabulaire (la question + les titres des passages) et des
-   termes de contexte — les jetons des titres des passages
-   amenés, HORS les mots de la question précédente (ils nomment
-   ce qui est déjà répondu), hors mots grammaticaux et codes,
-   triés par idf décroissante, huit au plus.
-
-   TROIS VOIES, dans l'ordre :
-   A. La question se suffit : la recherche brute est probante
-      (meilleur segment ≥ seuil, comme toujours) → elle répond
-      seule ; le contexte ne touche à rien. Si son passage en
-      tête prolonge mesurablement le fil (déjà amené, ou même
-      chambre que le passage en tête précédent), le gabarit de
-      réponse le dit (« dans la suite de… ») — jamais sinon.
-   B. La question ne se suffit pas, mais elle est DÉICTIQUE
-      (que des mots de renvoi : « montre-moi le passage ») et
-      un contexte existe → le site REPASSE les passages de
-      l'échange précédent (la recherche de sa question est
-      rejouée — déterministe sur les mêmes données).
-   C. La question ne se suffit pas, elle est ELLIPTIQUE de
-      forme (elle commence par « et », ou deux jetons de
-      contenu au plus) et un contexte existe → recherche
-      enrichie des termes du contexte. Trois portes, une seule
-      suffit, toutes sont des liens MESURABLES au fil ou à la
-      question : (1) un jeton de contenu de la question figure
-      dans le meilleur segment ou le titre d'un passage amené
-      par la recherche enrichie ; (2) un jeton de contenu
-      figure au vocabulaire du fil ; (3) le passage en tête de
-      la recherche enrichie est de la même chambre que le
-      passage en tête précédent. Sans porte franchie : refus,
-      exactement comme à froid.
-
-   MESURES qui ont fixé ce dessin (batterie locale du
-   26 novembre 2026, sur le bundle servi) : « Et pour agir? »
-   à froid — meilleur segment 7,2, refus ; en fil après
-   « Comment je porte plainte à la CAI? », enrichie des termes
-   du contexte — les passages d'action du thème en tête (279,
-   le droit d'accès étape par étape ; 286 ; 39), porte (3).
-   « Et la CAI? » à froid — 5,3, refus ; en fil — 286 en tête,
-   portes (1) et (2). La question des crêpes, posée DANS le
-   fil : contenu {recett, crep, bretonn} — aucune porte, refus
-   net comme à froid. Et une question autonome n'est JAMAIS
-   enrichie : « Pourquoi ce site web a-t-il été créé? »
-   enrichie de force ramenait le passage de la plainte en
-   tête — le contexte sert le suivi, il ne détourne pas une
-   question qui se suffit.
-
-   La question SCELLÉE et AFFICHÉE reste toujours celle du
-   visiteur, telle qu'écrite : l'enrichissement est un
-   mécanisme de recherche, jamais une réécriture.
-   ============================================================ */
-const STOP_CONV = new Set(('pour avec dans plus etre avoir fait quoi comment quand chez vous nous leur leurs cett peut veux dire alor comm quell quel est des les aux une sur ses ces qui que dont tout meme aussi tres fair tes vou voir ell moi ete sans sous vers etes sont etant cette celui celle ceux').split(' '));
-const MOTS_DEICTIQUES = new Set(['montr', 'remontr', 'passag', 'relir', 'reaffich', 'rappel', 'redonn', 'remont']);
-
-// Les jetons qui portent le sujet d'une question (trois lettres
-// et plus, hors grammaire) — ceux sur lesquels les portes du
-// contexte se mesurent.
-function contenuQuestion(question) {
-  if (!moduleRecherche || !moduleRecherche.jetons) return [];
-  return moduleRecherche.jetons(question).filter((t) => t.length >= 3 && !STOP_CONV.has(t));
-}
-
-// Le contexte du fil, dérivé de la chaîne — donc le même après
-// une restauration ou un import : il se relit, il ne se devine
-// pas. null si aucun échange probant n'existe encore.
-function contexteDepuisChaine() {
-  if (!donneesRecherche || !moduleRecherche || !moduleRecherche.jetons) return null;
-  const jetons = moduleRecherche.jetons;
-  for (let i = chaine.length - 1; i >= 0; i--) {
-    const e = chaine[i];
-    if (!Array.isArray(e.sources) || !e.sources.length) continue;
-    const metas = e.sources.map((id) => donneesRecherche.passagesParId.get(id)).filter(Boolean);
-    if (!metas.length) continue;
-    const qPrec = new Set(jetons(e.question));
-    const vus = new Set();
-    const cand = [];
-    for (const m of metas) {
-      for (const t of jetons(m.titre)) {
-        if (vus.has(t) || qPrec.has(t) || STOP_CONV.has(t) || /\d/.test(t) || t.length < 3) continue;
-        vus.add(t);
-        cand.push({ t: t, idf: donneesRecherche.lex.idf.get(t) || 0 });
-      }
+async function assurerExtracteur() {
+  if (extracteurPromesse) return extracteurPromesse;
+  extracteurPromesse = (async () => {
+    try {
+      // Import dynamique : si la bibliothèque vendorée ne charge pas, seule
+      // la recherche vectorielle tombe — la page et la chaîne survivent.
+      // Le bundle importe deux spécifieurs nus (« onnxruntime-web/webgpu »,
+      // « onnxruntime-common ») : la carte d'imports déclarée dans l'en-tête
+      // de cette page les résout vers les fichiers vendorés — sans elle, le
+      // chargement échoue à la résolution des modules, avant tout code
+      // (constaté au navigateur le 25 novembre 2026).
+      const hf = await import('./assets/etage-ia/vendor/transformers/transformers.web.min.js');
+      hf.env.allowLocalModels = false;
+      // Runtime WebAssembly d'ONNX hébergé ICI (vendor/transformers/ort/) :
+      // sans cette ligne, la bibliothèque irait le chercher sur un CDN.
+      // Variante « simd-threaded » simple : la variante « asyncify » que la
+      // bibliothèque choisit par défaut pèse 26,9 Mo — au-delà de la limite de
+      // 25 Mo par fichier des hébergeurs de pages statiques (constaté au déploiement du 25 novembre 2026). La variante simple (14,3 Mo) est celle que les
+      // versions précédentes de la bibliothèque utilisaient partout pour
+      // l'extraction de caractéristiques ; si elle échoue ici, la recherche
+      // bascule en mode lexical seul, affiché comme tel — jamais simulé.
+      const baseOrt = new URL('assets/etage-ia/vendor/transformers/ort/', document.baseURI).href;
+      hf.env.backends.onnx.wasm.wasmPaths = {
+        mjs: baseOrt + 'ort-wasm-simd-threaded.mjs',
+        wasm: baseOrt + 'ort-wasm-simd-threaded.wasm'
+      };
+      const barre = $('progres-recherche');
+      const extracteur = await hf.pipeline('feature-extraction', MODELE_EMBEDDINGS, {
+        dtype: 'q8',
+        progress_callback: (p) => {
+          if (p && p.status === 'progress' && typeof p.progress === 'number') {
+            barre.hidden = false;
+            barre.value = Math.round(p.progress);
+            $('etat-recherche').textContent = 'Chargement du moteur de recherche sémantique (modèle d\u2019embeddings quantifié, depuis Hugging Face) : '
+              + (p.file || '') + ' — ' + Math.round(p.progress) + ' %';
+          }
+        }
+      });
+      barre.hidden = true;
+      $('etat-recherche').textContent = 'Recherche dans la mémoire du site : moteur vectoriel prêt — recherche hybride (sens + mots exacts).';
+      return extracteur;
+    } catch (e) {
+      extracteurEchoue = true;
+      $('progres-recherche').hidden = true;
+      $('etat-recherche').textContent = 'Recherche dans la mémoire du site : le moteur vectoriel n\u2019a pas pu charger ('
+        + String(e && e.message || e) + '). Recherche en mode lexical seul (mots exacts) — la page le signale à chaque échange.';
+      return null;
     }
-    cand.sort((a, b) => b.idf - a.idf);
-    return {
-      question: e.question,
-      sources: e.sources.slice(),
-      chambreLead: metas[0].chambre,
-      termes: cand.slice(0, 8).map((c) => c.t),
-      vocab: new Set([...qPrec, ...metas.flatMap((m) => jetons(m.titre))]),
-    };
-  }
-  return null;
+  })();
+  return extracteurPromesse;
 }
 
-// Retrouve les passages sources d'une question, AVEC le fil :
-// les trois voies documentées ci-dessus (autonome, déictique,
-// secours elliptique). Aucun modèle n'est consulté : la
-// recherche lexicale du module (mots exacts, titres des
-// passages, ponts de vocabulaire) reste tout le mécanisme. Le
-// seuil probant décide si le site « tient » une réponse : sous
-// le seuil — et sans porte de contexte franchie — aucun passage
-// n'est présenté comme une réponse.
-async function rechercherSources(question, contexte) {
+// Retrouve les passages sources d'une question. Ne bloque jamais la
+// conversation : en cas d'échec, retourne un mode explicite et, si les
+// données sont là, le repli lexical.
+async function rechercherSources(question) {
   const debut = performance.now();
   if (!donneesRecherche) await chargerDonneesRecherche();
   if (!donneesRecherche || !moduleRecherche) {
-    return { resultats: [], mode: 'aucun', probant: false, ms: performance.now() - debut, allerPlusLoin: null, forme: null };
+    return { resultats: [], mode: 'aucun', ms: performance.now() - debut, allerPlusLoin: null };
   }
-  // Ponts de vocabulaire (recherche.js) : la question est étendue pour
-  // que le lexical porte les équivalences de la banque (« refus » →
-  // recours, délai, examen à la CAI…) ; rechercher() les applique aussi
-  // de son côté — l'opération est idempotente. La question TELLE
-  // QU'ÉCRITE est celle qui est affichée et scellée dans la chaîne —
+  // Ponts de vocabulaire (recherche.js) : la question est étendue AVANT
+  // la vectorisation, pour que le vecteur porte les équivalences de la
+  // banque (« refus » → recours, délai, examen à la CAI…) ; rechercher()
+  // les applique aussi au côté lexical. La question TELLE QU'ÉCRITE est
+  // celle qui est affichée, donnée au modèle et scellée dans la chaîne —
   // l'extension est un mécanisme de recherche, pas une réécriture.
-  const chercherBrut = (q) => {
-    const requeteEtendue = moduleRecherche.expandRequete
-      ? moduleRecherche.expandRequete(q)
-      : q;
-    const res = moduleRecherche.rechercher(donneesRecherche, { qVec: null, requete: requeteEtendue, top: 3 });
-    const haut = res.resultats[0];
-    const probant = !!haut && typeof haut.meilleurSegment.lex === 'number'
-      && haut.meilleurSegment.lex >= SEUIL_LEX_PROBANT;
-    return { res: res, probant: probant };
-  };
+  const requeteEtendue = moduleRecherche.expandRequete
+    ? moduleRecherche.expandRequete(question)
+    : question;
+  let qVec = null;
+  const extracteur = await assurerExtracteur();
+  if (extracteur) {
+    try {
+      const sortie = await extracteur(requeteEtendue, { pooling: 'mean', normalize: true });
+      qVec = sortie.data;
+    } catch (e) {
+      qVec = null; // repli lexical pour cette question, dit dans le panneau
+    }
+  }
+  const res = moduleRecherche.rechercher(donneesRecherche, { qVec: qVec, requete: requeteEtendue, top: 3 });
   // L'outil et l'endroit exact, au moment de la réponse (repertoire.js) :
-  // appariement sur la question donnée et sur les passages sources
-  // retrouvés. Aucun recoupement → null : rien n'est présenté,
+  // appariement sur la question telle qu'écrite et sur les passages
+  // sources retrouvés. Aucun recoupement → null : rien n'est présenté,
   // la borne tient (le site répond de ce qu'il tient).
-  const avecOutils = async (questionOutils, brut) => {
-    let allerPlusLoin = null;
-    const rep = await chargerRepertoire();
-    if (rep && moduleRepertoire) {
-      try {
-        allerPlusLoin = moduleRepertoire.trouverOutils(rep, questionOutils, brut.res.resultats.map((r) => r.passage));
-      } catch (e) {
-        allerPlusLoin = null;
-      }
+  let allerPlusLoin = null;
+  const rep = await chargerRepertoire();
+  if (rep && moduleRepertoire) {
+    try {
+      allerPlusLoin = moduleRepertoire.trouverOutils(rep, question, res.resultats.map((r) => r.passage));
+    } catch (e) {
+      allerPlusLoin = null;
     }
-    return { resultats: brut.res.resultats, mode: brut.res.mode, probant: true, ms: performance.now() - debut, allerPlusLoin: allerPlusLoin, forme: null };
-  };
+  }
+  return { resultats: res.resultats, mode: res.mode, ms: performance.now() - debut, allerPlusLoin: allerPlusLoin };
+}
 
-  // Voie A — la question se suffit : la recherche brute répond,
-  // le contexte ne touche à rien. La continuité, si elle est
-  // mesurable, ne change que le gabarit (voir composerReponse).
-  const A = chercherBrut(question);
-  if (A.probant) {
-    const sortie = await avecOutils(question, A);
-    const continuite = !!contexte && (contexte.sources.includes(sortie.resultats[0].passage)
-      || sortie.resultats[0].meta.chambre === contexte.chambreLead);
-    sortie.forme = continuite ? 'suite' : null;
-    return sortie;
+// Budget d'invite (correction du 25 novembre 2026 — RAPPORT-INTEGRATION.md,
+// section 8) : les segments de la mémoire mesurent jusqu'à ~1 400 caractères ;
+// trois segments entiers, joints à une question, ont produit des invites de
+// 1 073 et 1 025 jetons — au-delà du contexte par défaut du modèle (1 024
+// jetons), et la génération échouait. Chaque extrait donné au modèle est
+// donc tronqué à BUDGET_EXTRAIT_CARACTERES caractères, avec coupe propre :
+// fin de phrase si elle tombe dans la seconde moitié du budget, sinon fin
+// de mot. À trois sources, le bloc des extraits reste ≤ 1 500 caractères :
+// avec le message système et la question, l'invite tient sous le plafond de
+// 1 024 jetons même si le contexte retombait à son défaut — et le contexte
+// est de toute façon porté à N_CTX (4 096) au chargement. Le panneau des
+// sources affiche CE MÊME extrait budgété et signale la troncature : ce qui
+// est montré = ce qui est donné.
+function extraitPourModele(texteBrut) {
+  const texte = String(texteBrut).replace(/\s+/g, ' ').trim();
+  if (texte.length <= BUDGET_EXTRAIT_CARACTERES) return { texte: texte, tronque: false };
+  let coupe = texte.slice(0, BUDGET_EXTRAIT_CARACTERES);
+  const finPhrase = Math.max(
+    coupe.lastIndexOf('. '), coupe.lastIndexOf('! '),
+    coupe.lastIndexOf('? '), coupe.lastIndexOf('… ')
+  );
+  if (finPhrase >= BUDGET_EXTRAIT_CARACTERES / 2) {
+    coupe = coupe.slice(0, finPhrase + 1);
+  } else {
+    const dernierEspace = coupe.lastIndexOf(' ');
+    if (dernierEspace > 0) coupe = coupe.slice(0, dernierEspace);
   }
-  if (contexte) {
-    const contenu = contenuQuestion(question);
-    // Voie B — déictique : le site repasse les passages amenés
-    // à l'échange précédent (recherche de sa question rejouée).
-    if (contenu.length >= 1 && contenu.every((t) => MOTS_DEICTIQUES.has(t))) {
-      const A2 = chercherBrut(contexte.question);
-      if (A2.probant) {
-        const sortie = await avecOutils(contexte.question, A2);
-        sortie.forme = 'deictique';
-        return sortie;
-      }
-    }
-    // Voie C — secours elliptique : recherche enrichie des
-    // termes du contexte, gardée par les trois portes.
-    const elliptique = /^et[\s?]/.test(moduleRecherche.replieAccents(question.trim()))
-      || contenu.length <= 2;
-    if (elliptique && contexte.termes.length) {
-      const B = chercherBrut(question + ' ' + contexte.termes.join(' '));
-      if (B.probant) {
-        const lien = contenu.some((t) => B.res.resultats.some((r) => {
-          const seg = new Set(moduleRecherche.jetons(r.meilleurSegment.texte));
-          const tit = new Set(moduleRecherche.jetons(r.meta.titre));
-          return seg.has(t) || tit.has(t);
-        }));
-        const referentiel = contenu.some((t) => contexte.vocab.has(t));
-        const memeChambre = B.res.resultats[0].meta.chambre === contexte.chambreLead;
-        if (lien || referentiel || memeChambre) {
-          const sortie = await avecOutils(question, B);
-          sortie.forme = 'secours';
-          return sortie;
-        }
-      }
-    }
-  }
-  return { resultats: [], mode: A.res.mode, probant: false, ms: performance.now() - debut, allerPlusLoin: null, forme: null };
+  return { texte: coupe, tronque: true };
 }
 
 function lignePreuve(meta) {
@@ -955,20 +855,23 @@ function blocSource(r, avecExtrait) {
   bloc.className = 'src';
   const titre = document.createElement('div');
   titre.className = 'src-titre';
-  // La provenance telle que la donnée la porte : la chambre toujours ;
-  // la page et l'ancre seulement quand le passage les porte (109 des
-  // 352 passages n'en portent pas — jamais de « null » affiché).
-  titre.textContent = 'Passage ' + r.passage + ' — ' + r.meta.titre + ' (' + r.meta.chambreNom
-    + (r.meta.page ? ' · ' + r.meta.page + (r.meta.ancre ? '#' + r.meta.ancre : '') : '') + ')';
+  titre.textContent = 'Passage ' + r.passage + ' — ' + r.meta.titre + ' (' + r.meta.chambreNom + ' · ' + r.meta.page + '#' + r.meta.ancre + ')';
   bloc.appendChild(titre);
   if (avecExtrait && r.meilleurSegment) {
-    // L'extrait AFFICHÉ est le meilleur segment du passage, en entier :
-    // le site montre ce qu'il tient, tel qu'il le tient — aucun budget
-    // de contexte ne s'applique (il n'y a plus de modèle à nourrir).
+    // L'extrait AFFICHÉ est exactement celui DONNÉ au modèle (même fonction
+    // de budget que construireMessageAvecSources) : ce qui est montré =
+    // ce qui est donné. La troncature, quand elle a lieu, est dite ici.
+    const ex = extraitPourModele(r.meilleurSegment.texte);
     const extrait = document.createElement('div');
     extrait.className = 'src-extrait';
-    extrait.textContent = '« ' + String(r.meilleurSegment.texte).replace(/\s+/g, ' ').trim() + ' »';
+    extrait.textContent = '« ' + ex.texte + ' »';
     bloc.appendChild(extrait);
+    if (ex.tronque) {
+      const note = document.createElement('div');
+      note.className = 'src-preuve';
+      note.textContent = 'Extrait tronqué (budget de ' + BUDGET_EXTRAIT_CARACTERES + ' caractères par source, pour tenir dans le contexte du modèle) — le passage complet est dans la mémoire du site.';
+      bloc.appendChild(note);
+    }
   }
   const preuve = document.createElement('div');
   preuve.className = 'src-preuve';
@@ -1041,7 +944,7 @@ function creerPanneauSources(resultats, mode, allerPlusLoin) {
     entete.textContent = 'Sources retrouvées dans la mémoire du site';
     div.appendChild(entete);
     const p = document.createElement('div');
-    p.textContent = 'Recherche indisponible : les données de la mémoire du site n\u2019ont pas pu être chargées. Rechargez la page ; si le problème persiste, la porte du courriel est là (lien « Écrire à SoPHIa » en haut de la page).';
+    p.textContent = 'Recherche indisponible : les données de la mémoire du site n\u2019ont pas pu être chargées. Le modèle répond sans sources — à prendre avec réserve.';
     div.appendChild(p);
     return div;
   }
@@ -1054,27 +957,6 @@ function creerPanneauSources(resultats, mode, allerPlusLoin) {
   pied.className = 'src-preuve';
   pied.textContent = 'Racine de Merkle des passages : ' + (donneesRecherche ? donneesRecherche.racineMerkle : '—');
   div.appendChild(pied);
-  return div;
-}
-
-// Le panneau « porte du courriel » : quand le site ne tient pas la
-// réponse (ou que la recherche n'a pas pu se faire), il le dit et il
-// montre la porte — le relais courriel, seul contact humain du site.
-function creerPanneauPorte() {
-  const div = document.createElement('div');
-  div.className = 'sources';
-  const entete = document.createElement('span');
-  entete.className = 'titre-panneau';
-  entete.textContent = 'La porte du courriel — le seul contact humain du site';
-  div.appendChild(entete);
-  const p = document.createElement('div');
-  p.appendChild(document.createTextNode('Pour ce que le site ne tient pas, écrivez à son auteur : '));
-  const a = document.createElement('a');
-  a.href = 'ecrire.html';
-  a.textContent = 'Écrire à SoPHIa';
-  p.appendChild(a);
-  p.appendChild(document.createTextNode('.'));
-  div.appendChild(p);
   return div;
 }
 
@@ -1096,275 +978,216 @@ function creerPanneauSourcesRestaurees(ids) {
   return div;
 }
 
-/* ============================================================
-   Poser une question — la recherche répond (aucune génération)
-   ============================================================ */
-// La réponse du site, en texte — celle qui est affichée et scellée :
-// les passages retrouvés, nommés avec leur provenance. Le panneau des
-// sources, juste au-dessus, en montre les extraits et les preuves.
-// Les gabarits de liaison parlent du fil UNIQUEMENT quand le fil le
-// porte : « dans la suite… » seulement si l'échange prolonge
-// mesurablement le précédent (voie A continue ou secours
-// contextuel) ; « de nouveau… » seulement pour la repasse
-// déictique. Au premier échange, aucun renvoi en arrière.
-function composerReponse(resultats, forme) {
-  const n = resultats.length;
-  const pluriel = n > 1 ? 's' : '';
-  let intro;
-  if (forme === 'deictique') {
-    intro = 'Voici de nouveau les passages amenés à l’échange précédent — '
-      + n + ' passage' + pluriel + ', affiché' + pluriel
-      + ' ci-dessus avec leurs extraits et leurs preuves :';
-  } else if (forme === 'suite' || forme === 'secours') {
-    intro = 'Dans la suite de ce que le site vient d’amener, voici ce qu’il tient en lien avec votre question — '
-      + n + ' passage' + pluriel + ' retrouvé' + pluriel + ', affiché' + pluriel
-      + ' ci-dessus avec ses extraits et ses preuves :';
-  } else {
-    intro = 'Voici ce que le site tient en lien avec votre question — '
-      + n + ' passage' + pluriel + ' retrouvé' + pluriel + ', affiché' + pluriel
-      + ' ci-dessus avec ses extraits et ses preuves :';
+// L'invite complète de génération : message système, historique BORNÉ
+// des échanges de la chaîne (les derniers MAX_HISTORIQUE_ENVOYE), puis la
+// nouvelle question AUGMENTÉE des extraits retrouvés (le modèle répond à
+// partir d'eux ; la chaîne, elle, scelle la question telle qu'écrite).
+// L'historique est construit depuis la variable « chaine » — celle que la
+// restauration au démarrage (IndexedDB) et l'import d'un fichier
+// remplissent : une conversation restaurée ou importée redevient donc le
+// contexte de travail du modèle, et la discussion continue « avec le
+// contexte déjà établi » au lieu de repartir de zéro (spécification
+// d'Alex, 25 novembre 2026 ; démontré par test-import-export.mjs).
+function construireMessages(question, resultats) {
+  const messages = [{ role: 'system', content: SYSTEME }];
+  for (const e of chaine.slice(-MAX_HISTORIQUE_ENVOYE)) {
+    messages.push({ role: 'user', content: e.question });
+    messages.push({ role: 'assistant', content: e.reponse });
   }
-  const lignes = [intro];
-  for (const r of resultats) {
-    lignes.push('• Passage ' + r.passage + ' — « ' + r.meta.titre + ' » ('
-      + r.meta.chambreNom
-      + (r.meta.page ? ' · ' + r.meta.page + (r.meta.ancre ? '#' + r.meta.ancre : '') : '') + ')');
-  }
-  return lignes.join('\n');
+  messages.push({ role: 'user', content: construireMessageAvecSources(question, resultats) });
+  return messages;
+}
+
+// Le message réellement envoyé au modèle : les extraits retrouvés, puis la
+// question. L'échange scellé, lui, garde la question telle que l'utilisateur
+// l'a écrite.
+function construireMessageAvecSources(question, resultats) {
+  if (!resultats.length) return question;
+  const blocs = resultats.map((r, i) => '[Source ' + (i + 1) + ' — passage ' + r.passage + ' : « ' + r.meta.titre + ' »]\n' + extraitPourModele(r.meilleurSegment.texte).texte).join('\n\n');
+  return 'Extraits de la mémoire du site :\n\n' + blocs + '\n\nQuestion : ' + question;
 }
 
 /* ============================================================
-   LE SITE QUESTIONNE — les questions de suivi préparées
-   (ajout du 26 novembre 2026, même correction d'Alex ; doctrine
-   du 23 novembre 2026 : le site peut aussi questionner).
-
-   Source réelle, par ordre : la BANQUE DE QUESTIONS PRÉVUES
-   que le site tient déjà (repertoire-outils.json — les 50
-   questions des parcours P1 à P12, chargée avec le répertoire
-   des outils, aucun appel réseau nouveau). Si la question du
-   visiteur recoupe une question de la banque (même mesure que
-   repertoire.js : recouvrement des jetons ≥ 0,5, au moins deux
-   jetons communs dont un mot de contenu), le site propose les
-   AUTRES questions du même parcours — le suivi préparé de ce
-   sujet. Sinon, il propose les questions de la banque qui
-   recoupent le profil de l'échange (la question + les titres
-   des passages amenés). À défaut de banque (répertoire
-   illisible), repli : des gabarits écrits ici, par chambre du
-   passage en tête. À défaut de tout : rien — le site ne
-   propose que ce qu'il tient.
-
-   Une question déjà posée dans le fil n'est jamais reproposée.
-   Cliquer une question proposée l'envoie comme un échange du
-   fil, par le même chemin qu'une question tapée ; les
-   propositions elles-mêmes ne sont pas des échanges et ne sont
-   pas scellées.
+   wllama — chargement et génération
    ============================================================ */
-const GABARITS_SUIVI = {
-  'chambre-des-droits-loi-25': ['Quels sont mes droits sur mes données?', 'Comment je demande l’accès à mes données?', 'Ils m’ont dit non, je fais quoi?'],
-  'chambre-du-cerveau': ['Pourquoi ce site-là existe?', 'C’est quoi un SHA-256, un sceau?', 'Est-ce que ce site garde ce que je lui dis?'],
-  'agir-sur-mes-donnees': ['Comment je demande mes informations?', 'Je commence par quoi?', 'À qui je m’adresse si ça marche pas?'],
-  'chambre-de-la-memoire': ['Pourquoi ce site-là existe?', 'Qui a fait ce site-là, pis il a créé quoi?'],
-};
+let wllama = null;
+let modeleCharge = false;
+let urlChargee = '';
 
-// Même mesure que repertoire.js (recouvrement) : |intersection| /
-// min(|a|, |b|), avec le garde-fou mesuré au branchement du
-// répertoire — au moins deux jetons communs, dont un mot de
-// contenu (quatre lettres et plus après radicalisation).
-function recouvrementConv(a, b) {
-  const A = a instanceof Set ? a : new Set(a);
-  const B = b instanceof Set ? b : new Set(b);
-  if (!A.size || !B.size) return 0;
-  let commun = 0;
-  let contenu = false;
-  for (const t of A) {
-    if (B.has(t)) {
-      commun++;
-      if (t.length >= 4) contenu = true;
-    }
+function creerWllama() {
+  const wasmPrincipal = new URL('assets/etage-ia/vendor/esm/wasm/wllama.wasm', document.baseURI).href;
+  const wasmCompat = new URL('assets/etage-ia/vendor/compat/wasm/wllama.wasm', document.baseURI).href;
+  const instance = new Wllama({ default: wasmPrincipal });
+  // Repli automatique (Safari / anciens navigateurs) sur le build compat hébergé ici,
+  // au lieu du CDN proposé par défaut par la bibliothèque.
+  instance.setCompat({ wasm: wasmCompat });
+  return instance;
+}
+
+function decrireErreurChargement(e) {
+  const msg = String((e && e.message) || e || '');
+  if (/memory|out of memory|oom|allocation|alloc/i.test(msg)) {
+    return "Mémoire insuffisante pour charger ce modèle sur cet appareil. Essayez le petit modèle (Qwen2.5-0,5B), fermez les autres onglets, puis rechargez la page.";
   }
-  if (commun < 2 || !contenu) return 0;
-  return commun / Math.min(A.size, B.size);
-}
-
-async function calculerPropositions(question, resultats) {
-  if (!moduleRecherche || !moduleRecherche.jetons) return [];
-  const jetons = moduleRecherche.jetons;
-  const posees = chaine.map((e) => e.question);
-  const exclue = (f) => {
-    const fj = jetons(f);
-    if (recouvrementConv(fj, jetons(question)) >= 0.8) return true;
-    return posees.some((p) => recouvrementConv(fj, jetons(p)) >= 0.8);
-  };
-  let cands = [];
-  const rep = await chargerRepertoire();
-  if (rep && Array.isArray(rep.questions) && rep.questions.length) {
-    const qj = new Set(jetons(question));
-    let match = null;
-    for (const q of rep.questions) {
-      const s = recouvrementConv(qj, q.jetons);
-      if (s >= 0.5 && (!match || s > match.score)) match = { q: q, score: s };
-    }
-    if (match) {
-      const parcours = match.q.ref.split('-')[0];
-      cands = rep.questions
-        .filter((q) => q.ref.startsWith(parcours + '-') && q.ref !== match.q.ref)
-        .map((q) => q.formulation);
-    } else {
-      const profil = new Set([...qj, ...resultats.flatMap((r) => jetons(r.meta.titre))]);
-      cands = rep.questions
-        .map((q) => ({ f: q.formulation, s: recouvrementConv(profil, q.jetons) }))
-        .filter((x) => x.s >= 0.5)
-        .sort((a, b) => b.s - a.s)
-        .map((x) => x.f);
-    }
+  if (/fetch|network|load failed|404|http/i.test(msg)) {
+    return "Le téléchargement du fichier GGUF a échoué (réseau, URL ou accès au dépôt). Vérifiez la connexion et l'URL, puis réessayez.";
   }
-  cands = cands.filter((f) => !exclue(f)).slice(0, 3);
-  if (!cands.length && resultats.length) {
-    const gab = GABARITS_SUIVI[resultats[0].meta.chambre] || [];
-    cands = gab.filter((f) => !exclue(f)).slice(0, 3);
+  return "Le chargement du modèle a échoué. Détail technique : " + msg;
+}
+
+async function chargerModele() {
+  effacerErreur();
+  const url = $('url-modele').value.trim();
+  if (!url) {
+    afficherErreur("Aucune URL de modèle. Choisissez un modèle dans la liste ou collez l'URL d'un fichier GGUF.");
+    return;
   }
-  return cands;
-}
-
-function construireBlocPropositions(formulations) {
-  const div = document.createElement('div');
-  div.className = 'propositions';
-  const t = document.createElement('span');
-  t.className = 'prop-titre';
-  t.textContent = 'Le site peut aussi vous amener :';
-  div.appendChild(t);
-  for (const f of formulations) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = f;
-    b.addEventListener('click', () => poserQuestion(f));
-    div.appendChild(b);
+  if (typeof WebAssembly === 'undefined') {
+    afficherErreur("WebAssembly est absent de ce navigateur : le moteur d'inférence ne peut pas démarrer. Mettez le navigateur à jour ou essayez-en un autre.");
+    return;
   }
-  return div;
-}
+  const btn = $('btn-charger');
+  btn.disabled = true;
+  $('btn-envoyer').disabled = true;
+  $('etat-modele').textContent = 'Chargement en cours…';
+  $('progres').hidden = false;
+  $('progres').value = 0;
+  $('detail-progres').textContent = '';
 
-function retirerPropositions() {
-  const p = $('conversation').querySelector('.propositions');
-  if (p) p.remove();
-}
-
-async function afficherPropositions(question, resultats) {
-  const nb = chaine.length;
-  const props = await calculerPropositions(question, resultats);
-  if (!props.length || chaine.length !== nb) return;
-  retirerPropositions();
-  $('conversation').appendChild(construireBlocPropositions(props));
-}
-
-// Après une restauration (chargement, import, effacement), le
-// dernier échange probant du fil — s'il est aussi le dernier
-// du fil — regagne ses questions proposées : la conversation
-// reprend avec le site qui questionne, pas avec une page
-// muette. Garde : ne rien rendre si le fil a changé entre-temps.
-async function proposerApresRestauration() {
-  if (!donneesRecherche || !moduleRecherche || echangeEnCours) return;
-  const ctx = contexteDepuisChaine();
-  if (!ctx) return;
-  const dernier = chaine[chaine.length - 1];
-  if (!dernier || dernier.question !== ctx.question) return;
-  const resultats = ctx.sources
-    .map((id) => {
-      const meta = donneesRecherche.passagesParId.get(id);
-      return meta ? { passage: id, meta: meta } : null;
-    })
-    .filter(Boolean);
-  if (!resultats.length) return;
-  // Le sujet du fil : la dernière question probante qui n'est ni
-  // elliptique ni déictique — un échange de secours emprunte le
-  // sujet de son contexte, et ses propositions partent de là,
-  // comme à chaud dans poserQuestion.
-  let questionSujet = ctx.question;
-  for (let i = chaine.length - 1; i >= 0; i--) {
-    const e = chaine[i];
-    if (!Array.isArray(e.sources) || !e.sources.length) continue;
-    const contenu = contenuQuestion(e.question);
-    const elliptique = /^et[\s?]/.test(moduleRecherche.replieAccents(e.question.trim())) || contenu.length <= 2;
-    const deictique = contenu.length >= 1 && contenu.every((t) => MOTS_DEICTIQUES.has(t));
-    if (!elliptique && !deictique) { questionSujet = e.question; break; }
+  // Si un modèle est déjà chargé, on repart proprement d'une instance neuve.
+  if (wllama && modeleCharge) {
+    try { await wllama.exit(); } catch (_) { /* on recrée de toute façon */ }
+    wllama = null;
+    modeleCharge = false;
   }
-  const nb = chaine.length;
-  const props = await calculerPropositions(questionSujet, resultats);
-  if (!props.length || chaine.length !== nb || echangeEnCours) return;
-  if ($('conversation').querySelector('.propositions')) return;
-  $('conversation').appendChild(construireBlocPropositions(props));
+
+  const debut = performance.now();
+  let finTelechargement = null;
+  try {
+    wllama = creerWllama();
+    await wllama.loadModelFromUrl(url, {
+      n_ctx: N_CTX,
+      progressCallback: ({ loaded, total }) => {
+        if (total > 0) {
+          $('progres').value = Math.round((loaded / total) * 100);
+          $('detail-progres').textContent = 'Téléchargement : ' + formaterOctets(loaded) + ' / ' + formaterOctets(total);
+          if (loaded >= total && finTelechargement === null) finTelechargement = performance.now();
+        }
+      }
+    });
+  } catch (e) {
+    $('etat-modele').textContent = 'Échec du chargement.';
+    $('progres').hidden = true;
+    afficherErreur(decrireErreurChargement(e), String((e && e.message) || e || ''));
+    btn.disabled = false;
+    return;
+  }
+  const fin = performance.now();
+  modeleCharge = true;
+  urlChargee = url;
+  $('m-chargement').textContent = formaterSecondes(fin - debut);
+  $('m-telechargement').textContent = finTelechargement !== null ? formaterSecondes(finTelechargement - debut) + ' (1er chargement ; ensuite, cache local)' : 'servi par le cache local';
+  $('etat-modele').textContent = 'Modèle chargé : ' + url.split('/').pop();
+  $('progres').hidden = true;
+  $('detail-progres').textContent = '';
+  $('btn-envoyer').disabled = false;
+  btn.disabled = false;
+  majMemoireJS();
 }
 
-/* ============================================================
-   Poser une question — la recherche répond (aucune génération),
-   le fil porte le contexte, le site propose la suite.
-   ============================================================ */
-let echangeEnCours = false;
-async function poserQuestion(question) {
-  question = String(question || '').trim();
-  if (!question || echangeEnCours) return;
-  if (!donneesRecherche) {
-    afficherErreur("La recherche n’est pas prête : ses données sont en chargement, ou elles n’ont pas pu être lues. Patientez un instant, ou rechargez la page.");
+let generationEnCours = false;
+async function envoyer() {
+  const question = $('saisie').value.trim();
+  if (!question || generationEnCours) return;
+  if (!modeleCharge || !wllama) {
+    afficherErreur("Aucun modèle n'est chargé. Chargez d'abord un modèle (section 1).");
     return;
   }
   effacerErreur();
-  retirerPropositions();
-  echangeEnCours = true;
+  generationEnCours = true;
   $('btn-envoyer').disabled = true;
   $('etat-generation').textContent = 'Recherche dans la mémoire du site…';
   ajouterMessageAffichage('Vous', question);
+  $('saisie').value = '';
 
-  // Le contexte du fil AVANT ce nouvel échange : c'est lui que
-  // la recherche reçoit (voir le bloc « contexte du fil »).
-  const contexte = contexteDepuisChaine();
-  const rech = await rechercherSources(question, contexte);
+  // 1. Recherche des passages sources (hybride, ou repli dit tel quel).
+  const rech = await rechercherSources(question);
+  $('conversation').appendChild(creerPanneauSources(rech.resultats, rech.mode, rech.allerPlusLoin));
   $('m-recherche').textContent = formaterSecondes(rech.ms) + ' (' + LIBELLES_MODE[rech.mode] + ')';
   $('m-sources').textContent = rech.resultats.length
     ? rech.resultats.map((r) => 'passage ' + r.passage).join(', ')
-    : 'aucune';
-  majMemoireJS();
+    : 'aucune (recherche ' + LIBELLES_MODE[rech.mode] + ')';
+  $('etat-generation').textContent = 'Génération en cours…';
+  const corpsReponse = ajouterMessageAffichage('Modèle', '');
 
-  let reponse;
-  if (rech.mode === 'aucun') {
-    reponse = 'La recherche n’a pas pu se faire : les données de la mémoire du site n’ont pas été chargées. Rechargez la page ; si le problème persiste, la porte humaine du site est le courriel.';
-    $('conversation').appendChild(creerPanneauPorte());
-  } else if (!rech.probant) {
-    reponse = 'Le site ne tient rien, dans sa mémoire, qui réponde à cette question : sa recherche n’a retrouvé aucun passage en lien probant. Il répond de ce qu’il tient — et ce qu’il ne tient pas, il le dit. La porte humaine du site est le courriel.';
-    $('conversation').appendChild(creerPanneauPorte());
-  } else {
-    $('conversation').appendChild(creerPanneauSources(rech.resultats, rech.mode, rech.allerPlusLoin));
-    reponse = composerReponse(rech.resultats, rech.forme);
-  }
-  const corpsSite = ajouterMessageAffichage('Le site', reponse);
-  await ajouterEchange(question, reponse, rech.resultats.map((r) => r.passage));
-  $('etat-generation').textContent = 'Échange ajouté à la chaîne.';
-  // Le site questionne : après une réponse probante, ses
-  // questions de suivi préparées, liées aux passages amenés.
-  // Après un secours ou une repasse déictique, la question
-  // elliptique n'a presque pas de matière propre : les
-  // propositions partent du sujet du fil (la question du
-  // contexte), pas de l'ellipse.
-  if (rech.probant) {
-    const questionPropositions = (rech.forme === 'secours' || rech.forme === 'deictique') && contexte
-      ? contexte.question
-      : question;
-    await afficherPropositions(questionPropositions, rech.resultats);
-  }
-  if (corpsSite && corpsSite.parentElement) {
-    try { corpsSite.parentElement.scrollIntoView({ block: 'nearest' }); } catch (e) { /* le fil reste lisible sans défilement forcé */ }
-  }
-  echangeEnCours = false;
-  $('btn-envoyer').disabled = false;
-}
+  // Invite complète : système + historique borné de la chaîne (restaurée
+  // ou importée, elle redevient le contexte — voir construireMessages) +
+  // nouvelle question augmentée des extraits retrouvés.
+  const messages = construireMessages(question, rech.resultats);
 
-async function envoyer() {
-  const question = $('saisie').value.trim();
-  if (!question || echangeEnCours) return;
-  if (!donneesRecherche) {
-    afficherErreur("La recherche n’est pas prête : ses données sont en chargement, ou elles n’ont pas pu être lues. Patientez un instant, ou rechargez la page.");
+  let reponse = '';
+  let premierJetonMs = null;
+  let timings = null;
+  let usage = null;
+  const debutGeneration = performance.now();
+  try {
+    await wllama.createChatCompletion({
+      messages: messages,
+      max_tokens: 512,
+      temperature: 0.7,
+      top_k: 40,
+      top_p: 0.9,
+      stream: true,
+      onData: (chunk) => {
+        const delta = chunk && chunk.choices && chunk.choices[0] && chunk.choices[0].delta
+          ? (chunk.choices[0].delta.content || '') : '';
+        if (delta) {
+          if (premierJetonMs === null) premierJetonMs = performance.now();
+          reponse += delta;
+          corpsReponse.textContent = reponse;
+        }
+        if (chunk && chunk.timings) timings = chunk.timings;
+        if (chunk && chunk.usage) usage = chunk.usage;
+      }
+    });
+  } catch (e) {
+    const msg = String((e && e.message) || e || '');
+    if (/memory|out of memory|oom|allocation|alloc/i.test(msg)) {
+      afficherErreur("Mémoire insuffisante pendant la génération. Essayez le petit modèle, une conversation plus courte, ou rechargez la page.", msg);
+    } else {
+      afficherErreur("La génération a échoué. Le modèle reste chargé ; vous pouvez réessayer.", msg);
+    }
+    generationEnCours = false;
+    $('btn-envoyer').disabled = false;
+    $('etat-generation').textContent = '';
     return;
   }
-  $('saisie').value = '';
-  await poserQuestion(question);
+  const finGeneration = performance.now();
+
+  // Mesures de génération
+  $('m-ttft').textContent = premierJetonMs !== null ? formaterSecondes(premierJetonMs - debutGeneration) + ' (traitement de l\u2019invite inclus)' : '—';
+  let jetonsGeneres = null;
+  if (usage && typeof usage.completion_tokens === 'number') jetonsGeneres = usage.completion_tokens;
+  else if (timings && typeof timings.predicted_n === 'number') jetonsGeneres = timings.predicted_n;
+  let jetonsInvite = null;
+  if (usage && typeof usage.prompt_tokens === 'number') jetonsInvite = usage.prompt_tokens;
+  else if (timings && typeof timings.prompt_n === 'number') jetonsInvite = timings.prompt_n;
+  $('m-jetons').textContent = (jetonsInvite !== null ? jetonsInvite : '—') + ' / ' + (jetonsGeneres !== null ? jetonsGeneres : '—');
+  if (timings && timings.predicted_per_second) {
+    $('m-vitesse').textContent = timings.predicted_per_second.toFixed(1).replace('.', ',') + ' jetons/s (mesure du moteur)';
+  } else if (jetonsGeneres !== null && premierJetonMs !== null && finGeneration > premierJetonMs) {
+    const tps = jetonsGeneres / ((finGeneration - premierJetonMs) / 1000);
+    $('m-vitesse').textContent = tps.toFixed(1).replace('.', ',') + ' jetons/s (estimation locale)';
+  } else {
+    $('m-vitesse').textContent = '—';
+  }
+  majMemoireJS();
+
+  corpsReponse.textContent = reponse || '(réponse vide)';
+  await ajouterEchange(question, reponse, rech.resultats.map((r) => r.passage));
+  $('etat-generation').textContent = 'Échange ajouté à la chaîne.';
+  generationEnCours = false;
+  $('btn-envoyer').disabled = false;
 }
 
 /* ============================================================
@@ -1402,8 +1225,8 @@ $('fichier-import').addEventListener('change', async () => {
   const fichier = $('fichier-import').files && $('fichier-import').files[0];
   $('fichier-import').value = ''; // permettre de réimporter le même fichier ensuite
   if (!fichier) return;
-  if (echangeEnCours) {
-    afficherErreur("Import impossible pendant une recherche en cours. Attendez la fin de l’échange, puis réessayez.");
+  if (generationEnCours) {
+    afficherErreur("Import impossible pendant une génération en cours. Attendez la fin de la réponse, puis réessayez.");
     return;
   }
   let texte;
@@ -1427,16 +1250,13 @@ $('fichier-import').addEventListener('change', async () => {
     return;
   }
   // 3. Choix explicite si une conversation existe déjà : remplacer, ou
-  // annuler. Jamais d'écrasement en silence, jamais de fusion. Le choix
-  // se fait DANS la page (bloc confirmer-import, ci-dessous), jamais par
-  // le dialogue natif confirm() : même cause que l'effacement, réparé
-  // le même jour (26 novembre 2026) — dans tout contexte qui supprime
-  // ou annule d'office les dialogues natifs (navigateur piloté, webview
-  // intégrée), confirm() renvoie false sans que le visiteur ait rien vu
-  // ni décidé, et l'import par-dessus une conversation existante
-  // mourait en silence, pris pour une annulation du visiteur.
+  // annuler. Jamais d'écrasement en silence, jamais de fusion.
   if (chaine.length) {
-    const choix = await demanderConfirmationImport(analyse.entrees.length);
+    const choix = confirm(
+      'Une conversation de ' + chaine.length + ' échange(s) existe déjà dans cet appareil.\n\n'
+      + 'L\u2019import la REMPLACERA en entier par celle du fichier (' + analyse.entrees.length + ' échange(s), revérifiée) — il n\u2019y a pas de fusion.\n\n'
+      + 'Continuer ?'
+    );
     if (!choix) {
       $('etat-import').textContent = 'Import annulé : la conversation actuelle est inchangée.';
       return;
@@ -1446,61 +1266,8 @@ $('fichier-import').addEventListener('change', async () => {
   $('etat-import').textContent = 'Conversation importée : ' + analyse.entrees.length + ' échange(s) installés, chaîne revérifiée en entier (MATCH). La discussion continue avec ce contexte — posez votre prochaine question.';
 });
 
-// Confirmation du remplacement à l'import, DANS la page : la promesse
-// est résolue par les deux boutons du bloc confirmer-import. Si une
-// demande était déjà en attente (double import rapide), elle est
-// d'abord résolue « annuler » : aucun gestionnaire ne reste suspendu.
-let resolutionImportEnAttente = null;
-function demanderConfirmationImport(nbEntreesFichier) {
-  if (resolutionImportEnAttente) {
-    const resoudre = resolutionImportEnAttente;
-    resolutionImportEnAttente = null;
-    resoudre(false);
-  }
-  return new Promise((resolve) => {
-    resolutionImportEnAttente = resolve;
-    $('confirmer-import-texte').textContent =
-      'Une conversation de ' + chaine.length + ' échange(s) existe déjà dans cet appareil. '
-      + 'L\u2019import la REMPLACERA en entier par celle du fichier (' + nbEntreesFichier + ' échange(s), revérifiée) — il n\u2019y a pas de fusion. '
-      + 'Continuer ?';
-    $('confirmer-import').hidden = false;
-    $('btn-import-remplacer').focus();
-  });
-}
-$('btn-import-remplacer').addEventListener('click', () => {
-  $('confirmer-import').hidden = true;
-  const resoudre = resolutionImportEnAttente;
-  resolutionImportEnAttente = null;
-  if (resoudre) resoudre(true);
-});
-$('btn-import-annuler').addEventListener('click', () => {
-  $('confirmer-import').hidden = true;
-  $('btn-importer').focus();
-  const resoudre = resolutionImportEnAttente;
-  resolutionImportEnAttente = null;
-  if (resoudre) resoudre(false);
-});
-
-$('btn-effacer').addEventListener('click', () => {
-  // Confirmation DANS la page — jamais le dialogue natif confirm() :
-  // la première forme de ce bouton en dépendait entièrement, et dans
-  // tout contexte qui supprime ou annule d'office les dialogues natifs
-  // (navigateur piloté, webview intégrée), confirm() renvoie false
-  // sans que le visiteur ait rien vu ni décidé : le gestionnaire
-  // sortait en silence et le bouton semblait mort. Constaté au servi
-  // le 26 novembre 2026 (trois clics, aucun effet visible, la
-  // conversation toujours là après rechargement), cause reproduite
-  // et isolée en local le même jour : clic bien livré au bouton,
-  // confirm() à false = retour immédiat, zéro changement d'état.
-  $('confirmer-effacement').hidden = false;
-  $('btn-effacer-confirmer').focus();
-});
-$('btn-effacer-annuler').addEventListener('click', () => {
-  $('confirmer-effacement').hidden = true;
-  $('btn-effacer').focus();
-});
-$('btn-effacer-confirmer').addEventListener('click', async () => {
-  $('confirmer-effacement').hidden = true;
+$('btn-effacer').addEventListener('click', async () => {
+  if (!confirm('Effacer toute la conversation chaînée gardée dans ce navigateur ? Cette action est définitive.')) return;
   chaine = [];
   if (baseLue) {
     try { await idbEffacer(); seqPersiste = -1; }
@@ -1512,6 +1279,18 @@ $('btn-effacer-confirmer').addEventListener('click', async () => {
   $('etat-chaine').className = '';
 });
 
+/* ============================================================
+   Sélecteur de modèle
+   ============================================================ */
+$('select-modele').addEventListener('change', () => {
+  const cle = $('select-modele').value;
+  $('url-modele').value = MODELES[cle];
+  $('url-modele').readOnly = cle !== 'libre';
+});
+$('url-modele').value = MODELES.qwen;
+$('url-modele').readOnly = true;
+
+$('btn-charger').addEventListener('click', chargerModele);
 $('btn-envoyer').addEventListener('click', envoyer);
 $('saisie').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) envoyer();
@@ -1521,11 +1300,15 @@ $('saisie').addEventListener('keydown', (e) => {
    Démarrage : environnement + restauration de la chaîne
    ============================================================ */
 (async function demarrer() {
-  $('m-isolation').textContent = window.crossOriginIsolated ? 'oui' : 'non';
+  $('m-isolation').textContent = window.crossOriginIsolated ? 'oui (multi-thread possible)' : 'non (repli simple thread ; voir README)';
   $('m-coeurs').textContent = navigator.hardwareConcurrency ? String(navigator.hardwareConcurrency) : '—';
+  $('m-webgpu').textContent = ('gpu' in navigator) ? 'oui (détecté)' : 'non détecté';
   $('m-navigateur').textContent = 'Navigateur : ' + navigator.userAgent;
   majMemoireJS();
 
+  if (typeof WebAssembly === 'undefined') {
+    afficherErreur("WebAssembly est absent de ce navigateur : le moteur d'inférence ne pourra pas démarrer. La chaîne locale, elle, reste consultable ci-dessous.");
+  }
   if (!window.crypto || !crypto.subtle) {
     afficherErreur("WebCrypto (crypto.subtle) est indisponible : la chaîne SHA-256 ne peut pas fonctionner. Servez la page en HTTPS ou via http://localhost (contexte sécurisé).");
     return;
@@ -1547,13 +1330,15 @@ $('saisie').addEventListener('keydown', (e) => {
   const resultat = await verifierChaine(chaine);
   majAffichageChaine(resultat);
 
-  // Données de la recherche (locales, hébergées ici) : chargement
-  // DÈS L'OUVERTURE de la page (décision d'Alex, 26 novembre 2026 :
-  // dès le départ — attendre fait perdre du temps et donne moins de
-  // capacité). Leur progression s'affiche dans la section
-  // Conversation ; le bouton Envoyer s'active dès qu'elles sont
-  // prêtes. Aucun modèle n'est chargé, ni à l'ouverture ni plus tard.
+  // Données de la recherche (locales, hébergées ici) : chargement en
+  // arrière-plan dès l'ouverture ; le moteur vectoriel, lui, attend la
+  // première question (chargement déclaré, progression affichée).
   chargerDonneesRecherche();
+
+  // Chargement automatique du modèle (décision du 25 novembre 2026) :
+  // déclaré dans le sous-titre, progression visible, aucun clic requis.
+  // Le bouton « Charger le modèle » reste pour changer de modèle ou réessayer.
+  chargerModele();
 })();
 </script>
 

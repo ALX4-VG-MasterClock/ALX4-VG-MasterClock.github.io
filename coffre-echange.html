@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le coffre d'échange sans nuage — SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/coffre-echange.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a> · <a href="entreprises.html">Solutions pour entreprises</a></p>
+  <h1>Le coffre d'échange sans nuage</h1>
+  <p>Un document sensible — permis, relevé, contrat — ne devrait jamais voyager en clair dans un courriel. Ici, le fichier est chiffré dans ton navigateur, avant tout envoi, avec une phrase que toi et le destinataire connaissez. La capsule produite peut passer par n'importe quel canal ordinaire ; seul le détenteur de la phrase l'ouvre, et elle porte sa date d'expiration.</p>
+</header>
+<main>
+  <h2>Chiffrer un fichier</h2>
+  <p><input type="file" id="fichier"></p>
+  <p>Phrase secrète : <input type="password" id="phrase-depot"></p>
+  <p>Expiration : <input type="date" id="expiration"></p>
+  <p><button id="chiffrer" type="button">Chiffrer et produire la capsule</button></p>
+  <p id="depot-infos"></p>
+  <h2>Ouvrir une capsule</h2>
+  <p><input type="file" id="capsule-fichier"></p>
+  <p>Phrase secrète : <input type="password" id="phrase-retrait"></p>
+  <p><button id="dechiffrer" type="button">Déchiffrer</button></p>
+  <p id="retrait-infos"></p>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<script type="module">
+import { chiffrerFichier, dechiffrerFichier } from './modules/module-coffre-echange.js';
+
+document.getElementById('chiffrer').addEventListener('click', async () => {
+  const infos = document.getElementById('depot-infos');
+  const f = document.getElementById('fichier').files[0];
+  const phrase = document.getElementById('phrase-depot').value;
+  const expiration = document.getElementById('expiration').value;
+  if (!f || !phrase || !expiration) { infos.textContent = 'Il faut un fichier, une phrase et une date d\'expiration.'; return; }
+  const octets = new Uint8Array(await f.arrayBuffer());
+  const capsule = await chiffrerFichier(f.name, octets, phrase, expiration);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([capsule], { type: 'application/json' }));
+  a.download = f.name + '.capsule.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  infos.textContent = 'Capsule produite : ' + f.name + '.capsule.json — envoie-la par le canal de ton choix ; sans la phrase, elle ne dit rien.';
+});
+document.getElementById('dechiffrer').addEventListener('click', async () => {
+  const infos = document.getElementById('retrait-infos');
+  const f = document.getElementById('capsule-fichier').files[0];
+  const phrase = document.getElementById('phrase-retrait').value;
+  if (!f || !phrase) { infos.textContent = 'Il faut la capsule et la phrase.'; return; }
+  try {
+    const res = await dechiffrerFichier(await f.text(), phrase);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([res.octets]));
+    a.download = res.nom; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    infos.textContent = 'Fichier retrouvé : ' + res.nom + ' — empreinte vérifiée, MATCH.';
+  } catch (e) {
+    infos.textContent = e.message;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le corpus du site — SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/corpus.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Le corpus du site</h1>
+  <p>Tout ce que ce site a publié — ses pages, ses analyses, ses guides — forme un seul corpus, indexé et haché à chaque construction. Cherche dedans par les lettres et les racines ; et quand un texte nouveau arrive, le détecteur désigne les pages qui résonnent avec lui et seraient à revisiter. Le corpus de ce site est aussi l'une des sources qui nourriront le moteur génératif propre d'Alexandre Vautour Gagnon.</p>
+  <p id="etat-corpus">Chargement du corpus…</p>
+</header>
+<main>
+  <h2>Chercher dans le poids du site</h2>
+  <p>
+    <input id="question" type="text" size="52" placeholder="Ex. : le délai pour répondre à une demande d'accès">
+    <button id="chercher" type="button">Chercher</button>
+  </p>
+  <div id="resultats"></div>
+  <h2>Détecteur de mise à jour</h2>
+  <p>Colle un texte nouveau (une clause relue, un article, une note) : le site te montre ses pages qui parlent du même sujet — celles qu'une révision devrait sans doute toucher.</p>
+  <p><textarea id="nouveau-texte" rows="5" cols="72" placeholder="Le texte nouveau…"></textarea></p>
+  <p><button id="detecter" type="button">Détecter les pages à revisiter</button></p>
+  <div id="detections"></div>
+  <h2>Veille par flux</h2>
+  <p>Le flux du site lui-même, ou un flux que tu colles : chaque item passe au détecteur contre le corpus. (La veille du Web ouvert se fait dans les rondes, aux sources officielles — un navigateur ne peut pas aspirer les autres domaines à volonté.)</p>
+  <p><button id="veiller-feed" type="button">Veiller le flux du site (feed.xml)</button></p>
+  <p><textarea id="flux-xml" rows="4" cols="72" placeholder="…ou colle ici le XML d'un flux RSS/Atom"></textarea></p>
+  <p><button id="veiller-colle" type="button">Veiller le flux collé</button></p>
+  <div id="veille-resultats"></div>
+  <h2>Le livre du corpus</h2>
+  <p>Compiler l'état actuel du corpus en un ouvrage structuré — sommaire, textes, empreintes, racine de Merkle, notice d'auteur — prêt à imprimer ou à déposer.
+    <button id="compiler" type="button">Compiler le livre du corpus</button></p>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<script type="module">
+import { resonner } from './modules/module-resonance.js';
+import { pagesARevisiter } from './modules/module-detecteur-maj.js';
+import { veiller } from './modules/module-veille.js';
+import { compilerLivre } from './modules/module-compilation.js';
+let corpus = null;
+let corpusBrut = null;
+async function charger() {
+  const r = await fetch('corpus-site.json');
+  const data = await r.json();
+  corpusBrut = data;
+  corpus = data.entrees || [];
+  document.getElementById('etat-corpus').textContent = corpus.length + ' pages indexées — racine de Merkle du corpus : ' + (data.racineMerkle || '').slice(0, 16) + '… (généré le ' + (data.genereISO || '').slice(0, 10) + ')';
+}
+charger();
+document.getElementById('chercher').addEventListener('click', () => {
+  const q = document.getElementById('question').value.trim();
+  const div = document.getElementById('resultats');
+  if (!q || !corpus) { div.innerHTML = '<p>Écris ta question.</p>'; return; }
+  const res = resonner(q, corpus.map((e) => ({ ...e, texte: (e.titre || '') + ' ' + (e.extrait || '') })));
+  div.innerHTML = res.length
+    ? res.map((r) => `<article><h3><a href="${r.chambre.page}">${(r.chambre.titre || r.chambre.page).replace(/</g, '&lt;')}</a> — résonance ${Math.round(r.score * 100)} %</h3><p>${(r.chambre.extrait || '').slice(0, 280).replace(/</g, '&lt;')}…</p></article>`).join('')
+    : '<p>Aucune page ne résonne assez avec ces mots.</p>';
+});
+function montrerVeille(resultats) {
+  const div = document.getElementById('veille-resultats');
+  div.innerHTML = resultats.map((r) => `<article><h3>${(r.item.titre || 'Sans titre').replace(/</g, '&lt;')}</h3><p><small>${r.item.date || ''}</small></p>` +
+    (r.pages.length ? '<p>Pages à revisiter : ' + r.pages.map((p) => `<a href="${p.entree.page}">${(p.entree.titre || p.entree.page).replace(/</g, '&lt;')}</a> (${Math.round(p.score * 100)} %)`).join(' · ') + '</p>' : '<p>Aucune page du corpus touchée.</p>') + '</article>').join('');
+}
+document.getElementById('veiller-feed').addEventListener('click', async () => {
+  if (!corpus) return;
+  const xml = await (await fetch('feed.xml')).text();
+  montrerVeille(veiller(xml, corpus));
+});
+document.getElementById('veiller-colle').addEventListener('click', () => {
+  const xml = document.getElementById('flux-xml').value.trim();
+  if (!xml || !corpus) return;
+  montrerVeille(veiller(xml, corpus));
+});
+document.getElementById('compiler').addEventListener('click', () => {
+  if (!corpusBrut) return;
+  const livre = compilerLivre(corpusBrut, new Date().toISOString().slice(0, 10));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([livre], { type: 'text/html' }));
+  a.download = 'livre-du-corpus.html'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+document.getElementById('detecter').addEventListener('click', () => {
+  const t = document.getElementById('nouveau-texte').value.trim();
+  const div = document.getElementById('detections');
+  if (!t || !corpus) { div.innerHTML = '<p>Colle d\u2019abord le texte nouveau.</p>'; return; }
+  const res = pagesARevisiter(t, corpus);
+  div.innerHTML = res.length
+    ? '<p>Pages à revisiter, par résonance décroissante :</p>' + res.map((r) => `<article><h3><a href="${r.entree.page}">${(r.entree.titre || r.entree.page).replace(/</g, '&lt;')}</a> — ${Math.round(r.score * 100)} %</h3></article>`).join('')
+    : '<p>Aucune page existante ne résonne avec ce texte : il ouvre probablement un sujet neuf.</p>';
+});
+</script>
+</body>
+</html>
