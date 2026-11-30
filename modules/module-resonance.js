@@ -13,6 +13,8 @@
  * synonymes sans lettres communes (bail / loyer) ne résonnent pas.
  * Elle complète la recherche par mot-clé, elle ne la remplace pas.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 function vecteurTrigrammes(texte, dims = 64) {

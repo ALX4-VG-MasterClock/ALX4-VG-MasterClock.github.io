@@ -10,6 +10,8 @@
  * Il rend l'état du coquillage (nombre de chambres, dernier sceau,
  * racine de Merkle du corpus) transportable en image scannable.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 // ---- GF(256), polynôme primitif 0x11d ----

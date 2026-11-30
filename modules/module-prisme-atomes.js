@@ -15,6 +15,8 @@
  * les clauses connues ; elle ne comprend pas les tournures nouvelles.
  * La formule reste SHA-256 du précédent et du contenu — sans φ.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

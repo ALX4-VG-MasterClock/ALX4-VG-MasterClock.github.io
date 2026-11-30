@@ -11,6 +11,8 @@
  * domaines à volonté (CORS) — la veille du Web ouvert se fait dans les
  * rondes de l'agente, aux sources officielles, pas depuis la page.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 import { pagesARevisiter } from './module-detecteur-maj.js';

@@ -11,6 +11,8 @@
  * Borne écrite au verdict : l'absence du registre ne prouve pas la fraude —
  * elle prouve que le message ne peut pas être certifié par ce moyen.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

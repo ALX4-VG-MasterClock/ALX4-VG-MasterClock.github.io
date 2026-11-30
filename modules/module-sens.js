@@ -18,6 +18,8 @@
  * - La proximité est une mesure du modèle, pas un fait : les scores
  *   s'affichent comme tels, jamais comme des certitudes.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 const URL_TRANSFORMERS = 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js';

@@ -13,6 +13,8 @@
  * session — un mot convenu entre les deux personnes avant l'échange —
  * ferme cette porte : sans lui, ne comparer que des pensées riches.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

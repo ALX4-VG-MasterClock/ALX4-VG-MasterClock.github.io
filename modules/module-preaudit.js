@@ -13,6 +13,8 @@
  * source collé) ; il signale des présences visibles, il ne certifie pas
  * une conformité.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 const TRACEURS = [

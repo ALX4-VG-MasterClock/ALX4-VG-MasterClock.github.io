@@ -13,6 +13,8 @@
  * de l'appareil et un adversaire déterminé peut calculer plus vite) ;
  * la vraie irrévocabilité vient du sceau chaîné, pas du délai.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

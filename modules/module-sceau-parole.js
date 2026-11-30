@@ -11,6 +11,8 @@
  * encodés dans l'adresse même. Rien n'est stocké sur aucun serveur —
  * tant que le lien existe, l'engagement se relit et se recalcule.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

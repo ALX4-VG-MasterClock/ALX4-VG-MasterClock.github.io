@@ -13,6 +13,8 @@
  * Borne : le module PRÉPARE le texte ; le dépôt au portail de la CAI
  * reste l'acte du citoyen, en son nom, à son geste. Aucun avis juridique.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256Hex(texte) {

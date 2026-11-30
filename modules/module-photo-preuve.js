@@ -13,6 +13,8 @@
  * pixels (stéganographie LSB) ne survit pas à une recompression (JPEG,
  * réseaux sociaux) — le certificat.json, lui, reste la preuve portable.
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 async function sha256HexBytes(buffer) {
