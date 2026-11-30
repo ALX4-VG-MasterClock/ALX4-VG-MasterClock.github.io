@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le dépôt public du Répertoire des empreintes | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/depot-public-repertoire.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+  .carte { border: 1px solid #b8860b; border-radius: 6px; padding: .7rem; margin: .5rem 0; background: #fffdf6; }
+  .meta { color: #555; font-size: .9rem; margin: .1rem 0; }
+  .piece { font-size: .92rem; background: #fffdf6; border-left: 3px solid #b8860b; padding: .45rem .6rem; margin: .45rem 0 .1rem; }
+  blockquote.directive { background: #f4f1e6; border-left: 4px solid #b8860b; margin: .6rem 0; padding: .6rem .8rem; }
+  code { word-break: break-all; }
+  pre { background: #f4f1e6; padding: .6rem; overflow-x: auto; }
+  .etat { font-weight: 700; }
+  table.depot { border-collapse: collapse; margin: .5rem 0; }
+  table.depot td, table.depot th { border: 1px solid #b8860b; padding: .3rem .6rem; text-align: left; }
+</style>
+<meta name="manifeste-sceau" content="82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="chercheur.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Le dépôt public du Répertoire des empreintes</h1>
+  <p><strong>Pourquoi un dépôt public.</strong> Prouver qu'une chose existait à une date — un texte, un fichier, une création — exige habituellement de la confier à quelqu'un, ou de la publier. Il existe une troisième voie : ne déposer que son empreinte. L'empreinte ne révèle rien de la chose, mais son inscription publique et datée devient sa trace. La directive du fondateur, dans ses mots (30 novembre 2026) :</p>
+  <blockquote class="directive">
+    <p>« tout le monde peut venir déposer ses SHA-256 ou 512, peu importe le format, pour créer une preuve publique […] on publie rien d'eux, on publie seulement le SHA-256 […] nous on cumule juste des SHA-256, on cumule rien de l'identité — on devient comme leur trace publique »</p>
+  </blockquote>
+  <p class="etat">État, dit nettement : le registre chaîné et la page publique du répertoire existent au site ; le service de dépôt n'est PAS déployé. Aucun dépôt public n'est recevable aujourd'hui, et la page le dit. Service construit en spécification — activation à venir, sur décision du fondateur.</p>
+</header>
+<main>
+  <section>
+    <h2>Ce que le service est — et n'est pas</h2>
+    <p>Le service reçoit des <strong>empreintes</strong> et les inscrit, chaînées, au Répertoire public des empreintes, publié sur le site à cadence fixe. Il ne reçoit <strong>aucun contenu</strong> — ni fichier, ni texte — et <strong>aucune identité</strong> — ni nom, ni compte, ni courriel — et ne peut techniquement pas en recevoir : la validation rejette tout ce qui n'est pas une empreinte au format attendu.</p>
+    <p>Il est <strong>séparé</strong> du relais SoPHIa existant, qu'on ne touche pas, et du point de dépôt du témoin externe, qui reçoit des têtes de chaînes d'identité-somme. Les deux services partagent la même discipline — empreintes seulement — mais pas la même fonction : le témoin atteste pour une personne ; le répertoire publie pour tous.</p>
+    <p>La lecture du répertoire, elle, est libre : la page <a href="repertoire-empreintes.html">Le Répertoire des empreintes</a> présente le registre chaîné, sa revérification en direct et sa recherche, sans aucun verrouillage.</p>
+  </section>
+
+  <div class="bandeau-palier" data-bandeau-palier="service" data-palier-nom="Dépôt public du Répertoire — service en attente d'activation" data-palier-montant=""></div>
+  <p class="etat">Service construit en spécification — activation à venir, sur décision du fondateur.</p>
+
+  <section>
+    <h2>Le dépôt — la forme acceptée</h2>
+    <p><strong>Comment un dépôt se fait.</strong> Par la route <code>POST /depot</code>, avec un corps JSON portant <strong>exactement</strong> ces champs — tout champ supplémentaire est rejeté. Aucune authentification, aucun compte : le dépôt est un geste public et anonyme par construction.</p>
+    <table class="depot">
+      <tr><th>Champ</th><th>Règle</th></tr>
+      <tr><td><code>algo</code></td><td>Dans la liste reconnue : <code>SHA-256</code>, <code>SHA-512</code>, <code>SHA-1</code> — liste extensible par décision du fondateur, chaque ajout consigné au répertoire par une entrée de service.</td></tr>
+      <tr><td><code>empreinte</code></td><td>Hexadécimal minuscule, de la bonne longueur selon l'algorithme : SHA-256 = 64 caractères, SHA-512 = 128, SHA-1 = 40 — validée par expression régulière stricte avant tout traitement.</td></tr>
+      <tr><td><code>etiquette</code></td><td>Optionnelle ; texte libre borné : 60 caractères maximum, une seule ligne (aucun saut de ligne), aucun lien (rejet si <code>http://</code>, <code>https://</code> ou <code>www.</code> est présent) — c'est une étiquette, pas un message.</td></tr>
+    </table>
+    <h3>Les réponses</h3>
+    <ul>
+      <li><strong>201</strong> — dépôt accepté : le reçu d'inscription <em>provisoire</em> donne le numéro prévu, l'empreinte et la date du dépôt, avec la mention que l'inscription devient publique et définitive à la <strong>prochaine publication</strong> du répertoire. À la publication, le déposant peut obtenir le reçu de dépôt complet (plus bas).</li>
+      <li><strong>400</strong> — format invalide.</li>
+      <li><strong>409</strong> — empreinte déjà au registre : la réponse donne l'entrée existante (son numéro et sa date). <strong>Un doublon n'est jamais réinscrit.</strong></li>
+      <li><strong>429</strong> — anti-inondation (voir plus bas).</li>
+    </ul>
+    <h3>Journalisation — la borne</h3>
+    <p>Le service ne journalise <strong>rien sur le déposant</strong> : pas d'adresse IP conservée au-delà de la fenêtre anti-abus, pas d'agent utilisateur, pas d'horodatage plus fin que la date de dépôt dans l'entrée publiée. Ce qui est conservé : l'entrée elle-même (empreinte, algorithme, date, étiquette) et les compteurs agrégés d'abus. Une empreinte ne contient rien ; le service est construit pour ne rien apprendre de plus.</p>
+  </section>
+
+  <section>
+    <h2>L'inscription chaînée au répertoire</h2>
+    <p>Les dépôts acceptés entrent dans une file d'attente interne. À chaque publication, ils sont versés dans l'ordre de réception au fichier <code>repertoire-empreintes.jsonl</code>, chacun chaîné selon la formule publique :</p>
+    <pre><code>canonique = JSON.stringify({seq, algo, empreinte, date, etiquette, source})
+sceau     = SHA-256(prev + canonique)        (prev de la genèse = « GENESE »)
+source    = « Dépôt public » pour les dépôts du service</code></pre>
+    <p>Aucune modération de contenu n'existe — il n'y a pas de contenu. La seule main humaine possible avant publication : retirer un dépôt dont l'étiquette enfreindrait la règle du dépôt ou une obligation légale. Toute exclusion est consignée publiquement — compte des dépôts reçus, inscrits et exclus, par publication — jamais en silence.</p>
+  </section>
+
+  <section>
+    <h2>La publication et l'ancrage de la racine</h2>
+    <p>À <strong>cadence fixe</strong>, le fichier du répertoire est régénéré et publié sur le site avec ses nouvelles entrées ; la <strong>racine</strong> — le sceau de la dernière entrée — est affichée à la page du répertoire et versée au manifeste de la version du site en cours. Le fichier reste plat, public et téléchargeable : quiconque en garde une copie peut revérifier la chaîne au complet, pour toujours, même si le site disparaissait.</p>
+    <p><strong>L'ancrage de la racine suit un ordre fixe, à chaque publication :</strong> (1) le fichier est régénéré et sa racine calculée ; (2) la racine est <strong>versée comme maillon à la chaîne de mémoire cumulative du fondateur</strong>, datée, sous son sceau, comme n'importe quel fait du dossier ; (3) la racine est incluse à l'ancrage hebdomadaire du fondateur qui suit — dépôt <strong>Bitcoin</strong> (du type OpenTimestamps déjà pratiqué pour sa chaîne) et horodatage <strong>RFC 3161</strong> ; (4) le site est publié avec la racine affichée. C'est cet ancrage qui empêche même l'opérateur du site de réécrire le passé du répertoire sans que ça se voie : la tête du répertoire des autres est gardée par la même infrastructure que la chaîne du fondateur.</p>
+  </section>
+
+  <section>
+    <h2>La sauvegarde externe quotidienne — la Wayback Machine</h2>
+    <p>Le répertoire ne dépend pas que du site. À la publication, puis <strong>chaque jour</strong> ensuite, une sauvegarde est demandée à la Wayback Machine (Internet Archive) sur <strong>deux URL</strong> : la page du répertoire et le fichier du registre.</p>
+    <p>La capture est datée et hébergée par un tiers, hors de portée de l'opérateur du site : elle vaut datation indépendante de l'état du répertoire à ce jour-là. En cas d'écart entre le fichier servi et la dernière capture, <strong>la capture fait foi de l'état antérieur</strong> — le servi doit alors s'expliquer contre elle, jamais l'inverse. Une journée manquée est consignée au journal de publication et rattrapée le lendemain ; un trou dans la série des captures se dit, il ne se maquille pas.</p>
+    <p class="meta">Borne : la sauvegarde réelle commence à la publication du répertoire. Au 30 novembre 2026, aucune capture du répertoire n'existe, et cette page ne simule aucune capture inexistante.</p>
+  </section>
+
+  <section>
+    <h2>L'anti-inondation</h2>
+    <ul>
+      <li>Limite de débit par source réseau — plafond horaire et quotidien, valeurs à régler à la mise en service.</li>
+      <li>Rejet des doublons : une même empreinte ne s'inscrit qu'une fois.</li>
+      <li>Plafond global de dépôts par fenêtre de publication ; au-delà, les dépôts attendent la fenêtre suivante — file d'attente, jamais de perte silencieuse : la réponse le dit.</li>
+      <li>Aucune preuve de travail ni CAPTCHA au départ : si l'inondation devient réelle, ces moyens s'ajoutent par décision consignée, jamais en douce.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Ce que l'inscription prouve — et ne prouve pas</h2>
+    <div class="carte">
+      <p><strong>Elle prouve :</strong> qu'une empreinte donnée figurait au répertoire à une date donnée — donc que la chose dont c'est l'empreinte (un fichier, un texte, un choix, un profil) existait au plus tard à cette date, sous sa forme exacte ; et l'intégrité : la chose représentée plus tard recalcule à l'identique, ou elle a changé.</p>
+      <p><strong>Elle ne prouve pas :</strong> la vérité du contenu — le registre scelle des existences, il ne juge rien ; la propriété à elle seule — l'inscription est une pièce d'une démonstration d'antériorité, pas le jugement ; l'identité du déposant — il n'y en a pas, c'est le principe.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Le reçu de dépôt — le chemin de preuve complet</h2>
+    <p>À la publication d'une inscription, le déposant peut obtenir son <strong>reçu de dépôt</strong> : un texte structuré, téléchargeable, émissible par la page du répertoire pour toute entrée publiée. Il porte le chemin de preuve complet de l'entrée : l'empreinte, l'algorithme et la date du dépôt ; l'étiquette et la source ; le numéro de l'entrée, son <em>prev</em>, sa forme canonique exacte et son sceau ; la chaîne de preuve — la liste des sceaux de la genèse à la tête ; et la tête de la chaîne au moment de l'émission.</p>
+    <p><strong>Vérification hors ligne, contre la racine publiée — en trois pas</strong>, écrits sur le reçu :</p>
+    <ol>
+      <li><code>SHA-256(prev + canonique)</code> doit redonner le sceau de l'entrée ;</li>
+      <li>dans la chaîne de preuve, chaque <em>prev</em> doit égaler le sceau de l'entrée précédente, depuis la genèse ;</li>
+      <li>la tête finale doit égaler la racine publiée du répertoire.</li>
+    </ol>
+    <p>Si les trois pas tiennent, l'entrée figure dans la chaîne, sous ce sceau, sans altération — des années plus tard, avec n'importe quel miroir du répertoire, même sans le site. Le reçu prouve l'existence chaînée et l'intégrité ; il ne prouve ni la vérité du contenu, ni la propriété à lui seul.</p>
+  </section>
+
+  <section>
+    <h2>État et décisions réservées</h2>
+    <p><strong>État au 30 novembre 2026 :</strong> construits et éprouvés au chantier — le registre chaîné et ses entrées fondatrices, la page publique <a href="repertoire-empreintes.html">du répertoire</a> (lecture libre, revérification en direct, recherche), le calcul local d'empreinte et le bon de dépôt, la démonstration locale du versement, étiquetée et séparée. <strong>Non déployé : le service de dépôt. Aucun dépôt public n'est recevable aujourd'hui.</strong></p>
+    <p>La mise en service est une <strong>décision du fondateur</strong>, comme l'hébergement du service (séparé du relais, jamais le site statique lui-même), la cadence de publication, la conservation — le répertoire est append-only par conception ; la spécification recommande qu'une empreinte inscrite ne soit jamais retirée, un retrait briserait la chaîne publique, et qu'un erratum chaîné soit la seule forme honnête de correction —, la liste des algorithmes reconnus et ses extensions, les seuils anti-inondation initiaux, et le nom public du service.</p>
+    <p>Cette page ne constitue pas un avis juridique.</p>
+  </section>
+</main>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+<script type="module" src="modules/module-paliers.js"></script>
+</body>
+</html>

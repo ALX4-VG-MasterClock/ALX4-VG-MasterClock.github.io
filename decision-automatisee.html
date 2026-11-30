@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contester la machine — la décision automatisée, vos droits, votre démarche | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/decision-automatisee.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+  .borne { background: #fffdf6; padding: .8rem; border: 1px solid #b8860b; border-radius: 6px; }
+  .etape { border: 1px solid #b8860b; border-radius: 6px; padding: .8rem; margin: .7rem 0; background: #fffdf6; }
+  .etape h3 { margin: .1rem 0 .4rem; }
+  label { font-weight: 600; }
+  input[type="text"], input[type="date"], input[type="email"], select, textarea { width: 100%; max-width: 42rem; padding: .35rem; margin: .2rem 0 .6rem; box-sizing: border-box; }
+  textarea { font-family: inherit; }
+  .sortie { width: 100%; max-width: 100%; }
+  code { word-break: break-all; }
+  .ok { color: #1a7a1a; } .ko { color: #b00020; }
+  .meta { color: #555; font-size: .92rem; }
+  button { margin: .2rem .3rem .2rem 0; }
+</style>
+<meta name="manifeste-sceau" content="82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="chercheur.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Contester la machine — une décision sans visage, un droit pour y répondre</h1>
+  <p><strong>« Une entreprise a décidé pour moi — un refus de crédit, un tri de candidature, un prix — et aucune personne ne peut me dire pourquoi. »</strong> C'est le manque que cette page comble. La décision est arrivée, souvent en quelques secondes, sans nom, sans raison lisible, sans personne à qui parler. Ce que presque personne ne sait : depuis le 22 septembre 2023, la loi québécoise donne à la personne visée un droit précis pour apprendre ce qui a décidé, faire rectifier ce qui est faux, et être entendue par un humain qui peut réviser. Cette page explique ce droit en langage plain, puis vous fait faire la démarche, pas à pas, sur votre propre appareil.</p>
+</header>
+<main>
+  <section>
+    <h2>Le droit, en langage plain — l'article 12.1</h2>
+    <p>L'article 12.1 de la <em>Loi sur la protection des renseignements personnels dans le secteur privé</em> (Loi 25 ; LégisQuébec, P-39.1, article 12.1, en vigueur depuis le 22 septembre 2023) vise les décisions <strong>« fondées exclusivement sur un traitement automatisé »</strong> de vos renseignements personnels. Si c'est le cas, l'entreprise doit vous en informer <strong>au plus tard au moment de la décision</strong>.</p>
+    <p>À votre demande, elle doit vous communiquer :</p>
+    <ol>
+      <li>les <strong>renseignements personnels utilisés</strong> pour rendre la décision ;</li>
+      <li>les <strong>raisons ainsi que les principaux facteurs et paramètres</strong> ayant mené à la décision ;</li>
+      <li>votre <strong>droit de faire rectifier</strong> ces renseignements.</li>
+    </ol>
+    <p>Elle doit aussi vous donner <strong>l'occasion de présenter vos observations à un membre du personnel en mesure de réviser la décision</strong>. Le critère « fondée exclusivement » compte : si un humain a réellement examiné votre dossier et décidé, l'article peut ne pas s'appliquer — cette page ne tranche pas ce critère à votre place ; elle vous aide à poser la question par écrit, ce qui est déjà le premier geste du droit.</p>
+    <div class="boite"><p><strong>100 % local, toujours gratuit.</strong> Ce parcours fonctionne dans votre navigateur : aucun envoi au site, aucune donnée conservée par le site, aucune base de données. Exercer un droit ne se vend pas — cette page est gratuite, sans verrouillage, pour toujours.</p></div>
+  </section>
+
+  <section>
+    <h2>Le parcours, en quatre gestes</h2>
+
+    <div class="etape">
+      <h3>1. Identifier — la décision et l'entreprise</h3>
+      <form id="da-form-identifier">
+        <p><label for="da-entreprise">L'entreprise qui a décidé</label><br>
+        <input id="da-entreprise" type="text" autocomplete="organization"></p>
+        <p><label for="da-adresse-entreprise">Son adresse de correspondance (telle que vous la connaissez)</label><br>
+        <input id="da-adresse-entreprise" type="text"></p>
+        <p><label for="da-date-decision">La date de la décision</label><br>
+        <input id="da-date-decision" type="date"></p>
+        <p><label for="da-type">Le type de décision</label><br>
+        <select id="da-type">
+          <option value="Crédit">Crédit</option>
+          <option value="Embauche">Embauche</option>
+          <option value="Assurance">Assurance</option>
+          <option value="Prix">Prix</option>
+          <option value="Autre">Autre</option>
+        </select></p>
+        <p><label for="da-mode">La décision automatisée est…</label><br>
+        <select id="da-mode">
+          <option value="Déclarée automatisée par l’entreprise">Déclarée automatisée par l'entreprise</option>
+          <option value="Soupçonnée automatisée">Soupçonnée automatisée</option>
+          <option value="Non précisé par l’entreprise">Non précisé par l'entreprise</option>
+        </select></p>
+        <p><label for="da-nom">Votre nom (pour la signature)</label><br>
+        <input id="da-nom" type="text" autocomplete="name"></p>
+        <p><label for="da-coordonnees">Vos coordonnées (adresse ou courriel de réponse)</label><br>
+        <input id="da-coordonnees" type="text" autocomplete="email"></p>
+        <p><label for="da-date-envoi">La date d'envoi de votre demande</label><br>
+        <input id="da-date-envoi" type="date"></p>
+      </form>
+      <div id="da-retour-identifier" aria-live="polite"></div>
+    </div>
+
+    <div class="etape">
+      <h3>2. Demander — les lettres, dans les termes de la loi</h3>
+      <p>La lettre d'information reprend les trois demandes de l'article 12.1 une à une. Les deux autres pièces sont à votre choix — les cases se cumulent :</p>
+      <p><label><input type="checkbox" id="da-choix-rectification"> Demande de rectification des renseignements inexacts</label></p>
+      <p><label for="da-details-rectification">Renseignements à rectifier (un par ligne, si connus)</label><br>
+      <textarea id="da-details-rectification" rows="3"></textarea></p>
+      <p><label><input type="checkbox" id="da-choix-observations"> Présentation d'observations, adressée à un membre du personnel en mesure de réviser la décision</label></p>
+      <p><label for="da-obs-faux">Ce qui est faux</label><br>
+      <textarea id="da-obs-faux" rows="2"></textarea></p>
+      <p><label for="da-obs-change">Ce qui a changé</label><br>
+      <textarea id="da-obs-change" rows="2"></textarea></p>
+      <p><label for="da-obs-regarder">Ce qui doit être regardé</label><br>
+      <textarea id="da-obs-regarder" rows="2"></textarea></p>
+      <p><button type="button" id="da-generer">Générer les lettres</button>
+      <button type="button" id="da-telecharger-lettres" disabled>Télécharger les lettres (.txt)</button>
+      <button type="button" id="da-imprimer-lettres" disabled>Imprimer les lettres</button></p>
+      <div id="da-retour-lettres" aria-live="polite"></div>
+      <div id="da-lettres"></div>
+      <noscript><p>Les lettres se composent avec le module du site (JavaScript requis). Le texte de l'article 12.1 se lit sur LégisQuébec (P-39.1, article 12.1).</p></noscript>
+    </div>
+
+    <div class="etape">
+      <h3>3. Sceller et recevoir — le reçu de votre démarche</h3>
+      <p>Une fois les lettres générées, la démarche — les lettres et leurs dates — est scellée ici même, en SHA-256 (<code>crypto.subtle</code>, dans votre navigateur). Vous téléchargez le reçu portant l'empreinte : il est recalculable par quiconque détient le texte canonique de la démarche — concordance : <strong>MATCH</strong> ; un seul caractère changé : <strong>ÉCART</strong>.</p>
+      <p><button type="button" id="da-sceller" disabled>Sceller la démarche et émettre le reçu</button>
+      <button type="button" id="da-telecharger-recu" disabled>Télécharger le reçu (.txt)</button></p>
+      <div id="da-recu" aria-live="polite"></div>
+      <p><label for="da-verif-sceau">Revérifier : collez le sceau du reçu pour le recalculer contre la démarche en cours</label><br>
+      <input id="da-verif-sceau" type="text"></p>
+      <p><button type="button" id="da-verifier" disabled>Recalculer et comparer</button> <span id="da-verif-resultat" aria-live="polite"></span></p>
+    </div>
+
+    <div class="etape">
+      <h3>4. Suivre — l'horloge des 30 jours, puis la plainte si le silence dure</h3>
+      <p>L'horloge compte à partir de la <strong>date d'envoi</strong> saisie à l'étape 1 : l'échéance du délai de réponse de <strong>30 jours</strong> s'affiche dès que la date est là. À l'échéance, sans réponse satisfaisante, le module prépare le brouillon de plainte à la <strong>Commission d'accès à l'information (CAI)</strong>, avec les pièces listées : vos lettres et votre reçu.</p>
+      <div id="da-horloge" aria-live="polite"><p class="meta">Saisissez la date d'envoi à l'étape 1 pour lancer l'horloge.</p></div>
+      <p><button type="button" id="da-plainte" disabled>Préparer le brouillon de plainte à la CAI</button>
+      <button type="button" id="da-telecharger-plainte" disabled>Télécharger le brouillon (.txt)</button></p>
+      <textarea id="da-texte-plainte" class="sortie" rows="18" readonly></textarea>
+    </div>
+  </section>
+
+  <section>
+    <h2>Preuve — ce que vous pouvez vérifier vous-même</h2>
+    <ul>
+      <li><strong>La lettre se relit contre la loi.</strong> Les trois demandes de la lettre d'information sont les trois éléments de l'article 12.1, dans ses termes : les renseignements personnels utilisés ; les raisons ainsi que les principaux facteurs et paramètres ; le droit de faire rectifier — plus l'occasion de présenter vos observations à un membre du personnel en mesure de réviser la décision. Le texte officiel se lit sur LégisQuébec (P-39.1, article 12.1).</li>
+      <li><strong>Le reçu se recalcule.</strong> Son sceau est le SHA-256 du texte canonique de votre démarche, calculé sur votre appareil. Recalcul concordant : MATCH. Un caractère de la démarche changé : ÉCART.</li>
+      <li><strong>L'échéance se refait au calendrier.</strong> Date d'envoi + 30 jours = l'échéance affichée par l'horloge.</li>
+      <li><strong>Rien ne part.</strong> Le module fonctionne hors ligne une fois la page chargée ; ouvrez-la, coupez le réseau, le parcours entier — lettres, sceau, horloge, brouillon — fonctionne encore.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Les bornes, écrites</h2>
+    <div class="borne">
+      <p><strong>Cet outil prépare la démarche ; il n'est pas un avis juridique.</strong> Il compose des lettres calquées sur le texte de l'article 12.1, scelle votre démarche et compte un délai. Il ne juge ni si votre décision était « fondée exclusivement sur un traitement automatisé », ni ce que l'entreprise répondra.</p>
+      <p><strong>Le site n'envoie rien.</strong> Les lettres, le reçu et le brouillon sont générés sur votre appareil ; c'est vous qui envoyez vos lettres et qui déposez, le cas échéant, votre plainte à la CAI. Gardez votre preuve d'envoi (accusé, reçu postal, copie du courriel) avec votre reçu : le reçu scelle la démarche, il ne prouve pas la réception par l'entreprise.</p>
+      <p><strong>Ce que la loi demande à l'entreprise — et ce qu'elle ne lui demande pas.</strong> L'entreprise doit informer et donner l'occasion d'être entendu par un membre du personnel en mesure de réviser la décision. Cet outil ne prétend pas qu'elle doit renverser sa décision.</p>
+      <p><strong>Toujours gratuit.</strong> Exercice d'un droit : aucun verrouillage, aucun palier, aucun compte.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script src="modules/module-decision-automatisee.js"></script>
+<script>
+(function(){ "use strict";
+  var lettresGenerees = [];
+  var dernierRecu = null;
+
+  function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+  function dossier() {
+    return {
+      entreprise: val('da-entreprise'),
+      adresseEntreprise: val('da-adresse-entreprise'),
+      dateDecision: val('da-date-decision'),
+      type: val('da-type'),
+      mode: val('da-mode'),
+      nom: val('da-nom'),
+      coordonnees: val('da-coordonnees'),
+      dateEnvoi: val('da-date-envoi'),
+      detailsRectification: val('da-details-rectification'),
+      obsFaux: val('da-obs-faux'),
+      obsChange: val('da-obs-change'),
+      obsRegarder: val('da-obs-regarder')
+    };
+  }
+  function echapper(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function telecharger(nom, texte) {
+    var blob = new Blob([texte], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = nom; a.click();
+    URL.revokeObjectURL(a.href);
+  }
+  function majHorloge() {
+    var d = dossier();
+    var zone = document.getElementById('da-horloge');
+    var e = sophiaDecisionEtat(d);
+    if (!e) { zone.innerHTML = '<p class="meta">Saisissez la date d\u2019envoi à l\u2019étape 1 pour lancer l\u2019horloge.</p>'; return; }
+    zone.innerHTML = e.depasse
+      ? '<p><strong>Délai dépassé de ' + e.joursDepassement + ' jour(s)</strong> — échéance du ' + e.echeance + ' (' + e.joursEcoules + ' jours écoulés depuis l\u2019envoi). Le brouillon de plainte à la CAI peut se préparer.</p>'
+      : '<p><strong>Jour ' + e.joursEcoules + ' sur 30</strong> — échéance du délai de réponse : <strong>' + e.echeance + '</strong> ; il reste ' + e.joursRestants + ' jour(s).</p>';
+  }
+  ['da-date-envoi'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', majHorloge);
+  });
+
+  document.getElementById('da-generer').addEventListener('click', function () {
+    var d = dossier();
+    var erreurs = sophiaDecisionValider(d);
+    var zone = document.getElementById('da-retour-lettres');
+    if (erreurs.length) { zone.textContent = 'Les lettres ne se génèrent pas encore : ' + erreurs.join(' ; ') + '.'; return; }
+    lettresGenerees = [sophiaDecisionTexteLettreInformation(d)];
+    if (document.getElementById('da-choix-rectification').checked) lettresGenerees.push(sophiaDecisionTexteRectification(d));
+    if (document.getElementById('da-choix-observations').checked) lettresGenerees.push(sophiaDecisionTexteObservations(d));
+    var html = '';
+    lettresGenerees.forEach(function (t, i) {
+      html += '<p><label>Lettre ' + (i + 1) + '</label><br><textarea class="sortie" rows="20" readonly>' + echapper(t) + '</textarea></p>';
+    });
+    document.getElementById('da-lettres').innerHTML = html;
+    zone.textContent = lettresGenerees.length + ' lettre(s) générée(s), sur votre appareil seulement.';
+    document.getElementById('da-telecharger-lettres').disabled = false;
+    document.getElementById('da-imprimer-lettres').disabled = false;
+    document.getElementById('da-sceller').disabled = false;
+    document.getElementById('da-plainte').disabled = false;
+    majHorloge();
+  });
+
+  document.getElementById('da-telecharger-lettres').addEventListener('click', function () {
+    telecharger('lettres-decision-automatisee.txt', lettresGenerees.join('\n\n==========\n\n'));
+  });
+  document.getElementById('da-imprimer-lettres').addEventListener('click', function () { window.print(); });
+
+  document.getElementById('da-sceller').addEventListener('click', async function () {
+    var d = dossier();
+    dernierRecu = await sophiaDecisionEmettreRecu(d, lettresGenerees, new Date().toISOString().slice(0, 10));
+    document.getElementById('da-recu').innerHTML = '<p><strong>Reçu émis.</strong> Sceau SHA-256 de la démarche : <code>' + dernierRecu.sceau + '</code><br>Échéance du délai de réponse : ' + (dernierRecu.echeance || '—') + '</p>';
+    document.getElementById('da-verif-sceau').value = dernierRecu.sceau;
+    document.getElementById('da-telecharger-recu').disabled = false;
+    document.getElementById('da-verifier').disabled = false;
+  });
+  document.getElementById('da-telecharger-recu').addEventListener('click', function () {
+    if (dernierRecu) telecharger('recu-decision-automatisee.txt', dernierRecu.texte);
+  });
+  document.getElementById('da-verifier').addEventListener('click', async function () {
+    if (!dernierRecu) return;
+    var saisie = document.getElementById('da-verif-sceau').value;
+    var verdict = await sophiaDecisionVerifierRecu(dernierRecu.canonique, saisie);
+    var zone = document.getElementById('da-verif-resultat');
+    zone.innerHTML = verdict === 'MATCH'
+      ? '<span class="ok"><strong>MATCH</strong> — le recalcul concorde avec le sceau.</span>'
+      : '<span class="ko"><strong>ÉCART</strong> — le sceau saisi ne concorde pas avec la démarche en cours.</span>';
+  });
+
+  document.getElementById('da-plainte').addEventListener('click', function () {
+    var d = dossier();
+    var texte = sophiaDecisionTextePlainteCAI(d, sophiaDecisionEtat(d), dernierRecu ? dernierRecu.sceau : null);
+    document.getElementById('da-texte-plainte').value = texte;
+    document.getElementById('da-telecharger-plainte').disabled = false;
+  });
+  document.getElementById('da-telecharger-plainte').addEventListener('click', function () {
+    telecharger('brouillon-plainte-cai.txt', document.getElementById('da-texte-plainte').value);
+  });
+
+  majHorloge();
+})();
+</script>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>

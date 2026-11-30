@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le témoin externe — le point de dépôt d'empreintes | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/temoin-externe.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+  .carte { border: 1px solid #b8860b; border-radius: 6px; padding: .7rem; margin: .5rem 0; background: #fffdf6; }
+  .meta { color: #555; font-size: .9rem; margin: .1rem 0; }
+  .piece { font-size: .92rem; background: #fffdf6; border-left: 3px solid #b8860b; padding: .45rem .6rem; margin: .45rem 0 .1rem; }
+  code { word-break: break-all; }
+  pre { background: #f4f1e6; padding: .6rem; overflow-x: auto; }
+  .ok { color: #1a7a1a; } .ko { color: #b00020; }
+  .etat { font-weight: 700; }
+</style>
+<meta name="manifeste-sceau" content="82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="chercheur.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Le témoin externe — le point de dépôt d'empreintes</h1>
+  <p><strong>Pourquoi un témoin.</strong> Une chaîne d'empreintes tenue chez soi prouve qu'elle n'a pas changé <em>depuis qu'on la recalcule</em> — mais qui atteste qu'elle existait déjà, sous cette forme, à une date donnée ? Il faut un tiers qui ait vu passer l'empreinte à cette date-là, et qui ne puisse rien apprendre d'autre. C'est exactement ce rôle, et rien de plus, que ce service est spécifié pour tenir.</p>
+  <p class="etat">État, dit nettement : spécification seulement — aucun code serveur écrit, aucun service déployé. Service construit en spécification — activation à venir, sur décision du fondateur.</p>
+</header>
+<main>
+  <section>
+    <h2>Ce que le témoin est</h2>
+    <p>Le témoin externe est un service minimal qui <strong>reçoit, conserve et atteste des empreintes SHA-256</strong> : l'empreinte d'identité d'un utilisateur et la tête de sa chaîne d'identité-somme (la mécanique côté utilisateur est présentée à la page <a href="identite-temoin.html">Identité et témoin</a> du site).</p>
+    <p>Il permet la <strong>poignée de main</strong> : l'utilisateur présente plus tard sa chaîne, recalculée chez lui ; le témoin compare la tête recalculée à l'empreinte déposée. <span class="ok"><strong>MATCH</strong></span> — ses choix existaient à la date du dépôt. <span class="ko"><strong>ÉCART</strong></span> — la chaîne présentée ne concorde pas avec ce qui a été déposé.</p>
+  </section>
+
+  <section>
+    <h2>Ce que le témoin n'est pas</h2>
+    <ul>
+      <li><strong>Pas un service de comptes</strong> : aucun nom, aucun courriel, aucun mot de passe.</li>
+      <li><strong>Pas un stockage de contenus</strong> : il ne peut techniquement rien recevoir d'autre que deux empreintes.</li>
+      <li><strong>Pas le relais SoPHIa</strong> : le témoin est un service <strong>séparé du relais SoPHIa, toujours</strong> — le relais ne doit ni être modifié, ni être réutilisé, ni partager son stockage avec le témoin.</li>
+    </ul>
+  </section>
+
+  <div class="bandeau-palier" data-bandeau-palier="service" data-palier-nom="Témoin externe — service en attente d'activation" data-palier-montant=""></div>
+  <p class="etat">Service construit en spécification — activation à venir, sur décision du fondateur.</p>
+
+  <section>
+    <h2>Le contrat d'entrée — le dépôt</h2>
+    <p><strong>Comment le dépôt fonctionne.</strong> Le service accepte un seul geste, par la route <code>POST /depot</code>, avec un corps JSON — et rien d'autre :</p>
+    <pre><code>{ "identite": "&lt;64 hex minuscules&gt;", "tete": "&lt;64 hex minuscules&gt;" }</code></pre>
+    <p>Validation stricte et exhaustive :</p>
+    <ul>
+      <li>Le corps doit être un objet JSON avec <strong>exactement</strong> les clés <code>identite</code> et <code>tete</code>. Tout champ supplémentaire → rejet (400). Tout champ manquant → rejet (400).</li>
+      <li>Chaque valeur doit correspondre à <code>^[0-9a-f]{64}$</code>. Sinon → rejet (400).</li>
+      <li>Aucun en-tête d'identification n'est lu ni conservé : pas de journal d'adresses IP, pas d'agent utilisateur, pas de cookie.</li>
+      <li>Taille du corps bornée : 256 octets suffisent ; au-delà → rejet (413).</li>
+    </ul>
+    <p>Réponse : un <strong>reçu daté</strong> — <code>{ "recu_le": "&lt;date ISO du serveur&gt;", "tete": "&lt;telle que déposée&gt;" }</code> — que l'utilisateur conserve chez lui.</p>
+  </section>
+
+  <section>
+    <h2>Le stockage — append-only, minimal</h2>
+    <p>Une ligne par dépôt, ajout seulement, jamais de modification ni de suppression par l'interface du service :</p>
+    <pre><code>{ "identite": "&lt;64 hex&gt;", "tete": "&lt;64 hex&gt;", "recu_le": "&lt;date ISO du serveur&gt;" }</code></pre>
+    <p>Rien d'autre n'est stocké. Pas d'index par personne — il n'y a pas de personnes —, pas de métadonnées de requête. Le journal des dépôts est la seule donnée du service.</p>
+  </section>
+
+  <section>
+    <h2>La preuve — une seule question</h2>
+    <p>La route <code>GET /preuve</code> répond à une seule question : « cette tête a-t-elle été déposée pour cette identité, et quand ? »</p>
+    <pre><code>GET /preuve?identite=&lt;64 hex&gt;&amp;tete=&lt;64 hex&gt;
+→ { "trouve": true, "recu_le": "&lt;date du dépôt&gt;" } ou { "trouve": false }</code></pre>
+    <p>Elle ne révèle <strong>rien d'autre</strong> : pas de liste, pas d'énumération, pas de recherche par préfixe. La réponse est uniforme en cas d'échec — rien ne distingue « identité inconnue » de « tête inconnue ».</p>
+  </section>
+
+  <section>
+    <h2>Ce que le témoin ne peut pas apprendre — la démonstration</h2>
+    <ul>
+      <li>Une empreinte SHA-256 n'a <strong>pas de contenu</strong> : elle ne se déchiffre pas, ne s'inverse pas, ne se « devine » pas. Connaître la tête ne dit rien des choix, des reçus ni des lieux qu'elle scelle.</li>
+      <li>Le témoin ne reçoit <strong>jamais la graine</strong> : sans elle, il ne peut ni recalculer la chaîne, ni fabriquer une tête valide, ni usurper la poignée de main.</li>
+      <li>Il ne reçoit ni nom, ni adresse, ni identifiant de compte : il n'existe aucune table à croiser. Même compromis en entier, le registre ne livre que des empreintes et des heures.</li>
+      <li>La seule chose que le témoin <strong>sait</strong> : une somme anonyme existait, avec telle tête, à telle heure. C'est exactement ce qu'un témoin doit savoir — et rien de plus.</li>
+    </ul>
+    <div class="boite">
+      <p><strong>Point d'honnêteté :</strong> une empreinte déposée à répétition dessine un rythme de dépôts — des dates. C'est inhérent au rôle de témoin daté ; la parade appartient à l'utilisateur : déposer quand il en a besoin, pas en continu.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>L'ancrage public — le témoin lui-même sous surveillance</h2>
+    <p><strong>Comment le témoin devient vérifiable.</strong> Périodiquement, le service calcule la <strong>racine de Merkle</strong> de l'ensemble des dépôts reçus depuis la racine précédente — les feuilles sont les empreintes des lignes du journal, dans l'ordre d'arrivée — puis publie sur le site, dans une page ou un fichier d'ancrage daté : la racine, la période couverte, le nombre de dépôts, et la racine précédente. <strong>Les racines se chaînent entre elles</strong>, et la racine peut en outre être ancrée à l'extérieur, par un horodatage public, pour ne plus dépendre seulement du site.</p>
+    <p><strong>La preuve que ça donne :</strong> après publication, réécrire le journal des dépôts sans changer la racine publiée est impossible sans que l'écart se voie. Le témoin devient lui-même vérifiable — le même régime que la chaîne du fondateur : un témoin sous surveillance.</p>
+  </section>
+
+  <section>
+    <h2>Les limites d'abus</h2>
+    <ul>
+      <li>Limite de débit par adresse réseau, pour les dépôts comme pour les preuves, sans journalisation durable de l'adresse — compteur en mémoire ou à fenêtre courte seulement.</li>
+      <li>Aucun dépôt en lot : un appel = un dépôt.</li>
+      <li>Le format strict est la première défense : le service ne peut pas être détourné en stockage de texte libre, d'images ou de quoi que ce soit d'autre — il ne sait littéralement pas recevoir autre chose que 128 caractères hexadécimaux structurés.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>État et décisions réservées</h2>
+    <p><strong>État au 30 novembre 2026 :</strong> spécification seulement — <strong>aucun code serveur écrit, aucun service déployé</strong>, et le relais SoPHIa existant est intact. La mécanique côté utilisateur, elle, existe : la page <a href="identite-temoin.html">Identité et témoin</a> du site la présente, avec un registre du témoin en <strong>démonstration locale, étiquetée comme telle</strong>.</p>
+    <p>Le déploiement est une <strong>décision réservée au fondateur</strong>, en entier : l'hébergement du service (machine, fournisseur, juridiction), la cadence de publication de la racine de Merkle, la durée de conservation du journal des dépôts, l'ancrage externe de la racine, le nom public du témoin — et le moment du déploiement, s'il a lieu.</p>
+    <p>Cette page ne constitue pas un avis juridique.</p>
+  </section>
+</main>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+<script type="module" src="modules/module-paliers.js"></script>
+</body>
+</html>

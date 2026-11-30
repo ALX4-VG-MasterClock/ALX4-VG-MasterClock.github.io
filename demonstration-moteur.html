@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le moteur — la démonstration du résultat | SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/demonstration-moteur.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<style>
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+  .carte { border: 1px solid #b8860b; border-radius: 6px; padding: .7rem; margin: .5rem 0; background: #fffdf6; }
+  .carte h3 { margin: .1rem 0 .3rem; font-size: 1.02rem; }
+  .meta { color: #555; font-size: .9rem; margin: .1rem 0; }
+  .generation { font-size: .98rem; background: #fffdf6; border-left: 3px solid #b8860b; padding: .45rem .6rem; margin: .45rem 0 .1rem; }
+  .amorce { font-weight: 700; }
+  code { word-break: break-all; }
+  .ok { color: #1a7a1a; }
+  table.chiffres { border-collapse: collapse; margin: .5rem 0; }
+  table.chiffres td, table.chiffres th { border: 1px solid #b8860b; padding: .3rem .6rem; text-align: left; }
+</style>
+<meta name="manifeste-sceau" content="82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b">
+</head>
+<body>
+<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="chercheur.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
+<div class="bande-ancrage" role="note" aria-label="Ancrage du site"><span class="ba-lieu">Ancrage — Sainte-Martine, Québec</span><span class="ba-coord">45,2532° N · 73,7977° O</span><span class="ba-temps">heure civile <strong data-ba="civile">…</strong></span><span class="ba-temps">heure avancée <strong data-ba="avancee">…</strong></span><span class="ba-temps">heure sidérale locale <strong data-ba="siderale">…</strong></span></div>
+
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>Le moteur — la démonstration du résultat</h1>
+  <p><strong>Pourquoi cette page existe.</strong> Les modèles de langage que tout le monde utilise appartiennent à d'autres : leurs données, leurs règles et leurs conditions changent sans que l'utilisateur ait son mot à dire, et rien ne prouve ce qu'un modèle a appris, ni d'où il vient. Cette page démontre le contraire, à petite échelle et avec des pièces : un moteur qui appartient intégralement à son auteur, dont l'apprentissage se mesure, et dont la généalogie se prouve par empreintes — sans rien livrer de sa fabrication.</p>
+  <p>Ce qui se montre ici, c'est le <strong>résultat</strong> : le fait, les chiffres, les sorties réelles et les empreintes. Ce qui ne se montre pas : la fabrication. Le moteur se commande, il ne se télécharge pas — et cette page est une page de démonstration publique, sans verrouillage.</p>
+</header>
+<main>
+  <section>
+    <h2>Le fait</h2>
+    <p>Un petit modèle de langage a été entraîné <strong>depuis zéro</strong> — aucune initialisation importée, aucun modèle de tiers affiné — sur un corpus assemblé pour lui. Le moteur est la propriété intégrale d'Alexandre Vautour Gagnon : <strong>code, données, poids — aucune licence de tiers</strong>. Sa généalogie est prouvable par empreintes (certificat de naissance, plus bas) sans rien révéler de sa fabrication.</p>
+  </section>
+
+  <section>
+    <h2>La porte mesurable — chiffres réels</h2>
+    <p><strong>Comment la preuve a été fixée.</strong> Avant tout entraînement, un examen écrit a fixé la porte : la perte du modèle entraîné, sur un extrait tenu à l'écart, doit être inférieure à celle du même modèle à son initialisation, sur le même extrait. Cet examen a été écrit et haché <strong>avant</strong> tout entraînement — la porte ne pouvait donc pas être déplacée après coup pour accommoder le résultat.</p>
+    <table class="chiffres">
+      <tr><th>Mesure</th><th>Valeur</th></tr>
+      <tr><td>Perte à l'initialisation (extrait tenu à l'écart)</td><td>6,9652</td></tr>
+      <tr><td>Perte après entraînement (même extrait)</td><td>3,5794</td></tr>
+      <tr><td>Porte fixée avant l'entraînement</td><td><span class="ok"><strong>OUVERTE</strong></span></td></tr>
+      <tr><td>Vérification du gradient — erreur relative maximale</td><td>2,59 × 10⁻⁸</td></tr>
+      <tr><td>Paramètres</td><td>440 780</td></tr>
+      <tr><td>Vocabulaire</td><td>1 100 jetons</td></tr>
+      <tr><td>Corpus d'entraînement</td><td>301 753 caractères · 118 376 jetons</td></tr>
+    </table>
+    <p>La perte a été divisée par deux sur un extrait que le modèle n'avait pas vu à l'entraînement : c'est la mesure, sobre et vérifiable, que le moteur a appris son corpus.</p>
+  </section>
+
+  <section>
+    <h2>Les trois générations réelles</h2>
+    <p>Sorties du moteur, reproduites <strong>telles quelles, sans retouche</strong>, avec l'amorce qui les a déclenchées :</p>
+    <div class="carte">
+      <h3>Génération 1</h3>
+      <p class="amorce">Amorce : « Quels sont mes droits sur mes renseignements personnels ? »</p>
+      <p class="generation">de (LREERsionSEU� thet chi. 7atii re Tes les étaoux de l'e.... po; direcrve l'anqumve, préanseous</p>
+    </div>
+    <div class="carte">
+      <h3>Génération 2</h3>
+      <p class="amorce">Amorce : « Qu'est-ce qu'un maillon »</p>
+      <p class="generation">pte (le site appareils L’application contenu d’une droits de le Vérifier de des autone pour contenu et est récupérer corgde Le manen les l'me avec sur les</p>
+    </div>
+    <div class="carte">
+      <h3>Génération 3</h3>
+      <p class="amorce">Amorce : « Ce que le site ne tient pas »</p>
+      <p class="generation">La le méthode secondes l'instance gestes Tes Comprendre Comprendre Tes Droits des Le Comprendre Tes Droits arbre Le lois d’utilisation parcours données des parcours parcours Le droits parcours parcours parcours</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>La lecture honnête</h2>
+    <div class="boite">
+      <p>En l'état, c'est <strong>de la soupe de mots</strong> — et c'est dit sans maquillage. Ce que ces sorties montrent quand même, et c'est lisible dans le texte même : le moteur a appris le <strong>vocabulaire du domaine</strong> et les <strong>formulations récurrentes du site</strong> — « Tes Droits », « Comprendre », « parcours », « Vérifier », « la méthode » — qui reviennent avec une fréquence que le hasard n'explique pas ; la perte divisée par deux sur l'extrait tenu à l'écart le confirme en chiffres. Ce qu'il n'a pas encore : <strong>la syntaxe</strong>. C'est une v0 de démonstration, <strong>pas un interlocuteur</strong>. La valeur démontrée est la propriété intégrale et la généalogie prouvable, pas la performance.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Le certificat de naissance — la preuve par empreintes</h2>
+    <p>À sa naissance, le moteur a reçu un certificat qui porte les empreintes SHA-256 de ce qui le constitue. Les empreintes prouvent la généalogie sans livrer les pièces. Elles sont données ici tronquées, exactement comme la source les donne ; les empreintes complètes figurent au certificat interne, non publié.</p>
+    <ul>
+      <li>Corpus : <code>9b7ab019ac5295af…</code></li>
+      <li>Examen v0 : <code>6b2caed23249d693…</code></li>
+      <li>Poids : <code>d9496dcec64add5d5e…</code></li>
+    </ul>
+    <p>Le certificat chaîne le moteur à la mémoire de son auteur : son champ <em>prev</em> est le sceau de tête de la chaîne de mémoire cumulative de l'auteur au départ des travaux — <strong>maillon 5130</strong>. Le moteur naît donc rattaché, par empreinte, à l'histoire qui l'a produit.</p>
+  </section>
+
+  <section>
+    <h2>La forme commerciale — le moteur se commande, il ne se télécharge pas</h2>
+    <p><strong>Pourquoi cette forme.</strong> Un moteur copiable se perd : dès qu'il circule en fichier, plus rien ne distingue l'original de la copie, ni ne prouve sa provenance. La forme retenue vend le résultat et sa preuve — jamais le moyen de le refaire.</p>
+    <ul>
+      <li><strong>Un moteur par client</strong>, entraîné sur le corpus du client — ses documents, son domaine, sa voix — jamais sur les données d'un autre.</li>
+      <li><strong>Livré scellé</strong>, avec son certificat de naissance : les empreintes de ce qui le constitue accompagnent la livraison et en prouvent la généalogie.</li>
+      <li><strong>Exploité sous licence</strong> : l'usage est gouverné par une licence, pas par la possession d'un fichier libre.</li>
+      <li><strong>Nourri par rondes</strong> : le corpus du client grandit par versements triés et retenus ; chaque nouvel entraînement est un jalon daté, versionné, scellé — un nouveau certificat de naissance par version.</li>
+    </ul>
+    <p>Ce qui se vend, c'est le résultat et sa preuve — pas le plan.</p>
+  </section>
+
+  <section>
+    <h2>Les bornes, écrites</h2>
+    <p><strong>Le moteur ne donne aucun avis juridique ; il parle depuis son corpus.</strong> C'est une v0 de démonstration : domaine étroit, qualité de génération limitée, comme les trois sorties ci-dessus le montrent sans fard. Rien de sa fabrication n'est publié sur cette page ni ailleurs sur le site : seuls le résultat, ses chiffres et ses empreintes se montrent.</p>
+  </section>
+</main>
+<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+<script>
+(function(){ "use strict"; try {
+  var LON = -73.7977;
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
+  function siderale(date){
+    var JD = date.getTime() / 86400000 + 2440587.5;
+    var T = (JD - 2451545.0) / 36525;
+    var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
+    g = ((g % 360) + 360) % 360;
+    var lst = (((g + LON) % 360) + 360) % 360;
+    var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
+    return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
+  }
+  function maj(){
+    var now = new Date();
+    var normale = new Date(now.getTime() - 5 * 3600000);
+    var avancee = new Date(now.getTime() - 4 * 3600000);
+    var els = document.querySelectorAll("[data-ba]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-ba");
+      els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
+    }
+  }
+  maj(); setInterval(maj, 1000);
+} catch (e) {} })();
+</script>
+</body>
+</html>
