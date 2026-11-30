@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Espion inverse — Règles debout</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <h1>Mes règles debout</h1>
+  <p>Les règles que vous posez ici s'appliquent partout, en continu, sans que vous ayez à rouvrir l'extension. L'espion n'agit jamais au-delà de ces règles : pas de règle, pas de geste. Chaque action prise par une règle est versée au journal chaîné.</p>
+
+  <section id="familles"></section>
+
+  <section>
+    <h2>Signal Global Privacy Control (GPC)</h2>
+    <label class="ligne">
+      <input type="checkbox" id="gpc">
+      <span>Envoyer le signal <strong>Sec-GPC : 1</strong> avec mes requêtes — la manière normalisée de dire à chaque site « ne vendez ni ne partagez mes renseignements ». Les sites et les lois qui le reconnaissent doivent le respecter ; les autres le reçoivent quand même.</span>
+    </label>
+  </section>
+
+  <section>
+    <h2>Ce que signifient les trois modes</h2>
+    <ul>
+      <li><strong>Observer</strong> — l'espion voit et rapporte, il n'agit pas. C'est le mode par défaut de toutes les familles.</li>
+      <li><strong>Bloquer par défaut</strong> — chaque pisteur connu de la famille est bloqué sur tous les sites, dès son observation. Réversible ici même, en tout temps.</li>
+      <li><strong>Me demander</strong> — rien n'est bloqué d'office ; le rapport de chaque page signale les pisteurs de la famille pour que vous décidiez, page par page, avec l'interrupteur.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Mémoire des visites</h2>
+    <p>L'espion garde, sur cet appareil seulement, les destinataires observés sur chaque site. À la visite suivante, un destinataire jamais vu sur ce site déclenche l'alarme de changement silencieux : il est signalé dans le rapport et versé au journal.</p>
+    <div id="memoire"></div>
+    <button id="btn-effacer-memoire" type="button">Effacer la mémoire des visites</button>
+  </section>
+
+  <p id="etat" aria-live="polite"></p>
+</main>
+<script src="../lib/logique.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
