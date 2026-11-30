@@ -10,6 +10,8 @@
  * la révision est un acte daté, fait dans les rondes, l'ancienne version
  * restant intacte (la somme ne repart jamais de zéro).
  * ============================================================================
+ * © 2026 Alexandre Vautour Gagnon — Mémoire Cumulative Chaînée Souveraine. Tous droits réservés.
+ * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
 import { vecteurTrigrammes, cosinus } from './module-resonance.js';
