@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le sceau QR du coquillage — SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/sceau-qr.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a> · <a href="noyau-vivant.html">Le noyau vivant</a></p>
+  <h1>Le sceau QR du coquillage</h1>
+  <p>Ton état, en image scannable : le nombre de tes chambres, ton dernier sceau et la racine de Merkle du corpus du site, encodés par un générateur QR écrit ici même — aucune bibliothèque, aucun appel réseau, il fonctionne en mode avion. Un autre appareil scanne, colle le contenu dans le vérificateur ci-dessous, et compare : c'est la rencontre des mémoires, en un geste.</p>
+</header>
+<main>
+  <p><button id="composer" type="button">Composer le sceau QR de mon coquillage</button>
+     <button id="telecharger" type="button">Télécharger l'image (.png)</button></p>
+  <p><canvas id="qr" width="10" height="10"></canvas></p>
+  <p id="infos"></p>
+  <p><code id="charge" style="word-break: break-all;"></code></p>
+  <h2>Vérifier un sceau reçu</h2>
+  <p><textarea id="recu" rows="3" cols="72" placeholder="Colle ici le contenu lu dans un code QR SoPHIa…"></textarea></p>
+  <p><button id="verifier" type="button">Comparer à mon coquillage</button></p>
+  <div id="verdict"></div>
+  <h2>Être témoins ensemble</h2>
+  <p>Deux personnes, deux coquillages. Chacune compose son sceau QR ; l'une lit celui de l'autre — colle ici son paquet — et vos deux empreintes se nouent en une troisième, commune, que chacune peut sceller chez soi. Plus tard, ce nœud prouve que vos deux chaînes se sont rencontrées dans cet état-là : vous vous corroborez mutuellement, sans serveur entre vous.</p>
+  <p><textarea id="paquet-autre" rows="3" cols="72" placeholder="Colle ici le paquet du sceau QR de l'autre personne…"></textarea></p>
+  <p><button id="nouer" type="button">Nouer nos deux empreintes</button>
+     <button id="sceller-noeud" type="button" disabled>Sceller ce nœud dans mon coquillage</button></p>
+  <p><canvas id="qr-noeud" width="10" height="10"></canvas></p>
+  <div id="noeud-infos"></div>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<script type="module">
+import { dessinerQR } from './modules/module-qr.js';
+import { nouerTemoins } from './modules/module-temoins-croises.js';
+
+async function sha256Hex(texte) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+let noeudActuel = null;
+document.getElementById('nouer').addEventListener('click', async () => {
+  const div = document.getElementById('noeud-infos');
+  let autre;
+  try { autre = JSON.parse(document.getElementById('paquet-autre').value.trim()); } catch (e) {
+    div.innerHTML = '<p>Paquet illisible : ce n\'est pas un sceau SoPHIa.</p>'; return;
+  }
+  const etat = await etatCoquillage();
+  if (!/^[a-f0-9]{64}$/.test(etat.tete) || !/^[a-f0-9]{64}$/.test(autre.d || '')) {
+    div.innerHTML = '<p>Il faut deux empreintes complètes : compose d\'abord ton propre sceau, et colle le paquet complet de l\'autre.</p>'; return;
+  }
+  noeudActuel = await nouerTemoins(etat.tete, autre.d);
+  const chargeNoeud = JSON.stringify({ v: 'VG1-NOEUD', noeud: noeudActuel.noeud, a: etat.tete, b: autre.d, t: noeudActuel.horodatageISO });
+  dessinerQR(document.getElementById('qr-noeud'), chargeNoeud, 5);
+  div.innerHTML = `<p>Nœud consensuel : <code style="word-break: break-all;">${noeudActuel.noeud}</code><br>
+  Calculé depuis l'un ou l'autre appareil, il est identique — c'est ce qui vous permet de vous corroborer.</p>`;
+  document.getElementById('sceller-noeud').disabled = false;
+});
+document.getElementById('sceller-noeud').addEventListener('click', async () => {
+  if (!noeudActuel) return;
+  const bd = await ouvrirBD();
+  const toutes = await new Promise((res, rej) => {
+    const rq = bd.transaction('chambres', 'readonly').objectStore('chambres').getAll();
+    rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error);
+  });
+  let chambre = toutes.find((ch) => ch.nom === 'temoins-croises') || { nom: 'temoins-croises', maillons: [] };
+  const prev = chambre.maillons.length ? chambre.maillons[chambre.maillons.length - 1].sceau : 'GENÈSE';
+  const sceau = await sha256Hex(prev + noeudActuel.texteAGraver);
+  chambre.maillons.push({ texte: noeudActuel.texteAGraver, sceau, date: noeudActuel.horodatageISO });
+  await new Promise((res, rej) => {
+    const rq = bd.transaction('chambres', 'readwrite').objectStore('chambres').put(chambre);
+    rq.onsuccess = () => res(); rq.onerror = () => rej(rq.error);
+  });
+  document.getElementById('noeud-infos').innerHTML += '<p>Nœud scellé dans ton coquillage, chambre « temoins-croises ».</p>';
+  document.getElementById('sceller-noeud').disabled = true;
+});
+
+function ouvrirBD() {
+  return new Promise((res, rej) => {
+    const rq = indexedDB.open('sophia-noyau-vivant', 1);
+    rq.onsuccess = () => res(rq.result);
+    rq.onerror = () => rej(rq.error);
+  });
+}
+async function etatCoquillage() {
+  let n = 0, tete = 'GENÈSE';
+  try {
+    const bd = await ouvrirBD();
+    const toutes = await new Promise((res, rej) => {
+      const rq = bd.transaction('chambres', 'readonly').objectStore('chambres').getAll();
+      rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error);
+    });
+    for (const ch of toutes) for (const m of (ch.maillons || [])) { n++; tete = m.sceau; }
+  } catch (e) { /* aucun coquillage encore */ }
+  let racine = '';
+  try { racine = (await (await fetch('corpus-site.json')).json()).racineMerkle || ''; } catch (e) { /* hors ligne partielle */ }
+  return { n, tete, racine };
+}
+let derniereCharge = '';
+document.getElementById('composer').addEventListener('click', async () => {
+  const etat = await etatCoquillage();
+  derniereCharge = JSON.stringify({ v: 'VG1', o: '0009-0006-9124-4407', n: etat.n, d: etat.tete, r: etat.racine, t: new Date().toISOString() });
+  const version = dessinerQR(document.getElementById('qr'), derniereCharge, 6);
+  document.getElementById('infos').textContent = `Code QR version ${version} — ${etat.n} chambre(s), dernier sceau et racine du corpus encodés.`;
+  document.getElementById('charge').textContent = derniereCharge;
+});
+document.getElementById('telecharger').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = document.getElementById('qr').toDataURL('image/png');
+  a.download = 'sceau-qr-coquillage.png'; a.click();
+});
+document.getElementById('verifier').addEventListener('click', async () => {
+  const div = document.getElementById('verdict');
+  let recu;
+  try { recu = JSON.parse(document.getElementById('recu').value.trim()); } catch (e) {
+    div.innerHTML = '<p>Contenu illisible : ce n\'est pas un paquet de sceau SoPHIa.</p>'; return;
+  }
+  const etat = await etatCoquillage();
+  const lignes = [];
+  lignes.push(`Chambres : reçu ${recu.n} — le tien ${etat.n} ${String(recu.n) === String(etat.n) ? '(identique)' : '(différent — normal si le sceau vient d\'un autre coquillage ou d\'un autre moment)'}`);
+  lignes.push(`Dernier sceau reçu : ${recu.d || ''}`);
+  lignes.push(`Racine du corpus reçue : ${recu.r || ''} ${recu.r === etat.racine ? '— MATCH avec le corpus actuel du site' : '— ÉCART avec le corpus actuel (le site a pu changer depuis)'}`);
+  div.innerHTML = '<p>' + lignes.join('<br>') + '</p>';
+});
+</script>
+</body>
+</html>

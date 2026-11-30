@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La poignée de main des témoins — SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/poignee-de-main.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a> · <a href="sceau-qr.html">Le sceau QR</a></p>
+  <h1>La poignée de main des témoins</h1>
+  <p>Deux personnes côte à côte, sans serveur. Ton écran montre le sceau de ton coquillage ; l'autre le lit, noue vos deux empreintes et te montre le sceau du nœud ; tu le lis à ton tour, ton appareil vérifie que ton empreinte est bien dedans, et chacun scelle le nœud chez soi. La boucle est fermée : la rencontre est gravée des deux côtés, dans le même état.</p>
+</header>
+<main>
+  <h2>1. Ton écran</h2>
+  <p><button id="montrer" type="button">Montrer mon sceau à l'autre témoin</button></p>
+  <p><canvas id="qr-ecran" width="10" height="10"></canvas></p>
+  <p id="ecran-infos"></p>
+  <h2>2. Lire le sceau de l'autre</h2>
+  <p><button id="camera" type="button">Activer la caméra</button>
+     <button id="stop-camera" type="button" hidden>Arrêter la caméra</button></p>
+  <p><video id="video" playsinline style="max-width: 100%; display: none;"></video></p>
+  <p id="camera-infos">Sur les navigateurs sans lecteur QR intégré à la caméra, lis le code avec l'appareil photo de ton téléphone et colle son contenu ici — le protocole est le même.</p>
+  <p><textarea id="recu" rows="3" cols="72" placeholder="Contenu du code QR de l'autre (offre ou sceau du nœud)…"></textarea></p>
+  <p><button id="traiter" type="button">Traiter ce sceau</button></p>
+  <div id="journal"></div>
+  <h2>3. Le troisième témoin (triangulation)</h2>
+  <p>Une entente entre deux personnes, un troisième présent qui valide l'instant sans rien connaître du contenu : il ne voit que des empreintes. Colle le sceau du nœud des deux premiers — la triangulation se noue avec ton empreinte et se scelle chez toi.</p>
+  <p><textarea id="paquet-noeud" rows="3" cols="72" placeholder="Colle ici le sceau du nœud (VG1-NOEUD) des deux premiers…"></textarea></p>
+  <p><button id="trianguler" type="button">Ajouter mon empreinte de troisième témoin</button></p>
+  <p><canvas id="qr-tri" width="10" height="10"></canvas></p>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<script type="module">
+import { dessinerQR } from './modules/module-qr.js';
+import { nouerTemoins, verifierNoeud, trianguler } from './modules/module-temoins-croises.js';
+
+document.getElementById('trianguler').addEventListener('click', async () => {
+  let data;
+  try { data = JSON.parse(document.getElementById('paquet-noeud').value.trim()); } catch (e) { log('Paquet illisible : pas un sceau de nœud.'); return; }
+  if (data.v !== 'VG1-NOEUD' || !/^[a-f0-9]{64}$/.test(data.noeud || '')) { log('Ce paquet n\'est pas un sceau de nœud (VG1-NOEUD).'); return; }
+  const etat = await etatCoquillage();
+  if (!/^[a-f0-9]{64}$/.test(etat.tete)) { log('Ton coquillage est encore vide : grave d\'abord une chambre pour avoir une empreinte de témoin.'); return; }
+  const tri = await trianguler(data.noeud, etat.tete);
+  await scellerNoeud(tri);
+  const charge = JSON.stringify({ v: 'VG1-TRI', tri: tri.triangulation, noeud: data.noeud, c: etat.tete, t: tri.horodatageISO });
+  dessinerQR(document.getElementById('qr-tri'), charge, 5);
+  log('Triangulation scellée chez toi : <code>' + tri.triangulation.slice(0, 24) + '…</code> — tu as validé l\'instant sans voir le contenu.');
+});
+
+function ouvrirBD() {
+  return new Promise((res, rej) => {
+    const rq = indexedDB.open('sophia-noyau-vivant', 1);
+    rq.onsuccess = () => res(rq.result);
+    rq.onerror = () => rej(rq.error);
+  });
+}
+async function etatCoquillage() {
+  let n = 0, tete = 'GENÈSE';
+  try {
+    const bd = await ouvrirBD();
+    const toutes = await new Promise((res, rej) => {
+      const rq = bd.transaction('chambres', 'readonly').objectStore('chambres').getAll();
+      rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error);
+    });
+    for (const ch of toutes) for (const m of (ch.maillons || [])) { n++; tete = m.sceau; }
+  } catch (e) { /* aucun coquillage encore */ }
+  return { n, tete };
+}
+async function sha256Hex(texte) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function scellerNoeud(noeudObj) {
+  const bd = await ouvrirBD();
+  const toutes = await new Promise((res, rej) => {
+    const rq = bd.transaction('chambres', 'readonly').objectStore('chambres').getAll();
+    rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error);
+  });
+  const chambre = toutes.find((ch) => ch.nom === 'temoins-croises') || { nom: 'temoins-croises', maillons: [] };
+  const prev = chambre.maillons.length ? chambre.maillons[chambre.maillons.length - 1].sceau : 'GENÈSE';
+  const sceau = await sha256Hex(prev + noeudObj.texteAGraver);
+  chambre.maillons.push({ texte: noeudObj.texteAGraver, sceau, date: noeudObj.horodatageISO });
+  await new Promise((res, rej) => {
+    const rq = bd.transaction('chambres', 'readwrite').objectStore('chambres').put(chambre);
+    rq.onsuccess = () => res(); rq.onerror = () => rej(rq.error);
+  });
+}
+function log(html) {
+  const div = document.getElementById('journal');
+  const p = document.createElement('p');
+  p.innerHTML = html;
+  div.prepend(p);
+}
+
+document.getElementById('montrer').addEventListener('click', async () => {
+  const etat = await etatCoquillage();
+  const charge = JSON.stringify({ v: 'VG1', o: '0009-0006-9124-4407', n: etat.n, d: etat.tete, t: new Date().toISOString() });
+  dessinerQR(document.getElementById('qr-ecran'), charge, 6);
+  document.getElementById('ecran-infos').textContent = 'Ton sceau d\'offre est affiché : ' + etat.n + ' chambre(s), dernier sceau ' + etat.tete.slice(0, 16) + '…';
+});
+
+async function traiterCharge(brut) {
+  let data;
+  try { data = JSON.parse(brut); } catch (e) { log('Contenu illisible : pas un sceau SoPHIa.'); return; }
+  const etat = await etatCoquillage();
+  if (data.v === 'VG1' && /^[a-f0-9]{64}$/.test(data.d || '')) {
+    if (data.d === etat.tete) { log('C\'est ton propre sceau — la poignée de main demande un autre témoin.'); return; }
+    const noeudObj = await nouerTemoins(etat.tete, data.d);
+    await scellerNoeud(noeudObj);
+    const ack = JSON.stringify({ v: 'VG1-NOEUD', noeud: noeudObj.noeud, a: etat.tete, b: data.d, t: noeudObj.horodatageISO });
+    dessinerQR(document.getElementById('qr-ecran'), ack, 5);
+    document.getElementById('ecran-infos').textContent = 'Nœud noué et scellé chez toi. Montre maintenant ce sceau du nœud à l\'autre témoin pour boucler la poignée de main.';
+    log('Étape 2 faite : nœud <code>' + noeudObj.noeud.slice(0, 24) + '…</code> scellé dans ta chambre des témoins croisés.');
+    return;
+  }
+  if (data.v === 'VG1-NOEUD' && data.noeud) {
+    const ok = await verifierNoeud({ digestA: etat.tete, digestB: data.a === etat.tete ? data.b : data.a, noeud: data.noeud });
+    const impliqueMoi = data.a === etat.tete || data.b === etat.tete;
+    if (ok && impliqueMoi) {
+      const noeudObj = await nouerTemoins(etat.tete, data.a === etat.tete ? data.b : data.a);
+      await scellerNoeud(noeudObj);
+      log('Poignée de main BOUCLÉE : le nœud reçu se recalcule avec ton empreinte, et il est scellé chez toi aussi. Vous vous corroborez des deux côtés.');
+    } else {
+      log('Ce sceau de nœud ne se recalcule pas avec ton empreinte — la boucle ne se ferme pas.');
+    }
+    return;
+  }
+  log('Format de sceau non reconnu.');
+}
+document.getElementById('traiter').addEventListener('click', () => {
+  const v = document.getElementById('recu').value.trim();
+  if (v) traiterCharge(v);
+});
+
+// Caméra : BarcodeDetector quand le navigateur l'offre, sinon le collage ci-dessus.
+let flux = null, minuteur = null;
+document.getElementById('camera').addEventListener('click', async () => {
+  const infos = document.getElementById('camera-infos');
+  if (!('BarcodeDetector' in window)) {
+    infos.textContent = 'Ce navigateur n\'expose pas le lecteur QR par caméra dans la page. Lis le code avec l\'appareil photo du téléphone et colle son contenu ci-dessus — le protocole est identique.';
+    return;
+  }
+  try {
+    flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    const video = document.getElementById('video');
+    video.srcObject = flux;
+    await video.play();
+    video.style.display = 'block';
+    document.getElementById('stop-camera').hidden = false;
+    const detecteur = new BarcodeDetector({ formats: ['qr_code'] });
+    minuteur = setInterval(async () => {
+      try {
+        const codes = await detecteur.detect(video);
+        if (codes.length) { arreterCamera(); await traiterCharge(codes[0].rawValue); }
+      } catch (e) { /* image suivante */ }
+    }, 300);
+  } catch (e) {
+    infos.textContent = 'Caméra refusée ou indisponible — le collage ci-dessus reste ouvert.';
+  }
+});
+function arreterCamera() {
+  if (minuteur) { clearInterval(minuteur); minuteur = null; }
+  if (flux) { flux.getTracks().forEach((t) => t.stop()); flux = null; }
+  document.getElementById('video').style.display = 'none';
+  document.getElementById('stop-camera').hidden = true;
+}
+document.getElementById('stop-camera').addEventListener('click', arreterCamera);
+</script>
+</body>
+</html>

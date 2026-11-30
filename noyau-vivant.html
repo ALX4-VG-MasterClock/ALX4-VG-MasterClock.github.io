@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<!--
+  PROJET : SoPHIa — Tes données et la Loi 25
+  AUTEUR : Alexandre Vautour Gagnon (Sainte-Martine, Québec, Canada)
+  ORCID  : https://orcid.org/0009-0006-9124-4407
+  © 2026 Alexandre Vautour Gagnon — TOUS DROITS RÉSERVÉS.
+  Page : Le Noyau Vivant SoPHIa — v2 (29 novembre 2026).
+  Assemblage des briques : atelier d'écriture certifiée (processus chaîné),
+  prisme Loi 25 (atomes par règles locales), graphe de causalité (idées à
+  parents), coquillage persistant en IndexedDB, vérification chambre par
+  chambre, export du certificat, et bouton « Cloner le Noyau » : une copie
+  auto-exécutable de cette page, avec ta chaîne dedans.
+  Formule fidèle à la chaîne d'Alex : SHA-256 du précédent et du contenu.
+  φ est le cap de l'œuvre, jamais un ingrédient du hachage.
+  La genèse de ce coquillage local est la sienne propre : GENÈSE.
+-->
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Noyau Vivant — SoPHIa</title>
+<style>
+  body { font-family: Georgia, serif; margin: 2rem auto; max-width: 46rem; padding: 0 1rem; line-height: 1.5; }
+  textarea { width: 100%; min-height: 7rem; font-size: 1rem; padding: .5rem; }
+  button { font-size: 1rem; padding: .55rem 1rem; margin: .3rem .2rem; cursor: pointer; }
+  code { word-break: break-all; }
+  section { border-top: 2px solid #b8860b; margin-top: 1.6rem; padding-top: .6rem; }
+  .boite { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+  .chambre { border: 1px solid #b8860b; border-radius: 6px; padding: .7rem; margin: .5rem 0; }
+  .ok { color: #1a7a1a; } .ko { color: #b00020; }
+</style>
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/noyau-vivant.html">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<h1>Le Noyau Vivant SoPHIa</h1>
+<p>Un seul organisme, dans ton appareil : <strong>écrire</strong> (le processus est chaîné),
+<strong>analyser</strong> (les clauses deviennent des atomes scellés), <strong>relier</strong>
+(chaque idée nomme ses parents), <strong>vérifier</strong> (chaque chambre se recalcule),
+<strong>exporter</strong> et <strong>cloner</strong>. Les chambres vivent en IndexedDB :
+elles survivent à la fermeture du navigateur. Analyse par la greffière à règles locales —
+l'emplacement du modèle embarqué est réservé, et nommé comme tel.</p>
+
+<p>État du coquillage : <strong id="etat">chargement…</strong>
+<button id="verifier" type="button">Recalculer toute la chaîne</button></p>
+
+<section>
+  <h2>1. Écrire et sceller</h2>
+  <textarea id="ecriture" placeholder="Écris ici — chaque phrase terminée scelle un micro-maillon du processus…"></textarea>
+  <p><button id="sceller-texte" type="button">Sceller ce texte comme chambre</button>
+  <span id="info-ecriture"></span></p>
+</section>
+
+<section>
+  <h2>2. Analyser un texte (atomes Loi 25)</h2>
+  <textarea id="analyse" placeholder="Colle ici une politique, un contrat, un avis…"></textarea>
+  <p><button id="analyser" type="button">Extraire et sceller les atomes</button></p>
+  <div id="atomes" class="boite" style="display:none"></div>
+</section>
+
+<section>
+  <h2>3. Les chambres</h2>
+  <div id="chambres"><p>Aucune chambre pour le moment.</p></div>
+</section>
+
+<section>
+  <h2>4. La spirale de ton coquillage</h2>
+  <p id="resume-memoire">Analyse de la mémoire…</p>
+  <canvas id="spirale" width="880" height="330" style="width:100%;height:auto;background:#faf6ed;border:1px solid #b8860b;border-radius:6px;cursor:pointer"></canvas>
+  <p>
+    <input id="recherche" type="text" size="38" placeholder="Interroger le cerveau : mot-clé, date, empreinte…">
+    <select id="filtre">
+      <option value="TOUT">Toutes les chambres</option>
+      <option value="PROCESSUS">Avec processus d'écriture certifié</option>
+      <option value="SYNAPSE">Témoins croisés</option>
+      <option value="RACINE">Racines (sans parent)</option>
+    </select>
+  </p>
+  <div id="detail" class="boite" style="display:none"></div>
+  <p>Reconnaître un coquillage importé :
+    <input id="import-fichier" type="file" accept=".json,application/json">
+    <span id="import-verdict"></span></p>
+  <p>Lecture du sens (modèle local, téléchargement unique d'environ 100 Mo, ensuite hors ligne) :
+    <input id="question-sens" type="text" size="38" placeholder="Ex. : combien me coûte mon loyer ?">
+    <button id="lire-sens" type="button">Lire le sens</button>
+    <span id="statut-sens"></span></p>
+  <div id="resultats-sens"></div>
+  <h3>Introspection du coquillage</h3>
+  <p>Le noyau s'observe lui-même : racine de Merkle de toutes ses chambres, vigilance des délais de 30 jours sur les chambres qui parlent d'une demande, et liaisons de résonance entre chambres. Au sens technique : un système qui recalcule et surveille son propre état.
+    <button id="introspecter" type="button">Lancer l'introspection</button></p>
+  <div id="resultat-introspection"></div>
+  <h3>Chambres thématiques — la genèse continue</h3>
+  <p>Forge tes propres chambres (un bail, tes poèmes, un projet) : elles persistent, elles sont scellées entre elles, et chacune rassemble les chambres qui résonnent avec son thème. La somme ne repart jamais de zéro.
+    <input id="titre-onglet" type="text" size="28" placeholder="Titre de la chambre thématique">
+    <button id="forger-onglet" type="button">Forger la chambre</button>
+    <button id="ecouter-detail" type="button">Écouter le détail affiché</button></p>
+  <p id="onglet-actif-ligne"></p>
+  <div id="liste-onglets"></div>
+  <div id="vue-onglet"></div>
+</section>
+
+<section>
+  <h2>5. Certificat, export et clone</h2>
+  <p>
+    <button id="exporter" type="button">Exporter le coquillage (.json)</button>
+    <button id="cloner" type="button">Cloner le Noyau (page autonome avec ma chaîne)</button>
+  </p>
+  <p>Le clone est une copie complète de cette page, avec l'état de ta chaîne intégré :
+  il s'ouvre dans n'importe quel navigateur, même hors ligne, et repart de ta tête de chaîne.</p>
+</section>
+
+<script id="graine-coquillage" type="application/json"></script>
+<script>
+const DB = 'sophia-noyau-vivant', STORE = 'chambres';
+let tete = 'GENÈSE';
+async function sha256Hex(t) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function ouvrirDB() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE, { keyPath: 'index' });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function toutesChambres() {
+  const db = await ouvrirDB();
+  return new Promise((res, rej) => {
+    const rq = db.transaction(STORE).objectStore(STORE).getAll();
+    rq.onsuccess = () => res(rq.result.sort((a, b) => a.index - b.index)); rq.onerror = () => rej(rq.error);
+  });
+}
+async function sauverChambre(c) {
+  const db = await ouvrirDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).add(c); tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+  });
+}
+async function majEtat() {
+  const ch = await toutesChambres();
+  tete = ch.length ? ch[ch.length - 1].sceau : 'GENÈSE';
+  document.getElementById('etat').textContent = `${ch.length} chambre(s) — tête : ${tete.slice(0, 16)}…`;
+  const div = document.getElementById('chambres');
+  div.innerHTML = ch.length ? '' : '<p>Aucune chambre pour le moment.</p>';
+  for (const c of ch.slice().reverse()) {
+    const d = document.createElement('div'); d.className = 'chambre';
+    d.innerHTML = `<strong>Chambre #${c.index}</strong> — ${c.horodatageISO}<br>${c.texte.replace(/</g, '&lt;')}<br><code>${c.sceau}</code>`;
+    div.append(d);
+  }
+  return ch;
+}
+// Processus d'écriture
+let dernier = performance.now(), intervalles = [], processus = [];
+const zone = document.getElementById('ecriture');
+zone.addEventListener('keydown', async (e) => {
+  const now = performance.now(); intervalles.push(Math.round(now - dernier)); dernier = now;
+  if (['.', '!', '?'].includes(e.key)) {
+    const sceau = await sha256Hex([tete, await sha256Hex(zone.value), await sha256Hex(intervalles.join(',')), new Date().toISOString()].join('|'));
+    processus.push({ horodatageISO: new Date().toISOString(), sceau }); intervalles = [];
+    document.getElementById('info-ecriture').textContent = `Processus : ${processus.length} micro-maillon(s) en cours.`;
+  }
+});
+document.getElementById('sceller-texte').addEventListener('click', async () => {
+  const texte = zone.value.trim(); if (!texte) return;
+  const ch = await toutesChambres();
+  const parents = ch.length ? [ch[ch.length - 1].sceau] : [];
+  const sceauProcessus = processus.length ? processus[processus.length - 1].sceau : 'AUCUN';
+  const horodatageISO = new Date().toISOString();
+  const sceau = await sha256Hex([parents.join(','), texte, sceauProcessus, horodatageISO].join('|'));
+  await sauverChambre({ index: ch.length + 1, texte, parents, sceauProcessus, processus: processus.slice(), horodatageISO, sceau });
+  rattacherChambre(ch.length + 1);
+  processus = []; zone.value = '';
+  document.getElementById('info-ecriture').textContent = `Chambre scellée : ${sceau.slice(0, 16)}…`;
+  await majEtat();
+});
+// Atomes (règles locales)
+const REGLES = [
+  ['conservation', /conserv(ons|er|ation)/i], ['transfert-hors-quebec', /transfér(ons|er).*?(à l\u2019extérieur|hors du Québec)/i],
+  ['profilage', /profilage|publicité (ciblée|personnalisée)/i], ['decision-automatisee', /décision automatisée/i],
+  ['renonciation', /renonce[rz]? à|arbitrage (obligatoire|contraignant)/i], ['partage-tiers', /partage(ons)? avec (des|nos) partenaires|tiers (publicitaires|commerciaux)/i],
+  ['consentement-defaut', /activé par défaut|pré-?coch(é|ée)/i], ['mineurs', /moins de (14|16|18) ans|mineurs/i],
+  ['incident', /incident de (sécurité|confidentialité)|violation de données/i], ['droits', /droit d\u2019accès|rectification|retirer (votre|ton) consentement|portabilité/i]
+];
+document.getElementById('analyser').addEventListener('click', async () => {
+  const texte = document.getElementById('analyse').value;
+  const trouves = []; let prev = tete;
+  for (const [id, motif] of REGLES) {
+    const occ = (texte.match(new RegExp(motif.source, 'gi')) || []).length;
+    if (occ) { const sceau = await sha256Hex([prev, id, occ, await sha256Hex(texte)].join('|')); trouves.push({ id, occurrences: occ, sceau }); prev = sceau; }
+  }
+  const div = document.getElementById('atomes'); div.style.display = 'block';
+  div.innerHTML = trouves.length ? '<strong>Atomes détectés et chaînés :</strong><br>' + trouves.map(t => `${t.id} — ${t.occurrences} — ${t.sceau.slice(0, 16)}…`).join('<br>') : 'Aucun atome des familles connues (règles locales — pas une garantie d\u2019absence).';
+});
+// Vérification intégrale
+document.getElementById('verifier').addEventListener('click', async () => {
+  const ch = await toutesChambres(); let prev = 'GENÈSE', tout = true;
+  for (const c of ch) {
+    const parentsAttendus = prev === 'GENÈSE' ? [] : [prev];
+    const recalcule = await sha256Hex([c.parents.join(','), c.texte, c.sceauProcessus, c.horodatageISO].join('|'));
+    if (recalcule !== c.sceau || JSON.stringify(c.parents) !== JSON.stringify(parentsAttendus)) tout = false;
+    prev = c.sceau;
+  }
+  document.getElementById('etat').innerHTML = `${ch.length} chambre(s) — recalcul : <span class="${tout ? 'ok' : 'ko'}">${tout ? 'CHAÎNE INTÈGRE' : 'RUPTURE DÉTECTÉE'}</span>`;
+});
+// Export
+document.getElementById('exporter').addEventListener('click', async () => {
+  const ch = await toutesChambres();
+  const paquet = { version: 2, outil: 'Le Noyau Vivant — SoPHIa', auteurDuSite: 'Alexandre Vautour Gagnon', orcid: 'https://orcid.org/0009-0006-9124-4407', exportISO: new Date().toISOString(), tete, chambres: ch, onglets: lireOnglets(), attributions: lireAttributions() };
+  telecharger('coquillage-sophia.json', new Blob([JSON.stringify(paquet, null, 2)], { type: 'application/json' }));
+});
+// Clone du noyau : la page elle-même, avec les chambres dans sa graine.
+// Le clone, ouvert sur un appareil vierge, importe sa graine au démarrage.
+document.getElementById('cloner').addEventListener('click', async () => {
+  const ch = await toutesChambres();
+  const copie = document.documentElement.cloneNode(true);
+  copie.querySelector('#graine-coquillage').textContent = JSON.stringify({ chambres: ch, onglets: lireOnglets(), attributions: lireAttributions() });
+  const source = '<!DOCTYPE html>\n' + copie.outerHTML;
+  telecharger('sophia-noyau-clone.html', new Blob([source], { type: 'text/html' }));
+});
+// Hydratation : si ce fichier est un clone et que la base locale est vide,
+// importer les chambres de la graine.
+async function hydrater() {
+  try {
+    const graine = document.getElementById('graine-coquillage').textContent.trim();
+    if (!graine) return;
+    const lue = JSON.parse(graine);
+    const chambres = Array.isArray(lue) ? lue : (lue.chambres || []);
+    if (!chambres.length) return;
+    const existantes = await toutesChambres();
+    if (existantes.length) return;
+    for (const c of chambres) await sauverChambre(c);
+    if (!Array.isArray(lue) && lue.onglets && lue.onglets.length && !lireOnglets().length) {
+      try {
+        localStorage.setItem('sophia-onglets', JSON.stringify(lue.onglets));
+        localStorage.setItem('sophia-chambre-onglets', JSON.stringify(lue.attributions || {}));
+      } catch (e) {}
+      if (typeof afficherOnglets === 'function') afficherOnglets();
+    }
+  } catch (e) { /* graine absente ou illisible : démarrage normal */ }
+}
+function telecharger(nom, blob) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nom; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+// — La spirale : chaque chambre est une loge, de la genèse (centre) à la plus récente —
+let pointsSpirale = [];
+function couleurChambre(c) {
+  if ((c.texte || '').includes('SYNAPSE')) return '#0e7aa8';       // cyan : témoin croisé
+  if (c.sceauProcessus && c.sceauProcessus !== 'AUCUN') return '#1a7a1a'; // vert : processus certifié
+  return '#b8860b';                                                  // or : chambre standard
+}
+function dessinerSpirale(chambres) {
+  const cv = document.getElementById('spirale'); if (!cv) return;
+  const ctx = cv.getContext('2d'), w = cv.width, h = cv.height, cx = w / 2, cy = h / 2;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(184,134,11,.25)';
+  for (let r = 28; r < 165; r += 28) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); }
+  const resume = document.getElementById('resume-memoire');
+  if (!chambres.length) {
+    ctx.fillStyle = '#5a554d'; ctx.font = '14px Georgia'; ctx.textAlign = 'center';
+    ctx.fillText('Genèse en attente — chaque chambre scellée dessinera une loge de la spirale.', cx, cy);
+    resume.textContent = '0 chambre récoltée';
+    pointsSpirale = []; return;
+  }
+  const jours = Math.max(1, Math.ceil((Date.now() - new Date(chambres[0].horodatageISO).getTime()) / 86400000));
+  resume.textContent = `Mémoire active depuis ${jours} jour(s) • ${chambres.length} chambre(s) • tête ${chambres[chambres.length - 1].sceau.slice(0, 12)}…`;
+  pointsSpirale = chambres.map((c, i) => {
+    const angle = i * 0.65, rayon = Math.min(150, 16 + Math.pow(i + 1, 0.78) * 15);
+    return { x: cx + Math.cos(angle) * rayon * 1.55, y: cy + Math.sin(angle) * rayon, c };
+  });
+  ctx.beginPath(); ctx.strokeStyle = 'rgba(184,134,11,.5)'; ctx.lineWidth = 2;
+  pointsSpirale.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+  ctx.stroke();
+  for (const p of pointsSpirale) {
+    ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+    ctx.fillStyle = couleurChambre(p.c); ctx.fill();
+    ctx.strokeStyle = '#1c1a17'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#1c1a17'; ctx.font = '10px monospace'; ctx.textAlign = 'left';
+    ctx.fillText('#' + p.c.index, p.x + 9, p.y + 3);
+  }
+}
+document.getElementById('spirale').addEventListener('click', (e) => {
+  const r = e.target.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (e.target.width / r.width), y = (e.clientY - r.top) * (e.target.height / r.height);
+  let meilleur = null, dmin = 24;
+  for (const p of pointsSpirale) { const d = Math.hypot(p.x - x, p.y - y); if (d < dmin) { dmin = d; meilleur = p; } }
+  const div = document.getElementById('detail');
+  if (!meilleur) { div.style.display = 'none'; return; }
+  const c = meilleur.c;
+  div.style.display = 'block';
+  div.innerHTML = `<strong>Chambre #${c.index}</strong> — ${c.horodatageISO}<br>${(c.texte || '').replace(/</g, '&lt;')}<br>Parent : ${c.parents && c.parents.length ? c.parents[0].slice(0, 16) + '…' : 'racine (genèse)'}<br>Sceau : <code>${c.sceau}</code>`;
+});
+async function appliquerFiltre() {
+  const q = document.getElementById('recherche').value.toLowerCase();
+  const f = document.getElementById('filtre').value;
+  let ch = await toutesChambres();
+  if (f === 'PROCESSUS') ch = ch.filter(c => c.sceauProcessus && c.sceauProcessus !== 'AUCUN');
+  if (f === 'SYNAPSE') ch = ch.filter(c => (c.texte || '').includes('SYNAPSE'));
+  if (f === 'RACINE') ch = ch.filter(c => !c.parents || !c.parents.length);
+  if (q) ch = ch.filter(c => (c.texte || '').toLowerCase().includes(q) || (c.sceau || '').includes(q) || (c.horodatageISO || '').includes(q));
+  dessinerSpirale(ch);
+}
+document.getElementById('recherche').addEventListener('input', appliquerFiltre);
+document.getElementById('filtre').addEventListener('change', appliquerFiltre);
+// Reconnaissance d'un coquillage importé : vérification complète, puis verdict.
+document.getElementById('import-fichier').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const verdict = document.getElementById('import-verdict');
+  try {
+    const paquet = JSON.parse(await f.text());
+    const ch = paquet.chambres || [];
+    let prev = 'GENÈSE', tout = true;
+    for (const c of ch) {
+      const parentsAttendus = prev === 'GENÈSE' ? [] : [prev];
+      const recalcule = await sha256Hex([c.parents.join(','), c.texte, c.sceauProcessus, c.horodatageISO].join('|'));
+      if (recalcule !== c.sceau || JSON.stringify(c.parents) !== JSON.stringify(parentsAttendus)) tout = false;
+      prev = c.sceau;
+    }
+    const jours = ch.length ? Math.max(1, Math.ceil((Date.now() - new Date(ch[0].horodatageISO).getTime()) / 86400000)) : 0;
+    verdict.textContent = ch.length
+      ? `Coquillage reconnu : ${ch.length} chambre(s), mémoire de ${jours} jour(s) — ${tout ? '100 % intègre' : 'RUPTURE DÉTECTÉE dans la chaîne'}.`
+      : 'Fichier lu, mais aucune chambre dedans.';
+  } catch (err) { verdict.textContent = 'Fichier illisible comme coquillage.'; }
+});
+// Lecture du sens : le module se charge à la demande (import dynamique),
+// les vecteurs restent hors des sceaux et se recalculent depuis les textes.
+document.getElementById('lire-sens').addEventListener('click', async () => {
+  const statut = document.getElementById('statut-sens');
+  const div = document.getElementById('resultats-sens');
+  const q = document.getElementById('question-sens').value.trim();
+  if (!q) { statut.textContent = 'Écris ta question.'; return; }
+  statut.textContent = 'Chargement du modèle de sens…';
+  try {
+    const sens = await import('./modules/module-sens.js');
+    const chambres = await toutesChambres();
+    if (!chambres.length) { statut.textContent = 'Coquillage vide.'; return; }
+    statut.textContent = 'Calcul du sens…';
+    const res = await sens.resonnerParLeSens(q, chambres);
+    statut.textContent = res.length ? '' : 'Aucune chambre assez proche en sens (mesure du modèle).';
+    div.innerHTML = res.map((r) => `<article><h3>Chambre #${r.chambre.index} — proximité de sens ${Math.round(r.score * 100)} %</h3><p>${(r.chambre.texte || '').replace(/</g, '&lt;')}</p></article>`).join('');
+  } catch (e) {
+    statut.textContent = 'Modèle de sens non chargé (réseau ou navigateur) — la recherche par mots et la résonance des lettres restent disponibles.';
+  }
+});
+// Introspection : racine de Merkle des chambres, vigilance des délais, liaisons.
+document.getElementById('introspecter').addEventListener('click', async () => {
+  const div = document.getElementById('resultat-introspection');
+  const chambres = await toutesChambres();
+  if (!chambres.length) { div.innerHTML = '<p>Coquillage vide : rien à introspecter.</p>'; return; }
+  const intro = await import('./modules/module-introspection.js');
+  const r = await intro.introspecter(chambres);
+  const vig = r.vigilances.length
+    ? '<ul>' + r.vigilances.map((v) => `<li>Vigilance délai : la chambre #${v.chambre.index} a ${v.ageJours} jours — ${v.restant > 0 ? `plus que ${v.restant} jours avant l'échéance des 30 jours` : 'échéance des 30 jours atteinte ou dépassée'}.</li>`).join('') + '</ul>'
+    : '<p>Aucune vigilance de délai.</p>';
+  const lia = r.liaisons.length
+    ? '<p>Liaisons de résonance : ' + r.liaisons.map((l) => `#${l.de} ↔ #${l.vers} (${Math.round(l.score * 100)} %)`).join(' · ') + '</p>'
+    : '<p>Aucune liaison de résonance assez forte.</p>';
+  div.innerHTML = `<p>Racine de Merkle du coquillage : <code>${r.racine}</code><br>${r.nombre} chambre(s) — tête : <code>${(r.tete || '').slice(0, 16)}…</code></p>` + vig + lia;
+});
+// — Chambres thématiques (genèse continue) : forgées par le visiteur,
+// scellées entre elles, persistantes, et emportées par l'export et le clone.
+const CLE_ONGLETS = 'sophia-onglets', CLE_ATTRIB = 'sophia-chambre-onglets', CLE_ACTIF = 'sophia-onglet-actif';
+function lireOnglets() { try { return JSON.parse(localStorage.getItem(CLE_ONGLETS) || '[]'); } catch (e) { return []; } }
+function lireAttributions() { try { return JSON.parse(localStorage.getItem(CLE_ATTRIB) || '{}'); } catch (e) { return {}; } }
+function ongletActif() { try { return localStorage.getItem(CLE_ACTIF) || ''; } catch (e) { return ''; } }
+function rattacherChambre(index) {
+  const actif = ongletActif(); if (!actif) return;
+  const att = lireAttributions(); att[index] = actif;
+  try { localStorage.setItem(CLE_ATTRIB, JSON.stringify(att)); } catch (e) {}
+}
+async function afficherOnglets() {
+  const onglets = lireOnglets();
+  const div = document.getElementById('liste-onglets');
+  const actif = ongletActif();
+  document.getElementById('onglet-actif-ligne').textContent = actif
+    ? 'Chambre thématique active : ' + (onglets.find((o) => o.id === actif) || {}).titre + ' — les prochaines gravures s\u2019y rattachent. '
+    : 'Aucune chambre thématique active.';
+  div.innerHTML = onglets.map((o) => `<button type="button" data-onglet="${o.id}">✦ ${o.titre.replace(/</g, '&lt;')}</button>`).join(' ');
+  div.querySelectorAll('[data-onglet]').forEach((b) => b.addEventListener('click', () => ouvrirOnglet(b.dataset.onglet)));
+}
+async function ouvrirOnglet(id) {
+  try { localStorage.setItem(CLE_ACTIF, id); } catch (e) {}
+  const onglets = lireOnglets();
+  const onglet = onglets.find((o) => o.id === id); if (!onglet) return;
+  await afficherOnglets();
+  const chambres = await toutesChambres();
+  const att = lireAttributions();
+  let liees = chambres.filter((c) => att[c.index] === id);
+  try {
+    const res = await import('./modules/module-resonance.js');
+    const parResonance = res.resonner(onglet.titre, chambres, 0.25).map((r) => r.chambre);
+    for (const c of parResonance) if (!liees.includes(c)) liees.push(c);
+  } catch (e) { /* résonance indisponible : les rattachements explicites restent */ }
+  liees.sort((a, b) => a.index - b.index);
+  document.getElementById('vue-onglet').innerHTML = `<h4>✦ ${onglet.titre.replace(/</g, '&lt;')}</h4><p><small>Forgée le ${onglet.creeISO} — sceau ${onglet.sceau.slice(0, 16)}…</small></p>` +
+    (liees.length ? liees.map((c) => `<article><h5>Chambre #${c.index}</h5><p>${(c.texte || '').replace(/</g, '&lt;')}</p></article>`).join('') : '<p>Aucune chambre liée pour l\u2019instant : grave en gardant cette chambre active, ou attends que la résonance en relie.</p>');
+}
+document.getElementById('forger-onglet').addEventListener('click', async () => {
+  const titre = document.getElementById('titre-onglet').value.trim(); if (!titre) return;
+  const onglets = lireOnglets();
+  const prev = onglets.length ? onglets[onglets.length - 1].sceau : 'ONGLETS';
+  const creeISO = new Date().toISOString();
+  const id = 'onglet-' + Date.now();
+  const sceau = await sha256Hex([prev, id, titre, creeISO].join('|'));
+  onglets.push({ id, titre, creeISO, sceau });
+  try { localStorage.setItem(CLE_ONGLETS, JSON.stringify(onglets)); localStorage.setItem(CLE_ACTIF, id); } catch (e) {}
+  document.getElementById('titre-onglet').value = '';
+  await ouvrirOnglet(id);
+});
+// Écoute du détail affiché (synthèse vocale du navigateur, fr-CA)
+document.getElementById('ecouter-detail').addEventListener('click', () => {
+  const texte = (document.getElementById('detail').textContent || '').trim();
+  if (!texte || !('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(texte); u.lang = 'fr-CA';
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+});
+afficherOnglets();
+const majEtatBase = majEtat;
+majEtat = async () => { const ch = await majEtatBase(); dessinerSpirale(ch || await toutesChambres()); return ch; };
+(async () => { await hydrater(); await majEtat(); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le sceau QR coquillage — SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/sceau-coquillage.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a> · <a href="sceau-qr.html">Le sceau QR complet</a></p>
+  <h1>Le sceau QR coquillage</h1>
+  <p>La signature visuelle de ton coquillage : ton dernier sceau, encodé au niveau de correction le plus fort, dessiné en modules arrondis avec la spirale d'or au centre — dans la zone exacte que la redondance peut absorber sans perdre un bit. Il porte le sceau de tête de ta chaîne ; le sceau complet, avec la racine du corpus, reste sur la page du sceau QR, au niveau standard. L'art habille la preuve, il ne la mange jamais.</p>
+</header>
+<main>
+  <p><button id="forger" type="button">Forger le sceau coquillage de mon état</button>
+     <button id="telecharger" type="button">Télécharger l'image (.png)</button></p>
+  <p><canvas id="qr" width="10" height="10"></canvas></p>
+  <p id="infos"></p>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<script type="module">
+import { dessinerQRCoquillage } from './modules/module-qr.js';
+
+function ouvrirBD() {
+  return new Promise((res, rej) => {
+    const rq = indexedDB.open('sophia-noyau-vivant', 1);
+    rq.onsuccess = () => res(rq.result);
+    rq.onerror = () => rej(rq.error);
+  });
+}
+document.getElementById('forger').addEventListener('click', async () => {
+  let n = 0, tete = '';
+  try {
+    const bd = await ouvrirBD();
+    const toutes = await new Promise((res, rej) => {
+      const rq = bd.transaction('chambres', 'readonly').objectStore('chambres').getAll();
+      rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error);
+    });
+    for (const ch of toutes) for (const m of (ch.maillons || [])) { n++; tete = m.sceau; }
+  } catch (e) { /* aucun coquillage encore */ }
+  const infos = document.getElementById('infos');
+  if (!/^[a-f0-9]{64}$/.test(tete)) { infos.textContent = 'Ton coquillage est encore vide : grave une première chambre au noyau vivant, puis reviens forger ton sceau.'; return; }
+  const charge = JSON.stringify({ v: 'VG1', n, d: tete });
+  const version = dessinerQRCoquillage(document.getElementById('qr'), charge, 8);
+  infos.textContent = `Sceau coquillage forgé (QR niveau H, version ${version}) — ${n} chambre(s), sceau de tête ${tete.slice(0, 16)}… Scanne-le : il se lit comme n'importe quel code QR.`;
+});
+document.getElementById('telecharger').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = document.getElementById('qr').toDataURL('image/png');
+  a.download = 'sceau-qr-coquillage.png'; a.click();
+});
+</script>
+</body>
+</html>

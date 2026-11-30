@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+  PROJET : SoPHIa — Tes données et la Loi 25
+  AUTEUR : Alexandre Vautour Gagnon (Sainte-Martine, Québec, Canada)
+  ORCID  : https://orcid.org/0009-0006-9124-4407
+  © 2026 Alexandre Vautour Gagnon — TOUS DROITS RÉSERVÉS.
+  Page : Appareil photo de preuve — la caméra s'ouvre dans le site,
+  la photo (document ou autre) est hachée en SHA-256 sur place,
+  chaînée au sceau précédent, et livrée en paquet (preuve.png + certificat.json).
+  Rien ne quitte l'appareil : aucun envoi, aucun serveur.
+-->
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appareil photo de preuve — SoPHIa</title>
+<style>
+  body { font-family: Georgia, serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; line-height: 1.5; }
+  video, canvas { max-width: 100%; border: 1px solid #999; }
+  button { font-size: 1rem; padding: .6rem 1rem; margin: .3rem .2rem; cursor: pointer; }
+  code { word-break: break-all; }
+  .sceau { background: #f4f1e6; padding: .8rem; border-left: 4px solid #b8860b; }
+</style>
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/photo-preuve.html">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<h1>Appareil photo de preuve</h1>
+<p>La caméra s'ouvre ici, dans le site. La photo — un document, un affichage, un incident — est
+hachée en <strong>SHA-256</strong> sur place, chaînée au sceau précédent, et livrée en paquet :
+<strong>preuve.png</strong> + <strong>certificat.json</strong>. Rien ne quitte ton appareil.</p>
+
+<p><label>Sceau précédent de ta chaîne (optionnel) :<br>
+<input id="prev" type="text" size="66" placeholder="Laisse vide pour commencer une chaîne (GENÈSE)"></label></p>
+
+<p>
+  <button id="ouvrir" type="button">Ouvrir l'appareil photo</button>
+  <button id="capturer" type="button" disabled>Capturer et sceller</button>
+</p>
+
+<video id="vue" autoplay playsinline style="display:none"></video>
+<canvas id="toile" style="display:none"></canvas>
+
+<div id="resultat" class="sceau" style="display:none">
+  <p><strong>Photo scellée.</strong><br>
+  Date (heure du Québec) : <span id="date"></span><br>
+  Sceau SHA-256 de la photo :<br><code id="sceau"></code></p>
+  <p>
+    <button id="dl-photo" type="button">Télécharger preuve.png</button>
+    <button id="dl-cert" type="button">Télécharger certificat.json</button>
+  </p>
+  <p>Pour vérifier plus tard : recalcule le SHA-256 de preuve.png — il doit égaler le sceau
+  du certificat, chaîné au sceau précédent.</p>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let flux = null, paquet = null;
+
+async function sha256HexBytes(buffer) {
+  const buf = await crypto.subtle.digest('SHA-256', buffer);
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+$('ouvrir').addEventListener('click', async () => {
+  flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+  $('vue').srcObject = flux;
+  $('vue').style.display = 'block';
+  $('capturer').disabled = false;
+});
+
+$('capturer').addEventListener('click', async () => {
+  const v = $('vue'), c = $('toile');
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0);
+  const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+  const octets = await blob.arrayBuffer();
+  const sceau = await sha256HexBytes(octets);
+  const prev = $('prev').value.trim() || 'GENÈSE';
+  const maintenant = new Date();
+  const certificat = {
+    version: 1,
+    outil: 'Appareil photo de preuve — SoPHIa',
+    auteurDuSite: 'Alexandre Vautour Gagnon',
+    orcid: 'https://orcid.org/0009-0006-9124-4407',
+    dateCaptureISO: maintenant.toISOString(),
+    dateQuebec: maintenant.toLocaleString('fr-CA', { timeZone: 'America/Toronto' }),
+    prevSceau: prev,
+    sceauImage: sceau,
+    verification: 'Recalculer le SHA-256 de preuve.png : il doit égaler sceauImage, chaîné à prevSceau.'
+  };
+  paquet = { blob, certificat };
+  $('date').textContent = certificat.dateQuebec;
+  $('sceau').textContent = sceau;
+  $('resultat').style.display = 'block';
+  if (flux) flux.getTracks().forEach((t) => t.stop());
+  $('vue').style.display = 'none';
+});
+
+function telecharger(nom, blob) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nom;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+$('dl-photo').addEventListener('click', () => paquet && telecharger('preuve.png', paquet.blob));
+$('dl-cert').addEventListener('click', () => paquet && telecharger('certificat.json',
+  new Blob([JSON.stringify(paquet.certificat, null, 2)], { type: 'application/json' })));
+</script>
+</body>
+</html>

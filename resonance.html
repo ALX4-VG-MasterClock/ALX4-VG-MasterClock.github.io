@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résonance de ton coquillage — SoPHIa</title>
+<meta name="author" content="Alexandre Vautour Gagnon">
+<link rel="canonical" href="https://alx4-vg-masterclock.github.io/resonance.html">
+<link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="manifest" href="manifest.json">
+<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
+<meta name="manifeste-sceau" content="bcb096ee696e9fcb49906a73ec667be7f81363fc8616da168397c68f3e8daebe">
+</head>
+<body>
+<header>
+  <p><a href="index.html">← Retour à l'accueil</a></p>
+  <h1>La résonance de ton coquillage</h1>
+  <p>Pose une question avec tes mots : le site fait résonner tes chambres qui partagent les mêmes familles de mots — localement, sans serveur, sans rien envoyer. C'est une résonance de lettres et de racines, pas une lecture de ta pensée : deux synonymes sans lettres communes ne résonnent pas, et le site te le dit.</p>
+</header>
+<main>
+  <p>
+    <input id="question" type="text" size="52" placeholder="Ex. : ai-je déjà accepté quelque chose sur mes déplacements ?">
+    <button id="lancer" type="button">Faire résonner</button>
+  </p>
+  <div id="resultats"></div>
+  <section>
+    <h2>Le moteur local (emplacement réservé)</h2>
+    <p>Un modèle de langage exécuté dans ton navigateur (WebGPU) pourra un jour synthétiser ces résonances en réponse rédigée. Cet emplacement est réservé et nommé ; tant qu'il n'est pas branché et éprouvé, le site ne simule aucune intelligence : il montre les chambres qui résonnent, avec leur score, et c'est toi qui lis.</p>
+  </section>
+</main>
+<footer>
+  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+</footer>
+<script type="module">
+import { resonner } from './modules/module-resonance.js';
+const DB = 'sophia-noyau-vivant', STORE = 'chambres';
+function ouvrirBD() { return new Promise((res, rej) => { const r = indexedDB.open(DB, 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function toutesChambres() { const db = await ouvrirBD(); return new Promise((res, rej) => { const rq = db.transaction(STORE).objectStore(STORE).getAll(); rq.onsuccess = () => res(rq.result.sort((a, b) => a.index - b.index)); rq.onerror = () => rej(rq.error); }); }
+document.getElementById('lancer').addEventListener('click', async () => {
+  const q = document.getElementById('question').value.trim();
+  const div = document.getElementById('resultats');
+  if (!q) { div.innerHTML = '<p>Écris ta question.</p>'; return; }
+  const chambres = await toutesChambres();
+  if (!chambres.length) { div.innerHTML = '<p>Ton coquillage est encore vide : scelle d\u2019abord des chambres dans le <a href="noyau-vivant.html">Noyau Vivant</a>.</p>'; return; }
+  const res = resonner(q, chambres);
+  div.innerHTML = res.length
+    ? res.map((r) => `<article><h3>Chambre #${r.chambre.index} — résonance ${Math.round(r.score * 100)} %</h3><p>${(r.chambre.texte || '').replace(/</g, '&lt;')}</p><p><small>${r.chambre.horodatageISO} — sceau ${r.chambre.sceau.slice(0, 16)}…</small></p></article>`).join('')
+    : '<p>Aucune chambre ne résonne assez avec ces mots. Essaie les mots de la chambre elle-même, ou la recherche du <a href="noyau-vivant.html">Noyau Vivant</a>.</p>';
+});
+</script>
+</body>
+</html>
