@@ -1,14 +1,13 @@
 {
   "format": "sophia-sceau/1",
   "site": "https://alx4-vg-masterclock.github.io/",
-  "auteur": {
-    "nom": "Alexandre Vautour Gagnon",
-    "orcid": "https://orcid.org/0009-0006-9124-4407"
-  },
-  "genere": "2026-11-30T23:11:59-05:00",
+  "auteur": "Alexandre Vautour Gagnon",
+  "orcid": "0009-0006-9124-4407",
+  "genere": "2026-11-30T21:49:27-05:00",
   "manifeste": {
-    "fichier": "manifeste-v11.json",
-    "racine": "c1a46de570c1b65fa7f037fd508618b552e9aff81cf81851c2a4603307c9d3c7",
-    "sceau": "82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b"
-  }
+    "fichier": "manifeste-v11-corrige.json",
+    "racine": "a60acc48f23574e9170d0c77d3c65ce6a00babbeb8ce8c7b9c6a27ae13e77468",
+    "sceau": "cd163d08436cd18d08a359ef0978fd2da4a7ef0b238841117d246d2a44a47fd0"
+  },
+  "verification": "Recalculer le SHA-256 du fichier manifeste : il doit égaler « sceau ». La racine de Merkle se recalcule depuis les empreintes des fichiers listés dans le manifeste (convention : empreintes prises avant la pose de la meta « manifeste-sceau » dans les pages)."
 }
