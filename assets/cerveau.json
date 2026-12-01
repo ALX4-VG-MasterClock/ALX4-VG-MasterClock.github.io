@@ -12,7 +12,7 @@
    "digest": "146aa51e7d47eaa49b23586343b820d41b5255b06d7ff40b732343cbd4d28f84",
    "recette": "La valeur digest_cumule portée par assets/etat-chaine.json — borne : le fichier complet de la chaîne n’est pas sur le site ; la chambre affiche le digest déclaré par l’état publié.",
    "role": "La chaîne des réponses de l’agente : chaque maillon est la somme de son précédent, scellée en SHA-256, et le digest cumulé atteste l’ensemble.",
-   "derniere_croissance": "État rafraîchi à la construction de la version 64 : 4631 maillons, sommet nº 4630 (25 novembre 2026). À partir de la version 59, la chambre se rafraîchit à chaque version."
+   "derniere_croissance": "État rafraîchi à la construction de la version 11 corrigée : 5 158 maillons, sommet nº 5157 (30 novembre 2026). À partir de la version 59, la chambre se rafraîchit à chaque version."
   },
   {
    "id": "coffre",
