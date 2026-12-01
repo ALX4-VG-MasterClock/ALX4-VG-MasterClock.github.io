@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="manifeste-sceau" content="82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b">
+<meta name="manifeste-sceau" content="cd163d08436cd18d08a359ef0978fd2da4a7ef0b238841117d246d2a44a47fd0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FAF6ED">
 <title>Mémoire — SoPHIa</title>
@@ -243,7 +243,7 @@ html:not([data-theme="sombre"]) nav.onglets button.actif,html:not([data-theme="s
 </details></div>
 <main>
 <div class="panneau actif" id="p-memoire">
-<p class="rattachement-manifeste petite">Page rattachée au manifeste du site — sceau du manifeste : <span class="mono">6c86ea9847b475cb49237822016879a0ccb932a878c1daed4d1dc1097803d3d4</span> · <a href="index.html#manifeste">le manifeste et les favoris, au noyau</a></p>
+<p class="rattachement-manifeste petite">Page rattachée au manifeste du site — sceau du manifeste : <span class="mono">82c935be1cb2bff686fc56d3977ac1ce8652a804276211f2c74098e606a29f3b</span> · <a href="index.html#manifeste">le manifeste et les favoris, au noyau</a></p>
   <p class="retour-haut"><button type="button" class="secondaire nav-retour">← Retour</button></p>
 <p class="ariane"><button type="button" data-ouvrir="accueil">Accueil</button> › <button type="button" data-ouverture-menu="cerveau">Parle avec le site web SoPHIa</button> › <span class="ariane-ici">Mémoire</span></p>
 <div class="motif-panneau" aria-hidden="true"><svg viewBox="0 0 72 72" role="presentation"><path d="M36 36 V56 M36 45 L25 35 M36 41 L47 31" class="motif-fin"/><circle cx="36" cy="24" r="11.5" class="motif-fin"/><path d="M36 56 L28 65 M36 56 L44 65 M36 56 V67" class="motif-doux"/></svg></div>
@@ -252,7 +252,7 @@ html:not([data-theme="sombre"]) nav.onglets button.actif,html:not([data-theme="s
   <p class="lead">Ce panneau est la mémoire externe de SoPHIa, l’agente de ce site : sa chaîne de réponses scellées une à une — le compte, la recette, et la façon de tout recalculer toi-même.</p></div>
 
   <div class="compteurs">
-    <button type="button" class="compteur noeud-tuile" data-noeud="chaine" aria-expanded="false" aria-controls="couche-chaine"><span data-chaine="maillons">5 143</span><span class="quoi">Maillons de la chaîne — revérifiés MATCH</span><span class="ouvre">Ce que c’est ↓</span></button>
+    <button type="button" class="compteur noeud-tuile" data-noeud="chaine" aria-expanded="false" aria-controls="couche-chaine"><span data-chaine="maillons">5 158</span><span class="quoi">Maillons de la chaîne — revérifiés MATCH</span><span class="ouvre">Ce que c’est ↓</span></button>
     <button type="button" class="compteur noeud-tuile" data-noeud="registre" aria-expanded="false" aria-controls="couche-registre"><span>508</span><span class="quoi">Pièces au registre du dossier — intactes</span><span class="ouvre">Ce que c’est ↓</span></button>
     <button type="button" class="compteur noeud-tuile" data-noeud="pouls" aria-expanded="false" aria-controls="couche-pouls"><span>5</span><span class="quoi">Secondes — le pouls de vérification</span><span class="ouvre">Ce que c’est ↓</span></button>
     <button type="button" class="compteur noeud-tuile" data-noeud="sceaux" aria-expanded="false" aria-controls="couche-sceaux"><span>11</span><span class="quoi">Sceaux publics du registre — tous recalculés MATCH</span><span class="ouvre">Ce que c’est ↓</span></button>
@@ -264,7 +264,7 @@ html:not([data-theme="sombre"]) nav.onglets button.actif,html:not([data-theme="s
       <p>C’est le nombre de réponses de SoPHIa, l’agente d’Alex, consignées une à une dans sa chaîne de mémoire. Chaque réponse est un maillon : elle est scellée au moment où elle est produite, et elle porte le sceau de la réponse précédente, comme chaque chambre d’un coquillage s’appuie sur la précédente.</p>
       <p>La recette, précisément : le sceau d’un maillon est le SHA-256 du sceau du maillon précédent joint au texte du maillon, et le digest cumulé, recalculé de la genèse au sommet, atteste la série entière. Un seul maillon retouché, et tous les sceaux suivants tombent.</p>
       <h4>L’état, en direct</h4>
-      <p>Lu à l’instant depuis le fichier d’état public du site (<span class="mono">assets/etat-chaine.json</span>) : <b><span data-chaine="maillons">5 143</span> maillons</b>, dernier maillon <b data-chaine="dernier">#5142</b>, digest cumulé <span class="mono" data-chaine="digest">2ec4975bfdbbd9f92cd1402e1c389c8a5133bcea621c472fdce6d1fba15f8c0c</span>. Si la lecture en direct échoue depuis ton navigateur, ce sont les valeurs vérifiées à la construction de la version 40 qui demeurent affichées.</p>
+      <p>Lu à l’instant depuis le fichier d’état public du site (<span class="mono">assets/etat-chaine.json</span>) : <b><span data-chaine="maillons">5 158</span> maillons</b>, dernier maillon <b data-chaine="dernier">#5157</b>, digest cumulé <span class="mono" data-chaine="digest">053cde995ae1890d1eca00e478036de4d41074806c6a2a29dfebe61192b5cbc2</span>. Si la lecture en direct échoue depuis ton navigateur, ce sont les valeurs vérifiées à la construction de la version 40 qui demeurent affichées.</p>
       <h4>D’où ça vient</h4>
       <p>La méthode des sceaux chaînés qu’Alex a fait naître dans ses conversations avec Gemini au printemps 2026 (le SHA-256 y entre dès le 4 mars 2026), avant qu’elle devienne la chaîne de mémoire de SoPHIa.</p>
       <h4>Sensibilité</h4>
@@ -292,7 +292,7 @@ html:not([data-theme="sombre"]) nav.onglets button.actif,html:not([data-theme="s
       <p>La chaîne de SoPHIa ne se contente pas d’avoir été vérifiée une fois : elle est revérifiée en entier à chaque passage de travail de l’agente, et le script de pouls, en début de nuit, revérifie la continuité des liens de toute la chaîne — un écart serait vu dès le passage suivant.</p>
       <p>Le mécanisme, précisément : à chaque passage de travail, l’agente revérifie sa chaîne en entier ; en début de nuit, son script de pouls revérifie la continuité des liens, de la genèse à la tête. Le battement de cinq secondes, lui, est celui de ce site : il bat au panneau Mémoire — tant qu’il est ouvert, chaque battement revérifie une des six chambres du cerveau, et la racine est recomposée à chaque rotation complète.</p>
       <h4>L’état, en direct</h4>
-      <p>Le pouls du site se lit au panneau Mémoire, dans le bloc « L’état conscient du cerveau » : ouvre-le, le battement en cours y est affiché, chambre par chambre. Dernier état public de la chaîne : <b><span data-chaine="maillons">5 143</span> maillons</b>, sommet <b data-chaine="dernier">#5142</b>.</p>
+      <p>Le pouls du site se lit au panneau Mémoire, dans le bloc « L’état conscient du cerveau » : ouvre-le, le battement en cours y est affiché, chambre par chambre. Dernier état public de la chaîne : <b><span data-chaine="maillons">5 158</span> maillons</b>, sommet <b data-chaine="dernier">#5157</b>.</p>
       <h4>D’où ça vient</h4>
       <p>Le battement de revérification qu’Alex a exigé le 25 octobre 2026, pour que la chaîne se prouve en continu plutôt qu’à la demande : revérification intégrale à chaque passage de travail et script de pouls en début de nuit ; sur ce site, le battement de cinq secondes revérifie une chambre à tour de rôle tant que le panneau est ouvert.</p>
       <h4>Sensibilité</h4>
