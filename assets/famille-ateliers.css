@@ -1,0 +1,256 @@
+/* =====================================================================
+   FAMILLE ATELIERS ET OUTILS PRATIQUES — version-images v12 (1er déc. 2026)
+   Lot I : sceller, atelier-chiffrement, atelier-ecriture-certifiee,
+   verifier, kit-verification, photo-preuve, carnet-entretien,
+   coffre-echange, application.
+   Couche posée APRÈS toutes les feuilles de la v11 : elle ne retire
+   RIEN du contenu ni de la mécanique (les outils calculent toujours
+   dans le navigateur du visiteur) ; elle impose les jetons, la
+   typographie d'apparat et la composition des deux images de
+   spécification approuvées (ateliers-clair / ateliers-sombre) :
+   l'établi de l'atelier — un grand cadre à double filet d'or posé sur
+   des strates de papier, le sceau d'or au centre, les feuilles de
+   travail de part et d'autre, la chaîne en spirale φ en haut à droite,
+   et sous le cadre deux gestes : un bouton plein or, un bouton contour.
+   Les zones vides des images restent vides : aucun mot, aucun chiffre
+   ajouté ; la matière (sceau, spirale) est dessinée en CSS pur, dans
+   un décor aria-hidden sans texte.
+   ===================================================================== */
+
+/* ---------- Jetons de la famille (d'après les images spec) ---------- */
+:root{
+  --atelier-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --font-apparat:var(--atelier-apparat);
+  --serif:var(--atelier-apparat);
+  /* mode clair (défaut v11 : pas d'attribut data-theme) */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --puit:#FFFCF4;
+  --puit2:#F7F0DE;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --encre2:#132A47;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or2:#A8842C;
+  --or-clair:#C9A227;
+  --or-decor:#A8842C;
+  --ligne:#D8CDB4;
+  --ligne-douce:#D8CDB4;
+  --filet-fort:#A8842C;
+  --encre-sur-or:#132A47;
+  --sophia-creme:#FAF6ED;
+  --sophia-encre:#132A47;
+  --sophia-or:#B8860B;
+  --sophia-or-doux:#E8DCC0;
+  --sophia-gris:#4C5D74;
+  --atelier-plein:#B8860B;
+  --atelier-plein-encre:#132A47;
+  --atelier-strate:rgba(168,132,44,.10);
+  --atelier-cadre-fond:linear-gradient(168deg,#FFFCF4 0%,#FAF6ED 55%,#F1EAD8 100%);
+  --atelier-page-fond:
+    radial-gradient(900px 560px at 84% 4%, rgba(184,134,11,.12), transparent 60%),
+    linear-gradient(172deg, rgba(19,42,71,.045) 0 9%, transparent 9% 26%, rgba(19,42,71,.05) 26% 38%, transparent 38% 60%, rgba(19,42,71,.04) 60% 74%, transparent 74%),
+    linear-gradient(163deg,#FAF6ED 0%,#F4EDDC 58%,#F1EAD8 100%);
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --puit:#10264A;
+  --puit2:#0D2142;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --encre2:#F2EAD8;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --ligne:rgba(217,180,91,.38);
+  --ligne-douce:rgba(217,180,91,.26);
+  --filet-fort:#D9B45B;
+  --encre-sur-or:#0B1E3A;
+  --sophia-creme:#0B1E3A;
+  --sophia-encre:#F2EAD8;
+  --sophia-or:#D9B45B;
+  --sophia-or-doux:rgba(217,180,91,.22);
+  --sophia-gris:#B9C9D9;
+  --atelier-plein:rgba(5,14,25,.42);
+  --atelier-plein-encre:#F2EAD8;
+  --atelier-strate:rgba(217,180,91,.07);
+  --atelier-cadre-fond:linear-gradient(168deg,#10264A 0%,#0B1E3A 55%,#081A2C 100%);
+  --atelier-page-fond:
+    radial-gradient(900px 560px at 84% 4%, rgba(217,180,91,.13), transparent 60%),
+    linear-gradient(172deg, rgba(255,255,255,.05) 0 10%, transparent 10% 27%, rgba(0,0,0,.20) 27% 40%, transparent 40% 62%, rgba(0,0,0,.24) 62% 76%, transparent 76%),
+    linear-gradient(163deg,#10294D 0%,#0B1E3A 46%,#081A2C 78%,#050F1C 100%);
+}
+
+/* ---------- Le plan de travail : strates de papier de l'image ------- */
+body{
+  background:var(--atelier-page-fond);
+  background-color:var(--fond);
+  color:var(--texte);
+}
+h1,h2,h3,h4{font-family:var(--atelier-apparat);color:var(--encre);}
+h1{letter-spacing:.01em;line-height:1.08;}
+a{color:var(--or);}
+html[data-theme="sombre"] a{color:var(--or-clair);}
+code{background:var(--fond2);}
+
+/* ---------- Le décor de l'établi (aria-hidden, sans texte) ---------- */
+/* Spirale-chaîne φ en haut à droite + disque du sceau : formes pures
+   en dégradés, aucune lettre, aucun chiffre. */
+.atelier-decor{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.atelier-decor::before{ /* la chaîne en spirale, haut-droite */
+  content:"";position:absolute;top:-46px;right:-30px;width:230px;height:230px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 17%, rgba(184,134,11,.0) 17%),
+    conic-gradient(from 210deg, rgba(168,132,44,.0) 0deg, rgba(168,132,44,.85) 40deg, rgba(201,162,39,.95) 130deg, rgba(168,132,44,.85) 230deg, rgba(138,100,20,.9) 320deg, rgba(168,132,44,0) 360deg);
+  -webkit-mask:radial-gradient(circle at 50% 50%, transparent 0 59%, #000 60% 76%, transparent 77%);
+          mask:radial-gradient(circle at 50% 50%, transparent 0 59%, #000 60% 76%, transparent 77%);
+  opacity:.45;filter:drop-shadow(0 6px 14px rgba(138,100,20,.30));
+}
+.atelier-decor::after{ /* poussière d'or diffuse, bas-gauche */
+  content:"";position:absolute;left:-70px;bottom:-90px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle, rgba(184,134,11,.16) 0%, rgba(184,134,11,.05) 46%, transparent 68%);
+}
+html[data-theme="sombre"] .atelier-decor::before{
+  background:conic-gradient(from 210deg, rgba(217,180,91,0) 0deg, rgba(217,180,91,.95) 40deg, rgba(231,205,133,1) 130deg, rgba(217,180,91,.95) 230deg, rgba(184,134,11,.95) 320deg, rgba(217,180,91,0) 360deg);
+  opacity:.65;filter:drop-shadow(0 0 18px rgba(217,180,91,.45));
+}
+/* NB : aucune règle de position sur les enfants du body — la v11
+   pose sa barre latérale et son en-tête en position fixe ; le décor
+   (position:fixed, z-index:0, pointer-events:none) reste sous les
+   blocs peints du contenu et ne paraît que dans les marges. */
+
+/* ---------- Le cadre de l'établi : double filet d'or ---------------- */
+/* Le contenu principal devient la feuille de travail posée dans le
+   cadre de l'image : fond carte, filet or extérieur, filet fin marine
+   (clair) / or pâle (sombre) en retrait, ombre portée de feuille. */
+main{
+  background:var(--atelier-cadre-fond);
+  border:1px solid var(--or2);
+  outline:1px solid rgba(19,42,71,.55);
+  outline-offset:-9px;
+  box-shadow:0 24px 60px rgba(19,42,71,.16), 0 4px 14px rgba(138,100,20,.14);
+  border-radius:4px;
+  padding:clamp(1.1rem,3.2vw,2.4rem);
+  margin-top:clamp(.8rem,2.4vw,1.6rem);
+}
+html[data-theme="sombre"] main{
+  outline-color:rgba(217,180,91,.45);
+  box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 26px rgba(217,180,91,.10);
+}
+/* Pages autonomes sans <main> : le header tient lieu de feuille haute */
+body:not(:has(main)) > header{
+  background:var(--atelier-cadre-fond);
+  border:1px solid var(--or2);
+  outline:1px solid rgba(19,42,71,.55);
+  outline-offset:-9px;
+  box-shadow:0 24px 60px rgba(19,42,71,.16);
+  border-radius:4px;
+  padding:clamp(1.1rem,3.2vw,2.4rem);
+}
+html[data-theme="sombre"] body:not(:has(main)) > header{outline-color:rgba(217,180,91,.45);}
+
+/* Feuilles intérieures : cartes et sections = papiers posés sur l'établi */
+main section, main .card, main .carte, main article, .boite, .entree{
+  background:var(--carte);
+  border:1px solid var(--ligne);
+  border-radius:6px;
+  box-shadow:0 10px 26px rgba(19,42,71,.08);
+}
+html[data-theme="sombre"] main section,
+html[data-theme="sombre"] main .card,
+html[data-theme="sombre"] main .carte,
+html[data-theme="sombre"] main article,
+html[data-theme="sombre"] .boite,
+html[data-theme="sombre"] .entree{
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+
+/* ---------- Le sceau : boutons et gestes sous le cadre -------------- */
+/* Premier geste : plein or (clair) / contour or lumineux (sombre),
+   comme les deux rectangles sous le cadre des images. */
+button, input[type="submit"], input[type="button"]{
+  border:1px solid var(--or2);
+  border-radius:8px;
+  background:var(--carte);
+  color:var(--encre);
+  box-shadow:0 6px 16px rgba(138,100,20,.14);
+}
+button:hover, input[type="submit"]:hover, input[type="button"]:hover{
+  border-color:var(--or);color:var(--or);
+}
+main button:first-of-type,
+form button:first-of-type,
+p > button:first-of-type{
+  background:var(--atelier-plein);
+  color:var(--atelier-plein-encre);
+  border-color:#B8860B;
+  font-weight:700;
+  box-shadow:0 12px 28px rgba(138,100,20,.32), inset 0 1px 0 rgba(255,255,255,.30);
+}
+html[data-theme="sombre"] main button:first-of-type,
+html[data-theme="sombre"] form button:first-of-type,
+html[data-theme="sombre"] p > button:first-of-type{
+  border-color:#D9B45B;
+  box-shadow:0 10px 28px rgba(0,0,0,.45), 0 0 20px rgba(217,180,91,.20);
+}
+button:disabled, input[type="submit"]:disabled{opacity:.55;box-shadow:none;}
+
+/* Champs de travail : papier clair / marine profond, filet fin */
+input[type="text"], input[type="password"], input[type="number"],
+input[type="date"], input[type="file"], select, textarea{
+  background:var(--carte);
+  color:var(--texte);
+  border:1px solid var(--ligne);
+  border-radius:6px;
+}
+textarea{box-shadow:inset 0 2px 10px rgba(19,42,71,.06);}
+html[data-theme="sombre"] textarea{box-shadow:inset 0 2px 10px rgba(0,0,0,.35);}
+
+/* Navigation : lettrage d'apparat, filets d'or */
+.nav-refonte{border-bottom:1px solid var(--ligne);}
+.nav-refonte .nav-marque{font-family:var(--atelier-apparat);color:var(--encre);}
+nav.onglets button, nav.onglets a.porte-lien, .onglets button{
+  border-color:var(--or2);background:var(--carte);color:var(--encre);
+}
+
+/* Lisibilité sombre : la v11 laisse des textes courants en encre
+   sombre sur fond sombre (défaut préexistant, mesuré sur la source :
+   verifier.html forcée en sombre y montre les mêmes paragraphes
+   noirs sur noir). Sur les cartes marine de la famille, le texte
+   courant passe en crème — habillage seul, aucun mot touché. */
+html[data-theme="sombre"] main p,
+html[data-theme="sombre"] main li,
+html[data-theme="sombre"] main blockquote,
+html[data-theme="sombre"] main figcaption,
+html[data-theme="sombre"] main .visage-maxime,
+html[data-theme="sombre"] main .maxime{
+  color:var(--texte);
+}
+
+/* Résultats scellés : le sceau rond d'or en repère visuel */
+pre, .empreinte, output{
+  border-color:var(--ligne);
+}
+::selection{background:rgba(184,134,11,.28);}
+html[data-theme="sombre"] ::selection{background:rgba(217,180,91,.35);}
+
+@media (max-width:719px){
+  .atelier-decor::before{width:150px;height:150px;top:-30px;right:-22px;}
+  main{outline-offset:-6px;}
+}
+@media print{
+  .atelier-decor{display:none;}
+  main{box-shadow:none;outline:none;}
+}

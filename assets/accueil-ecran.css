@@ -1,0 +1,234 @@
+/* =====================================================================
+   ACCUEIL — ÉCRAN UNIQUE (v12, 1er décembre 2026)
+   Directive d'Alex (1er déc. 2026, 19 h 00) : la page principale est un
+   ÉCRAN — une seule vue, 100svh, aucun contenu empilé qui défile — avec
+   de beaux onglets attrayants. Composition reprise du diptyque approuvé
+   (direction 3) : navigation en haut, lettrage à gauche, héros plein
+   écran, titre en bas à gauche, spirale-chaîne d'or en haut à droite
+   (l'art hero13), sous-texte sous le titre, bouton dessous, ligne de
+   pied centrée au bas de l'écran. Textes : uniquement les textes réels
+   de la v11 corrigée. Aucune machinerie SPA.
+   ===================================================================== */
+
+:root{
+  --apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --texte-font:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  /* mode clair */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte-alpha:rgba(255,252,244,.90);
+  --encre:#132A47;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or-vif:#A8842C;
+  --or-plein:#B8860B;
+  --encre-sur-or:#132A47;
+  --voile:linear-gradient(90deg,rgba(250,246,237,.66) 0%,rgba(250,246,237,.28) 46%,rgba(250,246,237,0) 72%),
+           linear-gradient(0deg,rgba(250,246,237,.55) 0%,rgba(250,246,237,0) 30%);
+  --ombre-carte:0 14px 34px rgba(19,42,71,.16);
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte-alpha:rgba(16,38,74,.88);
+  --encre:#F2EAD8;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or-vif:#D9B45B;
+  --or-plein:#B8860B;
+  --encre-sur-or:#F2EAD8;
+  --voile:linear-gradient(90deg,rgba(8,26,44,.62) 0%,rgba(8,26,44,.26) 48%,rgba(8,26,44,0) 74%),
+           linear-gradient(0deg,rgba(8,26,44,.58) 0%,rgba(8,26,44,0) 32%);
+  --ombre-carte:0 14px 34px rgba(0,0,0,.45);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  height:100svh;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:var(--fond2);
+  color:var(--texte);
+  font-family:var(--texte-font);
+}
+
+/* ---------- L'art hero13, plein écran ---------- */
+.art{position:fixed;inset:0;z-index:0;background:var(--fond)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 42%;display:none}
+html[data-theme="sombre"] .art .art-sombre-bureau{display:block}
+html:not([data-theme="sombre"]) .art .art-clair-bureau{display:block}
+.voile{position:fixed;inset:0;z-index:0;background:var(--voile);pointer-events:none}
+
+header,main,.onglets,.ancrage,.legal{position:relative;z-index:1}
+
+/* ---------- Barre du haut ---------- */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 30px 4px;flex:none;
+}
+.logotype{line-height:0;display:block}
+.logotype .lk-svg{height:46px;width:auto;display:block}
+/* Le lettrage réel du site (logotype SVG compact de la v11) : ses
+   règles propres, reprises de chaine-vivante.css. */
+.lk-svg{display:block;height:auto}
+.lk-encre{fill:var(--texte)}
+.lk-or{fill:url(#lk-or-degrade);filter:url(#lk-relief)}
+.lk-compact .lk-or{fill:url(#lkc-or-degrade);filter:url(#lkc-relief)}
+.lk-anneau{stroke:url(#lk-or-degrade)}
+.lk-compact .lk-anneau{stroke:url(#lkc-or-degrade)}
+.lk-sig{fill:#5E4A08}
+.lk-fonc{fill:var(--texte-doux)}
+.lk-filet{stroke:var(--or-vif);stroke-width:1;opacity:.55}
+.lk-ombre{flood-color:#3A2E05;flood-opacity:.30}
+.lk-matiere{fill:url(#lk-chaine);opacity:.30}
+.lk-chaine-c{stroke:var(--fond)}
+.lk-s1{stop-color:#8A6D1F}
+.lk-s2{stop-color:#B08D2E}
+.lk-s3{stop-color:#E3C566}
+.lk-s4{stop-color:#B08D2E}
+.lk-s5{stop-color:#7A5C00}
+html[data-theme="sombre"] .lk-s1{stop-color:#C9A227}
+html[data-theme="sombre"] .lk-s2{stop-color:#E9CE7A}
+html[data-theme="sombre"] .lk-s3{stop-color:#F6E3A1}
+html[data-theme="sombre"] .lk-s4{stop-color:#D9B64A}
+html[data-theme="sombre"] .lk-s5{stop-color:#A8871F}
+html[data-theme="sombre"] .lk-sig{fill:#CBB98A}
+html[data-theme="sombre"] .lk-ombre{flood-color:#020A14;flood-opacity:.38}
+.theme-btn{
+  font-family:var(--apparat);font-size:.98rem;letter-spacing:.04em;
+  color:var(--encre);background:var(--carte-alpha);
+  border:1px solid var(--or-vif);border-radius:999px;
+  padding:8px 18px;cursor:pointer;backdrop-filter:blur(6px);
+}
+.theme-btn:hover{border-color:var(--or);box-shadow:0 0 0 3px rgba(184,134,11,.18)}
+
+/* ---------- Zone centrale : héros + météo ---------- */
+main{
+  flex:1 1 auto;min-height:0;width:100%;max-width:1480px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(308px,392px);
+  gap:30px;align-items:end;padding:4px 38px 8px;
+}
+.hero{min-width:0;padding-bottom:6px}
+.hero h1{
+  font-family:var(--apparat);font-weight:600;color:var(--encre);
+  font-size:clamp(2.7rem,5.4vw,5.1rem);line-height:1.03;margin:0;
+  text-wrap:balance;
+}
+.filet{width:128px;height:2px;background:var(--or-vif);margin:20px 0 15px}
+.sous-texte{font-size:clamp(1.02rem,1.3vw,1.19rem);line-height:1.52;max-width:33em;margin:0;color:var(--texte)}
+.cta{
+  display:inline-block;margin-top:22px;
+  font-family:var(--apparat);font-size:1.13rem;letter-spacing:.02em;
+  text-decoration:none;padding:13px 30px;border-radius:10px;
+  background:rgba(8,26,44,.30);color:var(--encre);
+  border:1px solid var(--or-vif);
+  box-shadow:0 10px 26px rgba(0,0,0,.22);
+}
+html:not([data-theme="sombre"]) .cta{
+  background:var(--or-plein);color:#132A47;border-color:var(--or-plein);
+  box-shadow:0 12px 28px rgba(138,100,20,.32);
+}
+.cta:hover{filter:brightness(1.07)}
+
+/* ---------- Météo du jour, dans l'écran ---------- */
+.meteo{
+  background:var(--carte-alpha);border:1px solid var(--or-vif);border-radius:16px;
+  box-shadow:var(--ombre-carte);backdrop-filter:blur(7px);
+  padding:15px 17px 13px;min-width:0;
+}
+.meteo figure{display:flex;gap:13px;margin:0;align-items:flex-start}
+.meteo figure img{
+  width:106px;height:106px;object-fit:cover;flex:none;
+  border:2px solid var(--or-vif);border-radius:10px;display:block;
+}
+.meteo h2{font-family:var(--apparat);font-weight:600;color:var(--encre);font-size:1.28rem;margin:.05rem 0 .35rem;line-height:1.15}
+#meteo-mtl-ligne{font-size:1.04rem;font-weight:700;color:var(--encre);margin:.15rem 0;line-height:1.3}
+#meteo-mtl-detail{margin:.15rem 0;color:var(--texte)}
+#meteo-mtl-date{color:var(--texte-doux);font-size:.88rem;margin:.15rem 0}
+#meteo-img-legende{color:var(--texte-doux);font-size:.84rem;margin:.55rem 0 0;line-height:1.4}
+.meteo .vrai{color:var(--texte);font-size:.9rem;line-height:1.45;margin:.55rem 0 0}
+.cycles{border-top:1px solid var(--or-vif);margin:.7rem 0 0;padding:.6rem 0 0;font-size:.88rem;line-height:1.5;color:var(--texte)}
+.cycles strong{color:var(--encre)}
+.cycles a{color:var(--or);font-weight:700}
+
+/* ---------- LES ONGLETS ---------- */
+.onglets{
+  flex:none;width:100%;max-width:1480px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;
+  padding:10px 38px 4px;
+}
+.onglet{
+  min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:13px 6px 11px;border-radius:15px;text-decoration:none;
+  background:var(--carte-alpha);border:1px solid var(--or-vif);
+  box-shadow:var(--ombre-carte);backdrop-filter:blur(7px);
+  color:var(--encre);font-family:var(--apparat);font-size:1.07rem;letter-spacing:.02em;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.onglet svg{width:31px;height:31px;flex:none}
+.onglet .spirale{fill:none;stroke:var(--or-vif);stroke-width:1.6;stroke-linecap:round}
+.onglet .point{fill:var(--or-vif)}
+.onglet:hover,.onglet:focus-visible{
+  transform:translateY(-3px);border-color:var(--or);
+  box-shadow:0 18px 36px rgba(0,0,0,.28),0 0 0 3px rgba(184,134,11,.20);
+  outline:none;
+}
+
+/* ---------- Ligne d'ancrage + pied légal ---------- */
+.ancrage{
+  flex:none;text-align:center;margin:0;padding:9px 18px 1px;
+  font-size:.94rem;color:var(--texte);
+}
+.ancrage .lieu{font-family:var(--apparat);color:var(--encre);font-size:1rem}
+.ancrage span{margin:0 .5em;white-space:nowrap}
+.ancrage strong{color:var(--encre);font-variant-numeric:tabular-nums}
+.legal{
+  flex:none;text-align:center;margin:0;padding:3px 14px 11px;
+  font-size:.72rem;line-height:1.5;color:var(--texte-doux);
+}
+.legal p{margin:0}
+
+/* ---------- Mobile ---------- */
+@media (max-width:760px){
+  .art img{object-position:50% 30%}
+  html[data-theme="sombre"] .art .art-sombre-bureau,
+  html:not([data-theme="sombre"]) .art .art-clair-bureau{display:none}
+  html[data-theme="sombre"] .art .art-sombre-mobile{display:block}
+  html:not([data-theme="sombre"]) .art .art-clair-mobile{display:block}
+  header{padding:9px 16px 2px}
+  .logotype .lk-svg{height:36px}
+  .theme-btn{padding:6px 13px;font-size:.88rem}
+  main{grid-template-columns:1fr;gap:9px;align-items:start;padding:2px 17px 2px;overflow:hidden}
+  .hero{padding-bottom:0}
+  .hero h1{font-size:clamp(2rem,10.6vw,2.75rem)}
+  .filet{margin:11px 0 9px;width:96px}
+  .sous-texte{font-size:.95rem;line-height:1.42}
+  .cta{margin-top:13px;padding:10px 22px;font-size:1.02rem}
+  .meteo{padding:10px 12px 9px;border-radius:13px}
+  .meteo figure img{width:66px;height:66px}
+  .meteo h2{font-size:1.08rem}
+  #meteo-mtl-ligne{font-size:.95rem}
+  #meteo-img-legende{font-size:.76rem;margin-top:.35rem}
+  .meteo .vrai{display:none}
+  .cycles{font-size:.78rem;margin-top:.45rem;padding-top:.45rem}
+  .onglets{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px;padding:7px 14px 2px}
+  .onglet{flex-direction:row;gap:5px;padding:9px 3px;font-size:.86rem;border-radius:12px}
+  .onglet svg{width:18px;height:18px}
+  .onglet:last-child{grid-column:2}
+  .ancrage{font-size:.78rem;padding:6px 10px 0;line-height:1.65}
+  .ancrage span{margin:0 .32em;white-space:normal}
+  .legal{font-size:.64rem;padding:2px 10px 8px}
+}
+@media (max-height:880px) and (min-width:761px){
+  .hero h1{font-size:clamp(2.5rem,4.6vw,4.2rem)}
+  .onglet{padding:9px 6px 8px}
+  .meteo figure img{width:88px;height:88px}
+}

@@ -1,0 +1,408 @@
+/* =====================================================================
+   FAMILLE DÉMARCHES — version-images v12 (chantier, 1er décembre 2026)
+   Couche posée APRÈS toutes les feuilles v11 des pages « Démarches sur
+   mes données » (lot H). Elle ne retire RIEN : elle impose les jetons,
+   la typographie d'apparat et la composition des images approuvées du
+   lot H (demarches-clair.png / demarches-sombre.png) :
+   - le parcours d'une démarche, à gauche : chaîne verticale de
+     pastilles d'or reliées par un filet (les étapes, les pas, la
+     frise chronologique des pages) ;
+   - au centre : le document — feuille à bordure d'or fine, liseré
+     intérieur et coin plié (les sections, la lettre, les reçus) ;
+   - à droite : l'horloge des délais — grand cercle fin d'or (la
+     bande d'ancrage et ses heures, les cadrans) ;
+   - en haut : la spirale-chaîne φ en anneaux concentriques d'or,
+     au coin supérieur droit du cadre ;
+   - au pied : la paire de boutons de l'image — plein or en clair,
+     contour d'or en sombre.
+   Aucune ressource externe : polices système serif uniquement.
+   ===================================================================== */
+
+/* ---------- Jetons ---------- */
+:root{
+  --d-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --d-texte:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-apparat:var(--d-apparat);
+  --font-texte:var(--d-texte);
+  --serif:var(--d-apparat);
+  /* clair (défaut v11 : pas d'attribut data-theme) */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --puit:#F1EAD8;
+  --puit2:#F7F0DE;
+  --barre:rgba(250,246,237,.92);
+  --noeud:#FFFCF4;
+  --face:#F7F0DE;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or2:#A8842C;
+  --or-clair:#A8842C;
+  --or-decor:#A8842C;
+  --or-plein:#B8860B;
+  --ligne:#D8CDB4;
+  --ligne-douce:rgba(19,42,71,.14);
+  --encre-sur-or:#132A47;
+  --ombre:rgba(19,42,71,.16);
+  /* jetons des pages autonomes (theme-sophia-v8.css) */
+  --sophia-creme:#FAF6ED;
+  --sophia-encre:#132A47;
+  --sophia-or:#B8860B;
+  --sophia-or-doux:#E8DCC0;
+  --sophia-gris:#4C5D74;
+  --rv-papier:#FAF6ED;
+  --rv-encre:#132A47;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --puit:#0D2142;
+  --puit2:#0D2142;
+  --barre:rgba(8,26,44,.92);
+  --noeud:#10264A;
+  --face:#0D2142;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --or-plein:#B8860B;
+  --ligne:#3A4E74;
+  --ligne-douce:rgba(242,234,216,.14);
+  --encre-sur-or:#0B1E3A;
+  --ombre:rgba(0,0,0,.45);
+  --sophia-creme:#0B1E3A;
+  --sophia-encre:#F2EAD8;
+  --sophia-or:#D9B45B;
+  --sophia-or-doux:#3A4E74;
+  --sophia-gris:#B9C9D9;
+  --rv-papier:#0B1E3A;
+  --rv-encre:#F2EAD8;
+}
+
+/* ---------- Base : les strates de la matière ---------- */
+/* Clair : strates de papier crème déchiré, comme le fond de l'image.
+   Sombre : strates marine profondes, bordées d'un liseré d'or. */
+body{
+  font-family:var(--d-texte);
+  color:var(--texte);
+  background:
+    linear-gradient(178deg, rgba(184,134,11,.10) 0 3%, transparent 3% 26%, rgba(110,82,0,.07) 26% 29%, transparent 29% 52%, rgba(184,134,11,.08) 52% 55%, transparent 55% 78%, rgba(110,82,0,.06) 78% 81%, transparent 81%),
+    linear-gradient(180deg, var(--fond) 0%, var(--fond2) 100%);
+}
+html[data-theme="sombre"] body{
+  color:var(--texte);
+  background:
+    radial-gradient(900px 480px at 82% -4%, rgba(217,180,91,.14), transparent 60%),
+    linear-gradient(178deg, rgba(217,180,91,.10) 0 2%, transparent 2% 24%, rgba(0,0,0,.28) 24% 27%, transparent 27% 50%, rgba(0,0,0,.32) 50% 53%, transparent 53% 76%, rgba(0,0,0,.36) 76% 79%, transparent 79%),
+    linear-gradient(180deg, #0B1E3A 0%, #081A2C 100%);
+}
+
+/* ---------- Typographie d'apparat ---------- */
+h1,h2,h3{font-family:var(--d-apparat);color:var(--encre);}
+main h1, body>header h1{
+  font-weight:600;
+  letter-spacing:.01em;
+  line-height:1.1;
+  padding-bottom:.35em;
+  border-bottom:3px double var(--or2);
+}
+main h2{
+  letter-spacing:.02em;
+  border-bottom:1px solid var(--ligne);
+  padding-bottom:.3em;
+}
+.etiquette{
+  font-family:var(--d-apparat);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--or);
+}
+.lead{color:var(--texte);line-height:1.65;}
+a{color:var(--or);}
+a:hover{color:var(--or2);}
+
+/* ---------- La spirale-chaîne φ : anneaux d'or au coin du cadre ---- */
+/* Anneaux concentriques bordés de pointillés (les maillons), posés au
+   coin supérieur droit de la zone de contenu, comme sur les images. */
+main{position:relative;}
+main::before{
+  content:"";
+  position:absolute;
+  top:.9rem;right:1.1rem;
+  width:88px;height:88px;
+  border-radius:50%;
+  border:2px dotted var(--or2);
+  background:
+    repeating-radial-gradient(circle at center, transparent 0 9px, rgba(168,132,44,.45) 9px 10.5px, transparent 10.5px 20px);
+  opacity:.55;
+  pointer-events:none;
+  z-index:0;
+}
+html[data-theme="sombre"] main::before{
+  background:
+    repeating-radial-gradient(circle at center, transparent 0 9px, rgba(217,180,91,.5) 9px 10.5px, transparent 10.5px 20px);
+  box-shadow:0 0 24px rgba(217,180,91,.18);
+}
+
+/* ---------- Le document : feuille à liseré et coin plié ------------ */
+body>main>section{margin:0 0 1.1rem;}
+main section.bloc,
+body>main>section{
+  background:var(--carte);
+  border:1px solid var(--or2);
+  box-shadow:
+    inset 0 0 0 6px var(--carte),
+    inset 0 0 0 7px var(--ligne),
+    0 10px 28px var(--ombre);
+  border-radius:4px;
+  position:relative;
+}
+/* Le coin plié de la feuille, en haut à droite (décoratif, sans texte) */
+main section.bloc::after,
+body>main>section::after{
+  content:"";
+  position:absolute;
+  top:0;right:0;
+  width:26px;height:26px;
+  background:linear-gradient(225deg, var(--fond2) 0 49%, var(--ligne) 49% 53%, var(--carte2) 53% 100%);
+  border-left:1px solid var(--ligne);
+  border-bottom:1px solid var(--ligne);
+  pointer-events:none;
+}
+/* Cartes et panneaux : la même feuille, sans le coin plié */
+.carte,.card,.entree,.terrain,.etape-pas,.etape-visite,.encadre-bornes{
+  background:linear-gradient(160deg, var(--carte), var(--carte2));
+  border:1px solid var(--ligne);
+  border-radius:8px;
+  box-shadow:0 8px 22px var(--ombre);
+}
+.panneau .carte,.panneau .card{border-color:var(--ligne);}
+
+/* ---------- Le parcours : pastilles d'or reliées ------------------- */
+/* Le numéro d'étape devient la pastille pleine de la chaîne. */
+.entete-sec .num{
+  background:radial-gradient(circle at 35% 30%, var(--or-clair), var(--or-plein));
+  color:#132A47;
+  border:1px solid var(--or2);
+  font-family:var(--d-apparat);
+  box-shadow:0 0 0 3px rgba(168,132,44,.15);
+}
+html[data-theme="sombre"] .entete-sec .num{color:#0B1E3A;}
+/* Frise chronologique : le filet vertical et ses pastilles pleines */
+.chrono::before{background:linear-gradient(rgba(168,132,44,.15), var(--or2), rgba(168,132,44,.15));}
+.groupe-date::before{
+  background:radial-gradient(circle at 35% 30%, var(--or-clair), var(--or-plein));
+  border:2px solid var(--or2);
+}
+.entree::before{background:var(--or-plein);border-color:var(--fond);}
+/* Étapes des pages autonomes : pastille d'or sur le filet de gauche */
+main .etape{
+  background:var(--carte);
+  border:1px solid var(--or2);
+  border-radius:6px;
+  position:relative;
+  padding-left:2.3rem;
+}
+main .etape::before{
+  content:"";
+  position:absolute;
+  left:.75rem;top:1.05rem;
+  width:15px;height:15px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--or-clair), var(--or-plein));
+  box-shadow:0 0 0 3px var(--carte), 0 0 0 4.5px var(--or2);
+}
+main .boite{
+  background:var(--puit2);
+  border-left:4px solid var(--or-plein);
+  color:var(--texte);
+}
+main .borne{
+  background:var(--carte);
+  border:1px solid var(--or2);
+  border-radius:6px;
+  color:var(--texte);
+}
+/* Listes du parcours : marqueurs d'or, filets fins (pages autonomes) */
+body>main>section li{border-bottom:1px solid var(--ligne);padding:.3em 0;}
+main li::marker{color:var(--or);font-family:var(--d-apparat);}
+.pas .etape-pas .n,.parcours .etape-visite .n{
+  font-family:var(--d-apparat);
+  color:var(--or);
+}
+
+/* ---------- L'horloge des délais : la bande d'ancrage -------------- */
+/* La bande devient le cadran : cercle fin d'or à aiguilles (décoratif,
+   sans texte), heures en chiffres tabulaires couleur or. */
+.bande-ancrage{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem 1.1rem;
+  align-items:center;
+  background:var(--carte);
+  color:var(--encre);
+  border-top:3px double var(--or2);
+  border-bottom:1px solid var(--or2);
+  padding:.55rem 1rem;
+  margin:0 0 1rem;
+  font-size:.86rem;
+}
+.bande-ancrage::before{
+  content:"";
+  flex:0 0 auto;
+  width:46px;height:46px;
+  border-radius:50%;
+  border:2px solid var(--or2);
+  background:
+    radial-gradient(circle, var(--or2) 0 3px, transparent 4px),
+    conic-gradient(from -90deg, transparent 0deg 38deg, var(--or2) 38deg 45deg, transparent 45deg 188deg, var(--or2) 188deg 195deg, transparent 195deg 360deg);
+}
+.bande-ancrage .ba-temps{color:var(--texte-doux);}
+.bande-ancrage .ba-temps strong{
+  color:var(--or);
+  font-family:var(--d-apparat);
+  font-variant-numeric:tabular-nums;
+}
+[data-ba]{font-variant-numeric:tabular-nums;}
+
+/* ---------- Reçus et sceaux ----------------------------------------- */
+.recu,.sceau-boite,.source-texte{
+  background:var(--puit);
+  border:1px solid var(--ligne);
+  border-radius:8px;
+  color:var(--texte);
+}
+code,.mono{background:var(--puit);color:var(--encre);border-radius:3px;}
+.meta{color:var(--texte-doux);}
+.ok{color:#1a7a1a;}
+html[data-theme="sombre"] .ok{color:#7BD88F;}
+.ko{color:#b00020;}
+html[data-theme="sombre"] .ko{color:#FF9D94;}
+
+/* ---------- Boutons : la paire du pied de l'image ------------------- */
+/* Clair : l'action pleine or, le secondaire en contour. Sombre : les
+   deux en contour d'or sur marine, comme l'écran sombre approuvé. */
+button.action,
+input[type="submit"]{
+  background:#B8860B;
+  color:#132A47;
+  border:1px solid #B8860B;
+  border-radius:6px;
+  font-weight:700;
+  box-shadow:0 10px 24px rgba(110,82,0,.28), inset 0 1px 0 rgba(255,255,255,.35);
+}
+html[data-theme="sombre"] button.action,
+html[data-theme="sombre"] input[type="submit"]{
+  background:rgba(8,26,44,.35);
+  color:#F2EAD8;
+  border:1px solid #D9B45B;
+  box-shadow:0 8px 22px rgba(0,0,0,.4), 0 0 16px rgba(217,180,91,.16);
+}
+/* Pages autonomes (en-tête <header> présent) : leurs boutons d'outil
+   sont les actions de la démarche — même paire. */
+body:has(>header) main button{
+  background:#B8860B;
+  color:#132A47;
+  border:1px solid #B8860B;
+  border-radius:6px;
+  font-weight:700;
+  cursor:pointer;
+  padding:.45rem 1rem;
+}
+html[data-theme="sombre"] body:has(>header) main button{
+  background:rgba(8,26,44,.35);
+  color:#F2EAD8;
+  border:1px solid #D9B45B;
+}
+button.secondaire,.nav-retour{
+  background:transparent;
+  color:var(--or);
+  border:1px solid var(--or2);
+  border-radius:6px;
+  font-weight:600;
+}
+button.mini{
+  background:transparent;
+  color:var(--or);
+  border:1px solid var(--ligne);
+  border-radius:8px;
+}
+button.mini:hover,button.secondaire:hover{border-color:var(--or);color:var(--or2);}
+
+/* ---------- Champs : le document se remplit -------------------------- */
+input[type="text"],input[type="date"],input[type="email"],input[type="number"],
+select,textarea{
+  background:var(--carte);
+  color:var(--texte);
+  border:1px solid var(--ligne);
+  border-radius:6px;
+}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{
+  outline:2px solid var(--or2);
+  outline-offset:2px;
+}
+label{color:var(--encre);}
+
+/* ---------- Navigation et pied --------------------------------------- */
+.nav-refonte{
+  background:var(--carte);
+  border-bottom:2px solid var(--or2);
+}
+.nav-refonte .nav-marque{
+  font-family:var(--d-apparat);
+  color:var(--encre);
+  letter-spacing:.02em;
+}
+.barre{background:var(--barre);}
+footer{border-top:3px double var(--or2);}
+footer.pied,footer.signature-refonte{color:var(--texte-doux);}
+
+/* ---------- Tableaux : l'horloge en colonnes -------------------------- */
+th{
+  font-family:var(--d-apparat);
+  color:var(--or);
+  border-bottom:2px solid var(--or2);
+}
+td{border-bottom:1px solid var(--ligne-douce);}
+
+/* ---------- Navigation sombre : le contour d'or de l'image ---------- */
+/* Sans cette règle, les pilules de navigation des grandes pages
+   gardent le fond crème de la feuille v8 avec un texte devenu clair :
+   illisibles sur marine. Ici : fond marine translucide, encre crème,
+   bordure d'or — la paire de boutons de l'écran sombre approuvé. */
+html[data-theme="sombre"] nav.onglets button,
+html[data-theme="sombre"] .onglets button,
+html[data-theme="sombre"] nav.onglets a.porte-lien,
+html[data-theme="sombre"] .onglets a.porte-lien{
+  background:rgba(8,26,44,.45);
+  color:#F2EAD8;
+  border-color:#D9B45B;
+}
+html[data-theme="sombre"] .barre button,
+html[data-theme="sombre"] .barre-actions button{
+  color:var(--or-clair);
+  border-color:var(--ligne);
+}
+html[data-theme="sombre"] .barre-actions button:hover{
+  color:var(--or);
+  border-color:var(--or);
+}
+html[data-theme="sombre"] .ariane a,
+html[data-theme="sombre"] .ariane button{color:var(--or-clair);}
+
+/* ---------- Mobile : le parcours en une colonne ---------------------- */
+@media (max-width:719px){
+  main::before{width:56px;height:56px;top:.6rem;right:.6rem;}
+  main section.bloc,body>main>section{box-shadow:inset 0 0 0 4px var(--carte), inset 0 0 0 5px var(--ligne), 0 8px 20px var(--ombre);}
+  .bande-ancrage::before{width:36px;height:36px;}
+}

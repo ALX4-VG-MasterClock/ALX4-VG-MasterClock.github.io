@@ -1,0 +1,161 @@
+/* =====================================================================
+   FAMILLE ACCUEIL — version-images v12 (assemblage local, 1er déc. 2026)
+   Pages : index-phi.html, noyau-vivant.html, ouverture.html.
+   Couche posée APRÈS toutes les feuilles v11 de chaque page.
+   Pourquoi pas assets/accueil-direction3.css ici : ses règles de
+   composition visent les seules classes du héros de index.html
+   (.visage-hero, .v12-art-img, .v12-cta, .v13-suite, .v12-nav),
+   absentes de ces trois pages — seuls ses jetons s'y appliqueraient,
+   et noyau-vivant.html, page autonome à couleurs fixes, n'en serait
+   pas habillée en sombre. Cette feuille reprend donc les MÊMES
+   jetons que la direction 3, appliqués à la structure réelle des
+   trois pages (cartes, sections, entêtes, boîtes du noyau).
+   Elle ne retire RIEN. Aucune ressource externe.
+   ===================================================================== */
+
+/* ---------- Jetons (les mêmes que la direction 3) ---------- */
+:root{
+  --a-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --a-texte:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-apparat:var(--a-apparat);
+  --font-texte:var(--a-texte);
+  --serif:var(--a-apparat);
+  /* clair (défaut v11 : pas d'attribut data-theme) */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or2:#A8842C;
+  --or-clair:#A8842C;
+  --or-decor:#A8842C;
+  --or-plein:#B8860B;
+  --ligne:#D8CDB4;
+  --encre-sur-or:#132A47;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --or-plein:#B8860B;
+  --ligne:#3A4E74;
+  --encre-sur-or:#0B1E3A;
+}
+
+/* ---------- Base ---------- */
+/* html body (spécificité renforcée) : même raison que la famille
+   spéciales — un bloc tardif des pages fige la couleur du corps en
+   encre sombre (#111) ; en sombre, elle suit les jetons. */
+html body{color:var(--texte);}
+body{
+  font-family:var(--a-texte);
+  color:var(--texte);
+  background:
+    radial-gradient(1050px 520px at 50% -8%, rgba(184,134,11,.08), transparent 60%),
+    linear-gradient(180deg, var(--fond) 0%, var(--fond2) 100%);
+}
+html[data-theme="sombre"] body{
+  background:
+    radial-gradient(1050px 520px at 50% -8%, rgba(217,180,91,.10), transparent 60%),
+    linear-gradient(180deg, #0B1E3A 0%, #081A2C 100%);
+  color:var(--texte);
+}
+
+/* ---------- Titres : apparat ---------- */
+h1,h2,h3{font-family:var(--a-apparat);color:var(--encre);}
+.entete-sec h2{
+  letter-spacing:.01em;
+  padding-bottom:.3em;
+  border-bottom:1px solid var(--ligne);
+}
+.entete-sec .num{font-family:var(--a-apparat);color:var(--or);}
+.lead{line-height:1.65;color:var(--texte);}
+.etiquette{
+  font-family:var(--a-apparat);
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--or);
+}
+
+/* ---------- Cartes et sections ---------- */
+.carte,section.bloc{
+  background:var(--carte);
+  color:var(--texte);
+  border:1px solid var(--or2);
+  outline:1px solid var(--ligne);
+  outline-offset:3px;
+  border-radius:6px;
+  box-shadow:0 10px 28px rgba(19,42,71,.10);
+}
+html[data-theme="sombre"] .carte,
+html[data-theme="sombre"] section.bloc{
+  box-shadow:0 10px 28px rgba(0,0,0,.35);
+}
+.carte a{color:var(--encre);}
+.carte a:hover{color:var(--or);}
+a{color:var(--or);}
+a:hover{color:var(--or-plein);}
+
+/* ---------- Le Noyau Vivant : page autonome, habillée des jetons -- */
+/* (ses couleurs d'origine sont fixes dans son <style> interne ;
+   la famille les accorde aux deux modes, sans toucher sa structure) */
+.boite{
+  background:var(--carte);
+  border-left:4px solid var(--or-plein);
+  color:var(--texte);
+}
+.chambre{
+  border:1px solid var(--or2);
+  border-radius:6px;
+  background:var(--carte);
+  color:var(--texte);
+}
+section{border-top:2px solid var(--or-plein);}
+textarea{
+  background:var(--carte);
+  color:var(--texte);
+  border:1px solid var(--or2);
+  border-radius:6px;
+  font-family:var(--a-texte);
+}
+button{
+  border:1px solid var(--or2);
+  border-radius:6px;
+  background:var(--carte);
+  color:var(--encre);
+}
+button:hover{border-color:var(--or-plein);color:var(--or);}
+code{background:var(--carte2);color:var(--encre);border-radius:3px;padding:0 .25rem;}
+html[data-theme="sombre"] code{background:#0D2142;color:#E7CD85;}
+
+/* ---------- Pied ---------- */
+footer{border-top:3px double var(--or2);margin-top:3rem;}
+footer.signature-refonte{color:var(--texte-doux);}
+
+/* ---------- Points nommés (index-phi) ---------- */
+/* La carte « Commencer en 5 secondes » est rendue sombre par le moteur
+   de la page aux deux thèmes (vérifié sur captures v11 et v12) : son
+   titre garde l'encre crème du sombre, sinon la règle générale des
+   titres le passerait en marine illisible sur la carte sombre. */
+#commencer-5-secondes h2,#commencer-5-secondes h3{color:#F2EAD8;}
+/* Le slogan d'accroche est blanc dans les styles de la page (pensé pour
+   le héros sombre) : en clair il devenait invisible sur crème — défaut
+   déjà présent en v11. En clair seulement, il prend l'or du thème. */
+html:not([data-theme="sombre"]) .accroche-slogan{color:var(--or);}
+
+/* ---------- Mobile ---------- */
+@media (max-width:719px){
+  .carte,section.bloc{outline-offset:2px;}
+}

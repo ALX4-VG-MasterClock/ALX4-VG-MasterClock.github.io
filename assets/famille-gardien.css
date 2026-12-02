@@ -1,0 +1,226 @@
+/* =====================================================================
+   LE GARDIEN — famille v12 « version-images » (lot B, 1er décembre 2026)
+   Couche posée APRÈS theme-sophia-v8.css (et assets/style.css le cas
+   échéant). Elle ne retire RIEN de la v11 : elle impose les jetons, la
+   typographie d'apparat et la composition des deux images approuvées
+   de la famille (gardien-clair.png / gardien-sombre.png) :
+   panneau large à filets d'or et coins ornés, téléphone-bouclier à
+   gauche, lignes pointillées en entonnoir vers les colonnes, cartes en
+   grille à liseré fin, spirale-chaîne d'or en haut à droite, φ centré
+   en tête. Clair : marbre crème. Sombre : ardoise marine, chaîne
+   lumineuse. Aucune ressource externe.
+   ===================================================================== */
+
+/* ---------- Jetons de la famille ---------- */
+:root{
+  --g-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --font-apparat:var(--g-apparat);
+  --serif:var(--g-apparat);
+  /* mode clair (défaut v11 : pas d'attribut data-theme) */
+  --g-fond:#FAF6ED;
+  --g-fond2:#F1EAD8;
+  --g-carte:#FFFCF4;
+  --g-encre:#132A47;
+  --g-texte:#26344A;
+  --g-or:#6E5200;
+  --g-or2:#A8842C;
+  --g-plein:#B8860B;
+  --g-ligne:#D8CDB4;
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --puit:#F1EAD8;
+  --puit2:#FFFCF4;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or2:#A8842C;
+  --or-clair:#6E5200;
+  --ligne:#D8CDB4;
+  --sophia-creme:#FAF6ED;
+  --sophia-encre:#132A47;
+  --sophia-or:#A8842C;
+  --sophia-or-doux:#F1EAD8;
+  --sophia-gris:#4C5D74;
+  --rv-papier:#FAF6ED;
+  --rv-encre:#132A47;
+  --rv-vermillon:#6E5200;
+  --rv-vermillon-fonce:#6E5200;
+  --ombre:rgba(110,82,0,.16);
+}
+html[data-theme="sombre"]{
+  --g-fond:#0B1E3A;
+  --g-fond2:#081A2C;
+  --g-carte:#10264A;
+  --g-encre:#F2EAD8;
+  --g-texte:#EDE6D4;
+  --g-or:#D9B45B;
+  --g-or2:#D9B45B;
+  --g-plein:#B8860B;
+  --g-ligne:rgba(217,180,91,.45);
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --puit:#081A2C;
+  --puit2:#10264A;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E7CD85;
+  --ligne:rgba(217,180,91,.45);
+  --sophia-creme:#0B1E3A;
+  --sophia-encre:#F2EAD8;
+  --sophia-or:#D9B45B;
+  --sophia-or-doux:#10264A;
+  --sophia-gris:#B9C9D9;
+  --rv-papier:#0B1E3A;
+  --rv-encre:#F2EAD8;
+  --rv-vermillon:#D9B45B;
+  --rv-vermillon-fonce:#D9B45B;
+  --ombre:rgba(0,0,0,.45);
+}
+
+/* ---------- Matière de fond : marbre clair / ardoise sombre ----------
+   Veines douces et poussière d'or en clair ; strates inclinées et
+   halo de la chaîne lumineuse en haut à droite en sombre. */
+body{
+  background:
+    radial-gradient(900px 520px at 88% -4%, rgba(168,132,44,.13), transparent 60%),
+    radial-gradient(700px 500px at -8% 34%, rgba(168,132,44,.07), transparent 58%),
+    linear-gradient(168deg, #FAF6ED 0%, #F7F1E2 55%, #F1EAD8 100%);
+  color:var(--g-texte);
+  position:relative;
+}
+html[data-theme="sombre"] body{
+  background:
+    radial-gradient(760px 520px at 92% 0%, rgba(217,180,91,.20), transparent 58%),
+    linear-gradient(172deg, rgba(255,255,255,.04) 0 10%, transparent 10% 26%, rgba(0,0,0,.18) 26% 40%, transparent 40% 60%, rgba(0,0,0,.22) 60% 76%, transparent 76%),
+    linear-gradient(163deg, #10264A 0%, #0B1E3A 46%, #081A2C 100%);
+  color:var(--g-texte);
+}
+/* Spirale-chaîne d'or : anneaux concentriques décalés, haut-droite,
+   purement décorative, comme la chaîne en spirale φ des deux images. */
+body::after{
+  content:""; position:absolute; top:62px; right:14px; width:118px; height:118px;
+  border-radius:50%; pointer-events:none; opacity:.55; z-index:0;
+  background:repeating-radial-gradient(circle at 58% 46%, transparent 0 9px, rgba(168,132,44,.65) 9px 11px, transparent 11px 20px);
+  -webkit-mask-image:radial-gradient(circle, #000 58%, transparent 72%);
+  mask-image:radial-gradient(circle, #000 58%, transparent 72%);
+}
+html[data-theme="sombre"] body::after{
+  opacity:.85;
+  background:repeating-radial-gradient(circle at 58% 46%, transparent 0 9px, rgba(217,180,91,.9) 9px 11px, transparent 11px 20px);
+  filter:drop-shadow(0 0 9px rgba(217,180,91,.55));
+}
+main, header, .bande-ancrage, .signature-refonte{position:relative; z-index:1;}
+
+/* ---------- Typographie d'apparat ---------- */
+h1,h2,h3{font-family:var(--g-apparat); color:var(--g-encre); letter-spacing:.01em;}
+h1{font-size:clamp(1.9rem,4.6vw,2.9rem); line-height:1.08;}
+a{color:var(--g-or);}
+html[data-theme="sombre"] a{color:var(--g-or);}
+a:hover{color:var(--g-or2);}
+code{background:var(--puit); color:inherit;}
+button{border-radius:8px;}
+input,select,textarea{background:var(--g-carte); color:var(--g-texte); border:1px solid var(--g-ligne);}
+hr{border:none; border-top:1px solid var(--g-ligne);}
+
+/* ---------- Navigation et bande d'ancrage : la barre du haut ---------- */
+.nav-refonte{
+  background:var(--g-carte); border-bottom:2px solid var(--g-or2);
+  box-shadow:0 6px 22px var(--ombre);
+  position:relative; z-index:2;
+}
+.nav-refonte .nav-marque{font-family:var(--g-apparat); color:var(--g-encre); font-size:1.12rem;}
+.bande-ancrage{
+  background:var(--g-carte); color:var(--g-texte);
+  border-top:3px solid var(--g-encre); border-bottom:1px solid var(--g-or2);
+}
+.bande-ancrage .ba-lieu{color:var(--g-encre);}
+.bande-ancrage .ba-temps strong{color:var(--g-encre);}
+/* Barre du site complet (page exposition) */
+.barre{background:var(--g-carte); border-bottom:2px solid var(--g-or2);}
+.barre .marque, .entete-sec .num{color:var(--g-encre);}
+.entete-sec .num{border-color:var(--g-or2);}
+
+/* ---------- Le panneau du haut : le cadre gardien des images ----------
+   Large panneau à double filet d'or, coins ornés, φ centré au-dessus
+   du titre, fond pointillé en entonnoir sur la gauche (les lignes qui
+   partent du téléphone-bouclier vers les colonnes de l'image). */
+body > header, body > main > header{
+  background:
+    radial-gradient(circle, rgba(168,132,44,.15) 1.1px, transparent 1.6px) 0 0/16px 16px,
+    linear-gradient(var(--g-carte), var(--g-carte));
+  border:1px solid var(--g-or2);
+  outline:1px solid var(--g-ligne); outline-offset:5px;
+  border-radius:10px;
+  box-shadow:0 14px 34px var(--ombre), inset 0 1px 0 rgba(255,255,255,.45);
+  padding:1.4rem 1.5rem 1.2rem;
+  margin:1.1rem auto 1.4rem;
+  max-width:1060px;
+}
+html[data-theme="sombre"] body > header, html[data-theme="sombre"] body > main > header{
+  box-shadow:0 14px 34px var(--ombre), 0 0 24px rgba(217,180,91,.12);
+}
+/* φ d'apparat, centré, filets latéraux — l'en-tête des deux images */
+body > header::before, body > main > header::before{
+  content:"\03C6"; display:block; text-align:center;
+  font-family:var(--g-apparat); font-size:2rem; line-height:1;
+  color:var(--g-or2); margin-bottom:.55rem;
+  text-shadow:0 0 14px rgba(217,180,91,.35);
+}
+body > header h1{text-align:center; margin-left:auto; margin-right:auto; max-width:22em;}
+body > header > p:last-child, body > main > header > p:last-child{max-width:62em;}
+
+/* ---------- Les cartes : la grille 3 × 2 de l'image ---------- */
+main > section{
+  background:var(--g-carte); border:1px solid var(--g-ligne); border-radius:10px;
+  box-shadow:0 8px 24px var(--ombre);
+  padding:1.15rem 1.3rem; margin:0 auto 1.1rem; max-width:1060px;
+}
+main > section h2{border-bottom:1px solid var(--g-ligne); padding-bottom:.4rem;}
+.carte, .bloc .carte{
+  background:var(--g-carte) !important; border:1px solid var(--g-ligne) !important;
+  border-radius:10px; box-shadow:0 8px 24px var(--ombre); color:var(--g-texte);
+}
+section.bloc{max-width:1060px; margin-left:auto; margin-right:auto;}
+.boite{background:var(--g-fond2) !important; border-left:4px solid var(--g-plein) !important;}
+.ecart{border-color:var(--g-or2) !important;}
+.app-ligne, .borne-outil, .recu{
+  background:var(--g-carte); border-color:var(--g-ligne); color:var(--g-texte);
+}
+table.justif th, table.justif td{border-color:var(--g-ligne);}
+
+/* Boutons : le plein or du bouton-plaque au bas des deux images */
+button, .v12-cta{
+  border:1px solid var(--g-plein);
+}
+main button, header button{
+  background:linear-gradient(180deg, #D9A72E, var(--g-plein));
+  color:#132A47; font-weight:700;
+  box-shadow:0 8px 20px rgba(110,82,0,.28), inset 0 1px 0 rgba(255,255,255,.4);
+}
+html[data-theme="sombre"] main button, html[data-theme="sombre"] header button{
+  background:rgba(8,26,44,.35); color:var(--g-encre); border:1px solid var(--g-or);
+  box-shadow:0 8px 20px rgba(0,0,0,.4), 0 0 16px rgba(217,180,91,.18);
+}
+
+/* Pied de page */
+.signature-refonte{border-top:1px solid var(--g-ligne); color:var(--texte-doux);}
+footer.pied{background:var(--g-fond2); color:var(--g-texte); border-top:1px solid var(--g-ligne);}
+
+@media (max-width:760px){
+  body::after{width:74px; height:74px; top:54px; right:8px;}
+  body > header, body > main > header{margin-left:.6rem; margin-right:.6rem; padding:1.1rem 1rem 1rem;}
+  main > section{margin-left:.6rem; margin-right:.6rem; padding:1rem .95rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important;}
+}

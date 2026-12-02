@@ -1,0 +1,131 @@
+/* =====================================================================
+   FAMILLE LE LECTEUR ET L'IDENTITÉ-TÉMOIN — lot F (version-images v12,
+   1er décembre 2026)
+   Pages : le-lecteur, identite-temoin, temoin-externe, relais-maille.
+   Composition imposée par les images approuvées lecteur-clair /
+   lecteur-sombre : feston de chaîne d'or en haut de page, carte arrondie
+   d'ouverture, puis la colonne de lecture centrée — un seul panneau
+   bordé d'un filet fin — et, à droite, la chaîne verticale au médaillon
+   spirale (élément décoratif .famille-decor-chaine, aria-hidden, sans
+   texte). Cette feuille ne retire rien : elle accorde la structure
+   existante aux jetons et à la composition du lot.
+   ===================================================================== */
+
+/* ---------- Jetons du lot F ---------- */
+:root:not([data-theme="sombre"]){
+  --fond:#FAF6ED;--fond2:#F1EAD8;--carte:#FFFCF4;--carte2:#F7F0DE;
+  --puit:#F1EAD8;--puit2:#F6EFDD;--barre:rgba(250,246,237,.93);
+  --encre:#132A47;--encre-foncee:#0D1F36;--texte:#26344A;--texte-doux:#4C5D74;
+  --or:#6E5200;--or-clair:#A8842C;--or-decor:#A8842C;
+  --ligne:#D8CDB4;--filet-fort:#8A7B58;--encre-sur-or:#FFFFFF;
+  --ombre:rgba(60,45,10,.10);--ligne-douce:rgba(19,42,71,.14);
+  --font-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --serif:var(--font-apparat);
+  --sophia-creme:#FAF6ED;--sophia-encre:#132A47;--sophia-or:#A8842C;
+  --sophia-or-doux:#E8DCC0;--sophia-gris:#4C5D74;
+  --rv-papier:#FAF6ED;--rv-encre:#132A47;
+  --fa-plein:#B8860B;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;--fond2:#081A2C;--carte:#10264A;--carte2:#0D2142;
+  --puit:#081A2C;--puit2:#0D2142;--barre:rgba(8,26,44,.93);
+  --encre:#F2EAD8;--encre-foncee:#FDFBF4;--texte:#EDE6D4;--texte-doux:#B9C9D9;
+  --or:#D9B45B;--or-clair:#D9B45B;--or-decor:#D9B45B;
+  --ligne:#33507E;--filet-fort:#D9B45B;--encre-sur-or:#0B1E3A;
+  --ombre:rgba(0,0,0,.5);--ligne-douce:rgba(242,234,216,.16);
+  --font-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --serif:var(--font-apparat);
+  --sophia-creme:#0B1E3A;--sophia-encre:#F2EAD8;--sophia-or:#D9B45B;
+  --sophia-or-doux:#33507E;--sophia-gris:#B9C9D9;
+  --rv-papier:#0B1E3A;--rv-encre:#F2EAD8;
+  --fa-plein:#B8860B;
+  color-scheme:dark;
+}
+
+/* ---------- Fond : crème chaud / strates marine (les deux images) ---------- */
+body{background-color:var(--fond);}
+/* La couleur du corps, en spécificité renforcée : elle prime tout bloc
+   de style tardif de la v11 qui figerait le texte hérité en noir. */
+:root:not([data-theme="sombre"]) body{color:var(--texte);}
+html[data-theme="sombre"] body{color:var(--texte);}
+:root:not([data-theme="sombre"]) body{
+  background-image:
+    radial-gradient(920px 620px at 82% -4%, rgba(184,134,11,.10), transparent 62%),
+    linear-gradient(172deg, #FAF6ED 0%, #F7F1E1 55%, #F1EAD8 100%);
+}
+html[data-theme="sombre"] body{
+  background-image:
+    linear-gradient(172deg, rgba(255,255,255,.05) 0 10%, transparent 10% 28%, rgba(0,0,0,.18) 28% 42%, transparent 42% 61%, rgba(0,0,0,.24) 61% 76%, transparent 76%),
+    linear-gradient(163deg, #10294D 0%, #0B1E3A 46%, #081A2C 78%, #050F1C 100%);
+  background-attachment:fixed;
+}
+
+/* ---------- Typographie d'apparat ---------- */
+h1,h2,h3{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;color:var(--encre);}
+a{color:var(--or);}
+html[data-theme="sombre"] a{color:var(--or-clair);}
+
+/* ---------- La colonne de lecture centrée ---------- */
+body>header,body>main{max-width:46em;margin-left:auto;margin-right:auto;}
+
+/* Carte arrondie d'ouverture (la carte du haut des images) */
+body>header{
+  background:var(--carte);border:1px solid var(--ligne);border-radius:24px;
+  padding:1.5rem 1.8rem;margin-top:1.2rem;box-shadow:0 10px 26px var(--ombre);
+}
+
+/* Le panneau de lecture : un seul panneau bordé d'un filet fin */
+body>main{
+  background:var(--carte);border:1px solid var(--ligne);border-radius:8px;
+  padding:1.8rem 2rem;margin-top:1.5rem;box-shadow:0 14px 34px var(--ombre);
+}
+body>main section{border-top:1px solid var(--ligne);padding-top:1.2rem;margin-top:1.4rem;}
+body>main section:first-child{border-top:none;padding-top:0;margin-top:0;}
+main h2{border-bottom:1px solid var(--ligne);padding-bottom:.35rem;}
+
+/* ---------- Outils du lecteur et du témoin ---------- */
+main input[type="text"],main input[type="search"],main textarea,main select{
+  background:var(--puit);border:1px solid var(--ligne);border-radius:10px;
+  color:var(--texte);padding:.6rem .8rem;
+}
+main button{
+  border:1px solid var(--or-decor);background:transparent;color:var(--encre);
+  border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;font:inherit;
+}
+main button:hover{background:var(--fa-plein);color:#0B1E3A;border-color:var(--fa-plein);}
+.lecteur-actions button{border-color:var(--or-decor);}
+#lecture-resultat,#volet-choix-resultat,.conversation,.boite{
+  background:var(--puit);border:1px solid var(--ligne);border-radius:10px;
+}
+pre{background:var(--puit);border:1px solid var(--ligne);border-radius:10px;padding:1rem;}
+code{background:var(--puit);color:var(--encre);}
+.etat{border:1px solid var(--ligne);border-radius:10px;padding:.8rem 1rem;background:var(--carte2);}
+.bandeau-palier{border:1px solid var(--or-decor);border-radius:10px;}
+
+/* ---------- Barre uniforme et bande d'ancrage ---------- */
+.nav-refonte{background:var(--carte);border-bottom:2px solid var(--or-decor);}
+.nav-refonte .nav-marque{color:var(--encre);}
+.bande-ancrage{background:var(--carte2);border-top:3px solid var(--encre);border-bottom:1px solid var(--ligne);color:var(--encre);}
+.signature-refonte{border-top:1px solid var(--ligne);color:var(--texte-doux);}
+
+/* ---------- Décor du lot : feston de chaîne en haut, chaîne verticale
+   à droite au médaillon spirale (aucun texte, aria-hidden côté HTML) ---------- */
+.famille-decor-chaine{
+  position:absolute;top:0;left:0;right:0;height:56px;pointer-events:none;z-index:1;
+  background-image:radial-gradient(circle at 50% 0%, transparent 33px, color-mix(in srgb, var(--or-decor) 55%, transparent) 34px, transparent 35px);
+  background-size:170px 56px;background-repeat:repeat-x;opacity:.55;
+}
+.famille-decor-chaine::before{
+  content:"";position:fixed;top:110px;bottom:24px;right:26px;width:2px;
+  background:repeating-linear-gradient(180deg, var(--or-decor) 0 6px, transparent 6px 12px);
+  opacity:.55;
+}
+.famille-decor-chaine::after{
+  content:"";position:fixed;right:15px;top:52%;width:24px;height:24px;border-radius:50%;
+  background:conic-gradient(from 0deg, #A8842C, #D9B45B, #A8842C, #6E5200, #A8842C);
+  border:1px solid var(--or-decor);
+  box-shadow:inset 0 0 6px rgba(0,0,0,.35), 0 4px 12px var(--ombre);
+}
+@media (max-width:980px){
+  .famille-decor-chaine::before,.famille-decor-chaine::after{display:none;}
+}

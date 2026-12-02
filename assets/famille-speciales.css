@@ -1,0 +1,144 @@
+/* =====================================================================
+   FAMILLE SPÉCIALES — version-images v12 (assemblage local, 1er déc. 2026)
+   Pages : bris.html, petitions.html. Couche posée APRÈS toutes les
+   feuilles v11 (assets/style.css, theme-sophia-v8.css). Elle ne retire
+   RIEN : elle impose les jetons, la typographie d'apparat et la
+   composition des images approuvées du lot S :
+   - bris (bris-sombre.png) : strates marine profondes déchirées,
+     spirale de chaîne d'or brisée, éclats tombés, deux cadres vides
+     côte à côte au bas — le mode sombre porte les strates ;
+   - petitions (petitions-clair.png) : marbre crème veiné d'or,
+     spirale de chaîne d'or au centre, lignes de liste à filets fins,
+     grand cadre arrondi au bas — le mode clair porte le marbre.
+   Les zones vides des images restent vides : aucun texte ajouté.
+   Aucune ressource externe : polices système serif uniquement.
+   ===================================================================== */
+
+/* ---------- Jetons ---------- */
+:root{
+  --s-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --s-texte:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-apparat:var(--s-apparat);
+  --font-texte:var(--s-texte);
+  --serif:var(--s-apparat);
+  /* clair (défaut v11 : pas d'attribut data-theme) — le marbre crème */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or2:#A8842C;
+  --or-clair:#A8842C;
+  --or-decor:#A8842C;
+  --or-plein:#B8860B;
+  --ligne:#D8CDB4;
+  --encre-sur-or:#132A47;
+}
+html[data-theme="sombre"]{
+  /* sombre — les strates marine de l'image des bris */
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --or-plein:#B8860B;
+  --ligne:#3A4E74;
+  --encre-sur-or:#0B1E3A;
+}
+
+/* ---------- Base : marbre crème (clair) / strates (sombre) ---------- */
+/* html body (spécificité renforcée) : les pages portent en corps de page
+   un bloc de style tardif qui fige la couleur du corps en encre sombre
+   (#111, pensé pour le clair) — en sombre, le texte hérité resterait
+   noir sur marine. La couleur du corps suit donc les jetons. */
+html body{color:var(--texte);}
+body{
+  font-family:var(--s-texte);
+  color:var(--texte);
+  background:
+    radial-gradient(1050px 520px at 50% -8%, rgba(184,134,11,.09), transparent 60%),
+    linear-gradient(115deg, transparent 0 62%, rgba(168,132,44,.07) 62.4%, transparent 63%, transparent 81%, rgba(168,132,44,.06) 81.4%, transparent 82%),
+    linear-gradient(180deg, var(--fond) 0%, var(--fond2) 100%);
+}
+html[data-theme="sombre"] body{
+  /* strates douces : couches fondues, jamais de bande dure sous le texte */
+  background:
+    radial-gradient(1050px 520px at 50% -8%, rgba(217,180,91,.10), transparent 60%),
+    repeating-linear-gradient(178deg, #0B1E3A 0 150px, #0E2444 195px, #0B1E3A 245px, #081A2C 305px);
+}
+
+/* ---------- Titres : apparat, filet double d'or ---------- */
+h1,h2,h3{font-family:var(--s-apparat);color:var(--encre);}
+.entete-sec h2{
+  letter-spacing:.01em;
+  line-height:1.12;
+  padding-bottom:.35em;
+  border-bottom:3px double var(--or2);
+}
+.entete-sec .num{
+  font-family:var(--s-apparat);
+  color:var(--or);
+}
+.lead{font-size:1.08rem;line-height:1.65;color:var(--texte);}
+.etiquette{
+  font-family:var(--s-apparat);
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--or);
+}
+
+/* ---------- Cartes : les cadres vides des images, bordés d'or ------ */
+.carte,section.bloc{
+  background:var(--carte);
+  color:var(--texte);
+  border:1px solid var(--or2);
+  outline:1px solid var(--ligne);
+  outline-offset:3px;
+  border-radius:6px;
+  box-shadow:0 10px 28px rgba(19,42,71,.10);
+}
+html[data-theme="sombre"] .carte,
+html[data-theme="sombre"] section.bloc{
+  box-shadow:0 10px 28px rgba(0,0,0,.35);
+}
+.carte a{color:var(--encre);}
+.carte a:hover{color:var(--or);}
+
+/* ---------- Pétitions : les lignes de la liste, à filets fins ------ */
+main li{
+  border-bottom:1px solid var(--ligne);
+  padding:.35em 0;
+}
+main li::marker{color:var(--or);font-family:var(--s-apparat);}
+main table{border-collapse:collapse;}
+main th,main td{border-bottom:1px solid var(--ligne);padding:.45em .6em;}
+main th{font-family:var(--s-apparat);color:var(--encre);letter-spacing:.03em;}
+
+/* ---------- Portes et boutons : contour fin d'or ------------------ */
+a.porte-lien,button.secondaire{
+  border:1px solid var(--or2);
+  border-radius:999px;
+}
+a.porte-lien:hover,button.secondaire:hover{border-color:var(--or-plein);color:var(--or);}
+
+/* ---------- Pied : filet double et sceau -------------------------- */
+footer{
+  border-top:3px double var(--or2);
+  margin-top:3rem;
+}
+
+/* ---------- Mobile : une colonne, cadres resserrés ---------------- */
+@media (max-width:719px){
+  .entete-sec h2{font-size:1.7rem;}
+  .carte,section.bloc{outline-offset:2px;}
+}

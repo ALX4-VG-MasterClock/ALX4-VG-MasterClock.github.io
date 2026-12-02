@@ -1,0 +1,216 @@
+/* =====================================================================
+   FAMILLE REGISTRE (le reste) — version-images v12 (1er décembre 2026)
+   Pages : registre-promesses.html, repertoire-rprp.html,
+   decisions.html, derive.html, registre-vrais-problemes.html.
+   Cohérente avec registre.html, page sœur déjà intégrée : mêmes
+   jetons, même typographie d'apparat, même composition que les
+   images approuvées de la famille (registre clair / registre-sombre) :
+   - crête dorée au sommet, grand titre d'acte en serif ;
+   - cartes statistiques à coins ornementés ;
+   - barre de filtres (pilules, recherche, bouton marine profond) ;
+   - tableau d'actes à en-tête dorée, médaillons-sceaux dorés ;
+   - bandeau de pied marine profond.
+   Couche posée APRÈS toutes les feuilles v11 : elle ne retire RIEN.
+   Aucune ressource externe : polices système serif uniquement.
+   ===================================================================== */
+
+/* ---------- Jetons (identiques à registre.html intégrée) ---------- */
+:root{
+  --r-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --r-texte:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-apparat:var(--r-apparat);
+  --font-texte:var(--r-texte);
+  --serif:var(--r-apparat);
+  /* clair */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or2:#A8842C;
+  --or-vif:#A8842C;
+  --or-clair:#A8842C;
+  --or-decor:#A8842C;
+  --or-plein:#B8860B;
+  --ligne:#D8CDB4;
+  --marine:#0B2447;
+  --entete-tab:#EFE3C2;
+  --encre-sur-or:#132A47;
+  --ombre:rgba(19,42,71,.14);
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-vif:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --or-plein:#B8860B;
+  --ligne:#33507E;
+  --marine:#060F22;
+  --entete-tab:#1B3560;
+  --encre-sur-or:#0B1E3A;
+  --ombre:rgba(0,0,0,.5);
+}
+
+/* ---------- Base : le papier du registre ---------- */
+body{
+  font-family:var(--r-texte);
+  background:
+    radial-gradient(1100px 520px at 50% -8%, rgba(184,134,11,.10), transparent 60%),
+    linear-gradient(180deg, var(--fond) 0%, var(--fond2) 100%);
+  color:var(--texte);
+}
+html[data-theme="sombre"] body{
+  background:
+    radial-gradient(1100px 520px at 50% -8%, rgba(217,180,91,.12), transparent 60%),
+    linear-gradient(180deg, #0B1E3A 0%, #081A2C 100%);
+}
+a{color:var(--or);}
+a:hover{color:var(--or-plein);}
+.mono,code{overflow-wrap:anywhere;}
+::selection{background:var(--or-plein);color:#FFF8E6;}
+
+/* ---------- Crête dorée et titre d'acte ---------- */
+h1,h2,h3{font-family:var(--r-apparat);color:var(--encre);}
+main h1,.acte h1,header h1,.feuillet h1{
+  text-align:center;
+  font-weight:600;
+  letter-spacing:.05em;
+  line-height:1.14;
+}
+/* Fioriture décorative au-dessus du titre : volute d'or en dégradés,
+   écho sobre de la crête des images de la famille. */
+main h1::before,.acte h1::before{
+  content:"";
+  display:block;
+  width:min(300px,64vw);height:26px;
+  margin:0 auto .55rem;
+  background:
+    radial-gradient(ellipse 60px 12px at 50% 50%, transparent 55%, var(--or-vif) 56% 62%, transparent 63%),
+    radial-gradient(circle 7px at 22% 50%, var(--or-plein) 96%, transparent),
+    radial-gradient(circle 7px at 78% 50%, var(--or-plein) 96%, transparent),
+    linear-gradient(var(--or-vif),var(--or-vif));
+  background-size:100% 100%,26px 26px,26px 26px,100% 1px;
+  background-position:center,0 0,100% 0,0 50%;
+  background-repeat:no-repeat;
+  opacity:.9;
+}
+
+/* ---------- Cartes statistiques à coins ornementés ---------- */
+.v12-carte-acte,.stat,.carte,.entree,.inscription,.probleme{
+  background:var(--carte);
+  border:1px solid var(--ligne);
+  box-shadow:0 2px 10px var(--ombre);
+  position:relative;
+}
+.v12-carte-acte::before,.stat::before{
+  content:"❧";
+  position:absolute;top:4px;left:7px;
+  color:var(--or-vif);font-size:.8rem;
+}
+.v12-carte-acte::after,.stat::after{
+  content:"❧";
+  position:absolute;bottom:4px;right:7px;
+  transform:rotate(180deg);
+  color:var(--or-vif);font-size:.8rem;
+}
+
+/* ---------- Barre de filtres : pilules, recherche, bouton marine ---------- */
+.filtres,.registre-nav,.barometre{
+  background:var(--carte);
+  border:1px solid var(--ligne);
+  box-shadow:0 2px 10px var(--ombre);
+}
+.pilule,.registre-nav a,.registre-nav button,nav.onglets button,.onglets button{
+  border:1px solid var(--or-vif);
+  border-radius:6px;
+  background:transparent;
+  color:var(--texte);
+  font-family:inherit;
+}
+.pilule.actif,.actif>.pilule{
+  background:var(--or-vif);
+  color:#FFF8E6;
+  border-color:var(--or-vif);
+}
+html[data-theme="sombre"] .pilule.actif{color:#132A47;}
+.btn-marine,.barometre button{
+  background:var(--marine);
+  color:#F2EAD8;
+  border:1px solid var(--marine);
+  border-radius:6px;
+  font-family:inherit;
+  cursor:pointer;
+}
+input[type="text"],input[type="search"],textarea,select{
+  border:1px solid var(--ligne);
+  background:var(--fond);
+  color:var(--texte);
+  border-radius:6px;
+  font-family:inherit;
+}
+button{font-family:inherit;cursor:pointer;}
+button:hover{border-color:var(--or-plein);color:var(--or);}
+
+/* ---------- Tableau d'actes : en-tête dorée, lignes sobres ---------- */
+table{
+  border:1px solid var(--or-vif);
+  border-collapse:collapse;
+  background:var(--carte);
+  max-width:100%;
+}
+thead th,table.filets th{
+  background:var(--entete-tab);
+  color:var(--encre);
+  font-family:var(--r-apparat);
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  font-size:.82rem;
+  border-bottom:2px solid var(--or-plein);
+}
+th,td{border-color:var(--ligne);}
+tbody tr:nth-child(even){background:var(--carte2);}
+
+/* ---------- Blocs et panneaux ---------- */
+.bloc-v11,.preambule,.article,.boite,.boite-marine,.principal section{
+  background:var(--carte);
+  border:1px solid var(--ligne);
+}
+.etiquette{
+  letter-spacing:.12em;text-transform:uppercase;
+  font-size:.78rem;color:var(--or);font-weight:bold;
+}
+.barre,.nav-refonte,.en-tete-courant{
+  background:var(--carte);
+  border-bottom:1px solid var(--ligne);
+}
+.marque,.nav-marque{font-family:var(--r-apparat);color:var(--encre);letter-spacing:.04em;}
+
+/* ---------- Pied : bandeau marine profond ---------- */
+footer.pied,footer.signature-refonte,.pied{
+  background:var(--marine);
+  color:#F2EAD8;
+  border-top:3px double var(--or-plein);
+}
+footer.pied a,footer.signature-refonte a,.pied a{color:var(--or-clair);}
+html[data-theme="sombre"] footer.pied,
+html[data-theme="sombre"] footer.signature-refonte,
+html[data-theme="sombre"] .pied{background:#060F22;}
+
+hr{border:none;border-top:1px solid var(--ligne);}
+blockquote{border-left:3px solid var(--or-plein);background:var(--carte2);}
+@media (max-width:640px){
+  table{display:block;overflow-x:auto;}
+}

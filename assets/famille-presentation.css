@@ -1,0 +1,190 @@
+/* =====================================================================
+   FAMILLE « PRÉSENTATION » — lot D, version-images v12 (1er déc. 2026)
+   Composition reproduite des images approuvées presentation-clair.png /
+   presentation-sombre.png : fond papier en strates (crème chaud en
+   clair, marine profond en sombre), bandeau d'en-tête pleine largeur,
+   cadre ovale doré du portrait, frise verticale à maillons de chaîne,
+   cartes du bas à double filet d'or et coins ornés.
+   Feuille posée APRÈS toutes les autres : elle ne retire aucun texte,
+   elle impose jetons, typographie d'apparat et composition du haut de
+   page sur la structure existante de la v11.
+   ===================================================================== */
+
+/* ---------- Jetons du lot D ---------- */
+:root{
+  --font-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --serif:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  /* mode clair (défaut v11 : pas d'attribut data-theme) */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --puit:#F1EAD8;
+  --puit2:#FFFCF4;
+  --barre:rgba(250,246,237,.94);
+  --noeud:#FFFCF4;
+  --face:#F1EAD8;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or-clair:#A8842C;
+  --or-decor:#A8842C;
+  --ligne:#D8CDB4;
+  --ligne-douce:rgba(38,52,74,.14);
+  --ombre:rgba(110,82,0,.16);
+  --encre-sur-or:#132A47;
+  --sophia-creme:#FAF6ED;
+  --sophia-encre:#132A47;
+  --sophia-or:#B8860B;
+  --sophia-or-doux:#E8DCC0;
+  --sophia-gris:#4C5D74;
+  --pres-plein:#B8860B;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --puit:#081A2C;
+  --puit2:#10264A;
+  --barre:rgba(8,26,44,.92);
+  --noeud:#10264A;
+  --face:#0D2142;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --ligne:#47608A;
+  --ligne-douce:rgba(242,234,216,.16);
+  --ombre:rgba(0,0,0,.45);
+  --encre-sur-or:#0B1E3A;
+  --sophia-creme:#0B1E3A;
+  --sophia-encre:#F2EAD8;
+  --sophia-or:#D9B45B;
+  --sophia-or-doux:#1B3A66;
+  --sophia-gris:#B9C9D9;
+  --pres-plein:#B8860B;
+}
+
+/* ---------- Fond en strates, matière des deux images ---------- */
+body{
+  background:
+    linear-gradient(174deg, rgba(255,255,255,.05) 0 10%, transparent 10% 26%, rgba(0,0,0,.14) 26% 40%, transparent 40% 60%, rgba(0,0,0,.18) 60% 76%, transparent 76%),
+    linear-gradient(163deg, #10294D 0%, #0B1E3A 46%, #081A2C 82%, #050F1C 100%);
+  color:var(--texte);
+}
+:root:not([data-theme="sombre"]) body{
+  background:
+    radial-gradient(920px 620px at 84% 4%, rgba(184,134,11,.10), transparent 62%),
+    linear-gradient(174deg, rgba(110,82,0,.05) 0 12%, transparent 12% 30%, rgba(110,82,0,.07) 30% 46%, transparent 46% 64%, rgba(110,82,0,.05) 64% 80%, transparent 80%),
+    linear-gradient(163deg, #FAF6ED 0%, #F4EDDC 58%, #F1EAD8 100%);
+  color:var(--texte);
+}
+
+/* ---------- Typographie d'apparat ---------- */
+h1,h2,h3{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;color:var(--encre);}
+body{color:var(--texte);}
+a{color:var(--or);}
+html[data-theme="sombre"] a{color:var(--or-clair);}
+.etiquette{color:var(--or);}
+
+/* ---------- Bandeau d'en-tête pleine largeur ---------- */
+body > header, main > header{
+  background:var(--carte);
+  border:1px solid var(--or-decor);
+  border-radius:8px;
+  box-shadow:0 14px 34px var(--ombre), inset 0 0 0 4px var(--carte), inset 0 0 0 5px var(--or-decor);
+  padding:1.7rem 1.9rem;
+  margin:1.2rem auto;
+  max-width:1080px;
+}
+header.hero{
+  background:linear-gradient(163deg, var(--carte), var(--carte2));
+  border:1px solid var(--or-decor);border-radius:8px;
+  box-shadow:0 14px 34px var(--ombre), inset 0 0 0 4px var(--carte), inset 0 0 0 5px var(--or-decor);
+}
+
+/* ---------- Le portrait dans son cadre ovale doré ---------- */
+.avatar-wrap img, header img, .bloc img{
+  border:3px solid var(--pres-plein);
+  box-shadow:0 0 0 2px var(--carte), 0 0 0 4px var(--or-decor), 0 14px 34px var(--ombre);
+}
+.avatar-wrap::before{border-top-color:var(--or-decor);border-right-color:var(--or-decor);}
+.avatar-wrap::after{border-color:rgba(184,134,11,.45);}
+
+/* ---------- Cartes à double filet d'or, coins ornés ---------- */
+main > section, main > section.bloc, section.bloc{
+  background:var(--carte);
+  border:1px solid var(--or-decor);
+  border-radius:8px;
+  box-shadow:0 10px 26px var(--ombre), inset 0 0 0 4px var(--carte), inset 0 0 0 5px var(--ligne);
+  padding:1.6rem 1.8rem;
+  margin:1.1rem auto;
+}
+.carte{
+  background:linear-gradient(160deg, var(--carte), var(--carte2));
+  border:1px solid var(--or-decor);
+  border-radius:8px;
+  box-shadow:0 10px 26px var(--ombre), inset 0 0 0 4px var(--carte), inset 0 0 0 5px var(--ligne);
+}
+main > section h2, section.bloc h2{border-top:none;padding-top:0;}
+article{
+  background:var(--carte);border:1px solid var(--ligne);border-radius:8px;
+  box-shadow:inset 0 0 0 4px var(--carte), inset 0 0 0 5px var(--ligne);
+}
+
+/* ---------- Frise verticale à maillons de chaîne ---------- */
+.evo-frise{border-left:2px dotted var(--or-decor);padding-left:1.3rem;}
+.evo-frise li::before{
+  background:var(--carte);border:2px solid var(--pres-plein);
+  width:10px;height:10px;left:calc(-1.3rem - 7px);
+  box-shadow:0 0 10px rgba(184,134,11,.45);
+}
+.etape{border-left:2px dotted var(--or-decor);padding-left:1.2rem;margin-left:.4rem;}
+.etape .date{color:var(--or);font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;}
+
+/* ---------- Panneaux latéraux et navigation ---------- */
+aside, aside.rail-arbre{
+  background:var(--carte);
+  border:1px solid var(--or-decor);
+  border-radius:8px;
+  box-shadow:0 12px 30px var(--ombre), inset 0 0 0 4px var(--carte), inset 0 0 0 5px var(--ligne);
+}
+.barre{background:var(--barre);border-bottom:1px solid var(--ligne);}
+nav.onglets button, nav.onglets a.porte-lien{
+  border:1px solid var(--or-decor);border-radius:999px;background:var(--carte);color:var(--encre);
+}
+nav.onglets button.actif{
+  background:var(--pres-plein);color:#132A47;border-color:var(--pres-plein);
+}
+nav.nav-refonte{background:var(--barre);border-bottom:1px solid var(--ligne);}
+.bande-ancrage{background:var(--fond2);color:var(--texte-doux);border-bottom:1px solid var(--ligne);}
+
+/* ---------- Boutons, champs, code ---------- */
+button.action, .v12-cta{
+  background:var(--pres-plein);color:#132A47;
+  border:1px solid var(--pres-plein);border-radius:999px;
+  box-shadow:0 12px 30px rgba(138,100,20,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+html[data-theme="sombre"] button.action, html[data-theme="sombre"] .v12-cta{color:#0B1E3A;}
+button.secondaire{border:1px solid var(--or-decor);border-radius:999px;color:var(--encre);background:transparent;}
+textarea, input[type="text"]{
+  background:var(--puit);color:var(--texte);border:1px solid var(--ligne);border-radius:10px;
+}
+code{background:var(--puit);color:var(--encre);}
+hr{border:none;border-top:1px solid var(--ligne);}
+details summary{color:var(--or);}
+.entree-registre{border-left:3px solid var(--or-decor);}
+
+@media (max-width:760px){
+  body > header, main > header{margin:1rem .8rem;padding:1.3rem 1.1rem;}
+  main > section, main > section.bloc, section.bloc{margin:.9rem .8rem;padding:1.3rem 1.1rem;}
+}
+
+html[data-theme="sombre"] .bande-ancrage{color:var(--texte-doux);}
+html[data-theme="sombre"] .bande-ancrage strong{color:var(--encre);}

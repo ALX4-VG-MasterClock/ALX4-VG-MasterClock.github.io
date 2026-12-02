@@ -1,0 +1,198 @@
+/* =====================================================================
+   FAMILLE « MES CHOIX » — lot C, version-images v12 (1er décembre 2026)
+   Composition reproduite des images approuvées mes-choix-clair.png /
+   mes-choix-sombre.png : fond papier en strates (crème chaud en clair,
+   marine profond en sombre), grande carte d'en-tête pleine largeur,
+   cartes empilées à bordure d'or fine et coins généreusement arrondis,
+   contrôles dorés (cases, pastilles, bascules), panneau latéral haut
+   avec barres dorées et gros bouton plein or en pilule.
+   Feuille posée APRÈS toutes les autres : elle ne retire aucun texte,
+   elle impose jetons, typographie d'apparat et composition du haut de
+   page sur la structure existante de la v11.
+   ===================================================================== */
+
+/* ---------- Jetons du lot C ---------- */
+:root{
+  --font-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --serif:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  /* mode clair (défaut v11 : pas d'attribut data-theme) */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --puit:#F1EAD8;
+  --puit2:#FFFCF4;
+  --barre:rgba(250,246,237,.94);
+  --noeud:#FFFCF4;
+  --face:#F1EAD8;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or-clair:#A8842C;
+  --or-decor:#A8842C;
+  --ligne:#D8CDB4;
+  --ligne-douce:rgba(38,52,74,.14);
+  --ombre:rgba(110,82,0,.16);
+  --encre-sur-or:#132A47;
+  --sophia-creme:#FAF6ED;
+  --sophia-encre:#132A47;
+  --sophia-or:#B8860B;
+  --sophia-or-doux:#E8DCC0;
+  --sophia-gris:#4C5D74;
+  --choix-plein:#B8860B;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --puit:#081A2C;
+  --puit2:#10264A;
+  --barre:rgba(8,26,44,.92);
+  --noeud:#10264A;
+  --face:#0D2142;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --ligne:#47608A;
+  --ligne-douce:rgba(242,234,216,.16);
+  --ombre:rgba(0,0,0,.45);
+  --encre-sur-or:#0B1E3A;
+  --sophia-creme:#0B1E3A;
+  --sophia-encre:#F2EAD8;
+  --sophia-or:#D9B45B;
+  --sophia-or-doux:#1B3A66;
+  --sophia-gris:#B9C9D9;
+  --choix-plein:#B8860B;
+}
+
+/* ---------- Fond en strates, matière des deux images ---------- */
+body{
+  background:
+    linear-gradient(174deg, rgba(255,255,255,.05) 0 10%, transparent 10% 26%, rgba(0,0,0,.14) 26% 40%, transparent 40% 60%, rgba(0,0,0,.18) 60% 76%, transparent 76%),
+    linear-gradient(163deg, #10294D 0%, #0B1E3A 46%, #081A2C 82%, #050F1C 100%);
+  color:var(--texte);
+}
+:root:not([data-theme="sombre"]) body{
+  background:
+    radial-gradient(920px 620px at 84% 4%, rgba(184,134,11,.12), transparent 62%),
+    linear-gradient(174deg, rgba(110,82,0,.05) 0 12%, transparent 12% 30%, rgba(110,82,0,.07) 30% 46%, transparent 46% 64%, rgba(110,82,0,.05) 64% 80%, transparent 80%),
+    linear-gradient(163deg, #FAF6ED 0%, #F4EDDC 58%, #F1EAD8 100%);
+  color:var(--texte);
+}
+
+/* ---------- Typographie d'apparat ---------- */
+h1,h2,h3{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;color:var(--encre);}
+body{color:var(--texte);}
+a{color:var(--or);}
+html[data-theme="sombre"] a{color:var(--or-clair);}
+
+/* ---------- Haut de page : la grande carte pleine largeur ---------- */
+/* Spirale-chaîne d'or décorative, sans texte, dans le coin du bandeau
+   comme sur les deux images du lot (pseudo-élément, aucun mot ajouté). */
+header{position:relative;}
+header::after{
+  content:"";position:absolute;top:.4rem;right:.6rem;width:74px;height:74px;border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%, transparent 0 7px, rgba(184,134,11,.55) 7px 8.5px, transparent 8.5px 15px);
+  -webkit-mask:conic-gradient(from 0deg, #000 0 300deg, transparent 300deg 360deg);
+          mask:conic-gradient(from 0deg, #000 0 300deg, transparent 300deg 360deg);
+  opacity:.5;pointer-events:none;
+}
+body > header, main > header{
+  background:var(--carte);
+  border:1px solid var(--or-decor);
+  border-radius:20px;
+  box-shadow:0 14px 34px var(--ombre);
+  padding:1.6rem 1.8rem;
+  margin:1.2rem auto;
+  max-width:1080px;
+}
+header.hero{background:transparent;border:none;box-shadow:none;}
+
+/* ---------- Cartes empilées à bordure d'or (colonne principale) ----- */
+main > section, main > section.bloc, section.bloc{
+  background:var(--carte);
+  border:1px solid var(--or-decor);
+  border-radius:18px;
+  box-shadow:0 10px 26px var(--ombre);
+  padding:1.5rem 1.7rem;
+  margin:1.1rem auto;
+}
+.carte{
+  background:linear-gradient(160deg, var(--carte), var(--carte2));
+  border:1px solid var(--or-decor);
+  border-radius:18px;
+  box-shadow:0 10px 26px var(--ombre);
+}
+main > section h2, section.bloc h2{border-top:none;padding-top:0;}
+
+/* ---------- Panneau latéral haut (la colonne de droite de l'image) - */
+aside, aside.rail-arbre{
+  background:var(--carte);
+  border:1px solid var(--or-decor);
+  border-radius:18px;
+  box-shadow:0 12px 30px var(--ombre);
+}
+progress, meter{accent-color:var(--choix-plein);}
+progress{height:.9rem;}
+progress::-webkit-progress-bar{background:var(--puit);border:1px solid var(--ligne);border-radius:999px;}
+progress::-webkit-progress-value{background:var(--choix-plein);border-radius:999px;}
+progress::-moz-progress-bar{background:var(--choix-plein);border-radius:999px;}
+
+/* ---------- Contrôles dorés : cases, pastilles, bascules ------------ */
+input[type="checkbox"], input[type="radio"]{
+  accent-color:var(--choix-plein);
+  width:1.15rem;height:1.15rem;cursor:pointer;
+}
+.option-choix{border-top:1px solid var(--ligne);}
+.option-entete{color:var(--encre);}
+
+/* ---------- Boutons : pilules, action pleine or --------------------- */
+body .points-depart button, body .actions-profil button{
+  border:1px solid var(--or-decor);border-radius:999px;
+  background:var(--carte);color:var(--encre);font-weight:600;
+}
+.points-depart button:hover, .actions-profil button:hover{background:var(--sophia-or-doux);}
+button.action, .v12-cta{
+  background:var(--choix-plein);color:#132A47;
+  border:1px solid var(--choix-plein);border-radius:999px;
+  box-shadow:0 12px 30px rgba(138,100,20,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+html[data-theme="sombre"] button.action, html[data-theme="sombre"] .v12-cta{color:#0B1E3A;}
+button.secondaire{border:1px solid var(--or-decor);border-radius:999px;color:var(--encre);background:transparent;}
+
+/* ---------- Reçus, champs, code : les puits du papier --------------- */
+#recu-profil, #verification-resultat{
+  background:var(--puit);border:1px solid var(--ligne);border-radius:14px;color:var(--texte);
+}
+textarea, input[type="text"], #verification-texte{
+  background:var(--puit);color:var(--texte);border:1px solid var(--ligne);border-radius:12px;
+}
+code{background:var(--puit);color:var(--encre);}
+hr{border:none;border-top:1px solid var(--ligne);}
+
+/* ---------- Navigation et bande d'ancrage --------------------------- */
+.barre{background:var(--barre);border-bottom:1px solid var(--ligne);}
+nav.onglets button, nav.onglets a.porte-lien{
+  border:1px solid var(--or-decor);border-radius:999px;background:var(--carte);color:var(--encre);
+}
+nav.onglets button.actif{
+  background:var(--choix-plein);color:#132A47;border-color:var(--choix-plein);
+}
+nav.nav-refonte{background:var(--barre);border-bottom:1px solid var(--ligne);}
+.bande-ancrage{background:var(--fond2);color:var(--texte-doux);border-bottom:1px solid var(--ligne);}
+
+@media (max-width:760px){
+  body > header, main > header{margin:1rem .8rem;padding:1.2rem 1.1rem;}
+  main > section, main > section.bloc, section.bloc{margin:.9rem .8rem;padding:1.2rem 1.1rem;}
+  header::after{width:52px;height:52px;}
+}
+
+html[data-theme="sombre"] .bande-ancrage{color:var(--texte-doux);}
+html[data-theme="sombre"] .bande-ancrage strong{color:var(--encre);}

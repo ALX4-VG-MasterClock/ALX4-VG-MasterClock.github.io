@@ -1,0 +1,125 @@
+/* =====================================================================
+   ACCUEIL — DIRECTION 3 (version-images, chantier, 30 novembre 2026)
+   Couche posée APRÈS visage-images-v13.css. Elle ne retire RIEN de la
+   v11 : elle impose les jetons, la typographie et la composition du
+   diptyque approuvé (direction 3 élaborée) au haut de page existant.
+   Choix de matière, nommé : la spirale-chaîne d'or du héros est celle
+   de l'art hero13 (les écrans du diptyque approuvé, recadrés), déjà en
+   place dans la v11 — la spirale SVG v11 reste retirée du héros (règle
+   v12), la poussière d'or SVG demeure en appoint animé.
+   ===================================================================== */
+
+/* ---------- Jetons direction 3 ---------- */
+:root{
+  --d3-apparat:"Bodoni Moda V11",Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --d3-texte:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-apparat:var(--d3-apparat);
+  --font-texte:var(--d3-texte);
+  --serif:var(--d3-apparat);
+  /* mode clair (défaut v11 : pas d'attribut data-theme) */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#A8842C;
+  --or2:#8A6414;
+  --or-clair:#C9A227;
+  --or-decor:#A8842C;
+  --encre-sur-or:#132A47;
+  --d3-cta-fond:#B8860B;
+  --d3-cta-encre:#132A47;
+  --d3-hero-fond:#FAF6ED;
+}
+html[data-theme="sombre"]{
+  --fond:#081A2C;
+  --fond2:#0B1E3A;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --encre-sur-or:#0B1E3A;
+  --d3-hero-fond:#0B1E3A;
+}
+
+/* ---------- Typographie : apparat pour les titres, texte courant ---- */
+body{font-family:var(--d3-texte);}
+h1,h2,h3{font-family:var(--d3-apparat);}
+
+/* ---------- Le héros : plein écran, composition du diptyque -------- */
+/* Fond de repli en strates : si l'art hero13 ne charge pas, le héros
+   garde la matière de l'image — strates marine profondes (sombre) /
+   crème chaud (clair). L'art, quand il est là, porte les vraies
+   strates photographiées de l'écran approuvé. */
+body > section.visage-hero{
+  background:
+    linear-gradient(172deg, rgba(255,255,255,.05) 0 12%, transparent 12% 30%, rgba(0,0,0,.16) 30% 44%, transparent 44% 63%, rgba(0,0,0,.22) 63% 78%, transparent 78%),
+    linear-gradient(163deg, #10294D 0%, #0B1E3A 46%, #081A2C 78%, #050F1C 100%);
+}
+:root:not([data-theme="sombre"]) body > section.visage-hero{
+  background:
+    radial-gradient(920px 620px at 80% 26%, rgba(184,134,11,.10), transparent 62%),
+    linear-gradient(163deg, #FAF6ED 0%, #F4EDDC 58%, #F1EAD8 100%);
+}
+/* La spirale de l'art : cadrée haut-droite comme sur les deux écrans */
+.visage-hero .v12-art-img{object-position:74% 50%;}
+@media (max-width:719px){
+  .visage-hero .v12-art-img{object-position:50% 30%;}
+}
+
+/* Titre du héros : le titre réel de la v11, à l'échelle de l'image */
+.visage-hero .visage-maxime{
+  font-family:var(--d3-apparat);
+  font-size:clamp(2.9rem,6.4vw,5.6rem);
+  line-height:1.03;
+}
+/* Sous-texte réel v11, à la place du sous-texte de l'image */
+.visage-hero .phi-compteur-detail{
+  font-family:var(--d3-texte);
+  font-size:1.14rem;
+  max-width:29em;
+}
+
+/* Bouton CTA : contour or sur fond marine (sombre) / plein or (clair),
+   comme les deux écrans du diptyque. Le libellé reste celui de la v11. */
+:root:not([data-theme="sombre"]) .v12-cta{
+  background:#B8860B;
+  color:#132A47;
+  border:1px solid #B8860B;
+  box-shadow:0 12px 30px rgba(138,100,20,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+html[data-theme="sombre"] .v12-cta{
+  background:rgba(5,14,25,.42);
+  color:#F2EAD8;
+  border:1px solid #D9B45B;
+  box-shadow:0 10px 30px rgba(0,0,0,.45), 0 0 22px rgba(217,180,91,.22);
+}
+
+/* Ligne de pied du héros : la ligne d'ancrage réelle de la v11,
+   centrée au bas du premier écran, comme la ligne de pied de l'image */
+.visage-hero .phi-ancrage{
+  border-top:1px solid rgba(184,134,11,.35);
+  width:min(680px,88%);
+  padding:14px 10px 4px;
+}
+html[data-theme="sombre"] .visage-hero .phi-ancrage{
+  border-top-color:rgba(217,180,91,.40);
+}
+
+/* Navigation posée : lettrage SoPHIa à gauche, liens réels à droite —
+   le voile de tête épouse le fond de chaque mode */
+.v12-nav{background:linear-gradient(180deg, rgba(250,246,237,.72) 0%, rgba(250,246,237,0) 100%);}
+html[data-theme="sombre"] .v12-nav{background:linear-gradient(180deg, rgba(8,26,44,.66) 0%, rgba(8,26,44,0) 100%);}
+
+/* La suite du héros et les cartes prennent les jetons des deux modes */
+.v13-suite{background:linear-gradient(180deg,#0B1E3A 0%,#081A2C 40%);}
+:root:not([data-theme="sombre"]) .v13-suite{background:linear-gradient(180deg,#F1EAD8 0%,#FAF6ED 40%);}

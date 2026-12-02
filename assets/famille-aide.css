@@ -1,0 +1,133 @@
+/* =====================================================================
+   FAMILLE AIDE ET NAVIGATION — lot E (version-images v12, 1er décembre 2026)
+   Pages : contact, ecrire, recherche, glossaire, faq.
+   Composition imposée par les images approuvées aide-clair / aide-sombre :
+   fond crème chaud (clair) / strates marine profondes (sombre), barre de
+   recherche dorée en haut de page, cartes empilées à bordure fine d'or
+   (accordéons à chevron pour la foire aux questions), carte-courriel en
+   bas de pile. Cette feuille ne retire rien : elle accorde la structure
+   existante aux jetons et à la composition du lot.
+   ===================================================================== */
+
+/* ---------- Jetons du lot E ---------- */
+:root:not([data-theme="sombre"]){
+  --fond:#FAF6ED;--fond2:#F1EAD8;--carte:#FFFCF4;--carte2:#F7F0DE;
+  --puit:#F1EAD8;--puit2:#F6EFDD;--barre:rgba(250,246,237,.93);
+  --noeud:#FFFCF4;--face:#F1EAD8;
+  --encre:#132A47;--encre-foncee:#0D1F36;--texte:#26344A;--texte-doux:#4C5D74;
+  --or:#6E5200;--or-clair:#A8842C;--or-decor:#A8842C;
+  --ligne:#D8CDB4;--filet-fort:#8A7B58;--encre-sur-or:#FFFFFF;
+  --ombre:rgba(60,45,10,.10);--ligne-douce:rgba(19,42,71,.14);
+  --font-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --serif:var(--font-apparat);
+  --sophia-creme:#FAF6ED;--sophia-encre:#132A47;--sophia-or:#A8842C;
+  --sophia-or-doux:#E8DCC0;--sophia-gris:#4C5D74;
+  --rv-papier:#FAF6ED;--rv-encre:#132A47;
+  --fa-plein:#B8860B;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;--fond2:#081A2C;--carte:#10264A;--carte2:#0D2142;
+  --puit:#081A2C;--puit2:#0D2142;--barre:rgba(8,26,44,.93);
+  --noeud:#10264A;--face:#0D2142;
+  --encre:#F2EAD8;--encre-foncee:#FDFBF4;--texte:#EDE6D4;--texte-doux:#B9C9D9;
+  --or:#D9B45B;--or-clair:#D9B45B;--or-decor:#D9B45B;
+  --ligne:#33507E;--filet-fort:#D9B45B;--encre-sur-or:#0B1E3A;
+  --ombre:rgba(0,0,0,.5);--ligne-douce:rgba(242,234,216,.16);
+  --font-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --serif:var(--font-apparat);
+  --sophia-creme:#0B1E3A;--sophia-encre:#F2EAD8;--sophia-or:#D9B45B;
+  --sophia-or-doux:#33507E;--sophia-gris:#B9C9D9;
+  --rv-papier:#0B1E3A;--rv-encre:#F2EAD8;
+  --fa-plein:#B8860B;
+  color-scheme:dark;
+}
+
+/* ---------- Fond : crème chaud / strates marine (les deux images) ---------- */
+body{background-color:var(--fond);}
+/* La couleur du corps, en spécificité renforcée : elle prime le bloc de
+   style tardif de la v11 (body{color:#111}) qui rendait le texte hérité
+   noir sur fond sombre. */
+:root:not([data-theme="sombre"]) body{color:var(--texte);}
+html[data-theme="sombre"] body{color:var(--texte);}
+/* Pilules de navigation et marque : encre marine lisible sur le plein
+   crème des pilules, encre crème sur le fond sombre pour la marque. */
+html[data-theme="sombre"] nav.onglets button,html[data-theme="sombre"] .onglets button{color:#132A47;}
+html[data-theme="sombre"] .barre .marque{color:var(--encre);}
+:root:not([data-theme="sombre"]) body{
+  background-image:
+    radial-gradient(920px 620px at 82% -4%, rgba(184,134,11,.10), transparent 62%),
+    linear-gradient(172deg, #FAF6ED 0%, #F7F1E1 55%, #F1EAD8 100%);
+}
+html[data-theme="sombre"] body{
+  background-image:
+    linear-gradient(172deg, rgba(255,255,255,.05) 0 10%, transparent 10% 28%, rgba(0,0,0,.18) 28% 42%, transparent 42% 61%, rgba(0,0,0,.24) 61% 76%, transparent 76%),
+    linear-gradient(163deg, #10294D 0%, #0B1E3A 46%, #081A2C 78%, #050F1C 100%);
+  background-attachment:fixed;
+}
+
+/* ---------- Typographie d'apparat ---------- */
+h1,h2,h3{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;color:var(--encre);}
+a{color:var(--or);}
+html[data-theme="sombre"] a{color:var(--or-clair);}
+
+/* ---------- Barre de recherche en haut de page (premier élément des images) ---------- */
+input[type="search"],#rech-q,#menu-recherche{
+  border:1px solid var(--or-decor);border-radius:12px;
+  background:var(--carte);color:var(--texte);
+  padding:1rem 1.25rem;font-size:1.06rem;
+  box-shadow:0 10px 26px var(--ombre);
+}
+#rech-q{width:100%;}
+input[type="search"]:focus,#rech-q:focus{outline:2px solid var(--or-decor);outline-offset:2px;}
+main input[type="text"],main textarea,main select{
+  border:1px solid var(--ligne);border-radius:10px;
+  background:var(--carte);color:var(--texte);padding:.6rem .8rem;
+}
+
+/* ---------- Cartes empilées à bordure fine d'or ---------- */
+.carte,.coffre-entree,.pouls-tuile{
+  background:var(--carte);border:1px solid var(--ligne);border-radius:14px;
+  box-shadow:0 8px 22px var(--ombre);
+}
+section.bloc .carte{margin-top:1rem;}
+.etiquette{border-color:var(--or-decor);color:var(--encre);}
+.entete-sec .num{color:var(--or-clair);font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;}
+
+/* ---------- Accordéons : la pile de barres à chevron de l'image ---------- */
+details.faq-item{
+  background:var(--carte);border:1px solid var(--ligne);border-radius:14px;
+  padding:1rem 1.2rem;margin:0 0 1rem;box-shadow:0 8px 22px var(--ombre);
+}
+details.faq-item>summary{
+  font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  font-size:1.18rem;color:var(--encre);cursor:pointer;list-style:none;
+  position:relative;padding-right:2.6rem;
+}
+details.faq-item>summary::-webkit-details-marker{display:none;}
+details.faq-item>summary::after{
+  content:"";position:absolute;right:.5rem;top:50%;width:.62rem;height:.62rem;
+  border-right:2px solid var(--or-decor);border-bottom:2px solid var(--or-decor);
+  transform:translateY(-70%) rotate(45deg);
+}
+details.faq-item[open]>summary::after{transform:translateY(-30%) rotate(225deg);}
+
+/* ---------- Pages autonomes du lot : colonne et panneau de définitions ---------- */
+main:not(:has(.panneau)){max-width:52em;margin-left:auto;margin-right:auto;}
+main dl{
+  background:var(--carte);border:1px solid var(--ligne);border-radius:14px;
+  padding:1.4rem 1.8rem;box-shadow:0 8px 22px var(--ombre);
+}
+main dt{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;color:var(--encre);}
+code{background:var(--puit);color:var(--encre);}
+
+/* ---------- Barre uniforme et bande d'ancrage des pages autonomes ---------- */
+.nav-refonte{background:var(--carte);border-bottom:2px solid var(--or-decor);}
+.nav-refonte .nav-marque{color:var(--encre);}
+.bande-ancrage{background:var(--carte2);border-top:3px solid var(--encre);border-bottom:1px solid var(--ligne);color:var(--encre);}
+.signature-refonte{border-top:1px solid var(--ligne);color:var(--texte-doux);}
+
+/* ---------- Boutons : plein or (le bas de pile des images) ---------- */
+html[data-theme="sombre"] button.action{
+  background:#B8860B;color:#0B1E3A;border-color:#B8860B;
+}
+button.action{border-radius:10px;}

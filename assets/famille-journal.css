@@ -1,0 +1,197 @@
+/* =====================================================================
+   FAMILLE JOURNAL — version-images v12 (chantier, 1er décembre 2026)
+   Couche posée APRÈS toutes les feuilles v11 des pages du Journal.
+   Elle ne retire RIEN : elle impose les jetons, la typographie
+   d'apparat et la composition des images approuvées du lot J :
+   - une (journal.html) : couverture de magazine — manchette serif
+     centrée, filet double or, colonnes séparées par filets fins,
+     cartes encadrées d'or (journal-une-claire / journal-une-mobile) ;
+   - article (articles.html) : colonne de lecture centrée, cartes
+     encadrées, lecteur audio en pilule bordée d'or (journal-article) ;
+   - édition (edition.html, edition-2026-11-*) : une du jour —
+     sommaire numéroté à filets, panneau scellé bordé d'or
+     (journal-edition) ;
+   - archive (articles / éditions datées) : grille régulière de
+     cartes-sceaux à liseré or (journal-archive) ;
+   - récolte : panneaux latéraux de fiches empilées (journal-recolte-v2) ;
+   - dimanche : rangées horizontales chaînées, médaillon phi au pied
+     (journal-dimanche-v2).
+   Aucune ressource externe : polices système serif uniquement.
+   ===================================================================== */
+
+/* ---------- Jetons ---------- */
+:root{
+  --j-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --j-texte:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-apparat:var(--j-apparat);
+  --font-texte:var(--j-texte);
+  --serif:var(--j-apparat);
+  /* clair (défaut v11 : pas d'attribut data-theme) */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or2:#A8842C;
+  --or-clair:#A8842C;
+  --or-decor:#A8842C;
+  --or-plein:#B8860B;
+  --ligne:#D8CDB4;
+  --encre-sur-or:#132A47;
+  /* jetons des éditions datées (leur style interne les consomme) */
+  --texte-interne:#26344A;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --or-plein:#B8860B;
+  --ligne:#3A4E74;
+  --encre-sur-or:#0B1E3A;
+}
+
+/* ---------- Base : le papier du journal ---------- */
+body{
+  font-family:var(--j-texte);
+  background:
+    radial-gradient(1100px 520px at 50% -8%, rgba(184,134,11,.10), transparent 60%),
+    linear-gradient(180deg, var(--fond) 0%, var(--fond2) 100%);
+  color:var(--texte);
+}
+html[data-theme="sombre"] body{
+  background:
+    radial-gradient(1100px 520px at 50% -8%, rgba(217,180,91,.12), transparent 60%),
+    linear-gradient(180deg, #0B1E3A 0%, #081A2C 100%);
+}
+
+/* ---------- Manchette : couverture de magazine ---------- */
+h1,h2,h3{font-family:var(--j-apparat);color:var(--encre);}
+main h1{
+  text-align:center;
+  font-weight:600;
+  letter-spacing:.01em;
+  line-height:1.08;
+  padding-bottom:.35em;
+  border-bottom:3px double var(--or2);
+}
+main h2{
+  letter-spacing:.02em;
+  border-bottom:1px solid var(--ligne);
+  padding-bottom:.3em;
+}
+main h2::after{
+  content:"";display:block;width:64px;height:2px;
+  background:var(--or-plein);margin-top:.3em;
+}
+.lead{font-size:1.08rem;line-height:1.65;color:var(--texte);}
+.etiquette{
+  font-family:var(--j-apparat);
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--or);
+}
+
+/* ---------- Cartes : encadré d'or fin, coins d'apparat ---------- */
+.carte,.card,.article-carte,section.bloc{
+  background:var(--carte);
+  border:1px solid var(--or2);
+  outline:1px solid var(--ligne);
+  outline-offset:3px;
+  border-radius:6px;
+  box-shadow:0 10px 28px rgba(19,42,71,.10);
+}
+html[data-theme="sombre"] .carte,
+html[data-theme="sombre"] .card,
+html[data-theme="sombre"] .article-carte,
+html[data-theme="sombre"] section.bloc{
+  box-shadow:0 10px 28px rgba(0,0,0,.35);
+}
+.carte a,.card a,.article-carte a{color:var(--encre);}
+.carte a:hover,.card a:hover,.article-carte a:hover{color:var(--or);}
+
+/* ---------- La une : colonnes séparées par filets fins ---------- */
+main .grid, main .grille{
+  gap:1.4rem;
+}
+@media (min-width:900px){
+  main .article-carte + .article-carte{border-left:1px solid var(--ligne);}
+}
+
+/* ---------- Article : colonne de lecture ---------- */
+.article-carte p, .card p{line-height:1.7;}
+audio{
+  width:100%;
+  border:1px solid var(--or2);
+  border-radius:999px;
+  background:var(--carte);
+  padding:.25rem .5rem;
+}
+
+/* ---------- Édition du jour : sommaire à filets ---------- */
+main ol, main ul{line-height:1.65;}
+main li{
+  border-bottom:1px solid var(--ligne);
+  padding:.35em 0;
+}
+main li::marker{color:var(--or);font-family:var(--j-apparat);}
+
+/* Éditions datées : hero = une du jour, grid = archive régulière */
+.hero{
+  background:linear-gradient(145deg, var(--carte), var(--carte2)) !important;
+  border:1px solid var(--or2) !important;
+  outline:1px solid var(--ligne);outline-offset:3px;
+  text-align:center;
+}
+.hero .intro{margin-left:auto;margin-right:auto;}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:1.1rem;
+}
+.pill{
+  border:1px solid var(--or2) !important;
+  border-radius:999px;
+  color:var(--or) !important;
+  font-family:var(--j-apparat);letter-spacing:.06em;
+}
+.phi{
+  border:2px solid var(--or-plein) !important;
+  color:var(--or) !important;
+  font-family:var(--j-apparat) !important;
+  background:var(--carte) !important;
+}
+.date{color:var(--or);font-family:var(--j-apparat);letter-spacing:.05em;}
+.kicker{color:var(--or);font-family:var(--j-apparat);}
+
+/* ---------- Balado : pilule d'écoute bordée d'or ---------- */
+main audio{
+  border:1px solid var(--or2);
+  border-radius:999px;
+  background:var(--carte);
+  box-shadow:0 6px 18px rgba(19,42,71,.12);
+}
+
+/* ---------- Pied : filet double et sceau ---------- */
+footer{
+  border-top:3px double var(--or2);
+  margin-top:3rem;
+}
+
+/* ---------- Mobile : la une en une colonne (image mobile) ---------- */
+@media (max-width:719px){
+  main h1{font-size:2rem;}
+  .grid{grid-template-columns:1fr;}
+  .carte,.card,.article-carte,section.bloc{outline-offset:2px;}
+}

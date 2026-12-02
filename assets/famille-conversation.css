@@ -1,0 +1,235 @@
+/* =====================================================================
+   FAMILLE CONVERSATION (le reste) — version-images v12 (1er déc. 2026)
+   Pages : cerveau.html, chambre-du-cerveau.html, instance.html.
+   Cohérente avec conversation.html DÉJÀ intégrée à cet assemblage :
+   mêmes jetons qu'elle (relus dans sa feuille interne), même matière —
+   fond cristallin hero13 (clair) / fond13-conversation (sombre) en
+   couche fixe atténuée, halo d'or, spirale-chaîne d'or centrée en
+   tête, panneaux vitrés à filet d'or, bulles et pilules bordées d'or.
+   Les images de fond sont les assets LOCAUX déjà présents dans ce
+   dossier (aucune référence externe, aucun ../).
+   Elle ne retire RIEN du contenu v11 : couche posée APRÈS les
+   feuilles v11, elle ne fait qu'imposer jetons et composition.
+   ===================================================================== */
+
+/* ---------- Jetons : ceux de conversation.html intégrée ---------- */
+:root{
+  --c-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --c-texte:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-apparat:var(--c-apparat);
+  --font-texte:var(--c-texte);
+  --serif:var(--c-apparat);
+  /* clair */
+  --fond:#FAF6ED;
+  --fond2:#EFE7D0;
+  --carte:#FFFCF4;
+  --carte2:#F8F1DF;
+  --fond-carte:#FFFCF4;
+  --fond-doux:#F4EEDD;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#5A5142;
+  --or:#6E5200;
+  --or2:#A8842C;
+  --or-clair:#7A5C00;
+  --or-decor:#A8842C;
+  --or-plein:#A8842C;
+  --ligne:#D8CDB4;
+  --bordure:#D8CDB4;
+  --puit:#F1EAD8;
+  --puit2:#F6EFDD;
+  --vitre:rgba(255,252,244,.78);
+  --encre-sur-or:#132A47;
+  --ombre:rgba(60,45,10,.14);
+  --fond-img:url("hero13-clair.webp");
+  --img-op:.26;
+  --sophia-creme:#FAF6ED;
+  --sophia-encre:#132A47;
+  --sophia-or:#B8860B;
+  --sophia-or-doux:#E8DCC0;
+  --sophia-gris:#5A5142;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --fond-carte:#10264A;
+  --fond-doux:#132C52;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#F2EAD8;
+  --texte-doux:#C9BFA6;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E9CD77;
+  --or-decor:#D9B45B;
+  --or-plein:#B8860B;
+  --ligne:#33507E;
+  --bordure:#33507E;
+  --puit:#0A1830;
+  --puit2:#132C52;
+  --vitre:rgba(16,38,74,.66);
+  --encre-sur-or:#0B1E3A;
+  --ombre:rgba(0,0,0,.5);
+  --fond-img:url("fond13-conversation.webp");
+  --img-op:.55;
+  --sophia-creme:#0B1E3A;
+  --sophia-encre:#F2EAD8;
+  --sophia-or:#D9B45B;
+  --sophia-or-doux:#33507E;
+  --sophia-gris:#C9BFA6;
+}
+
+/* ---------- Matière : le fond cristallin de la conversation ------- */
+/* Même recette que conversation.html intégrée : l'image en couche
+   fixe atténuée + halo radial d'or, posée en fond du body (aucun
+   risque d'empilement : c'est le fond même de la page). */
+/* Sélecteur « html body » (spécificité supérieure) : les pages portent
+   un style injecté par leur fonction « document » (body{color:#111;
+   font-family:Georgia; margin:2.2cm}, pensé pour une fenêtre
+   d'impression) qui fuit dans la page et repeint le texte en noir —
+   défaut présent dans la v11 source, mesuré à l'identique sur la
+   source. Cette règle le neutralise dans la page elle-même, aux
+   deux thèmes, sans toucher au document imprimable. */
+html body{
+  font-family:var(--c-texte);
+  color:var(--texte);
+  margin:0;
+  background-color:var(--fond);
+  background-image:
+    radial-gradient(1100px 620px at 50% -8%, rgba(217,180,91,.16), transparent 60%),
+    var(--fond-img),
+    linear-gradient(180deg, var(--fond) 0%, var(--fond2) 100%);
+  background-size:auto, cover, auto;
+  background-position:center top, center, center;
+  background-attachment:scroll, fixed, scroll;
+  background-blend-mode:normal, luminosity, normal;
+}
+:root:not([data-theme="sombre"]) body{
+  background-image:
+    radial-gradient(1100px 620px at 50% -8%, rgba(184,134,11,.10), transparent 60%),
+    var(--fond-img),
+    linear-gradient(180deg, var(--fond) 0%, var(--fond2) 100%);
+}
+
+/* ---------- Typographie d'apparat ---------- */
+h1,h2,h3,h4{font-family:var(--c-apparat);color:var(--encre);}
+.etiquette{
+  font-family:var(--c-apparat);
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--or);
+}
+.lead{line-height:1.6;}
+
+/* ---------- Barre supérieure : vitrée, filet d'or ----------------- */
+.barre{
+  background:var(--vitre);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--or2);
+}
+.barre .marque, .nav-marque{
+  font-family:var(--c-apparat);
+  color:var(--encre);
+  letter-spacing:.02em;
+}
+body > header, header{
+  text-align:center;
+  border-bottom:3px double var(--or2);
+  padding-top:1.2rem;
+}
+/* La spirale-chaîne d'or centrée, comme au-dessus du panneau de
+   conversation : anneaux concentriques d'or en CSS pur, sans texte. */
+body > header::before, header::before{
+  content:"";display:block;
+  width:92px;height:92px;margin:0 auto .9rem;
+  border-radius:50%;
+  border:2px solid var(--or-plein);
+  background:
+    repeating-radial-gradient(circle at 50% 50%,
+      transparent 0 7px, var(--or2) 7px 8px, transparent 8px 15px);
+  box-shadow:0 0 0 5px var(--carte), 0 0 0 6px var(--or2),
+             0 0 26px rgba(184,134,11,.35);
+}
+html[data-theme="sombre"] body > header::before,
+html[data-theme="sombre"] header::before{
+  box-shadow:0 0 0 5px var(--carte), 0 0 0 6px var(--or2),
+             0 0 34px rgba(217,180,91,.5);
+}
+.pa-cercle{
+  border:2px solid var(--or-plein);
+  background:
+    repeating-radial-gradient(circle at 50% 50%,
+      transparent 0 9px, rgba(168,132,44,.35) 9px 10px, transparent 10px 19px),
+    var(--carte);
+  color:var(--or);
+  box-shadow:0 0 0 4px var(--carte), 0 0 0 5px var(--or2),
+             0 0 22px rgba(184,134,11,.3);
+}
+
+/* ---------- Panneaux vitrés à filet d'or --------------------------- */
+.carte,.card,.bloc,section.bloc,.coffre-entree,.pouls-tuile,.noeud-tuile{
+  background:var(--vitre);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  border:1px solid var(--or2);
+  border-radius:12px;
+  box-shadow:0 10px 28px var(--ombre);
+}
+.rail-arbre, aside{
+  background:var(--vitre);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  border:1px solid var(--or2);
+  border-radius:12px;
+}
+.menu-entree{
+  background:var(--puit2);
+  border:1px solid var(--ligne);
+  border-radius:12px;
+}
+.menu-entree:hover{border-color:var(--or);}
+.menu-nom{color:var(--or-clair);}
+
+main h2, section h2{
+  letter-spacing:.02em;
+  border-bottom:1px solid var(--ligne);
+  padding-bottom:.3em;
+}
+main h1{line-height:1.08;font-weight:600;}
+
+/* ---------- Boutons : plein or, comme le bouton d'envoi ----------- */
+button.action, button[type="submit"]{
+  background:linear-gradient(135deg, var(--or-plein), #8f6c10);
+  color:#FFF8E1;
+  border:1px solid var(--or-plein);
+  border-radius:999px;
+  font-weight:700;
+}
+button.secondaire{
+  background:transparent;
+  border:1px solid var(--ligne);
+  border-radius:999px;
+}
+button.secondaire:hover{border-color:var(--or);}
+.pill{
+  border:1px solid var(--or2);
+  border-radius:999px;
+  color:var(--or);
+  font-family:var(--c-apparat);letter-spacing:.06em;
+}
+a{color:var(--or);}
+a:hover{color:var(--or-plein);}
+
+/* ---------- Pied : filet double ----------------------------------- */
+footer{
+  border-top:3px double var(--or2);
+  margin-top:3rem;
+}
+
+@media (max-width:719px){
+  body > header::before, header::before{width:68px;height:68px;}
+  main h1{font-size:2rem;}
+}

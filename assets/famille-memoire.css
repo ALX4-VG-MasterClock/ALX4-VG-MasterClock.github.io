@@ -1,0 +1,228 @@
+/* =====================================================================
+   FAMILLE MÉMOIRE ET MÉTHODE — version-images v12 (1er décembre 2026)
+   Lot M — images spec : memoire-sombre.png / memoire-clair.png.
+   Couche posée APRÈS toutes les feuilles v11 des 13 pages du lot.
+   Elle ne retire RIEN : elle impose les jetons, la typographie
+   d'apparat et la composition des images approuvées :
+   - matière : pierre marine profonde en strates et poussière d'or
+     (sombre) / papier crème et pierre blanche liserée de marine
+     (clair) ;
+   - le haut de page = le panneau horizontal de l'image, fermé par
+     un filet double d'or ;
+   - la matière centrale = le coquillage et la spirale-chaîne φ :
+     anneaux concentriques d'or dessinés en CSS pur (aucun texte,
+     aucun fichier), repris au médaillon φ (.pa-cercle) ;
+   - les trois arches = les cartes et panneaux, encadrés d'or fin,
+     et le panneau latéral droit de l'image = la colonne du site
+     (.rail-arbre / aside), carte pleine bordée d'or coiffée du φ.
+   Aucune ressource externe : polices système serif uniquement.
+   ===================================================================== */
+
+/* ---------- Jetons (valeurs imposées par le mandat v12) ---------- */
+:root{
+  --m-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --m-texte:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-apparat:var(--m-apparat);
+  --font-texte:var(--m-texte);
+  --serif:var(--m-apparat);
+  /* clair (défaut v11 : pas d'attribut data-theme) */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --fond-carte:#FFFCF4;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or2:#A8842C;
+  --or-clair:#A8842C;
+  --or-decor:#A8842C;
+  --or-plein:#B8860B;
+  --ligne:#D8CDB4;
+  --bordure:#D8CDB4;
+  --puit:#F1EAD8;
+  --puit2:#F6EFDD;
+  --encre-sur-or:#132A47;
+  --ombre:rgba(60,45,10,.14);
+  /* harmonisation des pages simples (theme-sophia-v8.css) */
+  --sophia-creme:#FAF6ED;
+  --sophia-encre:#132A47;
+  --sophia-or:#B8860B;
+  --sophia-or-doux:#E8DCC0;
+  --sophia-gris:#4C5D74;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --fond-carte:#10264A;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --or-plein:#B8860B;
+  --ligne:#3A4E74;
+  --bordure:#3A4E74;
+  --puit:#0A1830;
+  --puit2:#132C52;
+  --encre-sur-or:#0B1E3A;
+  --ombre:rgba(0,0,0,.5);
+  --sophia-creme:#0B1E3A;
+  --sophia-encre:#F2EAD8;
+  --sophia-or:#D9B45B;
+  --sophia-or-doux:#33507E;
+  --sophia-gris:#B9C9D9;
+}
+
+/* ---------- Matière : strates de pierre, poussière d'or ---------- */
+/* Sélecteur « html body » (spécificité supérieure) : les pages portent
+   un style injecté par leur fonction « document » (body{color:#111;
+   font-family:Georgia; margin:2.2cm}, pensé pour une fenêtre
+   d'impression) qui fuit dans la page et repeint le texte en noir —
+   défaut présent dans la v11 source, mesuré à l'identique sur la
+   source. Cette règle le neutralise dans la page elle-même, aux
+   deux thèmes, sans toucher au document imprimable. */
+html body{
+  font-family:var(--m-texte);
+  color:var(--texte);
+  margin:0;
+  background:
+    radial-gradient(900px 480px at 50% -6%, rgba(184,134,11,.12), transparent 62%),
+    repeating-linear-gradient(174deg, rgba(19,42,71,.028) 0 46px, transparent 46px 92px),
+    linear-gradient(180deg, var(--fond) 0%, var(--fond2) 100%);
+}
+html[data-theme="sombre"] body{
+  background:
+    radial-gradient(900px 480px at 50% -6%, rgba(217,180,91,.14), transparent 62%),
+    repeating-linear-gradient(174deg, rgba(242,234,216,.022) 0 46px, transparent 46px 92px),
+    linear-gradient(180deg, #0B1E3A 0%, #081A2C 100%);
+}
+
+/* ---------- Typographie d'apparat ---------- */
+h1,h2,h3,h4{font-family:var(--m-apparat);color:var(--encre);}
+.etiquette{
+  font-family:var(--m-apparat);
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--or);
+}
+.lead{line-height:1.65;}
+
+/* ---------- Haut de page : le panneau de l'image, filet double ----
+   Pages simples : <header>. Pages du routeur : la barre (.barre). */
+body > header, header{
+  text-align:center;
+  background:linear-gradient(180deg, var(--carte), var(--carte2));
+  border-bottom:3px double var(--or2);
+  padding-top:1.2rem;
+}
+/* La spirale-chaîne φ, matière centrale : anneaux d'or concentriques
+   posés au-dessus du titre, comme la spirale entre les arches. */
+body > header::before, header::before{
+  content:"";display:block;
+  width:92px;height:92px;margin:0 auto .9rem;
+  border-radius:50%;
+  border:2px solid var(--or-plein);
+  background:
+    repeating-radial-gradient(circle at 50% 50%,
+      transparent 0 7px, var(--or2) 7px 8px, transparent 8px 15px);
+  box-shadow:0 0 0 5px var(--carte), 0 0 0 6px var(--or2),
+             0 0 26px rgba(184,134,11,.35);
+}
+html[data-theme="sombre"] body > header::before,
+html[data-theme="sombre"] header::before{
+  box-shadow:0 0 0 5px var(--carte), 0 0 0 6px var(--or2),
+             0 0 34px rgba(217,180,91,.5);
+}
+.barre{
+  background:var(--carte);
+  border-bottom:3px double var(--or2);
+}
+.barre .marque, .nav-marque{
+  font-family:var(--m-apparat);
+  color:var(--encre);
+  letter-spacing:.02em;
+}
+
+/* Le médaillon φ des pages du routeur : anneaux d'or, comme l'image */
+.pa-cercle{
+  border:2px solid var(--or-plein);
+  background:
+    repeating-radial-gradient(circle at 50% 50%,
+      transparent 0 9px, rgba(168,132,44,.35) 9px 10px, transparent 10px 19px),
+    var(--carte);
+  color:var(--or);
+  box-shadow:0 0 0 4px var(--carte), 0 0 0 5px var(--or2),
+             0 0 22px rgba(184,134,11,.3);
+}
+html[data-theme="sombre"] .pa-cercle{
+  box-shadow:0 0 0 4px var(--carte), 0 0 0 5px var(--or2),
+             0 0 28px rgba(217,180,91,.45);
+}
+
+/* ---------- Les arches : cartes et panneaux encadrés d'or ---------- */
+.carte,.card,.bloc,section.bloc,.coffre-entree,.pouls-tuile,.noeud-tuile{
+  background:var(--carte);
+  border:1px solid var(--or2);
+  outline:1px solid var(--ligne);
+  outline-offset:3px;
+  border-radius:6px;
+  box-shadow:0 10px 28px var(--ombre);
+}
+/* Le panneau latéral de l'image : colonne pleine, bordée d'or */
+.rail-arbre, aside{
+  background:var(--carte);
+  border:1px solid var(--or2);
+  border-radius:6px;
+  box-shadow:0 10px 28px var(--ombre);
+}
+.menu-entree{
+  background:var(--puit2);
+  border:1px solid var(--ligne);
+}
+.menu-entree:hover{border-color:var(--or);}
+.menu-nom{color:var(--or-clair);}
+
+/* Titres de section : filet d'or sous le titre, comme la manchette */
+main h2, section h2{
+  letter-spacing:.02em;
+  border-bottom:1px solid var(--ligne);
+  padding-bottom:.3em;
+}
+main h1{line-height:1.08;font-weight:600;}
+
+/* ---------- Boutons et pilules : l'or plein de l'image ---------- */
+button.action, button[type="submit"], .v12-cta{
+  background:linear-gradient(135deg, var(--or-plein), #8f6c10);
+  color:#FFF8E1;
+  border:1px solid var(--or-plein);
+  border-radius:999px;
+  font-weight:700;
+}
+.pill{
+  border:1px solid var(--or2);
+  border-radius:999px;
+  color:var(--or);
+  font-family:var(--m-apparat);letter-spacing:.06em;
+}
+a{color:var(--or);}
+a:hover{color:var(--or-plein);}
+
+/* ---------- Pied : filet double et sceau ---------- */
+footer{
+  border-top:3px double var(--or2);
+  margin-top:3rem;
+}
+
+/* ---------- Mobile : une seule arche, panneau pleine largeur ----- */
+@media (max-width:719px){
+  body > header::before, header::before{width:68px;height:68px;}
+  main h1{font-size:2rem;}
+  .carte,.card,.bloc,section.bloc,.coffre-entree{outline-offset:2px;}
+}

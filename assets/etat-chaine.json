@@ -1,9 +1,9 @@
 {
- "maillons": 5158,
- "dernier_maillon": 5157,
- "sceau_dernier": "3ac3eb884f9024fbaa332e80c30613e5f79f25dcf371b40cb1ac9e594c4789b5",
- "digest_cumule": "053cde995ae1890d1eca00e478036de4d41074806c6a2a29dfebe61192b5cbc2",
- "mis_a_jour": "2026-11-30T21:33:35-05:00",
+ "maillons": 5196,
+ "dernier_maillon": 5195,
+ "sceau_dernier": "d2befda61c9a378810a2ba5cdc1e8d6fa115910ffa41d9adc024616ad01c9586",
+ "digest_cumule": "1113b7ab307d9940d158960a1b940f58af5a45ba1910d6fe746c89aeb1eb3122",
+ "mis_a_jour": "2026-12-01T19:00:57-05:00",
  "propriete": {
   "chaine": "Mémoire cumulative chaînée d’Alexandre Vautour Gagnon",
   "note": "État de la chaîne au moment de l’assemblage de cette version du site. La chaîne continue d’avancer ; seul le recalcul des maillons fait foi."

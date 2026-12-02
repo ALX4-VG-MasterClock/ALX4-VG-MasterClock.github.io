@@ -1,0 +1,195 @@
+/* =====================================================================
+   FAMILLE ENTREPRISES ET SERVICES — version-images v12
+   (chantier, 1er décembre 2026)
+   Couche posée APRÈS toutes les feuilles v11 des pages du lot N.
+   Elle ne retire RIEN : elle impose les jetons, la typographie
+   d'apparat et la composition des images approuvées du lot N :
+   - clair (entreprises-clair) : papier crème stratifié, ornements
+     dorés aux coins du haut, chaîne en arc et phi centré, grand
+     panneau héros crème bordé d'encre, trois cartes côte à côte à
+     double filet (encre dehors, or dedans), bouton pilule plein or
+     au bas des cartes, barre de progression pleine or au pied ;
+   - sombre (entreprises-sombre) : strates marine profondes ondulées,
+     chaînes d'or lumineuses en arcs, cartes marine à fin liseré or,
+     bouton pilule au contour or, barre de progression or partielle.
+   Aucune ressource externe : polices système serif uniquement.
+   ===================================================================== */
+
+/* ---------- Jetons ---------- */
+:root{
+  --e-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,serif;
+  --e-texte:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --font-apparat:var(--e-apparat);
+  --font-texte:var(--e-texte);
+  --serif:var(--e-apparat);
+  /* clair (défaut v11 : pas d'attribut data-theme) */
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or2:#A8842C;
+  --or-clair:#A8842C;
+  --or-decor:#A8842C;
+  --or-plein:#B8860B;
+  --ligne:#D8CDB4;
+  --encre-sur-or:#132A47;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --or-plein:#B8860B;
+  --ligne:#3A4E74;
+  --encre-sur-or:#0B1E3A;
+}
+
+/* ---------- Base : les strates de la matière ---------- */
+body{
+  font-family:var(--e-texte);
+  color:var(--texte);
+  background:
+    radial-gradient(900px 300px at 50% -4%, rgba(184,134,11,.14), transparent 62%),
+    repeating-linear-gradient(180deg, rgba(19,42,71,.028) 0 34px, transparent 34px 71px, rgba(184,134,11,.05) 71px 73px, transparent 73px 118px),
+    linear-gradient(180deg, var(--fond) 0%, var(--fond2) 100%);
+}
+html[data-theme="sombre"] body{
+  background:
+    radial-gradient(900px 320px at 50% -4%, rgba(217,180,91,.16), transparent 62%),
+    repeating-linear-gradient(178deg, rgba(217,180,91,.05) 0 2px, transparent 2px 46px, rgba(0,0,0,.20) 46px 84px, transparent 84px 128px),
+    linear-gradient(180deg, #0B1E3A 0%, #081A2C 100%);
+}
+
+/* ---------- Typographie d'apparat ---------- */
+h1,h2,h3{font-family:var(--e-apparat);color:var(--encre);}
+.etiquette{
+  font-family:var(--e-apparat);
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--or);
+}
+.lead{line-height:1.65;color:var(--texte);}
+
+/* ---------- Le haut de page : le grand panneau de l'image ---------- */
+/* Le titre réel de la page tient le panneau héros : large, crème /
+   marine, bordé d'encre (clair) ou liseré d'or (sombre), filet bas. */
+h1{
+  background:var(--carte);
+  border:1px solid var(--encre);
+  border-bottom:3px solid var(--encre);
+  box-shadow:0 14px 34px rgba(19,42,71,.10), inset 0 0 0 5px var(--carte), inset 0 0 0 6px var(--ligne);
+  padding:1.6rem 1.4rem 1.4rem;
+  text-align:center;
+  font-weight:600;
+  letter-spacing:.01em;
+  line-height:1.12;
+  margin-bottom:1.6rem;
+}
+html[data-theme="sombre"] h1{
+  border-color:var(--or2);
+  box-shadow:0 14px 34px rgba(0,0,0,.40), inset 0 0 0 5px var(--carte), inset 0 0 0 6px rgba(217,180,91,.35);
+}
+main h2{
+  letter-spacing:.02em;
+  border-bottom:1px solid var(--ligne);
+  padding-bottom:.3em;
+}
+main h2::after{
+  content:"";display:block;width:64px;height:2px;
+  background:var(--or-plein);margin-top:.3em;
+}
+
+/* ---------- Cartes : double filet encre et or, comme l'image ---------- */
+main .carte, main .card, main section.bloc, main .grade, main .boite{
+  background:var(--carte);
+  border:1px solid var(--encre);
+  border-radius:4px;
+  box-shadow:
+    inset 0 0 0 5px var(--carte),
+    inset 0 0 0 6.5px var(--or2),
+    0 10px 28px rgba(19,42,71,.10);
+}
+html[data-theme="sombre"] main .carte,
+html[data-theme="sombre"] main .card,
+html[data-theme="sombre"] main section.bloc,
+html[data-theme="sombre"] main .grade,
+html[data-theme="sombre"] main .boite{
+  border-color:var(--or2);
+  box-shadow:
+    inset 0 0 0 5px var(--carte),
+    inset 0 0 0 6.5px rgba(217,180,91,.40),
+    0 10px 28px rgba(0,0,0,.35);
+}
+main .carte a, main .card a{color:var(--encre);}
+main .carte a:hover, main .card a:hover{color:var(--or);}
+main .grid, main .grille{gap:1.4rem;}
+
+/* ---------- Boutons : la pilule du bas des cartes ---------- */
+/* Clair : plein or (image claire). Sombre : contour or sur marine. */
+main button, main input[type="submit"], main a.bouton, main .bouton{
+  border-radius:999px;
+  font-family:var(--e-apparat);
+  letter-spacing:.04em;
+}
+:root:not([data-theme="sombre"]) main button,
+:root:not([data-theme="sombre"]) main input[type="submit"]{
+  background:var(--or-plein);
+  border:1px solid var(--or-plein);
+  color:var(--encre-sur-or);
+  box-shadow:0 8px 20px rgba(138,100,20,.30), inset 0 1px 0 rgba(255,255,255,.35);
+}
+html[data-theme="sombre"] main button,
+html[data-theme="sombre"] main input[type="submit"]{
+  background:transparent;
+  border:1px solid var(--or2);
+  color:var(--or);
+}
+
+/* ---------- Formulaires (activation, contact) ---------- */
+main input[type="text"], main input[type="email"], main input[type="tel"],
+main input:not([type]), main textarea, main select{
+  background:var(--carte);
+  border:1px solid var(--or2);
+  border-radius:6px;
+  color:var(--texte);
+}
+main label{font-family:var(--e-apparat);color:var(--encre);letter-spacing:.02em;}
+
+/* ---------- Baromètre et progression : la barre d'or du pied ---------- */
+main .grades-barre, main progress{
+  border:1px solid var(--or2);
+  border-radius:999px;
+  background:var(--carte2);
+  overflow:hidden;
+}
+main .grades-barre-remplissage{
+  background:linear-gradient(90deg, var(--or2), var(--or-plein));
+}
+main progress{appearance:none;-webkit-appearance:none;}
+main progress::-webkit-progress-bar{background:var(--carte2);}
+main progress::-webkit-progress-value{background:linear-gradient(90deg, var(--or2), var(--or-plein));}
+main progress::-moz-progress-bar{background:linear-gradient(90deg, var(--or2), var(--or-plein));}
+main .badge{font-family:var(--e-apparat);letter-spacing:.05em;}
+main .meta{color:var(--texte-doux);}
+
+/* ---------- Pied : filet double ---------- */
+footer{border-top:3px double var(--or2);margin-top:3rem;}
+hr{border:none;border-top:1px solid var(--ligne);}
+
+/* ---------- Mobile : les cartes s'empilent ---------- */
+@media (max-width:719px){
+  h1{font-size:1.9rem;padding:1.2rem 1rem 1rem;}
+  main .grid, main .grille{grid-template-columns:1fr;}
+}

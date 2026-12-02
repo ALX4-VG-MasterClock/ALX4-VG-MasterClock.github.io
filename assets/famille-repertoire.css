@@ -1,0 +1,252 @@
+/* =====================================================================
+   FAMILLE RÉPERTOIRE DES EMPREINTES — version-images v12 (chantier,
+   1er décembre 2026). Couche posée EN DERNIER dans le <head> des 7 pages
+   de la famille : depose-empreinte, miroir-empreinte, recu, recus,
+   repertoire-empreintes, depot-public-repertoire, registre-anteriorite.
+   Elle ne retire RIEN de la v11 : aucun texte, aucun script, aucune
+   mécanique (paliers, zones verrouillables) n'est touché — elle impose
+   seulement les jetons, la typographie d'apparat et la composition des
+   deux images approuvées du lot A :
+   - clair  : marbre crème veiné d'or, grande barre de recherche en
+     pilule bordée d'or, deux grands gestes en cartes à double filet
+     d'or (déposer / vérifier), liste en lignes séparées de filets fins
+     avec sceau d'or à gauche de chaque entrée ;
+   - sombre : ardoise marine profonde, pilule marine bordée d'or, deux
+     cartes marine à filet d'or, lignes marine à filets d'or et sceaux
+     d'or ; le φ et la spirale-chaîne restent la matière des en-têtes
+     existants, accordés aux jetons ci-dessous.
+   Aucune référence externe, aucune image : la matière est faite de
+   dégradés et de filets, comme un fond de repli.
+   ===================================================================== */
+
+/* ---------- Jetons de la famille (spec du lot A) ---------- */
+:root{
+  --font-apparat:Didot,"Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+  --serif:var(--font-apparat);
+  --fond:#FAF6ED;
+  --fond2:#F1EAD8;
+  --carte:#FFFCF4;
+  --carte2:#F7F0DE;
+  --puit:#F1EAD8;
+  --puit2:#F6EFDD;
+  --barre:rgba(250,246,237,.94);
+  --noeud:#FFFCF4;
+  --face:#F1EAD8;
+  --encre:#132A47;
+  --encre-foncee:#0D1F36;
+  --texte:#26344A;
+  --texte-doux:#4C5D74;
+  --or:#6E5200;
+  --or2:#6E5200;
+  --or-clair:#A8842C;
+  --or-decor:#A8842C;
+  --or-plein:#B8860B;
+  --ligne:#D8CDB4;
+  --ligne-douce:rgba(110,82,0,.16);
+  --ombre:rgba(19,42,71,.14);
+  color-scheme:light;
+}
+html[data-theme="sombre"]{
+  --fond:#0B1E3A;
+  --fond2:#081A2C;
+  --carte:#10264A;
+  --carte2:#0D2142;
+  --puit:#081A2C;
+  --puit2:#0E2447;
+  --barre:rgba(8,26,44,.92);
+  --noeud:#10264A;
+  --face:#10264A;
+  --encre:#F2EAD8;
+  --encre-foncee:#FDFBF4;
+  --texte:#EDE6D4;
+  --texte-doux:#B9C9D9;
+  --or:#D9B45B;
+  --or2:#D9B45B;
+  --or-clair:#E7CD85;
+  --or-decor:#D9B45B;
+  --or-plein:#B8860B;
+  --ligne:#33507E;
+  --ligne-douce:rgba(217,180,91,.22);
+  --ombre:rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+
+/* ---------- Matière du fond : marbre clair / strates sombres ---------- */
+body{
+  background:
+    radial-gradient(900px 480px at 88% -4%, rgba(168,132,44,.12), transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, rgba(168,132,44,.07), transparent 55%),
+    linear-gradient(168deg,#FDFBF4 0%,#FAF6ED 52%,#F1EAD8 100%);
+  background-color:var(--fond);
+  color:var(--texte);
+}
+html[data-theme="sombre"] body{
+  background:
+    radial-gradient(900px 480px at 88% -4%, rgba(217,180,91,.13), transparent 60%),
+    linear-gradient(172deg, rgba(255,255,255,.045) 0 10%, transparent 10% 26%, rgba(0,0,0,.20) 26% 40%, transparent 40% 60%, rgba(0,0,0,.26) 60% 76%, transparent 76%),
+    linear-gradient(163deg,#12294D 0%,#0B1E3A 46%,#081A2C 78%,#050F1C 100%);
+  background-color:var(--fond2);
+  color:var(--texte);
+}
+
+/* ---------- Typographie d'apparat ---------- */
+h1,h2,h3{font-family:var(--font-apparat);color:var(--encre);letter-spacing:.01em;}
+h1{line-height:1.12;}
+a{color:var(--or);}
+a:hover{color:var(--or-clair);}
+code{background:var(--puit);color:var(--encre);}
+pre{background:var(--puit);color:var(--texte);border:1px solid var(--ligne);}
+hr{border:none;border-top:1px solid var(--ligne);}
+
+/* ---------- Haut de page : la porte du répertoire ---------- */
+/* Ornement d'apparat au-dessus du titre : double filet d'or et losange
+   central — la frise des images, sans aucun caractère ajouté. */
+header{position:relative;}
+header::before{
+  content:"";display:block;width:min(430px,72%);height:14px;margin:.4rem auto 1.1rem;
+  background:
+    linear-gradient(var(--or-decor),var(--or-decor)) left 3px/42% 1px no-repeat,
+    linear-gradient(var(--or-decor),var(--or-decor)) right 3px/42% 1px no-repeat,
+    linear-gradient(var(--or-decor),var(--or-decor)) left 10px/42% 1px no-repeat,
+    linear-gradient(var(--or-decor),var(--or-decor)) right 10px/42% 1px no-repeat;
+  position:relative;
+}
+header::after{
+  content:"";position:absolute;top:.62rem;left:50%;margin-left:-5px;
+  width:9px;height:9px;background:var(--or-plein);transform:rotate(45deg);
+  box-shadow:0 0 0 3px var(--fond),0 0 0 4px var(--or-decor);
+}
+nav.nav-refonte{
+  background:var(--barre);border-bottom:1px solid var(--ligne);
+  padding:.6rem 1rem;
+}
+nav.nav-refonte .nav-marque{font-family:var(--font-apparat);color:var(--encre);font-weight:700;text-decoration:none;}
+nav.nav-refonte .nav-portes a{color:var(--texte);text-decoration:none;margin-left:.9rem;}
+nav.nav-refonte .nav-portes a:hover{color:var(--or);}
+.bande-ancrage{
+  border-bottom:1px solid var(--ligne);color:var(--texte-doux);
+  background:linear-gradient(180deg,var(--carte2),transparent);
+  padding:.35rem 1rem;font-size:.86rem;
+}
+.bande-ancrage strong{color:var(--or);}
+
+/* Barre et onglets des grandes pages : pilules bordées d'or */
+.barre{background:var(--barre);border-bottom:1px solid var(--ligne);}
+nav.onglets button,.onglets button,nav.onglets a.porte-lien{
+  border:1px solid var(--or-decor);border-radius:999px;background:var(--carte);color:var(--encre);
+}
+nav.onglets button:hover,.onglets button:hover,nav.onglets a.porte-lien:hover{background:var(--puit);}
+
+/* ---------- La grande recherche en pilule (le geste « chercher ») --- */
+#champ-recherche,#menu-recherche,input[type="search"]{
+  border:1.5px solid var(--or-decor);border-radius:999px;background:var(--carte);
+  color:var(--texte);padding:.85rem 1.4rem;font-size:1.05rem;
+  box-shadow:0 10px 30px var(--ombre), inset 0 1px 0 rgba(255,255,255,.35);
+}
+#champ-recherche:focus,#menu-recherche:focus,input[type="search"]:focus{
+  outline:2px solid var(--or-clair);outline-offset:2px;
+}
+html[data-theme="sombre"] #champ-recherche,html[data-theme="sombre"] #menu-recherche,
+html[data-theme="sombre"] input[type="search"]{
+  box-shadow:0 10px 30px var(--ombre),0 0 22px rgba(217,180,91,.16);
+}
+
+/* ---------- Les deux grands gestes : cartes à double filet d'or ----- */
+/* Déposer / vérifier : le double cadre des cartes de l'image —
+   bordure pleine + filet intérieur décalé. */
+main>section,.bloc-outil,.carte,.boite,.maillon{
+  background:var(--carte);border:1px solid var(--or-decor);
+  box-shadow:inset 0 0 0 4px var(--carte),inset 0 0 0 5px var(--ligne),0 12px 32px var(--ombre);
+  border-radius:4px;padding:1.1rem 1.2rem;margin:1rem 0;
+}
+.bloc{border:1px solid var(--ligne);background:var(--carte);border-radius:4px;}
+pre.recu{
+  background:var(--carte);border:1px solid var(--or-decor);border-radius:4px;
+  box-shadow:inset 0 0 0 4px var(--carte),inset 0 0 0 5px var(--ligne);
+  font-family:var(--font-apparat);
+}
+blockquote.directive,.piece{
+  background:var(--puit2);border-left:4px solid var(--or-plein);color:var(--texte);
+}
+
+/* Bandeaux de palier : habillage seulement, mécanique intacte */
+.bandeau-palier{
+  border:1px solid var(--or-decor);background:var(--puit2);color:var(--texte);
+  box-shadow:inset 0 0 0 4px var(--puit2),inset 0 0 0 5px var(--ligne);
+  padding:.9rem 1.1rem;
+}
+
+/* ---------- La liste : filets fins, sceau d'or à gauche ------------- */
+.entree-registre{
+  border-left:none;border-bottom:1px solid var(--ligne);
+  position:relative;padding:.75rem .4rem .75rem 3.1rem;margin:0;
+}
+.entree-registre::before{
+  content:"";position:absolute;left:.55rem;top:.95rem;
+  width:1.55rem;height:1.55rem;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#F6E19A 0%,var(--or-plein) 58%,#6E5200 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,252,244,.55),inset 0 0 0 4px rgba(110,82,0,.45),0 2px 6px var(--ombre);
+}
+html[data-theme="sombre"] .entree-registre::before{
+  background:radial-gradient(circle at 35% 32%,#F6E19A 0%,#D9B45B 55%,#8A6414 100%);
+}
+table.reg,table.depot{border-collapse:collapse;}
+table.reg th,table.depot th{
+  background:var(--puit);color:var(--encre);font-family:var(--font-apparat);
+  border:1px solid var(--ligne);padding:.45rem .6rem;text-align:left;
+}
+table.reg td,table.depot td{border:1px solid var(--ligne);padding:.45rem .6rem;}
+ul li{margin:.3rem 0;}
+
+/* Verdicts et reçus : puits bordés d'or, texte préservé tel quel */
+#registre-verdict,#bon-depot,#recu-depot,#recu-demo,#bon-lot{
+  border:1px solid var(--or-decor);background:var(--puit2);color:var(--texte);
+  padding:1rem;border-radius:4px;
+}
+.ok{color:#1F5C2E;}
+html[data-theme="sombre"] .ok{color:#8FD694;}
+.ko{color:#9C1C1C;}
+html[data-theme="sombre"] .ko{color:#FF9D8A;}
+.meta{color:var(--texte-doux);}
+.etat{color:var(--encre);}
+
+/* ---------- Champs et boutons : les gestes en plein or -------------- */
+input[type="text"],input[type="file"],select,textarea{
+  background:var(--carte);color:var(--texte);border:1px solid var(--ligne);
+  border-radius:6px;padding:.5rem .7rem;font:inherit;max-width:100%;
+}
+textarea{width:100%;}
+button,.actions-outil button{
+  font:inherit;cursor:pointer;border-radius:999px;
+  border:1px solid var(--or-decor);background:var(--carte);color:var(--encre);
+  padding:.55rem 1.15rem;
+}
+button:hover,.actions-outil button:hover{border-color:var(--or-clair);background:var(--puit);}
+button.action,.actions-outil button.primaire{
+  background:var(--or-plein);border-color:var(--or-plein);color:#132A47;font-weight:700;
+}
+html[data-theme="sombre"] button.action,html[data-theme="sombre"] .actions-outil button.primaire{
+  color:#0B1E3A;
+}
+
+/* Menu latéral des grandes pages : mêmes jetons, aucun déplacement */
+.menu-panneau{background:linear-gradient(170deg,var(--fond2),var(--fond));border-left:1px solid var(--or-decor);}
+.menu-entree{background:var(--puit2);border:1px solid var(--ligne);color:var(--texte);}
+.menu-entree:hover{border-color:var(--or-decor);}
+.menu-nom{color:var(--or);}
+
+/* Pied de page */
+footer{border-top:1px solid var(--ligne);color:var(--texte-doux);}
+.signature-refonte{color:var(--texte-doux);}
+
+/* ---------- Mouvement réduit : rien ne bouge ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;}
+}
+
+/* ---------- Petit écran : les gestes passent en colonne ------------ */
+@media (max-width:760px){
+  main>section,.bloc-outil,.carte,.boite,.maillon{padding:.95rem .85rem;}
+  #champ-recherche{padding:.75rem 1.1rem;}
+  header::before{width:82%;}
+}
