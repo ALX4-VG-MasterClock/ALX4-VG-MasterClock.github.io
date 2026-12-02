@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="manifeste-sceau" content="cd163d08436cd18d08a359ef0978fd2da4a7ef0b238841117d246d2a44a47fd0">
+<meta name="manifeste-sceau" content="72fd2d8d1f9f9f8ad15b4996600224ebc039616fab81eaee06a2a011f3512450">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FAF6ED">
 <title>L’édition du jour — SoPHIa</title>
@@ -21,7 +21,7 @@
 
 
 <script>/* v27 — le thème avant la peinture : clair par défaut ; le sombre seulement si le visiteur l'a choisi sur cet appareil (aucun suivi du réglage système, le mot d'Alex : « par défaut en clair »). */
-try{if(localStorage.getItem('sophia-theme')==='sombre'){document.documentElement.setAttribute('data-theme','sombre');var m27=document.querySelector('meta[name="theme-color"]');if(m27)m27.setAttribute('content','#16130C');}}catch(e){}</script>
+try{if((function(){try{var q=new URLSearchParams(location.search).get('theme');if(q==='sombre'||q==='clair')return q;}catch(e){}return localStorage.getItem('sophia-theme');})()==='sombre'){document.documentElement.setAttribute('data-theme','sombre');var m27=document.querySelector('meta[name="theme-color"]');if(m27)m27.setAttribute('content','#16130C');}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -42,6 +42,7 @@ try{if(localStorage.getItem('sophia-theme')==='sombre'){document.documentElement
 <link rel="canonical" href="https://alx4-vg-masterclock.github.io/edition.html">
 <link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
 <link rel="stylesheet" href="theme-sophia-v8.css">
+<link rel="stylesheet" href="assets/famille-journal.css">
 </head>
 <body>
 <style>/* ===== v21 — « La planète » : globe WebGL ===== */
