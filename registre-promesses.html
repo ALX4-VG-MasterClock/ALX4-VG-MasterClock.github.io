@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F4F7F9">
 <link rel="icon" type="image/svg+xml" href="assets/favicon-sophia.svg">
 <script>/* v10 — le thème avant la peinture : clair par défaut (le mot d’Alex) ; le sombre seulement si le visiteur l’a choisi sur cet appareil — le choix, conservé localement, prime. */
-try{var t10=localStorage.getItem('sophia-theme');if(t10!=='sombre'&&t10!=='clair'){t10=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair';}if(t10==='sombre'){document.documentElement.setAttribute('data-theme','sombre');var m10=document.querySelector('meta[name="theme-color"]');if(m10)m10.setAttribute('content','#081A2C');}}catch(e){}</script>
+try{var t10=(function(){try{var q=new URLSearchParams(location.search).get('theme');if(q==='sombre'||q==='clair')return q;}catch(e){}return localStorage.getItem('sophia-theme');})();if(t10!=='sombre'&&t10!=='clair'){t10=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair';}if(t10==='sombre'){document.documentElement.setAttribute('data-theme','sombre');var m10=document.querySelector('meta[name="theme-color"]');if(m10)m10.setAttribute('content','#081A2C');}}catch(e){}</script>
 <link rel="canonical" href="https://alx4-vg-masterclock.github.io/registre-promesses.html">
 <link rel="manifest" href="manifest.json">
 <link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
@@ -19,7 +19,8 @@ try{var t10=localStorage.getItem('sophia-theme');if(t10!=='sombre'&&t10!=='clair
 <link rel="stylesheet" href="assets/visage-images.css">
 <link rel="stylesheet" href="assets/visage-images-v12.css">
 <link rel="stylesheet" href="assets/visage-images-v13.css">
-<meta name="manifeste-sceau" content="cd163d08436cd18d08a359ef0978fd2da4a7ef0b238841117d246d2a44a47fd0">
+<link rel="stylesheet" href="assets/famille-registre.css">
+<meta name="manifeste-sceau" content="72fd2d8d1f9f9f8ad15b4996600224ebc039616fab81eaee06a2a011f3512450">
 </head>
 <body>
 <div class="feuillet">

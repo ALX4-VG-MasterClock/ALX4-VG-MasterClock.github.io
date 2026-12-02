@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <script>/* v12 — le thème avant la peinture : le paramètre ?theme= de l'URL prime, sinon le choix conservé localement ; clair par défaut. */
+try{var t12=(function(){try{var q=new URLSearchParams(location.search).get('theme');if(q==='sombre'||q==='clair')return q;}catch(e){}return localStorage.getItem('sophia-theme');})();if(t12==='sombre'){document.documentElement.setAttribute('data-theme','sombre');var m12=document.querySelector('meta[name="theme-color"]');if(m12)m12.setAttribute('content','#081A2C');}}catch(e){}</script>
+<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1512">
   <title>Transparence des données — Audit Unisson</title>
@@ -15,7 +17,8 @@
     button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}a{color:var(--green)}ul{padding-left:1.4rem}#receipt{min-height:3rem}
     table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:.55rem;border-bottom:1px solid var(--line)}
   </style>
-<meta name="manifeste-sceau" content="cd163d08436cd18d08a359ef0978fd2da4a7ef0b238841117d246d2a44a47fd0">
+<link rel="stylesheet" href="assets/famille-transparence.css">
+<meta name="manifeste-sceau" content="72fd2d8d1f9f9f8ad15b4996600224ebc039616fab81eaee06a2a011f3512450">
 </head>
 <body><main>
   <p><a href="./">← Retour au site</a></p>
