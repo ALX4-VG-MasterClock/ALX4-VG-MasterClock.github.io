@@ -15,9 +15,12 @@
  * Œuvre originale d'Alexandre Vautour Gagnon ; reproduction et réutilisation interdites sans licence écrite.
  */
 
-// Clé publique de l'auteur (JWK) — À REMPLACER par la vraie clé générée
-// avec l'outil privé avant tout usage commercial.
-const CLE_PUBLIQUE_JWK = null;
+// Clé publique de l'auteur (JWK) — paire réelle générée le 1er décembre 2026
+// à la demande d'Alex. Empreinte SHA-256 de cette clé publique :
+// da7083c1a142e4c36418e13b344c279f7d137f3b1a842152470b464b8819c761
+// La clé privée correspondante vit hors site, dans l'espace privé de
+// l'agente (~/workspace/system/licences/, accès restreint) — jamais publiée.
+const CLE_PUBLIQUE_JWK = {"key_ops":["verify"],"ext":true,"kty":"EC","x":"1g6GD3pp3H-SBcAOu2OtX7ANvvfJHXcyhMz_sa11n1E","y":"4ut2ivFsTAdW1W4V1m7LVzjGhLEGX_kKdlaI3a3nGrE","crv":"P-256"};
 
 function b64urlVersOctets(s) {
   const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
