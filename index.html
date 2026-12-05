@@ -1,161 +1,285 @@
 <!DOCTYPE html>
-<!-- AUDIT UNISSON — Preuve d’Antériorité V-G | SoPHIa. Site, méthode (Cerveau coquillage numérique), textes et format : propriété intellectuelle d’Alexandre Vautour Gagnon, concepteur indépendant de systèmes et développeur — ORCID 0009-0006-9124-4407 — © 2026, tous droits réservés. Aucune reproduction sans autorisation, sauf les vérifications publiques prévues au site. -->
-<!-- ACCUEIL-ÉCRAN v12 (1er décembre 2026) : une seule vue, 100svh, sans défilement — directive d'Alex du 1er déc. 2026, 19 h 00. Textes repris de l'assemblage v11 corrigé (dossier source conservé intégral). La machinerie SPA de la v11 n'est pas reprise ici, par directive. -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="manifeste-sceau" content="72fd2d8d1f9f9f8ad15b4996600224ebc039616fab81eaee06a2a011f3512450">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F4F7F9">
-<title>Tes données et la Loi 25 — la preuve d’antériorité que tu peux recalculer | SoPHIa</title>
-<meta name="description" content="Le dossier public d'Alexandre Vautour Gagnon, concepteur indépendant de systèmes et développeur : une mémoire conversationnelle vérifiable côté utilisateur — sceaux SHA-256 chaînés, registre revérifié, ancrages publics, résultats mesurés et bornes écrites.">
-<meta name="author" content="Alexandre Vautour Gagnon">
-<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
-<script>
-/* Le thème avant la peinture : surcharge ?theme=sombre|clair, sinon
-   localStorage « sophia-theme », sinon prefers-color-scheme. */
-try{
-  var q=new URLSearchParams(location.search).get('theme');
-  var th=(q==='sombre'||q==='clair')?q:null;
-  if(!th){try{th=localStorage.getItem('sophia-theme');}catch(e){}}
-  if(th!=='sombre'&&th!=='clair'){th=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'sombre':'clair';}
-  document.documentElement.setAttribute('data-theme',th);
-}catch(e){}
-</script>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SoPHIa">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<link rel="icon" type="image/svg+xml" href="assets/favicon-sophia.svg">
-<link rel="canonical" href="https://alx4-vg-masterclock.github.io/">
-<link rel="stylesheet" href="assets/accueil-ecran.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SoPHIa — Mémoire Cumulative Chaînée</title>
+<meta name="description" content="Vos conversations avec l’IA disparaissent. SoPHIa les scelle, une à une, dans une chaîne que vous pouvez revérifier vous-même. Descendez : la spirale grandit avec vous.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0d10'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23d9ab55' font-family='Georgia,serif'%3E%CF%86%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<div class="art" aria-hidden="true">
-  <img class="art-sombre-bureau" src="assets/hero13-sombre.webp" alt="">
-  <img class="art-clair-bureau" src="assets/hero13-clair.webp" alt="">
-  <img class="art-sombre-mobile" src="assets/hero13-sombre-mobile.webp" alt="">
-  <img class="art-clair-mobile" src="assets/hero13-clair-mobile.webp" alt="">
-</div>
-<div class="voile" aria-hidden="true"></div>
+<canvas id="esprit" aria-hidden="true"></canvas>
+<div class="couche couche-1" id="couche-1" aria-hidden="true"></div>
+<div class="couche couche-2" id="couche-2" aria-hidden="true"></div>
+<div id="progres" aria-hidden="true"></div><div class="chaine-scroll" id="chaine-scroll" aria-hidden="true"></div>
 
-<header>
-  <span class="logotype"><svg class="lk-svg lk-compact" viewBox="0 0 340 118" role="img" aria-label="SoPHIa"><defs><linearGradient id="lkc-or-degrade" x1="0" y1="0" x2="0" y2="1"><stop class="lk-s1" offset="0"/><stop class="lk-s2" offset=".38"/><stop class="lk-s3" offset=".55"/><stop class="lk-s4" offset=".72"/><stop class="lk-s5" offset="1"/></linearGradient><filter id="lkc-relief" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow class="lk-ombre" dx="0" dy="0.9" stdDeviation="0.6"/></filter></defs><g class="lk-nom"><path class="lk-encre" transform="translate(6.15 88.00) scale(0.04600 -0.04600)" d="M614 -30Q501 -30 418.0 7.0Q335 44 276 106.5L88 -20H84V450H89Q118 360.5 160.5 275.75Q203 191 264.5 123.0Q326 55 410.0 15.0Q494 -25 606 -25Q702 -25 771.0 14.25Q840 53.5 877.0 122.25Q914 191 914 280Q914 361.5 870.0 416.5Q826 471.5 754.0 511.5Q682 551.5 595.5 587.5Q509 623.5 422.5 665.25Q336 707 264.0 765.75Q192 824.5 148.0 910.25Q104 996 104 1120Q104 1245 166.75 1334.75Q229.5 1424.5 330.75 1472.25Q432 1520 548 1520Q639 1520 714.25 1491.0Q789.5 1462 847.5 1404L1030 1520H1034V1070H1029Q989 1209.5 923.75 1309.0Q858.5 1408.5 767.0 1461.25Q675.5 1514 558 1514Q436.5 1514 375.25 1444.0Q314 1374 314 1270Q314 1197.5 357.5 1146.5Q401 1095.5 472.0 1056.0Q543 1016.5 628.5 979.25Q714 942 799.5 897.25Q885 852.5 956.0 791.0Q1027 729.5 1070.5 642.0Q1114 554.5 1114 430Q1114 290 1048.0 186.75Q982 83.5 868.5 26.75Q755 -30 614 -30Z"/><path class="lk-encre" transform="translate(59.92 88.00) scale(0.04600 -0.04600)" d="M560.5 -20Q409.7031700288184 -20 300.35158501440924 46.0Q191 112 131.75 221.0Q72.5 330 72.5 460Q72.5 590 131.75 699.0Q191 808 300.35158501440924 874.0Q409.7031700288184 940 560.5 940Q711.7037572254335 940 821.1018786127167 874.0Q930.5 808 989.5 699.0Q1048.5 590 1048.5 460Q1048.5 330 989.5 221.0Q930.5 112 821.1018786127167 46.0Q711.7037572254335 -20 560.5 -20ZM560.5 -16Q616 -16 652.5 24.25Q689 64.5 710.0 132.75Q731 201 739.75 286.11949152542377Q748.5 371.2389830508475 748.5 460.12033898305083Q748.5 549.5 739.75 634.25Q731 719 710.0 787.25Q689 855.5 652.5 895.75Q616 936 560.5 936Q505 936 468.5 895.75Q432 855.5 411.0 787.25Q390 719 381.25 634.1301020408164Q372.5 549.2602040816327 372.5 459.8809523809524Q372.5 371 381.25 286.0Q390 201 411.0 132.75Q432 64.5 468.5 24.25Q505 -16 560.5 -16Z"/><path class="lk-or" transform="translate(110.34 88.00) scale(0.04600 -0.04600)" d="M723.2347600518807 1500Q914 1500 1035.5862831858408 1449.0Q1157.1725663716813 1398 1215.3362831858408 1304.0Q1273.5 1210 1273.5 1080Q1273.5 950 1215.3080468572725 860.5Q1157.116093714545 771 1035.6917593338203 724.5Q914.2674249530957 678 723 678H523.5V4H703V0H33.5V4H213V1496H33.5V1500ZM523.5 682H683Q747.3032786885246 682 794.6516393442623 718.5Q842 755 872.5 814.6078998073217Q903 874.2157996146435 918.0 943.7203927340969Q933 1013.2249858535503 933 1080.2295449498965Q933 1147.2341040462427 918.0 1219.6170520231212Q903 1292 872.5 1355.0Q842 1418 794.8483606557377 1457.0Q747.6967213114754 1496 683 1496H523.5Z"/><path class="lk-or" transform="translate(171.29 88.00) scale(0.04600 -0.04600)" d="M1553.5 1500V1496H1373V4H1553.5V0H883.5V3.97291666666667H1063.5V738H523.3199029126214V4H703.7233009708738V0H33.5V4H213V1496H33.5V1500H703.7233009708738V1496.0263513513514H523.3199029126214V742H1063.5V1496H883.5V1500Z"/><path class="lk-or" transform="translate(243.14 88.00) scale(0.04600 -0.04600)" d="M33.5 0V4H252.83076923076922V1496H33.5V1500H803.5V1496H563.6846153846154V4H803.5V0Z"/><path class="lk-encre" transform="translate(280.49 88.00) scale(0.04600 -0.04600)" d="M887 -20Q822.5 -20 770.75 -3.5Q719 13 688.5 51.5Q658 90 658 155V609Q658 681 645.0 754.5Q632 828 592.0 877.25Q552 926.5 472 926.5Q423 926.5 367.25 914.5Q311.5 902.5 262.0 877.75Q212.5 853 181.25 814.5Q150 776 150 722H148Q148 784.5 195.25 823.25Q242.5 862 305 862Q370.5 862 419.75 827.0Q469 792 469 726Q469 655 418.75 618.5Q368.5 582 305 582Q236.5 582 191.25 619.5Q146 657 146 722Q146 778 178.5 818.5Q211 859 265.5 885.0Q320 911 387.0 923.5Q454 936 522 936Q675 936 766.25 893.25Q857.5 850.5 897.75 776.5Q938 702.5 938 609V91.5Q938 58.5 954.75 35.25Q971.5 12 1011 12Q1040 12 1083.25 39.5Q1126.5 67 1154.5 126.5L1158 125.5Q1128 55.5 1055.25 17.75Q982.5 -20 887 -20ZM361 -20Q231 -20 153.5 46.5Q76 113 76 227Q76 361 191.0 432.5Q306 504 519 504H751V500H587.5Q512 500 466.75 458.25Q421.5 416.5 401.25 358.75Q381 301 381 251Q381 203.5 391.25 159.0Q401.5 114.5 426.5 85.75Q451.5 57 493.5 57Q539 57 576.25 89.5Q613.5 122 635.75 189.25Q658 256.5 658 361H662Q662 242 629.0 156.5Q596 71 529.5 25.5Q463 -20 361 -20Z"/><ellipse class="lk-anneau" cx="261.92" cy="55.57" rx="24.31" ry="14.83" fill="none" stroke-width="7.15"/></g></svg></span>
-  <button type="button" class="theme-btn" id="theme-btn" aria-label="Basculer le thème">☾ Sombre</button>
+<div class="page">
+<a class="saut" href="#preuve">Aller au contenu</a>
+
+<!-- ============ NAMEPLATE ============ -->
+<div class="bandeau-haut">
+  <span>Jeudi 3 décembre 2026</span>
+  <span>Direction <b>nº 16</b> — immersive</span>
+  <span>Sainte-Martine, Québec</span>
+</div>
+<div class="nameplate">
+  <div class="mot">So<span class="phi">PHI</span>a</div>
+  <p class="sous">Mémoire cumulative chaînée</p>
+</div>
+<div class="regle-double" aria-hidden="true"></div>
+<nav class="sommaire-nav" aria-label="Sommaire">
+  <a href="index.html" aria-current="page"><span class="no">01</span>Accueil</a>
+  <a href="journal.html"><span class="no">02</span>Le Journal</a>
+  <a href="registre.html"><span class="no">03</span>Registre</a>
+  <a href="conversation.html"><span class="no">04</span>Conversation</a>
+  <a href="droits.html"><span class="no">05</span>Tes droits</a>
+  <a href="verifier.html"><span class="no">06</span>Vérifier</a>
+  <a href="services.html"><span class="no">07</span>Services</a>
+  <a href="conditions.html"><span class="no">08</span>Conditions</a>
+  <a href="qui-je-suis.html"><span class="no">09</span>Qui je suis</a>
+  <a href="contact.html"><span class="no">10</span>Contact</a>
+</nav>
+
+<!-- ============ HÉROS PLEIN ÉCRAN ============ -->
+<header class="hero" id="hero">
+  <div class="hero-halo" aria-hidden="true"></div>
+  <div class="hero-grille">
+    <div class="hero-texte">
+      <p class="surtitre rv">La trace qui reste quand la conversation s’efface</p>
+      <h1 class="rv" style="--d:.08s">
+        <span class="masque"><span class="ligne">Ce que l’IA</span></span>
+        <span class="masque"><span class="ligne">oublie, <span class="or">vous</span></span></span>
+        <span class="masque"><span class="ligne or">le gardez.</span></span>
+      </h1>
+      <p class="lede rv" style="--d:.16s">Chaque conversation avec une intelligence artificielle repart de zéro — sauf si quelqu’un la scelle. <strong>SoPHIa chaine chaque échange au précédent par une empreinte SHA-256</strong>, pour que votre travail reste prouvable, daté et à vous.</p>
+      <div class="cta-rangee rv" style="--d:.24s">
+        <a class="cta" href="registre.html">Voir le registre public</a>
+        <a class="cta cta-fantome" href="#preuve">Vérifier la preuve</a>
+      </div>
+    </div>
+    <figure class="spirale-fig rv" style="--d:.2s">
+      <div class="spirale-cadre">
+        <svg viewBox="0 0 640 640" role="img" aria-label="Spirale logarithmique d’or : chaque quart de tour multiplie le rayon par phi, 1,618 — comme chaque maillon s’ajoute à la somme des précédents.">
+          <line class="repere" x1="320" y1="24" x2="320" y2="616"/>
+          <line class="repere" x1="24" y1="320" x2="616" y2="320"/>
+          <path class="trace" d="M320,320 m0,-6 a6,6 0 0,1 6,6 a10,10 0 0,1 -10,10 a16,16 0 0,1 -16,-16 a26,26 0 0,1 26,-26 a42,42 0 0,1 42,42 a68,68 0 0,1 -68,68 a110,110 0 0,1 -110,-110 a178,178 0 0,1 178,-178 a288,288 0 0,1 288,288"/>
+        </svg>
+      </div>
+      <figcaption>
+        <span class="fig-no">FIG. 1</span>
+        <span>La spirale φ vit derrière cette page : descendez, et elle se dessine maillon après maillon, jusqu’à couvrir tout votre parcours — comme la chaîne grandit à chaque échange scellé.</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <p class="invite-scroll rv" style="--d:.3s" aria-hidden="true"><span class="trait"></span>Descendez — la chaîne grandit</p>
+
+  <div class="hero-base" aria-label="La chaîne en chiffres">
+    <div class="rv"><div class="n"><span id="compteur" data-compte="5240">5&nbsp;240</span></div><div class="l">Maillons scellés dans la chaîne</div></div>
+    <div class="rv" style="--d:.08s"><div class="n">0<em> $</em></div><div class="l">Donnée récoltée sur le visiteur</div></div>
+    <div class="rv" style="--d:.16s"><div class="n">SHA<em>-256</em></div><div class="l">Chaque maillon, revérifiable par tous</div></div>
+    <div class="rv" style="--d:.24s"><div class="n">φ <em>1,618</em></div><div class="l">Le rapport de la somme des précédents</div></div>
+  </div>
 </header>
 
 <main>
-  <section class="hero" aria-label="Ouverture">
-    <h1>On ne revient jamais<br>à la case départ</h1>
-    <p class="filet" aria-hidden="true"></p>
-    <p class="sous-texte">La chaîne d’Alex : la somme des précédents, qui ne recommence jamais. État au 30 novembre 2026 — le compte se revérifie dans le manifeste du site.</p>
-    <p><a class="cta" href="conversation.html">Commencer en 5 secondes</a></p>
-  </section>
+<!-- ============ 01 · LA PREUVE ============ -->
+<section class="plein" id="preuve">
+  <div class="sec-tete">
+    <span class="sec-no rv">01 / 04</span>
+    <div>
+      <p class="kicker rv">La preuve vérifiable</p>
+      <h2 class="rv" style="--d:.06s">Ne croyez rien. Recalculez.</h2>
+      <p class="sec-sous rv" style="--d:.12s">Un sceau, c’est une empreinte calculée sur un texte. Si le texte change — <strong>un seul caractère, des mois plus tard</strong> — l’empreinte recalculée ne correspond plus. Pas besoin de nous croire : le calcul est public, et il se refait chez vous.</p>
+    </div>
+  </div>
 
-  <section class="meteo" aria-label="Météo du jour — Montréal, et les cycles du site">
-    <figure>
-      <img id="meteo-img" src="image-du-matin.webp" alt="SoPHIa devant son écran météo, ce matin" onerror="this.closest('figure').style.display='none'">
-      <div>
-        <h2>Météo du jour — Montréal</h2>
-        <p id="meteo-mtl-ligne">La première météo du jour paraît le 1er décembre 2026 à 6 h.</p>
-        <p id="meteo-mtl-detail"></p>
-        <p id="meteo-mtl-date"></p>
+  <div class="preuve-grille">
+    <div class="etapes rv">
+      <div class="etape">
+        <div class="num">/ 01</div>
+        <div>
+          <h3>Sceller</h3>
+          <p>Chaque texte reçoit son empreinte SHA-256, calculée <strong>sur la somme de toutes les empreintes précédentes</strong>. Le maillon nouveau porte donc toute la chaîne en lui.</p>
+        </div>
       </div>
-    </figure>
-    <figcaption id="meteo-img-legende">L’image du matin — déposée chaque jour à 6 h. Première parution : le 1er décembre 2026.</figcaption>
-    <p class="vrai">La vraie météo du jour de Montréal, lue chaque matin et déposée à 6 h, à côté de l’image du matin — la même scène, le même environnement : SoPHIa devant son écran, de Sainte-Martine à Montréal.</p>
-    <p class="cycles">Ce site vit par cycles, jour et nuit : <strong>le Journal</strong> — l’édition du jour paraît à <strong>minuit (00 h)</strong> — <a href="edition.html">lire l’édition du jour</a> · <strong>l’image du matin</strong> — déposée à <strong>6 h</strong>, avec la météo du jour ci-dessus.</p>
-  </section>
+      <div class="etape">
+        <div class="num">/ 02</div>
+        <div>
+          <h3>Ancrer</h3>
+          <p>La tête de la chaîne est <strong>datée et publiée</strong>. La date ne repose plus sur la parole de celui qui détient le fichier : elle se vérifie de l’extérieur.</p>
+        </div>
+      </div>
+      <div class="etape">
+        <div class="num">/ 03</div>
+        <div>
+          <h3>Revérifier</h3>
+          <p>N’importe qui recalcule la chaîne, maillon par maillon, et compare. <strong>Pas de compte, pas d’abonnement, pas de foi demandée</strong> : des chiffres.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sceau-boite rv" style="--d:.12s" aria-label="Sceau réel du maillon 5239">
+      <p class="t"><span>Chaîne SoPHIa — tête actuelle</span><b>Maillon nº 5 239</b></p>
+      <h3>Sceau du maillon</h3>
+      <p class="hash">fd17a1ba 4de86409 161f76a3 6218bde7 58b4896e 21a7220b dd5b9aaf <em>e78fa023</em></p>
+      <h3>Digest cumulé — la somme des précédents</h3>
+      <p class="hash">501508cc a8af848f 285d9432 042a8d50 11b74e94 aedb3b2f f0541e2c <em>da3fe79a</em></p>
+      <span class="ok">Recalculé — MATCH</span>
+      <p class="note">La borne, écrite avec : un sceau prouve qu’un texte n’a pas changé depuis le scellement. Il ne prouve pas que le texte dit vrai. Cette distinction-là fait partie de la preuve.</p>
+    </div>
+  </div>
+
+  <div class="recalcul rv">
+    <div>
+      <h3>Essayez le recalcul, là, maintenant.</h3>
+      <p>Écrivez une phrase dans le champ. Votre navigateur calcule son empreinte SHA-256, chez vous, sans rien envoyer. Puis changez <strong style="color:var(--encre)">une seule lettre</strong> — et regardez l’empreinte devenir méconnaissable. C’est exactement ce qui protège chaque maillon de la chaîne.</p>
+    </div>
+    <div>
+      <label for="recalcul-champ">Votre texte</label>
+      <input id="recalcul-champ" type="text" value="Mon document, signé le 3 décembre 2026." autocomplete="off" spellcheck="false">
+      <p class="sortie"><span class="lbl">Empreinte SHA-256 calculée dans votre navigateur</span><span id="recalcul-sortie">Calcul en cours…</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · LE JOURNAL ============ -->
+<section class="plein" id="journal">
+  <div class="sec-tete">
+    <span class="sec-no rv">02 / 04</span>
+    <div>
+      <p class="kicker rv">Le Journal</p>
+      <h2 class="rv" style="--d:.06s">Le contre-pouvoir qui documente.</h2>
+      <p class="sec-sous rv" style="--d:.12s">Chaque nuit à minuit, une édition : les lois, les décisions et les changements de plateformes qui touchent vos droits — <strong>datés, sourcés au primaire, et versés à la mémoire du site</strong>. Un recul se corrige en le documentant, pas en le dénonçant.</p>
+    </div>
+  </div>
+
+  <div class="index-liste">
+    <a class="index-ligne journal-ligne rv" href="article.html">
+      <div>
+        <p class="meta"><span>Édition nº 7</span><span>2 décembre 2026</span><span class="rub">Souveraineté</span></p>
+        <h3>L’ADN numérique : le principe, dans les mots de son auteur</h3>
+        <p class="res">Un être humain ne doit pas devenir le produit commercial de sa propre vie privée. La formulation publique du principe de souveraineté de l’ADN numérique — publiée telle quelle, datée, avec sa source.</p>
+      </div>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+    <a class="index-ligne journal-ligne rv" href="journal.html">
+      <div>
+        <p class="meta"><span>Édition nº 6</span><span>1er décembre 2026</span><span class="rub">Souveraineté</span></p>
+        <h3>Le 51e État numérique</h3>
+        <p class="res">Quand l’infrastructure, les modèles et les conditions viennent d’ailleurs, où passe la frontière de vos données? Une lecture au primaire, chiffres à l’appui, bornes écrites à côté.</p>
+      </div>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+    <a class="index-ligne journal-ligne rv" href="journal.html">
+      <div>
+        <p class="meta"><span>Édition nº 5</span><span>30 novembre 2026</span><span class="rub">Plateformes</span></p>
+        <h3>Ce que les plateformes ont changé pendant que vous dormiez</h3>
+        <p class="res">Les conditions se réécrivent en silence. Le Journal les lit au complet, les date et les verse au registre — pour que « vous aviez accepté » cesse d’être un argument sans pièce.</p>
+      </div>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+    <a class="index-ligne journal-ligne rv" href="journal.html">
+      <div>
+        <p class="meta"><span>Édition nº 4</span><span>7 novembre 2026</span><span class="rub">Méthode</span></p>
+        <h3>Sceller avant de partager</h3>
+        <p class="res">Pourquoi l’empreinte se prend avant la publication, jamais après — et ce qu’une date certaine change quand deux versions d’un même texte se disputent la paternité.</p>
+      </div>
+      <span class="fleche" aria-hidden="true">→</span>
+    </a>
+  </div>
+  <p class="index-note rv">Le produit, c’est l’écrit : <strong>chaque édition devient une couche de la mémoire du site</strong>, et c’est de cette mémoire que SoPHIa répond aux visiteurs — pas d’une impression du moment. <a class="lien-lire" href="journal.html">L’archive complète des éditions nº 1 à 7</a></p>
+</section>
+
+<!-- ============ 03 · LE REGISTRE ============ -->
+<section class="plein" id="registre">
+  <div class="sec-tete">
+    <span class="sec-no rv">03 / 04</span>
+    <div>
+      <p class="kicker rv">Le Registre</p>
+      <h2 class="rv" style="--d:.06s">La parole donnée, datée, non réécrivable.</h2>
+      <p class="sec-sous rv" style="--d:.12s">Un registre ne discute pas : il <strong>date et conserve</strong>. Sceaux, antériorité, conditions des plateformes, promesses — chaque entrée porte son empreinte et sa méthode de vérification, publique.</p>
+    </div>
+  </div>
+
+  <div class="index-liste">
+    <a class="index-ligne registre-ligne rv" href="registre.html">
+      <div>
+        <p class="meta"><span>Registre A1</span><span class="rub">Public · Vérifiable</span></p>
+        <h3>Les sceaux de la chaîne</h3>
+        <p class="res">Chaque maillon scellé, son empreinte et son digest cumulé — la chaîne entière, recalculable par n’importe qui.</p>
+      </div>
+      <span class="val"><span data-compte="5240">5 240</span> <em>maillons</em></span>
+    </a>
+    <a class="index-ligne registre-ligne rv" href="registre.html">
+      <div>
+        <p class="meta"><span>Registre A2</span><span class="rub">Public · Daté</span></p>
+        <h3>L’antériorité du dossier</h3>
+        <p class="res">Onze dépôts publics, de juillet à octobre 2026, chacun recalculé MATCH — qui a écrit quoi, et quand, cesse d’être une question d’opinion.</p>
+      </div>
+      <span class="val">11 <em>dépôts</em></span>
+    </a>
+    <a class="index-ligne registre-ligne rv" href="registre.html">
+      <div>
+        <p class="meta"><span>Registre propre</span><span class="rub">Ajouts seulement</span></p>
+        <h3>Le registre du dossier</h3>
+        <p class="res">Cinq cent huit pièces, versées par ajouts seulement — aucune modifiée, aucune retirée, chacune recalculable. Tenu à part, relevé publiquement.</p>
+      </div>
+      <span class="val">508 <em>pièces</em></span>
+    </a>
+    <a class="index-ligne registre-ligne rv" href="registre.html">
+      <div>
+        <p class="meta"><span>Registre B1</span><span class="rub">En cours</span></p>
+        <h3>Les promesses</h3>
+        <p class="res">Promesses électorales, lois et droits annoncés : la parole donnée, versée au registre avec sa date — puis le verdict, daté lui aussi, quand l’échéance passe.</p>
+      </div>
+      <span class="val">Ouvert <em>· versements continus</em></span>
+    </a>
+  </div>
+  <p class="index-note rv">Un sceau prouve l’intégrité et la provenance à une date. <strong>Jamais la vérité du contenu</strong> — le registre tient cette borne dans chacune de ses pages.</p>
+</section>
+
+<!-- ============ DEVISE PLEINE PAGE ============ -->
+<div class="devise">
+  <p class="rv">«&nbsp;On ne revient <span class="or">jamais</span> à la case départ.&nbsp;»</p>
+  <p class="attr rv" style="--d:.1s">La règle de la maison — chaque jour repart de tout ce qui précède</p>
+</div>
+
+<!-- ============ 04 · CONVERSATION ============ -->
+<section class="plein" id="conversation">
+  <div class="sec-tete">
+    <span class="sec-no rv">04 / 04</span>
+    <div>
+      <p class="kicker rv">Conversation</p>
+      <h2 class="rv" style="--d:.06s">Parlez au site. Il répond de sa mémoire.</h2>
+      <p class="sec-sous rv" style="--d:.12s">Le site n’est pas une intelligence artificielle et ne le prétendra pas : il répond des passages du site lui-même, retrouvés dans son index — <strong>jamais improvisés</strong>. Aucun serveur, aucun compte, aucune base de données : la conversation vit dans votre navigateur, et votre parcours reste chez vous.</p>
+      <div class="cta-rangee rv" style="--d:.18s">
+        <a class="cta" href="conversation.html">Entrer dans la conversation</a>
+        <a class="cta cta-fantome" href="journal.html">Lire le Journal d’abord</a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
-<nav class="onglets" aria-label="Les sections du site">
-      <a class="onglet" href="droits.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><polyline class="spirale" points="21.2,20.0 21.3,20.2 21.4,20.4 21.5,20.6 21.5,20.9 21.5,21.2 21.4,21.5 21.3,21.8 21.1,22.1 20.8,22.3 20.5,22.5 20.2,22.7 19.8,22.9 19.4,23.0 19.0,23.0 18.5,22.9 18.0,22.8 17.6,22.6 17.1,22.4 16.7,22.0 16.3,21.6 16.0,21.2 15.8,20.6 15.6,20.0 15.5,19.4 15.5,18.8 15.5,18.1 15.7,17.5 16.0,16.8 16.4,16.2 16.8,15.6 17.4,15.1 18.0,14.7 18.7,14.3 19.5,14.1 20.3,13.9 21.2,13.9 22.0,14.0 22.9,14.2 23.7,14.5 24.6,14.9 25.3,15.5 26.0,16.2 26.6,17.0 27.0,17.9 27.4,18.8 27.6,19.8 27.7,20.9 27.7,22.0 27.5,23.0 27.1,24.1 26.6,25.1 25.9,26.1 25.1,26.9 24.2,27.7 23.2,28.3 22.1,28.8 20.9,29.1 19.6,29.3 18.3,29.3 17.0,29.1 15.8,28.8 14.5,28.2 13.4,27.5 12.3,26.6 11.4,25.6 10.6,24.4 9.9,23.2 9.4,21.8 9.1,20.3 9.1,18.9 9.2,17.3 9.5,15.8 10.1,14.4 10.8,13.0 11.7,11.7 12.8,10.6 14.1,9.6 15.5,8.7 17.1,8.1 18.7,7.7 20.4,7.5 22.1,7.5 23.8,7.8 25.5,8.3 27.1,9.0 28.7,10.0 30.0,11.2 31.3,12.5 32.3,14.1 33.1,15.7 33.7,17.5 34.1,19.4 34.2,21.3 34.0,23.3 33.5,25.2 32.8,27.1 31.9,28.8 30.7,30.4 29.2,31.9 27.6,33.2 25.8,34.2 23.8,35.0 21.8,35.5 19.7,35.8 17.5,35.7 15.4,35.4 13.3,34.7 11.3,33.8 9.4,32.6 7.7,31.1 6.2,29.4 4.9,27.5 3.9,25.4 3.1,23.2 2.7,20.9 2.6,18.5 2.8,16.2 3.4,13.8 4.3,11.6 5.4,9.4"/><circle class="point" cx="20" cy="20" r="1.7"/></svg><span>Tes droits</span></a>
-      <a class="onglet" href="agir-sur-mes-donnees.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><polyline class="spirale" points="21.2,20.0 21.3,20.2 21.4,20.4 21.5,20.6 21.5,20.9 21.5,21.2 21.4,21.5 21.3,21.8 21.1,22.1 20.8,22.3 20.5,22.5 20.2,22.7 19.8,22.9 19.4,23.0 19.0,23.0 18.5,22.9 18.0,22.8 17.6,22.6 17.1,22.4 16.7,22.0 16.3,21.6 16.0,21.2 15.8,20.6 15.6,20.0 15.5,19.4 15.5,18.8 15.5,18.1 15.7,17.5 16.0,16.8 16.4,16.2 16.8,15.6 17.4,15.1 18.0,14.7 18.7,14.3 19.5,14.1 20.3,13.9 21.2,13.9 22.0,14.0 22.9,14.2 23.7,14.5 24.6,14.9 25.3,15.5 26.0,16.2 26.6,17.0 27.0,17.9 27.4,18.8 27.6,19.8 27.7,20.9 27.7,22.0 27.5,23.0 27.1,24.1 26.6,25.1 25.9,26.1 25.1,26.9 24.2,27.7 23.2,28.3 22.1,28.8 20.9,29.1 19.6,29.3 18.3,29.3 17.0,29.1 15.8,28.8 14.5,28.2 13.4,27.5 12.3,26.6 11.4,25.6 10.6,24.4 9.9,23.2 9.4,21.8 9.1,20.3 9.1,18.9 9.2,17.3 9.5,15.8 10.1,14.4 10.8,13.0 11.7,11.7 12.8,10.6 14.1,9.6 15.5,8.7 17.1,8.1 18.7,7.7 20.4,7.5 22.1,7.5 23.8,7.8 25.5,8.3 27.1,9.0 28.7,10.0 30.0,11.2 31.3,12.5 32.3,14.1 33.1,15.7 33.7,17.5 34.1,19.4 34.2,21.3 34.0,23.3 33.5,25.2 32.8,27.1 31.9,28.8 30.7,30.4 29.2,31.9 27.6,33.2 25.8,34.2 23.8,35.0 21.8,35.5 19.7,35.8 17.5,35.7 15.4,35.4 13.3,34.7 11.3,33.8 9.4,32.6 7.7,31.1 6.2,29.4 4.9,27.5 3.9,25.4 3.1,23.2 2.7,20.9 2.6,18.5 2.8,16.2 3.4,13.8 4.3,11.6 5.4,9.4"/><circle class="point" cx="20" cy="20" r="1.7"/></svg><span>T’accompagner</span></a>
-      <a class="onglet" href="journal.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><polyline class="spirale" points="21.2,20.0 21.3,20.2 21.4,20.4 21.5,20.6 21.5,20.9 21.5,21.2 21.4,21.5 21.3,21.8 21.1,22.1 20.8,22.3 20.5,22.5 20.2,22.7 19.8,22.9 19.4,23.0 19.0,23.0 18.5,22.9 18.0,22.8 17.6,22.6 17.1,22.4 16.7,22.0 16.3,21.6 16.0,21.2 15.8,20.6 15.6,20.0 15.5,19.4 15.5,18.8 15.5,18.1 15.7,17.5 16.0,16.8 16.4,16.2 16.8,15.6 17.4,15.1 18.0,14.7 18.7,14.3 19.5,14.1 20.3,13.9 21.2,13.9 22.0,14.0 22.9,14.2 23.7,14.5 24.6,14.9 25.3,15.5 26.0,16.2 26.6,17.0 27.0,17.9 27.4,18.8 27.6,19.8 27.7,20.9 27.7,22.0 27.5,23.0 27.1,24.1 26.6,25.1 25.9,26.1 25.1,26.9 24.2,27.7 23.2,28.3 22.1,28.8 20.9,29.1 19.6,29.3 18.3,29.3 17.0,29.1 15.8,28.8 14.5,28.2 13.4,27.5 12.3,26.6 11.4,25.6 10.6,24.4 9.9,23.2 9.4,21.8 9.1,20.3 9.1,18.9 9.2,17.3 9.5,15.8 10.1,14.4 10.8,13.0 11.7,11.7 12.8,10.6 14.1,9.6 15.5,8.7 17.1,8.1 18.7,7.7 20.4,7.5 22.1,7.5 23.8,7.8 25.5,8.3 27.1,9.0 28.7,10.0 30.0,11.2 31.3,12.5 32.3,14.1 33.1,15.7 33.7,17.5 34.1,19.4 34.2,21.3 34.0,23.3 33.5,25.2 32.8,27.1 31.9,28.8 30.7,30.4 29.2,31.9 27.6,33.2 25.8,34.2 23.8,35.0 21.8,35.5 19.7,35.8 17.5,35.7 15.4,35.4 13.3,34.7 11.3,33.8 9.4,32.6 7.7,31.1 6.2,29.4 4.9,27.5 3.9,25.4 3.1,23.2 2.7,20.9 2.6,18.5 2.8,16.2 3.4,13.8 4.3,11.6 5.4,9.4"/><circle class="point" cx="20" cy="20" r="1.7"/></svg><span>Le Journal</span></a>
-      <a class="onglet" href="conversation.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><polyline class="spirale" points="21.2,20.0 21.3,20.2 21.4,20.4 21.5,20.6 21.5,20.9 21.5,21.2 21.4,21.5 21.3,21.8 21.1,22.1 20.8,22.3 20.5,22.5 20.2,22.7 19.8,22.9 19.4,23.0 19.0,23.0 18.5,22.9 18.0,22.8 17.6,22.6 17.1,22.4 16.7,22.0 16.3,21.6 16.0,21.2 15.8,20.6 15.6,20.0 15.5,19.4 15.5,18.8 15.5,18.1 15.7,17.5 16.0,16.8 16.4,16.2 16.8,15.6 17.4,15.1 18.0,14.7 18.7,14.3 19.5,14.1 20.3,13.9 21.2,13.9 22.0,14.0 22.9,14.2 23.7,14.5 24.6,14.9 25.3,15.5 26.0,16.2 26.6,17.0 27.0,17.9 27.4,18.8 27.6,19.8 27.7,20.9 27.7,22.0 27.5,23.0 27.1,24.1 26.6,25.1 25.9,26.1 25.1,26.9 24.2,27.7 23.2,28.3 22.1,28.8 20.9,29.1 19.6,29.3 18.3,29.3 17.0,29.1 15.8,28.8 14.5,28.2 13.4,27.5 12.3,26.6 11.4,25.6 10.6,24.4 9.9,23.2 9.4,21.8 9.1,20.3 9.1,18.9 9.2,17.3 9.5,15.8 10.1,14.4 10.8,13.0 11.7,11.7 12.8,10.6 14.1,9.6 15.5,8.7 17.1,8.1 18.7,7.7 20.4,7.5 22.1,7.5 23.8,7.8 25.5,8.3 27.1,9.0 28.7,10.0 30.0,11.2 31.3,12.5 32.3,14.1 33.1,15.7 33.7,17.5 34.1,19.4 34.2,21.3 34.0,23.3 33.5,25.2 32.8,27.1 31.9,28.8 30.7,30.4 29.2,31.9 27.6,33.2 25.8,34.2 23.8,35.0 21.8,35.5 19.7,35.8 17.5,35.7 15.4,35.4 13.3,34.7 11.3,33.8 9.4,32.6 7.7,31.1 6.2,29.4 4.9,27.5 3.9,25.4 3.1,23.2 2.7,20.9 2.6,18.5 2.8,16.2 3.4,13.8 4.3,11.6 5.4,9.4"/><circle class="point" cx="20" cy="20" r="1.7"/></svg><span>Conversation</span></a>
-      <a class="onglet" href="registre.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><polyline class="spirale" points="21.2,20.0 21.3,20.2 21.4,20.4 21.5,20.6 21.5,20.9 21.5,21.2 21.4,21.5 21.3,21.8 21.1,22.1 20.8,22.3 20.5,22.5 20.2,22.7 19.8,22.9 19.4,23.0 19.0,23.0 18.5,22.9 18.0,22.8 17.6,22.6 17.1,22.4 16.7,22.0 16.3,21.6 16.0,21.2 15.8,20.6 15.6,20.0 15.5,19.4 15.5,18.8 15.5,18.1 15.7,17.5 16.0,16.8 16.4,16.2 16.8,15.6 17.4,15.1 18.0,14.7 18.7,14.3 19.5,14.1 20.3,13.9 21.2,13.9 22.0,14.0 22.9,14.2 23.7,14.5 24.6,14.9 25.3,15.5 26.0,16.2 26.6,17.0 27.0,17.9 27.4,18.8 27.6,19.8 27.7,20.9 27.7,22.0 27.5,23.0 27.1,24.1 26.6,25.1 25.9,26.1 25.1,26.9 24.2,27.7 23.2,28.3 22.1,28.8 20.9,29.1 19.6,29.3 18.3,29.3 17.0,29.1 15.8,28.8 14.5,28.2 13.4,27.5 12.3,26.6 11.4,25.6 10.6,24.4 9.9,23.2 9.4,21.8 9.1,20.3 9.1,18.9 9.2,17.3 9.5,15.8 10.1,14.4 10.8,13.0 11.7,11.7 12.8,10.6 14.1,9.6 15.5,8.7 17.1,8.1 18.7,7.7 20.4,7.5 22.1,7.5 23.8,7.8 25.5,8.3 27.1,9.0 28.7,10.0 30.0,11.2 31.3,12.5 32.3,14.1 33.1,15.7 33.7,17.5 34.1,19.4 34.2,21.3 34.0,23.3 33.5,25.2 32.8,27.1 31.9,28.8 30.7,30.4 29.2,31.9 27.6,33.2 25.8,34.2 23.8,35.0 21.8,35.5 19.7,35.8 17.5,35.7 15.4,35.4 13.3,34.7 11.3,33.8 9.4,32.6 7.7,31.1 6.2,29.4 4.9,27.5 3.9,25.4 3.1,23.2 2.7,20.9 2.6,18.5 2.8,16.2 3.4,13.8 4.3,11.6 5.4,9.4"/><circle class="point" cx="20" cy="20" r="1.7"/></svg><span>Registre</span></a>
-      <a class="onglet" href="verifier.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><polyline class="spirale" points="21.2,20.0 21.3,20.2 21.4,20.4 21.5,20.6 21.5,20.9 21.5,21.2 21.4,21.5 21.3,21.8 21.1,22.1 20.8,22.3 20.5,22.5 20.2,22.7 19.8,22.9 19.4,23.0 19.0,23.0 18.5,22.9 18.0,22.8 17.6,22.6 17.1,22.4 16.7,22.0 16.3,21.6 16.0,21.2 15.8,20.6 15.6,20.0 15.5,19.4 15.5,18.8 15.5,18.1 15.7,17.5 16.0,16.8 16.4,16.2 16.8,15.6 17.4,15.1 18.0,14.7 18.7,14.3 19.5,14.1 20.3,13.9 21.2,13.9 22.0,14.0 22.9,14.2 23.7,14.5 24.6,14.9 25.3,15.5 26.0,16.2 26.6,17.0 27.0,17.9 27.4,18.8 27.6,19.8 27.7,20.9 27.7,22.0 27.5,23.0 27.1,24.1 26.6,25.1 25.9,26.1 25.1,26.9 24.2,27.7 23.2,28.3 22.1,28.8 20.9,29.1 19.6,29.3 18.3,29.3 17.0,29.1 15.8,28.8 14.5,28.2 13.4,27.5 12.3,26.6 11.4,25.6 10.6,24.4 9.9,23.2 9.4,21.8 9.1,20.3 9.1,18.9 9.2,17.3 9.5,15.8 10.1,14.4 10.8,13.0 11.7,11.7 12.8,10.6 14.1,9.6 15.5,8.7 17.1,8.1 18.7,7.7 20.4,7.5 22.1,7.5 23.8,7.8 25.5,8.3 27.1,9.0 28.7,10.0 30.0,11.2 31.3,12.5 32.3,14.1 33.1,15.7 33.7,17.5 34.1,19.4 34.2,21.3 34.0,23.3 33.5,25.2 32.8,27.1 31.9,28.8 30.7,30.4 29.2,31.9 27.6,33.2 25.8,34.2 23.8,35.0 21.8,35.5 19.7,35.8 17.5,35.7 15.4,35.4 13.3,34.7 11.3,33.8 9.4,32.6 7.7,31.1 6.2,29.4 4.9,27.5 3.9,25.4 3.1,23.2 2.7,20.9 2.6,18.5 2.8,16.2 3.4,13.8 4.3,11.6 5.4,9.4"/><circle class="point" cx="20" cy="20" r="1.7"/></svg><span>Vérifier</span></a>
-      <a class="onglet" href="qui-je-suis.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><polyline class="spirale" points="21.2,20.0 21.3,20.2 21.4,20.4 21.5,20.6 21.5,20.9 21.5,21.2 21.4,21.5 21.3,21.8 21.1,22.1 20.8,22.3 20.5,22.5 20.2,22.7 19.8,22.9 19.4,23.0 19.0,23.0 18.5,22.9 18.0,22.8 17.6,22.6 17.1,22.4 16.7,22.0 16.3,21.6 16.0,21.2 15.8,20.6 15.6,20.0 15.5,19.4 15.5,18.8 15.5,18.1 15.7,17.5 16.0,16.8 16.4,16.2 16.8,15.6 17.4,15.1 18.0,14.7 18.7,14.3 19.5,14.1 20.3,13.9 21.2,13.9 22.0,14.0 22.9,14.2 23.7,14.5 24.6,14.9 25.3,15.5 26.0,16.2 26.6,17.0 27.0,17.9 27.4,18.8 27.6,19.8 27.7,20.9 27.7,22.0 27.5,23.0 27.1,24.1 26.6,25.1 25.9,26.1 25.1,26.9 24.2,27.7 23.2,28.3 22.1,28.8 20.9,29.1 19.6,29.3 18.3,29.3 17.0,29.1 15.8,28.8 14.5,28.2 13.4,27.5 12.3,26.6 11.4,25.6 10.6,24.4 9.9,23.2 9.4,21.8 9.1,20.3 9.1,18.9 9.2,17.3 9.5,15.8 10.1,14.4 10.8,13.0 11.7,11.7 12.8,10.6 14.1,9.6 15.5,8.7 17.1,8.1 18.7,7.7 20.4,7.5 22.1,7.5 23.8,7.8 25.5,8.3 27.1,9.0 28.7,10.0 30.0,11.2 31.3,12.5 32.3,14.1 33.1,15.7 33.7,17.5 34.1,19.4 34.2,21.3 34.0,23.3 33.5,25.2 32.8,27.1 31.9,28.8 30.7,30.4 29.2,31.9 27.6,33.2 25.8,34.2 23.8,35.0 21.8,35.5 19.7,35.8 17.5,35.7 15.4,35.4 13.3,34.7 11.3,33.8 9.4,32.6 7.7,31.1 6.2,29.4 4.9,27.5 3.9,25.4 3.1,23.2 2.7,20.9 2.6,18.5 2.8,16.2 3.4,13.8 4.3,11.6 5.4,9.4"/><circle class="point" cx="20" cy="20" r="1.7"/></svg><span>Qui je suis</span></a>
-</nav>
-
-<p class="ancrage"><span class="lieu">Sainte-Martine, Québec</span> <span>45,2532° N · 73,7977° O</span> <span>heure civile <strong data-ba="civile">…</strong></span> <span>heure avancée <strong data-ba="avancee">…</strong></span> <span>heure sidérale locale <strong data-ba="siderale">…</strong></span></p>
-
-<footer class="legal">
-  <p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p>
-  <p>Profil du chercheur : ORCID 0009-0006-9124-4407</p>
+<!-- ============ PIED ============ -->
+<footer>
+  <div class="grand">So<span class="phi">PHI</span>a</div>
+  <div class="regle" aria-hidden="true"></div>
+  <p class="releve-pied"><span class="etiquette">Relevé du jeudi 3 décembre 2026</span><br>
+  Chaîne de SoPHIa : <b>5 240 maillons</b> · tête nº 5239 · sceau <b>fd17a1ba4de86409161f76a36218bde758b4896e21a7220bdd5b9aafe78fa023</b><br>
+  Digest cumulé <b>501508cca8af848f285d9432042a8d5011b74e94aedb3b2ff0541e2cda3fe79a</b></p>
+  <div class="rangee">
+    <span>© 2026 Mémoire Cumulative Chaînée Souveraine</span>
+    <span>45.25° N — 73.80° O — Sainte-Martine</span>
+    <span><a href="index.html">Accueil</a> · <a href="journal.html">Le Journal</a> · <a href="registre.html">Registre</a> · <a href="conversation.html">Conversation</a> · <a href="droits.html">Tes droits</a> · <a href="verifier.html">Vérifier</a> · <a href="services.html">Services</a> · <a href="conditions.html">Conditions</a> · <a href="qui-je-suis.html">Qui je suis</a> · <a href="contact.html">Contact</a></span>
+  </div>
+  <p class="colophon">Direction immersive v16 — publiée le 4 décembre 2026 : la spirale se dessine à mesure que vous descendez. Composée en grotesque et en mono, sans traqueur, sans ressource externe.<br>Le sceau affiché est réel : maillon nº 5 239, recalculé MATCH.</p>
 </footer>
+</div><!-- /.page -->
 
-<script>
-/* Météo du jour : le mécanisme de la v11 — la donnée montréalaise vient
-   du dépôt quotidien de 6 h (assets/image-du-matin.json) ; si le dépôt
-   est absent ou sans clé « montreal », l'état de repli ci-dessus tient
-   lieu d'affichage. */
-(function () {
-  fetch('assets/image-du-matin.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('absent'); return r.json(); })
-    .then(function (d) {
-      var m = d.montreal || null;
-      if (m) {
-        var ligne = document.getElementById('meteo-mtl-ligne');
-        if (ligne) ligne.textContent = [m.conditions, m.temperature].filter(Boolean).join(' · ');
-        var det = document.getElementById('meteo-mtl-detail');
-        if (det && m.vent) det.textContent = 'Vent : ' + m.vent;
-        var dt = document.getElementById('meteo-mtl-date');
-        if (dt) dt.textContent = [d.date, 'relevée à ' + (d.heure || '6 h')].filter(Boolean).join(' — ');
-      }
-      var leg = document.getElementById('meteo-img-legende');
-      if (leg && (d.jour || d.date)) leg.textContent = 'L’image du matin — ' + (d.jour || d.date) + ' : SoPHIa devant son écran météo de Sainte-Martine, déposée à 6 h.';
-    })
-    .catch(function () { /* dépôt du matin absent : l'état de repli ci-dessus tient lieu d'affichage */ });
-})();
-/* Bascule de thème, persistée dans localStorage « sophia-theme ». */
-(function(){
-  var btn=document.getElementById('theme-btn');
-  function maj(){var s=document.documentElement.getAttribute('data-theme')==='sombre';btn.textContent=s?'☀ Clair':'☾ Sombre';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',s?'#081A2C':'#F4F7F9');}
-  btn.addEventListener('click',function(){
-    var s=document.documentElement.getAttribute('data-theme')==='sombre';
-    var n=s?'clair':'sombre';
-    document.documentElement.setAttribute('data-theme',n);
-    try{localStorage.setItem('sophia-theme',n);}catch(e){}
-    maj();
-  });
-  maj();
-})();
-/* Ligne d'ancrage : les trois heures, calcul léger local — la formule
-   de la v11 (longitude de Sainte-Martine −73,7977° ; civile = UTC−5,
-   avancée = UTC−4, sidérale locale par GMST). */
-(function(){
-  "use strict";
-  try {
-    var LON = -73.7977;
-    function pad(n){ return String(n).padStart(2, "0"); }
-    function fmt(d){ return pad(d.getUTCHours()) + " h " + pad(d.getUTCMinutes()) + " min " + pad(d.getUTCSeconds()) + " s"; }
-    function siderale(date){
-      var JD = date.getTime() / 86400000 + 2440587.5;
-      var T = (JD - 2451545.0) / 36525;
-      var g = 280.46061837 + 360.98564736629 * (JD - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000;
-      g = ((g % 360) + 360) % 360;
-      var lst = (((g + LON) % 360) + 360) % 360;
-      var h = lst / 15, hh = Math.floor(h), mm = Math.floor((h - hh) * 60), ss = Math.floor(((h - hh) * 60 - mm) * 60);
-      return pad(hh) + " h " + pad(mm) + " min " + pad(ss) + " s";
-    }
-    function maj(){
-      var now = new Date();
-      var normale = new Date(now.getTime() - 5 * 3600000);
-      var avancee = new Date(now.getTime() - 4 * 3600000);
-      var els = document.querySelectorAll("[data-ba]");
-      for (var i = 0; i < els.length; i++){
-        var k = els[i].getAttribute("data-ba");
-        els[i].textContent = k === "civile" ? fmt(normale) : (k === "avancee" ? fmt(avancee) : siderale(now));
-      }
-    }
-    maj(); setInterval(maj, 1000);
-  } catch (e) {}
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

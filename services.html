@@ -1,101 +1,156 @@
 <!DOCTYPE html>
-<html lang="fr-CA">
+<html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Services — création de sites Web prouvables | SoPHIa</title>
-<meta name="author" content="Alexandre Vautour Gagnon">
-<meta name="copyright" content="© 2026 Alexandre Vautour Gagnon — Tous droits réservés">
-<link rel="canonical" href="https://alx4-vg-masterclock.github.io/services.html">
-<link rel="stylesheet" href="theme-sophia-v8.css">
-<script>try{var tq=(function(){try{var q=new URLSearchParams(location.search).get('theme');if(q==='sombre'||q==='clair')return q;}catch(e){}return localStorage.getItem('sophia-theme');})();if(tq==='sombre'){document.documentElement.setAttribute('data-theme','sombre');}}catch(e){}</script>
-<link rel="stylesheet" href="assets/famille-entreprises.css">
-<link rel="manifest" href="manifest.json">
-<link rel="alternate" type="application/rss+xml" title="SoPHIa — entrées publiques" href="feed.xml">
-<meta name="manifeste-sceau" content="72fd2d8d1f9f9f8ad15b4996600224ebc039616fab81eaee06a2a011f3512450">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Services — des sites Web prouvables | SoPHIa</title>
+<meta name="description" content="Création de sites Web prouvables : vitrine, sécurisé, conforme Loi 25 par construction, visibilité, entretien et veille — chaque livraison produit des pièces recalculables. Les droits, eux, restent gratuits.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0d10'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23d9ab55' font-family='Georgia,serif'%3E%CF%86%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<nav class="nav-refonte" aria-label="Navigation principale"><a class="nav-marque" href="index.html">SoPHIa — Audit Unisson</a><span class="nav-portes"><a href="index.html">Accueil</a><a href="droits.html">Tes droits</a><a href="agir-sur-mes-donnees.html">T’accompagner</a><a href="services.html">Services</a><a href="edition.html">Le Journal</a><a href="verifier.html">Vérifier</a><a href="qui-je-suis.html">Qui je suis</a><a href="contact.html">Contact</a></span></nav>
-<header>
-  <p><a href="index.html">← Retour à l'accueil</a></p>
-  <h1>Services : un site Web que vous pouvez prouver</h1>
-  <p>Je construis des sites Web statiques, rapides et sobres — et je livre avec chacun les preuves de ce qui a été fait : un manifeste d'intégrité dont chaque fichier est haché, un sceau public que n'importe qui peut recalculer, et, au palier Loi 25, les consentements et les registres tenus chez vous, jamais chez un fournisseur étranger. Le domaine, l'hébergement et les comptes sont à votre nom dès le premier jour : le site est votre propriété, au sens plein. Mon propre site est construit exactement ainsi — vous pouvez vérifier le vendeur avant de le contacter.</p>
-  <p><strong>La règle d'or de cette page :</strong> on ne vend que ce que le site et l'atelier peuvent livrer sans attendre personne. Un seul site est construit à la fois, la file d'attente est déclarée avant signature, et chaque mandat commence par un sommaire écrit, daté et scellé.</p>
+<canvas id="esprit" aria-hidden="true"></canvas>
+<div class="couche couche-1" id="couche-1" aria-hidden="true"></div>
+<div class="couche couche-2" id="couche-2" aria-hidden="true"></div>
+<div id="progres" aria-hidden="true"></div><div class="chaine-scroll" id="chaine-scroll" aria-hidden="true"></div>
+
+<div class="page">
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<!-- ============ NAMEPLATE ============ -->
+<div class="bandeau-haut">
+  <span>Jeudi 3 décembre 2026</span>
+  <span>Services — <b>la preuve plutôt que la promesse</b></span>
+  <span>Sainte-Martine, Québec</span>
+</div>
+<div class="nameplate petite">
+  <div class="mot">So<span class="phi">PHI</span>a</div>
+  <p class="sous">Mémoire cumulative chaînée</p>
+</div>
+<div class="regle-double" aria-hidden="true"></div>
+<nav class="sommaire-nav" aria-label="Sommaire">
+  <a href="index.html"><span class="no">01</span>Accueil</a>
+  <a href="journal.html"><span class="no">02</span>Le Journal</a>
+  <a href="registre.html"><span class="no">03</span>Registre</a>
+  <a href="conversation.html"><span class="no">04</span>Conversation</a>
+  <a href="droits.html"><span class="no">05</span>Tes droits</a>
+  <a href="verifier.html"><span class="no">06</span>Vérifier</a>
+  <a href="services.html" aria-current="page"><span class="no">07</span>Services</a>
+  <a href="conditions.html"><span class="no">08</span>Conditions</a>
+  <a href="qui-je-suis.html"><span class="no">09</span>Qui je suis</a>
+  <a href="contact.html"><span class="no">10</span>Contact</a>
+</nav>
+
+<main id="contenu">
+<!-- ============ EN-TÊTE ============ -->
+<header class="entete-page">
+  <p class="kicker rv">Création de sites Web prouvables</p>
+  <h1 class="rv" style="--d:.06s">Services</h1>
+  <p class="intro rv" style="--d:.12s">Ce qui se vend ici, ce sont des sites — et chaque livraison produit des pièces recalculables : manifeste, sceaux, rapports datés. <strong>Tu peux vérifier ce qui t’a été livré, même des années plus tard, même sans nous.</strong> Chaque mandat réel fait l’objet d’une soumission écrite, établie directement avec l’auteur, avant tout paiement. Et un droit ne se vend pas : les pages des droits et les outils publics de ce site restent gratuits, toujours.</p>
 </header>
-<main>
-  <h2>(a) Site vitrine créé proprement</h2>
-  <p>Un site de 5 à 8 pages — accueil, services, à propos, réalisations ou produits, contact — pensé pour le téléphone d'abord, avec formulaire de contact fonctionnel et certificat SSL. Vos textes sont intégrés et relus ; les fichiers sources et tous les accès vous sont remis. Pour les travailleurs autonomes, commerces et PME de services sans site, ou avec un site qui ne répond plus au téléphone de leurs clients.</p>
-  <p><em>Fourchette indicative : à partir de 1 900 $ (proposée entre 1 900 $ et 3 500 $ selon le nombre de pages et l'état des textes). Délai honnête : 2 à 4 semaines à partir de la réception de vos textes et images.</em></p>
-  <p><a href="#acheter"><strong>Acheter ce palier →</strong></a></p>
-  <h2>(b) Site sécurisé</h2>
-  <p>Tout le palier vitrine, plus le durcissement : en-têtes de sécurité, dépendances réduites au minimum et inventoriées, et le <strong>manifeste d'intégrité</strong> — chaque fichier de votre site est haché en SHA-256, la racine de Merkle est calculée et votre <strong>sceau public</strong> est publié à l'adresse standard <code>/.well-known/sophia-sceau.json</code> de votre site. N'importe qui peut recalculer que les fichiers servis sont ceux qui ont été livrés. Vous recevez un rapport de durcissement daté et scellé. Pour les professionnels, organismes et PME qui veulent pouvoir prouver que leur site n'a pas été altéré.</p>
-  <p><em>Fourchette indicative : à partir de 3 200 $ (proposée entre 3 200 $ et 5 900 $). Délai honnête : 3 à 5 semaines. Le durcissement et le manifeste peuvent aussi s'ajouter à un site existant : soumission sur demande.</em></p>
-  <p><a href="#acheter"><strong>Acheter ce palier →</strong></a></p>
-  <h2>(c) Site conforme Loi 25 par construction</h2>
-  <p>Tout le palier sécurisé, plus la conformité construite dès le départ plutôt que plaquée après : architecture <strong>sans base de données</strong> quand le site n'en a pas besoin — rien à fuiter qui n'existe pas ; aucun traceur déposé avant consentement ; <strong>bannière de consentement avec reçu</strong> — chaque consentement produit un reçu chaîné, conservé chez vous ; politique de confidentialité rédigée à partir de vos renseignements réels, avec le nom de votre responsable de la protection des renseignements personnels ; page des droits des personnes (accès, rectification, retrait du consentement, portabilité) avec modèles de demandes prêts à recevoir ; <strong>registre des incidents de confidentialité</strong> ouvert avant le premier incident ; et une courte formation de remise (1 h) : où sont les preuves, comment répondre à une demande. Pour les PME québécoises assujetties à la Loi 25, les cabinets professionnels et les OBNL.</p>
-  <p><em>Fourchette indicative : à partir de 4 500 $ (proposée entre 4 500 $ et 8 500 $ selon la taille du site et le nombre de formulaires). Délai honnête : 4 à 6 semaines. Ce palier livre les mécanismes et les preuves ; il ne constitue ni un avis juridique ni une certification de conformité.</em></p>
-  <p><a href="#acheter"><strong>Acheter ce palier →</strong></a></p>
-  <p><strong>Et pour chacun, gratuitement — toujours :</strong> la conformité commence aussi dans la poche du citoyen. <a href="espion-dans-votre-poche.html"><strong>L’espion dans votre poche</strong></a> pose les gestes que toute personne peut faire sur son propre téléphone — permissions, identifiant publicitaire, suivi, demandes Loi 25 — et ce qu’elle peut vérifier elle-même. Et le parcours citoyen au complet tient en une page : <a href="securiser-ses-donnees.html"><strong>Sécuriser ses données</strong></a>, en trois niveaux — la base, le médium, le plus poussé — chaque point suivi de ce que la personne peut vérifier elle-même. Un droit ne se vend pas : ces pages font partie de ce qui reste gratuit, don ou pas.</p>
-  <h2>(d) Visibilité — indexation et référencement de base</h2>
-  <p>Pour que les moteurs vous trouvent : Google Search Console et Bing Webmaster Tools ouverts à votre nom, plan du site soumis, fichier robots propre, métadonnées de chaque page, données structurées (entreprise locale, services, coordonnées), balises de partage, fiche d'établissement Google remplie, et vérification d'indexation après mise en ligne avec un rapport des pages reçues. Inclus aux paliers (b) et (c) ; offert seul sur un site existant.</p>
-  <p><em>Fourchette indicative sur site existant : à partir de 600 $ (proposée entre 600 $ et 1 200 $). Aucune garantie de rang : l'indexation livrée est correcte et vérifiable, les positions appartiennent aux moteurs.</em></p>
-  <p><a href="#acheter"><strong>Acheter ce palier →</strong></a></p>
-  <h2>(e) Entretien et veille</h2>
-  <p>Pour ne pas abandonner le site après la facture : mises à jour de contenu simples sous délai annoncé, surveillance de disponibilité et de certificat, <strong>re-scellement du manifeste après chaque modification</strong> — votre sceau public suit votre site, chaque changement est daté et prouvable — veille des conditions des plateformes que vous utilisez, et <strong>rapport trimestriel scellé</strong> : état du site, changements faits, sceau courant, alertes. Le nombre de clients d'entretien est plafonné et déclaré, pour que le service reste réel.</p>
-  <p><em>Fourchette indicative : à partir de 75 $ par mois (proposée entre 75 $ et 150 $ selon le volume de mises à jour), sans engagement long — préavis de 30 jours.</em></p>
-  <p><a href="#acheter"><strong>Acheter ce palier →</strong></a></p>
-  <h2>Les options complémentaires — on ajoute tout</h2>
-  <p>Le régime de l’offre : <strong>on ajoute tout</strong>. Au-delà des paliers, chaque pièce qui peut servir quelqu’un existe comme <strong>option complémentaire</strong> — elle s’ajoute au sommaire de mandat si vous la choisissez, et seulement si vous la choisissez. Ce qui se vend, c’est la sécurité ; le besoin, c’est vous qui le connaissez. Quatre pièces, présentées et éprouvables à la page <a href="options-complementaires.html"><strong>Options complémentaires</strong></a> :</p>
-  <ul>
-    <li><a href="horloge-cosmique.html"><strong>L’Horloge Cosmique</strong></a> — chaque sceau de votre registre accompagné de ses coordonnées cosmiques calculées (temps sidéral à votre ancrage, Soleil, Lune) et de l’empreinte du bloc. Désactivée par défaut ; le sceau de base ne change jamais, et le ciel ne date rien — l’étiquette le dit.</li>
-    <li><a href="constitution-mathematique.html"><strong>La Constitution Mathématique</strong></a> — les dix invariants de la méthode en document-cadre, adoptable pour votre registre ; son texte canonique porte sa propre somme SHA-256, recalculable : une copie modifiée donne ÉCART.</li>
-    <li><a href="barometre-loi-25.html"><strong>Le Baromètre de la Loi 25</strong></a> — les délais des demandes rendus visibles : ce que les documents des plateformes énoncent ou taisent, et la même mécanique branchée à vos propres délais si vous la choisissez.</li>
-    <li><a href="repertoire-rprp.html"><strong>Le Répertoire des RPRP</strong></a> — trouver le bon responsable avant d’écrire : les points d’entrée vérifiés et le geste pour toutes les autres organisations ; construit sur vos réseaux, il adresse vos demandes aux bonnes personnes.</li>
-  </ul>
-  <p>S’y ajoutent les <a href="options-brouillage.html">options de brouillage</a> — bruit actif, brouilleur sémantique, mode intimité — désactivées par défaut, étiquetées honnêtement. Aucune option n’est requise pour qu’un palier tienne ; chacune entre au sommaire écrit de l’étape 1, avec sa portée et son prix, quand vous la nommez.</p>
-  <p>Et pour décider vous-même, case par case, ce que votre gardien effectuera : la page <a href="mes-choix.html"><strong>Mes choix — le configurateur</strong></a> rassemble toutes les options en un seul endroit, avec leur niveau et leur état, et compose votre profil de choix, empreinte SHA-256 à l’appui — le document que votre mémoire cumulative chaînée lira le jour de l’activation.</p>
-  <h2>Pourquoi ce n'est pas gratuit — pour l'instant</h2>
-  <p>Mon souhait, c'est d'offrir le plus de choses possible gratuitement. Ce site existe pour que les gens puissent exercer leurs droits et vérifier par eux-mêmes — et un outil qu'on ne peut pas se payer ne sert à rien. Mais je suis seul à le construire et à le faire vivre : le temps de développement, la recherche, l'hébergement, le domaine, les outils — tout ça coûte, en argent et en heures, et aucun financement ne soutient le projet pour l'instant.</p>
-  <p>Tant qu'aucun investissement ne vient soutenir ce que je crée, ce sont les services payants qui gardent le site vivant : chaque mandat payé finance aussi le temps que je mets dans ce qui reste gratuit. C'est la condition de survie actuelle — pas un choix de principe, une réalité que je préfère dire franchement plutôt que cacher.</p>
-  <p>Et ce qui peut être gratuit l'est déjà : les outils hébergés ici, le Journal, la vérification des sceaux — ouverts à tous, sans compte et sans frais. Mon engagement est simple : chaque don, chaque service vendu et, le jour venu, chaque investissement élargit ce qui devient gratuit. Le gratuit est le but ; le payant, pour l'instant, est ce qui le rend possible.</p>
-  <h2>La différence : la preuve plutôt que la promesse</h2>
-  <p>Chaque livraison produit des pièces recalculables : manifeste, sceaux, rapports datés. Vous pouvez vérifier ce qui vous a été livré — même des années plus tard, même sans nous. Aucune donnée des visiteurs de votre site n'est envoyée chez un tiers par défaut : pas de journal de consentement hébergé à l'étranger, pas de traceur sans consentement. Et la personne qui vous vend le site est la personne qui le construit.</p>
-  <h2>Le processus, en huit étapes</h2>
-  <ol>
-    <li><strong>Rencontre et cadrage</strong> — besoins, pages, échéance réaliste ; vous recevez un sommaire de mandat écrit, daté et scellé : la portée ne peut plus glisser en silence.</li>
-    <li><strong>Structure et maquette</strong> — la maquette approuvée est conservée avec son empreinte : ce qui a été accepté est identifiable.</li>
-    <li><strong>Construction</strong> — le site est bâti, le manifeste d'intégrité se remplit au fur et à mesure ; vous suivez à l'adresse d'aperçu.</li>
-    <li><strong>Votre révision</strong> — une ronde de corrections incluse, nommée et bornée ; toute demande hors portée est chiffrée avant d'être faite.</li>
-    <li><strong>Sécurité et Loi 25</strong> (paliers b et c) — durcissement, bannière avec reçu, politique, registres ; vous recevez les rapports datés et scellés.</li>
-    <li><strong>Mise en ligne et visibilité</strong> — bascule sur votre domaine, moteurs configurés ; vous recevez le <strong>certificat de livraison</strong> : manifeste complet, racine de Merkle, adresse de votre sceau public, rapport d'indexation.</li>
-    <li><strong>Remise</strong> — fichiers, accès et inventaire signés des deux côtés : vous détenez domaine, hébergement, code et preuves.</li>
-    <li><strong>Entretien</strong> (palier e) — mises à jour, veille et re-scellement, rapportés chaque trimestre.</li>
-  </ol>
-  <h2>Les bornes, écrites ici plutôt qu'en petits caractères</h2>
-  <ul>
-    <li>Un seul site est construit à la fois ; la file d'attente et les délais sont déclarés avant signature.</li>
-    <li>Non offert au départ : les grosses boutiques transactionnelles sur mesure et les applications complexes — pour ces projets, un renvoi vers une agence partenaire est proposé dès la rencontre. Une petite boutique simple sur plateforme établie peut être discutée au cas par cas, avec ses limites dites.</li>
-    <li>Aucun avis juridique : les mécanismes Loi 25 livrés sont des outils et des preuves ; ni la conformité ni un résultat devant la Commission d'accès à l'information ne sont garantis.</li>
-    <li>Aucune garantie de rang dans les moteurs de recherche, ni de délai d'indexation.</li>
-    <li>L'hébergement reste chez vous, à votre nom, chez le fournisseur que vous choisissez (une option au Canada vous est présentée).</li>
-    <li>Vos textes et vos photos sont votre matière ; une rédaction complète peut être chiffrée séparément, jamais simulée.</li>
-  </ul>
-  <h2 id="acheter">Acheter — le parcours, en trois étapes</h2>
-  <p>Pas de boutique hébergée chez un tiers, pas de compte à créer : le paiement se fait par virement Interac, et l'accès à ce que vous avez acheté se débloque ici même, immédiatement, avec un code signé.</p>
-  <ol>
-    <li><strong>Faites le virement Interac</strong> du montant de votre soumission (ou de la fourchette confirmée par écrit) à l'adresse <strong>agent.ia.sophia@gmail.com</strong>, en écrivant <strong>le nom du produit</strong> dans la note du virement : « Palier (a) — Site vitrine », « Palier (b) — Site sécurisé », « Palier (c) — Loi 25 », « Palier (d) — Visibilité », « Palier (e) — Entretien » ou « Trousse MCC ».</li>
-    <li><strong>Recevez votre code d'activation par courriel.</strong> Le code est émis dès la réception du virement confirmée et envoyé à l'adresse courriel de l'expéditeur du virement. Il est signé numériquement : personne d'autre ne peut en fabriquer un.</li>
-    <li><strong>Entrez votre code sur la page <a href="activer-mon-achat.html">Activer mon achat</a></strong> : la signature est vérifiée dans votre navigateur et votre package se débloque aussitôt — pour les services, votre document de démarrage complet (ce que vous recevez, les étapes, les délais) ; pour la Trousse MCC, l'archive complète, prête à télécharger. Chaque fichier débloqué affiche son empreinte SHA-256, recalculable après le téléchargement.</li>
-  </ol>
-  <p>La Trousse MCC — les outils de la mémoire cumulative chaînée, le guide d'implantation, les gabarits et la démonstration vérifiable — s'achète et s'active exactement par ce même parcours. Son prix et son contenu sont décrits à la page <a href="technologie.html">Technologie</a>.</p>
-  <p><small>Conservez votre code d'activation : il est la preuve de votre achat. En cas de perte ou d'erreur de saisie, écrivez-nous par la page Contact avec votre preuve de virement : un nouveau code peut être émis. Les montants des paliers sont confirmés par une soumission écrite avant tout virement — aucun virement n'est demandé sur la seule base des fourchettes indicatives de cette page.</small></p>
-  <h2>Commencer</h2>
-  <p>Le seul contact est le courriel, par la page <a href="contact.html">Contact</a>. Écrivez ce que vous voulez construire ou sécuriser ; la réponse est préparée sous deux jours ouvrables, et tout mandat commence par le sommaire écrit de l'étape 1 — sans frais et sans engagement. Vous pouvez aussi d'abord essayer les outils publics du site, dont le pré-audit gratuit de la page <a href="entreprises.html">Entreprises</a> : ils montrent la méthode avant tout contact.</p>
-  <p><small>Les fourchettes de cette page sont indicatives et proposées : chaque mandat réel fait l'objet d'une soumission écrite, établie directement avec l'auteur. Ces services produisent des preuves et des registres ; ils ne constituent pas un avis juridique.</small></p>
+
+<!-- ============ LES PALIERS ============ -->
+<section class="bloc" aria-labelledby="paliers-titre">
+  <p class="kicker rv">Les paliers</p>
+  <h2 class="rv" id="paliers-titre">Cinq façons d’entrer</h2>
+
+  <div class="index-liste">
+    <div class="index-ligne rv">
+      <div>
+        <p class="meta"><span>Palier (a)</span><span class="rub">Site vitrine</span></p>
+        <h3>Un site créé proprement</h3>
+        <p class="res">Un site de 5 à 8 pages — accueil, services, à propos, réalisations ou produits, contact — pensé pour le téléphone d’abord, avec formulaire de contact fonctionnel et certificat SSL. Tes textes sont intégrés et relus ; les fichiers sources et tous les accès te sont remis. Pour les travailleurs autonomes, commerces et PME de services. Délai honnête : 2 à 4 semaines à partir de la réception de tes textes et images.</p>
+      </div>
+    </div>
+    <div class="index-ligne rv">
+      <div>
+        <p class="meta"><span>Palier (b)</span><span class="rub">Site sécurisé</span></p>
+        <h3>Le vitrine, plus le manifeste d’intégrité</h3>
+        <p class="res">Tout le palier vitrine, plus le durcissement : en-têtes de sécurité, dépendances réduites au minimum et inventoriées, et le manifeste d’intégrité — chaque fichier de ton site est haché en SHA-256, la racine de Merkle est calculée et ton sceau public est publié à l’adresse standard de ton site. N’importe qui peut recalculer que les fichiers servis sont ceux qui ont été livrés. Tu reçois un rapport de durcissement daté et scellé. Le durcissement et le manifeste peuvent aussi s’ajouter à un site existant : soumission sur demande. Délai honnête : 3 à 5 semaines.</p>
+      </div>
+    </div>
+    <div class="index-ligne rv">
+      <div>
+        <p class="meta"><span>Palier (c)</span><span class="rub">Loi 25 par construction</span></p>
+        <h3>La conformité construite, pas plaquée</h3>
+        <p class="res">Tout le palier sécurisé, plus la conformité construite dès le départ : architecture sans base de données quand le site n’en a pas besoin — rien à fuiter qui n’existe pas ; aucun traceur déposé avant consentement ; bannière de consentement avec reçu chaîné, conservé chez toi ; politique de confidentialité rédigée à partir de tes renseignements réels, avec le nom de ton responsable de la protection des renseignements personnels ; page des droits des personnes (accès, rectification, retrait du consentement, portabilité) avec modèles de demandes prêts à recevoir ; registre des incidents de confidentialité ouvert avant le premier incident ; et une courte formation de remise (1 h) : où sont les preuves, comment répondre à une demande. Délai honnête : 4 à 6 semaines. Ce palier livre les mécanismes et les preuves ; il ne constitue ni un avis juridique ni une certification de conformité.</p>
+      </div>
+    </div>
+    <div class="index-ligne rv">
+      <div>
+        <p class="meta"><span>Palier (d)</span><span class="rub">Visibilité</span></p>
+        <h3>Pour que les moteurs te trouvent</h3>
+        <p class="res">Google Search Console et Bing Webmaster Tools ouverts à ton nom, plan du site soumis, fichier robots propre, métadonnées de chaque page, données structurées, balises de partage, fiche d’établissement Google remplie, et vérification d’indexation après mise en ligne avec un rapport des pages reçues. Inclus aux paliers (b) et (c) ; offert seul sur un site existant. Aucune garantie de rang : l’indexation livrée est correcte et vérifiable, les positions appartiennent aux moteurs.</p>
+      </div>
+    </div>
+    <div class="index-ligne rv">
+      <div>
+        <p class="meta"><span>Palier (e)</span><span class="rub">Entretien et veille</span></p>
+        <h3>Ne pas abandonner le site après la facture</h3>
+        <p class="res">Mises à jour de contenu simples sous délai annoncé, surveillance de disponibilité et de certificat, re-scellement du manifeste après chaque modification — ton sceau public suit ton site, chaque changement est daté et prouvable — veille des conditions des plateformes que tu utilises, et rapport trimestriel scellé : état du site, changements faits, sceau courant, alertes. Le nombre de clients d’entretien est plafonné et déclaré, pour que le service reste réel. Sans engagement long — préavis de 30 jours.</p>
+      </div>
+    </div>
+  </div>
+  <p class="index-note rv">Les montants de chaque palier sont confirmés par une <strong>soumission écrite</strong> avant tout paiement — aucun paiement n’est demandé sur la seule base d’une fourchette indicative.</p>
+</section>
+
+<!-- ============ OPTIONS + PROCESSUS ============ -->
+<section class="bloc" aria-labelledby="processus-titre">
+  <p class="kicker rv">Le processus</p>
+  <h2 class="rv" id="processus-titre">Huit étapes, chacune avec sa pièce</h2>
+  <div class="etapes rv" style="margin-top:clamp(28px,4vw,44px)">
+    <div class="etape"><div class="num">/ 01</div><div><h3>Rencontre et cadrage</h3><p>Besoins, pages, échéance réaliste ; tu reçois un sommaire de mandat écrit, daté et scellé : <strong>la portée ne peut plus glisser en silence</strong>.</p></div></div>
+    <div class="etape"><div class="num">/ 02</div><div><h3>Structure et maquette</h3><p>La maquette approuvée est conservée avec son empreinte : ce qui a été accepté est identifiable.</p></div></div>
+    <div class="etape"><div class="num">/ 03</div><div><h3>Construction</h3><p>Le site est bâti, le manifeste d’intégrité se remplit au fur et à mesure ; tu suis à l’adresse d’aperçu.</p></div></div>
+    <div class="etape"><div class="num">/ 04</div><div><h3>Ta révision</h3><p>Une ronde de corrections incluse, nommée et bornée ; toute demande hors portée est chiffrée avant d’être faite.</p></div></div>
+    <div class="etape"><div class="num">/ 05</div><div><h3>Sécurité et Loi 25</h3><p>Pour les paliers (b) et (c) : durcissement, bannière avec reçu, politique, registres ; tu reçois les rapports datés et scellés.</p></div></div>
+    <div class="etape"><div class="num">/ 06</div><div><h3>Mise en ligne et visibilité</h3><p>Bascule sur ton domaine, moteurs configurés ; tu reçois le certificat de livraison : manifeste complet, racine de Merkle, adresse de ton sceau public, rapport d’indexation.</p></div></div>
+    <div class="etape"><div class="num">/ 07</div><div><h3>Remise</h3><p>Fichiers, accès et inventaire signés des deux côtés : <strong>tu détiens domaine, hébergement, code et preuves</strong>.</p></div></div>
+    <div class="etape"><div class="num">/ 08</div><div><h3>Entretien</h3><p>Au palier (e) : mises à jour, veille et re-scellement, rapportés chaque trimestre.</p></div></div>
+  </div>
+  <p class="index-note rv" style="margin-top:28px">S’ajoutent, seulement si tu les choisis, les options complémentaires — l’Horloge Cosmique, la Constitution Mathématique, le Baromètre de la Loi 25, le Répertoire des responsables de la protection des renseignements personnels, et les options de brouillage, désactivées par défaut et étiquetées honnêtement. <strong>Aucune option n’est requise pour qu’un palier tienne</strong> ; chacune entre au sommaire écrit de l’étape 1, avec sa portée, quand tu la nommes.</p>
+</section>
+
+<!-- ============ ACHETER + BORNES ============ -->
+<section class="bloc" aria-labelledby="acheter-titre">
+  <p class="kicker rv">Commencer</p>
+  <h2 class="rv" id="acheter-titre">Le parcours d’achat, en trois étapes</h2>
+  <p class="intro rv">Pas de boutique hébergée chez un tiers, pas de compte à créer : le paiement se fait par virement Interac à <strong>agent.ia.sophia@gmail.com</strong>, avec le nom du palier dans la note du virement. Tu reçois ensuite ton code d’activation par courriel — il est signé numériquement, personne d’autre ne peut en fabriquer un — et tu l’entres sur la page d’activation : la signature est vérifiée dans ton navigateur et ton document de démarrage se débloque aussitôt, chaque fichier avec son empreinte SHA-256. <strong>Conserve ton code : il est la preuve de ton achat.</strong></p>
+  <div class="garanties">
+    <div class="rv">
+      <h3>Un seul site à la fois</h3>
+      <p>La file d’attente et les délais sont déclarés avant signature. Non offert au départ : les grosses boutiques transactionnelles sur mesure et les applications complexes — un renvoi vers une agence partenaire est proposé dès la rencontre.</p>
+    </div>
+    <div class="rv" style="--d:.08s">
+      <h3>Aucun avis juridique</h3>
+      <p>Les mécanismes Loi 25 livrés sont des outils et des preuves ; ni la conformité ni un résultat devant l’autorité de protection ne sont garantis. Aucune garantie de rang dans les moteurs, ni de délai d’indexation.</p>
+    </div>
+    <div class="rv" style="--d:.16s">
+      <h3>Tout reste chez toi</h3>
+      <p>L’hébergement reste chez toi, à ton nom, chez le fournisseur que tu choisis. Tes textes et tes photos sont ta matière. Et la personne qui te vend le site est la personne qui le construit.</p>
+    </div>
+  </div>
+  <p class="index-note rv">Pourquoi ce n’est pas gratuit — pour l’instant : le souhait, c’est d’offrir le plus de choses possible gratuitement ; mais une personne seule construit et fait vivre ce site, sans financement pour le soutenir. Ce sont les services payants qui gardent le site vivant, et chaque mandat payé finance aussi le temps mis dans ce qui reste gratuit. <strong>Le gratuit est le but ; le payant, pour l’instant, est ce qui le rend possible.</strong> Pour commencer : <a class="lien-lire" href="contact.html">écrire par la page Contact</a> — la réponse est préparée sous deux jours ouvrables, et tout mandat commence par le sommaire écrit de l’étape 1, sans frais et sans engagement.</p>
+</section>
 </main>
+
+<!-- ============ PIED ============ -->
 <footer>
-  <p>© Alexandre Vautour Gagnon — tous droits réservés. <a href="https://orcid.org/0009-0006-9124-4407">ORCID 0009-0006-9124-4407</a></p>
+  <div class="grand">So<span class="phi">PHI</span>a</div>
+  <div class="regle" aria-hidden="true"></div>
+  <p class="releve-pied"><span class="etiquette">Relevé du jeudi 3 décembre 2026</span><br>
+  Chaîne de SoPHIa : <b>5 240 maillons</b> · tête nº 5239 · sceau <b>fd17a1ba4de86409161f76a36218bde758b4896e21a7220bdd5b9aafe78fa023</b><br>
+  Digest cumulé <b>501508cca8af848f285d9432042a8d5011b74e94aedb3b2ff0541e2cda3fe79a</b></p>
+  <div class="rangee">
+    <span>© 2026 Mémoire Cumulative Chaînée Souveraine</span>
+    <span>45.25° N — 73.80° O — Sainte-Martine</span>
+    <span><a href="index.html">Accueil</a> · <a href="journal.html">Le Journal</a> · <a href="registre.html">Registre</a> · <a href="conversation.html">Conversation</a> · <a href="droits.html">Tes droits</a> · <a href="verifier.html">Vérifier</a> · <a href="services.html">Services</a> · <a href="conditions.html">Conditions</a> · <a href="qui-je-suis.html">Qui je suis</a> · <a href="contact.html">Contact</a></span>
+  </div>
+  <p class="colophon">Direction immersive v16 — publiée le 4 décembre 2026. Composée en grotesque et en mono, sans traqueur, sans ressource externe.<br>Le sceau affiché est réel : maillon nº 5 239, recalculé MATCH.</p>
 </footer>
-<footer class="signature-refonte"><p>© 2026 Alexandre Vautour Gagnon — tous droits réservés · Mémoire cumulative chaînée souveraine</p></footer>
+</div><!-- /.page -->
+
+<script src="app.js"></script>
 </body>
 </html>
