@@ -1,0 +1,33 @@
+{
+ "auteur": "Alexandre Vautour Gagnon",
+ "convention": "Empreintes calculées sur la copie de publication v16 (après corrections des mentions de version) ; ce manifeste s'exclut de ses propres empreintes.",
+ "exclusions": [
+  "manifeste-v16.json"
+ ],
+ "fichiers": {
+  "app.js": "673a634f770ea6f72f511222e91ae0bf66c9a1e050bfa7ed02899ba5073e1f36",
+  "article.html": "76a8ba4853caddbab3c1728460660f41b1bba6e269dcbb83d7227e16baf85f49",
+  "chaine-photo.webp": "6e7a10521df0e0242f51c7d9f47454b6a29c9afc05007a0fb4dbb0d87faa5a03",
+  "conditions-utilisateur.html": "3d1787f39ed83d38fe1c7303fd516217efb90b3a3f1ee248827e32553df3f80c",
+  "conditions.html": "363300175ef2e198b0ec051b824660111a883e2234b5512258e0118b46dbb859",
+  "contact.html": "98c9da80b2bfc788d95b358c9fdb73850556c814e838dd4e1ffed67b493fc95f",
+  "conversation.html": "48473ee854bd8224ecbd9ef5adad3e837d1cb211a2d68df637be6b98d3bc4f2d",
+  "droits.html": "5b3bfff1b583a96dd2efe434d52d678e4dccd2a24d8836eff7727365594d82df",
+  "index.html": "ed432d7cd10d2e4e3dc9e2c17f95451ffb95e2ddd070c908bf3de4687469fef4",
+  "journal.html": "3cd5e2aee4bb773df4940f44615953a3ccff13f63773fefb56055ce02df07577",
+  "qui-je-suis.html": "4a6bfe275a25273a59afc254318d35516412cfebf4741ffc65bfd32183f8c242",
+  "registre.html": "8b8af7622927d0bb0034f07e31d59f0dc283e5b1842d9b80100b622a91b945aa",
+  "services.html": "dc350da761bf30daebb2061f2f9ea130dc2eead242f414b50aa6e6c3f308b280",
+  "style.css": "043f289ba251018d6e4a8de08b11fda6c3dcc6d4a5faaa7f7d06a76d10b453aa",
+  "verifier.html": "121853c572a9c53c26e86b2cebb0d54dabdd05aa9ac175e88f0a85f0b271d183"
+ },
+ "note": "Direction immersive nº 16 : publication à la racine du site le 4 décembre 2026, sur le go de l'auteur. Les douze pages, la feuille de style, le script et la tuile de chaîne photoréaliste remplacent l'accueil et les pages de la version 12 à la racine ; les autres fichiers du dépôt (anciennes pages, assets, éditions du Journal, aperçus) ne sont pas touchés et ne sont pas couverts par ce manifeste.",
+ "orcid": "0009-0006-9124-4407",
+ "precedent": {
+  "fichier": "manifeste-v12-images.json",
+  "racine": "b2eccbba441672d4cec3fe72b50005f85d42cda7986708b6a8446d887233496d",
+  "sceau": "72fd2d8d1f9f9f8ad15b4996600224ebc039616fab81eaee06a2a011f3512450"
+ },
+ "racineMerkle": "d967b2e4d47fd92c4d76efbb7f62b020f382c47e5ed080a7449b43030b625714",
+ "version": "version 16 — direction immersive nº 16 — 4 décembre 2026"
+}

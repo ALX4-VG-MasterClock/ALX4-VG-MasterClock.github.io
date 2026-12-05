@@ -1,0 +1,83 @@
+/* ================================================================
+   MODULE DE CONVERSATION « PARLER AU SITE » — v18, chantier
+   4 décembre 2026. Feuille dédiée : style.css de la v16 n’est pas
+   touchée. Palette reprise des variables du site (fond sombre,
+   encre claire, or des chaînes).
+   ================================================================ */
+
+.conv-racine{margin-top:16px;font-size:14px;color:var(--attenue);line-height:1.6}
+.conv-racine code{font-family:var(--mono);font-size:12.5px;color:var(--encre);word-break:break-all}
+.conv-etat{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.conv-note{margin-top:10px;font-size:13.5px;color:var(--attenue)}
+.conv-note strong{color:var(--encre)}
+
+.conv-suggestions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.conv-chip{appearance:none;background:var(--panneau);border:1px solid var(--ligne);
+  color:var(--encre);border-radius:999px;padding:10px 16px;min-height:44px;
+  font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.conv-chip:hover{border-color:var(--accent);background:var(--fond2)}
+.conv-chip::before{content:"φ";color:var(--accent);font-family:var(--mono);margin-right:8px}
+
+.conv-fil{margin-top:26px;display:flex;flex-direction:column;gap:18px}
+.conv-fil:empty{display:none}
+
+.conv-msg{max-width:56em}
+.conv-msg .conv-qui{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--attenue);margin-bottom:6px}
+.conv-msg.utilisateur{align-self:flex-end;text-align:left}
+.conv-msg.utilisateur .conv-bulle{background:var(--panneau);border:1px solid var(--accent);
+  border-radius:14px 14px 4px 14px;padding:14px 18px;font-size:16px;line-height:1.55}
+.conv-msg.site .conv-bulle{background:var(--fond2);border:1px solid var(--ligne);
+  border-radius:14px 14px 14px 4px;padding:18px 20px}
+.conv-msg.systeme .conv-bulle{border:1px dashed var(--ligne);border-radius:10px;
+  padding:12px 16px;color:var(--attenue);font-size:14.5px;line-height:1.55}
+
+.conv-intro{font-size:15.5px;line-height:1.6;color:var(--encre);margin-bottom:12px}
+.conv-intro a{color:var(--accent)}
+
+.conv-carte{border:1px solid var(--ligne);border-left:3px solid var(--accent);
+  background:var(--panneau);padding:16px 18px;margin-top:12px}
+.conv-carte h4{font-size:16.5px;line-height:1.35;margin-bottom:8px}
+.conv-carte blockquote{font-size:15px;line-height:1.65;color:var(--ink2,#cdd6e0);
+  white-space:pre-line;margin:0}
+.conv-source{margin-top:12px;font-size:13.5px;color:var(--attenue)}
+.conv-source a{color:var(--accent)}
+.conv-sha{margin-top:8px;font-family:var(--mono);font-size:11.5px;color:var(--attenue);
+  word-break:break-all;line-height:1.6}
+.conv-preuve-btn{margin-top:12px;appearance:none;background:transparent;
+  border:1px solid var(--ligne);color:var(--encre);border-radius:8px;
+  padding:9px 14px;min-height:44px;font:inherit;font-size:13.5px;cursor:pointer}
+.conv-preuve-btn:hover{border-color:var(--accent)}
+.conv-preuve{margin-top:12px;border-top:1px solid var(--ligne-douce);padding-top:12px;
+  font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--attenue);
+  word-break:break-all;white-space:pre-wrap}
+.conv-preuve .conv-match{color:var(--accent);font-size:13px}
+
+.conv-form{margin-top:26px}
+.conv-form label{display:block;font-size:14px;color:var(--attenue);margin-bottom:8px}
+.conv-ligne{display:grid;grid-template-columns:1fr auto;gap:12px}
+.conv-ligne input{min-height:52px;background:var(--fond);border:1px solid var(--ligne);
+  color:var(--encre);border-radius:10px;padding:0 16px;font:inherit;font-size:16px;width:100%}
+.conv-ligne input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.conv-ligne button{appearance:none;background:var(--accent);color:#0b0d10;border:none;
+  border-radius:10px;padding:0 22px;min-height:52px;font:inherit;font-weight:600;
+  font-size:15.5px;cursor:pointer}
+.conv-ligne button:disabled{opacity:.45;cursor:wait}
+
+.conv-memoire{margin-top:30px;border:1px solid var(--ligne);background:var(--fond2);
+  padding:20px 22px}
+.conv-memoire h3{font-size:18px;margin-bottom:8px}
+.conv-memoire p{font-size:14.5px;line-height:1.6;color:var(--attenue)}
+.conv-memoire code{font-family:var(--mono);font-size:11.5px;color:var(--encre);word-break:break-all}
+.conv-memoire-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.conv-memoire-actions button{appearance:none;background:transparent;border:1px solid var(--ligne);
+  color:var(--encre);border-radius:8px;padding:9px 14px;min-height:44px;font:inherit;
+  font-size:13.5px;cursor:pointer}
+.conv-memoire-actions button:hover{border-color:var(--accent)}
+
+@media (max-width:640px){
+  .conv-ligne{grid-template-columns:1fr}
+  .conv-ligne button{min-height:50px}
+  .conv-msg.utilisateur{max-width:100%}
+  .conv-carte{padding:14px}
+}
