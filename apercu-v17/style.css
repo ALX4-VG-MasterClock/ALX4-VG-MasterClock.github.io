@@ -1,0 +1,940 @@
+/* ================================================================
+   SYSTÈME DE DESIGN — « Éditorial souverain », déclinaison immersive
+   Direction v15 : le langage de la démo v3, étendu aux cinq pages.
+   Patron : nameplate → héros plein écran → sections numérotées →
+            devise pleine page → pied composé.
+   Le concept qui bouge : l’accumulation. La spirale d’or, en canvas
+   plein écran, se dessine AU FIL DU DÉFILEMENT — descendre, c’est
+   faire grandir la chaîne, maillon après maillon.
+   Couleurs : fond marine profond, encre claire, or φ (accent rare),
+              émeraude sobre réservée aux statuts vérifiés
+   Typographie : grotesque d’affiche + mono pour les données
+   Anti-patrons : cartes SaaS, dégradé violet-bleu, verre dépoli,
+              défilement détourné (le scroll reste natif), emoji-icônes
+   Zéro ressource externe : piles système seulement.
+   ================================================================ */
+:root{
+  /* v17 « clair lumineux » : la palette est inversée ici, et la passe
+     PEAU CLAIRE à la fin du fichier re-habille les blocs restés marine
+     (héros, boîte de sceau, pied, cartes des conditions) ainsi que
+     toutes les couleurs codées en dur de la v16. Le fond #f3f0e8 est
+     la couleur MESURÉE du fond de la tuile photo claire : la bande
+     des chaînes se fond dans la page sans couture de teinte. */
+  --fond:#f3f0e8; --fond2:#eae3d0; --panneau:#fffdf6;
+  --encre:#10222e; --attenue:#52636f; --ligne:#d5cbaf; --ligne-douce:#e4dcc6;
+  --accent:#9a7418; --accent-fort:#7d5c0e; --emeraude:#4cc79b;
+  /* Marine plein des blocs forts, et son encre claire associée */
+  --marine:#0b1622; --marine-2:#0e1c2b; --ligne-sombre:#26313c;
+  --encre-claire:#f2f4f6; --attenue-clair:#a7b3c0;
+  --or-clair:#d9ab55; --or-fort:#e8bf74;
+  --grotesque:"Helvetica Neue",Helvetica,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --pad:clamp(20px,6vw,96px);
+  /* Passe esthétique 4 déc. 2026 : ombres partagées + alias hérités.
+     Les alias donnent enfin un sens aux var(--ink/--muted/--serif/…)
+     utilisés en ligne par la carte « conditions de l’utilisateur »
+     de conditions.html — jusque-là indéfinis, donc sans effet. */
+  --ombre-1:0 18px 44px -24px rgba(18,38,52,.30);
+  --ombre-2:0 28px 64px -28px rgba(18,38,52,.38);
+  --ink:var(--encre); --ink2:#3c4f5c; --muted:var(--attenue);
+  --line:var(--ligne); --gold:var(--accent);
+  /* Passe animation 4 déc. 2026 : LA courbe de la maison — toutes les
+     transitions du système passent par elle, une seule respiration. */
+  --ease:cubic-bezier(.22,.8,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fond);color:var(--encre);font-family:var(--grotesque);
+  font-size:17px;line-height:1.6;text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:#0b0d10}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;
+  box-shadow:0 0 0 5px rgba(217,171,85,.16)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.saut{position:absolute;left:-999px;top:0;background:var(--accent);color:#0b0d10;
+  padding:12px 20px;font-weight:700;z-index:99;text-decoration:none}
+.saut:focus{left:12px;top:12px}
+
+/* ---------- Le fond vivant : canvas + couches de profondeur ---------- */
+#esprit{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.couche{position:fixed;inset:-12%;z-index:0;pointer-events:none;will-change:transform}
+.couche-1{background:radial-gradient(58% 46% at 78% 12%,rgba(217,171,85,.075) 0%,transparent 62%)}
+.couche-2{background:radial-gradient(70% 55% at 12% 88%,rgba(38,58,86,.34) 0%,transparent 65%)}
+#progres{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60;pointer-events:none}
+.page{position:relative;z-index:1}
+
+/* ---------- Révélations (une seule fois, chorégraphiées) ---------- */
+.js .rv{opacity:0;transform:translateY(34px);
+  transition:opacity 1s var(--ease),transform 1s var(--ease);
+  transition-delay:var(--d,0s)}
+.js .rv.vu{opacity:1;transform:none}
+
+/* ---------- Nameplate (une de journal) ---------- */
+.bandeau-haut{border-bottom:1px solid var(--ligne);padding:10px var(--pad);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--attenue);
+  background:rgba(7,9,12,.72)}
+.bandeau-haut b{color:var(--accent);font-weight:400}
+.nameplate{padding:26px var(--pad) 0;text-align:center}
+.nameplate .mot{font-size:clamp(52px,9vw,104px);font-weight:800;letter-spacing:-.045em;line-height:.95;
+  text-shadow:0 2px 34px rgba(7,9,12,.9)}
+.nameplate .mot .phi{color:var(--accent)}
+.nameplate .sous{margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--attenue)}
+.nameplate.petite .mot{font-size:clamp(38px,6vw,64px)}
+.regle-double{margin:22px var(--pad) 0;border-top:3px solid var(--encre);border-bottom:1px solid var(--ligne);height:5px}
+nav.sommaire-nav{padding:0 var(--pad);display:flex;justify-content:center;gap:clamp(10px,2vw,26px);flex-wrap:wrap}
+nav.sommaire-nav a{min-height:48px;display:inline-flex;align-items:center;text-decoration:none;
+  font-size:13px;color:var(--attenue);position:relative;padding:4px 2px;white-space:nowrap}
+nav.sommaire-nav a::after{content:"";position:absolute;left:0;bottom:10px;height:1px;width:100%;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+nav.sommaire-nav a:hover{color:var(--encre)}
+nav.sommaire-nav a:hover::after{transform:scaleX(1)}
+nav.sommaire-nav a[aria-current="page"]{color:var(--encre)}
+nav.sommaire-nav a[aria-current="page"]::after{transform:scaleX(1)}
+nav.sommaire-nav a .no{font-family:var(--mono);font-size:11px;color:var(--accent);margin-right:8px}
+
+/* ---------- Héros plein écran, réactif au pointeur ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(40px,6vw,72px) var(--pad) clamp(30px,4vw,48px);position:relative;overflow:hidden}
+.hero-halo{position:absolute;width:64vmax;height:64vmax;right:-22vmax;top:50%;margin-top:-32vmax;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(217,171,85,.10) 0%,rgba(217,171,85,.028) 42%,transparent 68%);
+  transform:translate3d(calc(var(--px,0)*-.55),calc(var(--py,0)*-.55),0)}
+.hero-grille{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,5vw,72px);align-items:end;position:relative}
+@media(max-width:900px){.hero-grille{grid-template-columns:1fr}}
+.hero-texte{transform:translate3d(calc(var(--px,0)*.35),calc(var(--py,0)*.35),0)}
+.surtitre{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--accent);
+  text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.surtitre::before{content:"";width:44px;height:1px;background:var(--accent)}
+h1{margin-top:26px;font-size:clamp(62px,11.6vw,188px);line-height:.88;letter-spacing:-.042em;font-weight:800;
+  text-shadow:0 3px 44px rgba(7,9,12,.85)}
+h1 .or{color:var(--accent)}
+h1 .ligne{display:block}
+.lede{margin-top:30px;font-size:clamp(17px,2vw,21px);line-height:1.55;color:var(--attenue);max-width:33em;
+  text-shadow:0 1px 18px rgba(7,9,12,.9)}
+.lede strong{color:var(--encre);font-weight:600}
+.cta-rangee{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;background:var(--accent);
+  color:#0b0d10;font-weight:700;font-size:15.5px;text-decoration:none;
+  transition:transform .3s var(--ease),background .3s var(--ease)}
+.cta:hover{transform:translateY(-2px);background:var(--accent-fort)}
+.cta-fantome{background:rgba(7,9,12,.55);color:var(--encre);border:1px solid var(--ligne)}
+.cta-fantome:hover{background:var(--panneau);border-color:var(--attenue)}
+figure.spirale-fig{margin:0;transform:translate3d(calc(var(--px,0)*.8),calc(var(--py,0)*.8),0)}
+.spirale-cadre{border:1px solid var(--ligne);background:rgba(11,13,16,.66);
+  padding:clamp(14px,2vw,26px);position:relative}
+.spirale-cadre::before,.spirale-cadre::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--accent);border-style:solid}
+.spirale-cadre::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+.spirale-cadre::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+.spirale-cadre svg{width:100%;height:auto;display:block}
+.spirale-cadre .trace{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-linecap:round}
+.spirale-cadre .repere{stroke:var(--ligne);stroke-width:1}
+figcaption{margin-top:12px;font-size:12.5px;line-height:1.55;color:var(--attenue);
+  display:flex;gap:10px;align-items:baseline}
+figcaption .fig-no{font-family:var(--mono);color:var(--accent);font-size:11px;letter-spacing:.12em;white-space:nowrap}
+.invite-scroll{margin-top:clamp(30px,5vh,54px);display:flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--attenue)}
+.invite-scroll .trait{width:56px;height:1px;background:var(--ligne);position:relative;overflow:hidden}
+.invite-scroll .trait::after{content:"";position:absolute;inset:0;background:var(--accent);
+  transform-origin:left;animation:pouls-trait 2.6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes pouls-trait{0%{transform:scaleX(0)}55%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+
+/* Bande chiffres du héros */
+.hero-base{margin-top:clamp(36px,5vh,64px);border-top:1px solid var(--ligne);
+  display:grid;grid-template-columns:repeat(4,1fr);background:rgba(7,9,12,.55)}
+.hero-base>div{padding:24px 22px 30px 0;margin-right:22px;border-right:1px solid var(--ligne-douce)}
+.hero-base>div:last-child{border-right:none;margin-right:0}
+.hero-base .n{font-family:var(--mono);font-size:clamp(26px,3.4vw,42px);font-weight:600;letter-spacing:-.02em}
+.hero-base .n em{font-style:normal;color:var(--accent)}
+.hero-base .l{margin-top:7px;font-size:11.5px;color:var(--attenue);letter-spacing:.07em;text-transform:uppercase;line-height:1.5}
+@media(max-width:760px){.hero-base{grid-template-columns:repeat(2,1fr)}.hero-base>div:nth-child(2){border-right:none;margin-right:0}}
+
+/* ---------- Sections plein écran (la une) ---------- */
+section.plein{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(72px,10vw,140px) var(--pad);border-top:1px solid var(--ligne);position:relative;
+  background:linear-gradient(180deg,rgba(7,9,12,.90) 0%,rgba(7,9,12,.955) 18%,rgba(7,9,12,.955) 82%,rgba(7,9,12,.90) 100%)}
+.sec-tete{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3.5vw,48px);align-items:start}
+.sec-no{font-family:var(--mono);font-size:clamp(15px,1.6vw,19px);color:var(--accent);
+  border:1px solid var(--ligne);border-radius:999px;padding:10px 18px;white-space:nowrap;margin-top:12px;
+  background:rgba(7,9,12,.6)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+h2{font-size:clamp(38px,6.2vw,84px);line-height:.96;letter-spacing:-.032em;font-weight:800;max-width:15ch}
+.sec-sous{margin-top:20px;font-size:clamp(16px,1.8vw,19px);line-height:1.6;color:var(--attenue);max-width:38em}
+.sec-sous strong{color:var(--encre)}
+
+/* ---------- Pages intérieures : en-tête et blocs ---------- */
+.entete-page{padding:clamp(48px,7vw,96px) var(--pad) clamp(10px,2vw,20px);position:relative}
+.entete-page h1{font-size:clamp(44px,7.5vw,96px);margin-top:18px}
+.entete-page .intro{margin-top:22px;font-size:clamp(16px,1.9vw,20px);line-height:1.6;color:var(--attenue);max-width:40em}
+.entete-page .intro strong{color:var(--encre)}
+section.bloc{padding:clamp(48px,7vw,96px) var(--pad);border-top:1px solid var(--ligne);position:relative;
+  background:linear-gradient(180deg,rgba(7,9,12,.90) 0%,rgba(7,9,12,.955) 14%,rgba(7,9,12,.955) 86%,rgba(7,9,12,.90) 100%)}
+section.bloc h2{font-size:clamp(30px,4.6vw,56px);max-width:22ch}
+.bloc .intro{margin-top:18px;font-size:clamp(16px,1.8vw,19px);line-height:1.6;color:var(--attenue);max-width:40em}
+.bloc .intro strong{color:var(--encre)}
+
+/* ---------- Devise pleine page ---------- */
+.devise{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:clamp(64px,9vw,120px) var(--pad);text-align:center;border-top:1px solid var(--ligne)}
+.devise p{font-size:clamp(28px,5vw,58px);font-weight:700;letter-spacing:-.025em;line-height:1.12;max-width:22em;
+  text-shadow:0 3px 44px rgba(7,9,12,.9)}
+.devise p .or{color:var(--accent)}
+.devise .attr{margin-top:22px;font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--attenue)}
+
+/* ---------- Preuve ---------- */
+.preuve-grille{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);margin-top:clamp(40px,5vw,64px);align-items:start}
+@media(max-width:900px){.preuve-grille{grid-template-columns:1fr}}
+.etapes{border-top:1px solid var(--ligne)}
+.etape{display:grid;grid-template-columns:74px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--ligne)}
+.etape .num{font-family:var(--mono);font-size:14px;color:var(--accent);padding-top:5px}
+.etape h3{font-size:clamp(21px,2.4vw,28px);letter-spacing:-.02em;line-height:1.05;margin-bottom:8px}
+.etape p{font-size:15.5px;line-height:1.62;color:var(--attenue)}
+.etape p strong{color:var(--encre)}
+.sceau-boite{border:1px solid var(--ligne);background:var(--panneau);padding:clamp(22px,3vw,34px);position:relative}
+.sceau-boite::before{content:"";position:absolute;inset:6px;border:1px solid var(--ligne-douce);pointer-events:none}
+.sceau-boite .t{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--attenue);
+  text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative}
+.sceau-boite .t b{color:var(--encre);font-weight:400}
+.sceau-boite h3{font-size:13px;font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin:24px 0 10px;position:relative}
+.sceau-boite .hash{font-family:var(--mono);font-size:13.5px;line-height:1.75;word-break:break-all;color:var(--encre);position:relative}
+.sceau-boite .hash em{font-style:normal;color:var(--accent)}
+.sceau-boite .ok{margin-top:22px;display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);
+  font-size:12.5px;color:#08130d;background:var(--emeraude);border-radius:999px;padding:8px 16px;font-weight:700;position:relative}
+.sceau-boite .ok::before{content:"";width:8px;height:8px;border-radius:50%;background:#08130d}
+.sceau-boite .note{margin-top:18px;font-size:13.5px;line-height:1.6;color:var(--attenue);position:relative}
+/* Démo de recalcul */
+.recalcul{margin-top:clamp(36px,5vw,56px);border:1px solid var(--ligne);background:var(--fond2);
+  padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+@media(max-width:900px){.recalcul{grid-template-columns:1fr}}
+.recalcul h3{font-size:clamp(21px,2.4vw,28px);letter-spacing:-.02em;margin-bottom:10px}
+.recalcul p{font-size:15.5px;line-height:1.62;color:var(--attenue)}
+.recalcul label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--attenue);display:block;margin-bottom:10px}
+.recalcul input{width:100%;min-height:52px;background:var(--fond);border:1px solid var(--ligne);color:var(--encre);
+  font-family:var(--mono);font-size:14.5px;padding:12px 16px;border-radius:0}
+.recalcul input:focus-visible{outline-offset:0}
+.recalcul .sortie{margin-top:16px;font-family:var(--mono);font-size:13px;line-height:1.75;word-break:break-all;color:var(--accent)}
+.recalcul .sortie .lbl{color:var(--attenue);font-size:11px;letter-spacing:.18em;display:block;margin-bottom:6px}
+
+/* ---------- Index (Journal & Registre) ---------- */
+.index-liste{margin-top:clamp(36px,5vw,56px);border-top:3px solid var(--encre)}
+.index-ligne{display:grid;gap:6px 26px;padding:24px 10px;border-bottom:1px solid var(--ligne);
+  text-decoration:none;align-items:baseline;transition:background .3s var(--ease),padding-left .3s var(--ease)}
+a.index-ligne:hover{background:var(--fond2);padding-left:22px}
+.index-ligne .meta{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--attenue);
+  text-transform:uppercase;display:flex;gap:16px;flex-wrap:wrap}
+.index-ligne .meta .rub{color:var(--accent)}
+.index-ligne h3{font-size:clamp(22px,3.2vw,38px);letter-spacing:-.022em;line-height:1.08;font-weight:700}
+.index-ligne .res{font-size:15px;line-height:1.55;color:var(--attenue);max-width:52em}
+.index-ligne .val{font-family:var(--mono);font-size:clamp(19px,2.4vw,30px);color:var(--encre);white-space:nowrap}
+.index-ligne .val em{font-style:normal;color:var(--accent);font-size:.62em;letter-spacing:.06em}
+.journal-ligne{grid-template-columns:1fr auto}
+.journal-ligne .fleche{font-family:var(--mono);color:var(--accent);font-size:20px;align-self:center}
+.registre-ligne{grid-template-columns:1fr auto}
+@media(max-width:640px){.journal-ligne,.registre-ligne{grid-template-columns:1fr}.journal-ligne .fleche{display:none}}
+.index-note{margin-top:22px;font-size:14px;color:var(--attenue);line-height:1.6;max-width:56em}
+.index-note strong{color:var(--encre)}
+/* Empreintes et sceaux dans les lignes d’index */
+.index-ligne .emp{margin-top:10px;font-family:var(--mono);font-size:12.5px;line-height:1.7;
+  word-break:break-all;color:var(--attenue)}
+.index-ligne .emp b{color:var(--encre);font-weight:400}
+.index-ligne .emp .lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:2px}
+.depot-ligne .sceau{margin-top:8px;font-family:var(--mono);font-size:12.5px;line-height:1.7;word-break:break-all;color:var(--encre)}
+.depot-ligne .statut{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
+  color:#08130d;background:var(--emeraude);border-radius:999px;padding:6px 13px;font-weight:700}
+.depot-ligne .statut::before{content:"";width:7px;height:7px;border-radius:50%;background:#08130d}
+.depot-ligne .date{font-family:var(--mono);font-size:12.5px;color:var(--accent);white-space:nowrap;padding-top:6px}
+@media(max-width:640px){.depot-ligne .date{white-space:normal}}
+
+/* ---------- Article (lecture) ---------- */
+.lecture{max-width:46em;margin:0 auto;padding:clamp(40px,6vw,72px) var(--pad) clamp(56px,8vw,110px);position:relative}
+.lecture .kicker{margin-bottom:14px}
+.lecture h1{font-size:clamp(38px,5.6vw,68px);line-height:1.02;margin-top:0}
+.lecture .byline{margin-top:20px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--attenue);line-height:1.8}
+.lecture .byline .mono{text-transform:none;letter-spacing:0}
+.lecture p.corps{margin-top:26px;font-size:19px;line-height:1.72;color:var(--encre)}
+.lecture p.corps .amorce{font-weight:700}
+.lecture .source{margin-top:30px;padding-top:18px;border-top:1px solid var(--ligne);
+  font-size:14px;line-height:1.6;color:var(--attenue)}
+.lecture .retour{margin-top:34px}
+.lien-lire{display:inline-flex;align-items:center;min-height:48px;font-family:var(--mono);font-size:13px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.lien-lire:hover{color:var(--accent-fort)}
+
+/* ---------- Conversation (la porte) ---------- */
+.porte{border:1px solid var(--ligne);background:var(--fond2);padding:clamp(24px,3.6vw,44px)}
+.porte h2{font-size:clamp(26px,3.6vw,40px);max-width:none}
+.porte>p{margin-top:14px;font-size:16px;line-height:1.62;color:var(--attenue);max-width:44em}
+.porte>p strong{color:var(--encre)}
+.questions{list-style:none;margin-top:24px;border-top:1px solid var(--ligne)}
+.questions li{border-bottom:1px solid var(--ligne)}
+.questions a{display:flex;align-items:center;min-height:56px;padding:10px 4px;text-decoration:none;
+  font-size:17px;transition:padding-left .3s var(--ease),background .3s var(--ease)}
+.questions a::before{content:"φ";color:var(--accent);font-family:var(--mono);font-size:14px;margin-right:14px}
+.questions a:hover{background:var(--panneau);padding-left:16px}
+.libre{margin-top:28px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+@media(max-width:640px){.libre{grid-template-columns:1fr}}
+.libre label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--attenue);display:block;margin-bottom:10px;grid-column:1/-1}
+.libre input{width:100%;min-height:56px;background:var(--fond);border:1px solid var(--ligne);color:var(--encre);
+  font-family:var(--mono);font-size:15px;padding:12px 16px;border-radius:0}
+.libre button{min-height:56px;padding:0 28px;border-radius:999px;background:var(--accent);color:#0b0d10;
+  font-family:var(--grotesque);font-weight:700;font-size:15.5px;border:none;cursor:pointer;
+  transition:transform .3s var(--ease),background .3s var(--ease)}
+.libre button:hover{transform:translateY(-2px);background:var(--accent-fort)}
+.note-moteur{margin-top:20px;font-size:14px;line-height:1.65;color:var(--attenue);max-width:52em}
+.note-moteur strong{color:var(--encre)}
+.garanties{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,48px);margin-top:clamp(32px,4vw,48px)}
+@media(max-width:900px){.garanties{grid-template-columns:1fr}}
+.garanties>div{border-top:3px solid var(--encre);padding-top:18px}
+.garanties h3{font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em;margin-bottom:10px}
+.garanties p{font-size:15.5px;line-height:1.62;color:var(--attenue)}
+.garanties p strong{color:var(--encre)}
+
+/* ---------- Pied ---------- */
+footer{border-top:1px solid var(--ligne);padding:clamp(48px,7vw,84px) var(--pad) 38px;
+  background:linear-gradient(180deg,rgba(11,13,16,.94),rgba(11,13,16,.99));position:relative}
+footer .grand{font-size:clamp(56px,12.5vw,180px);font-weight:800;letter-spacing:-.045em;line-height:.9;text-align:center}
+footer .grand .phi{color:var(--accent)}
+footer .regle{margin:34px auto 0;max-width:120px;border-top:3px solid var(--accent)}
+footer .releve-pied{margin:30px auto 0;max-width:62em;text-align:center;font-family:var(--mono);
+  font-size:12px;line-height:1.9;color:var(--attenue);word-break:break-all}
+footer .releve-pied .etiquette{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+footer .releve-pied b{color:var(--encre);font-weight:400}
+footer .rangee{margin-top:30px;display:flex;justify-content:space-between;gap:14px 26px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11.5px;color:var(--attenue);letter-spacing:.08em;text-transform:uppercase}
+footer a{text-decoration:none}
+footer a:hover{color:var(--accent)}
+footer .colophon{margin-top:22px;text-align:center;font-size:12.5px;color:var(--attenue);line-height:1.6}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .cta,.index-ligne,.questions a,nav.sommaire-nav a::after,.libre button{transition:none}
+  .invite-scroll .trait::after{animation:none;transform:scaleX(1)}
+  .hero-texte,figure.spirale-fig,.hero-halo{transform:none}
+}
+
+/* ================================================================
+   PASSE ESTHÉTIQUE — 4 décembre 2026 (chantier seulement)
+   Apparence seulement : aucun texte d’aucune page n’est touché.
+   Cette couche peaufine le système existant, dans son identité —
+   marine profond, encre claire, or φ rare, émeraude réservée aux
+   statuts vérifiés. Rien de nouveau ne s’invente : rythme,
+   profondeur, états (survol, focus, actif), finitions, mobile.
+   ================================================================ */
+
+/* ---------- Rythme typographique ---------- */
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+svg{max-width:100%}
+[id]{scroll-margin-top:84px}
+.entete-page{padding-bottom:clamp(30px,4.5vw,52px)}
+.entete-page .kicker,section.bloc .kicker,section.plein .kicker,.lecture .kicker{
+  display:flex;align-items:center;gap:14px}
+.entete-page .kicker::before,section.bloc .kicker::before,section.plein .kicker::before,
+.lecture .kicker::before{content:"";width:34px;height:1px;background:var(--accent);flex:none}
+.entete-page h1::after{content:"";display:block;width:88px;height:3px;margin-top:26px;
+  background:linear-gradient(90deg,var(--accent),rgba(217,171,85,0))}
+section.bloc h2::after{content:"";display:block;width:72px;height:3px;margin-top:22px;
+  background:linear-gradient(90deg,var(--accent),rgba(217,171,85,0))}
+.sec-sous,.bloc .intro,.entete-page .intro{line-height:1.66}
+.etape p,.garanties p,.porte>p,.note-moteur{line-height:1.66}
+.lecture p.corps{line-height:1.78}
+.lecture .byline{padding-bottom:18px;border-bottom:1px solid var(--ligne-douce)}
+.lecture .source{background:rgba(11,13,16,.55);border:1px solid var(--ligne-douce);
+  border-top:2px solid var(--accent);border-radius:8px;padding:18px 20px}
+
+/* ---------- Barre de progression : un peu de lumière ---------- */
+#progres{box-shadow:0 0 14px rgba(217,171,85,.5)}
+
+/* ---------- Sommaire : il suit la lecture, en pilule au survol ---------- */
+nav.sommaire-nav{position:sticky;top:0;z-index:50;background:rgba(7,9,12,.94);
+  border-bottom:1px solid var(--ligne-douce);padding-top:3px;padding-bottom:3px}
+nav.sommaire-nav a{border-radius:999px;padding-left:9px;padding-right:9px;
+  transition:color .3s var(--ease),background .3s var(--ease)}
+nav.sommaire-nav a:hover{background:rgba(217,171,85,.07)}
+nav.sommaire-nav a[aria-current="page"]{background:rgba(217,171,85,.09)}
+
+/* ---------- Profondeur : panneaux, boîtes, boutons ---------- */
+.sceau-boite{border-radius:6px;box-shadow:var(--ombre-2)}
+.sceau-boite::before{border-radius:3px}
+.spirale-cadre{border-radius:4px;box-shadow:var(--ombre-1)}
+.porte{border-radius:8px;box-shadow:var(--ombre-1)}
+.recalcul{border-radius:8px;box-shadow:var(--ombre-1)}
+.sceau-boite,.spirale-cadre{transition:transform .45s var(--ease),
+  box-shadow .45s ease,border-color .45s ease}
+.sceau-boite:hover,.spirale-cadre:hover{transform:translateY(-3px);
+  border-color:rgba(217,171,85,.45);box-shadow:0 34px 70px -28px rgba(0,0,0,.9)}
+.cta{box-shadow:0 10px 26px -12px rgba(217,171,85,.55)}
+.cta:hover{box-shadow:0 16px 32px -12px rgba(217,171,85,.6)}
+.cta:active{transform:translateY(0)}
+.cta-fantome{box-shadow:none}
+.libre button{box-shadow:0 10px 26px -12px rgba(217,171,85,.55)}
+.libre button:active{transform:translateY(0)}
+.recalcul input,.libre input{border-radius:8px;
+  transition:border-color .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease)}
+.recalcul input:hover,.libre input:hover{border-color:#39485c}
+.recalcul input:focus,.libre input:focus{border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(217,171,85,.22);background:#0d1015}
+
+/* ---------- Index, étapes, garanties : la main qui passe ---------- */
+.index-ligne{border-radius:6px}
+a.index-ligne:hover{box-shadow:inset 3px 0 0 var(--accent)}
+.index-ligne .fleche{transition:transform .35s var(--ease)}
+a.index-ligne:hover .fleche{transform:translateX(6px)}
+.depot-ligne{transition:background .3s var(--ease)}
+.depot-ligne:hover{background:rgba(11,13,16,.6)}
+.etape{transition:background .3s var(--ease)}
+.etape:hover{background:rgba(217,171,85,.03)}
+.garanties>div{transition:border-color .35s var(--ease),transform .35s var(--ease)}
+.garanties>div:hover{border-top-color:var(--accent);transform:translateY(-3px)}
+.questions a{border-radius:0 8px 8px 0}
+.lien-lire{border-bottom:1px solid rgba(217,171,85,.35);
+  transition:color .3s var(--ease),border-color .3s var(--ease)}
+.lien-lire:hover{border-bottom-color:var(--accent-fort)}
+
+/* ---------- Le bloc « contrepoids » de conditions.html ----------
+   C’était un <div class="bloc"> : la règle section.bloc ne le
+   rejoignait pas — ni marge, ni fond, ni filet. Il reçoit ici le
+   même traitement que ses frères, plus sa carte enfin habillée
+   (ses var(--serif/--ink/--muted) sont définis plus haut). */
+div.bloc{padding:clamp(48px,7vw,96px) var(--pad);border-top:1px solid var(--ligne);
+  position:relative;
+  background:linear-gradient(180deg,rgba(7,9,12,.90) 0%,rgba(7,9,12,.955) 14%,rgba(7,9,12,.955) 86%,rgba(7,9,12,.90) 100%)}
+div.bloc h2{font-size:clamp(30px,4.6vw,56px);line-height:.96;letter-spacing:-.032em;
+  font-weight:800;max-width:22ch}
+div.bloc h2::after{content:"";display:block;width:72px;height:3px;margin-top:22px;
+  background:linear-gradient(90deg,var(--accent),rgba(217,171,85,0))}
+.entete-bloc{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.entete-bloc .num{font-family:var(--mono);font-size:clamp(19px,2.4vw,27px);color:var(--accent);
+  border:1px solid var(--ligne);border-radius:999px;padding:8px 17px;background:rgba(7,9,12,.6)}
+.card{border:1px solid var(--ligne);border-radius:16px;position:relative;
+  background:linear-gradient(165deg,#10141a,var(--panneau) 62%);
+  padding:clamp(26px,3.6vw,40px);box-shadow:var(--ombre-2)}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid var(--ligne-douce);
+  border-radius:11px;pointer-events:none}
+.card>*{position:relative}
+.card ol li::marker{color:var(--accent);font-weight:700}
+
+/* ---------- Devise et pied : les finitions ---------- */
+.devise{position:relative}
+.devise::before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+footer .colophon{max-width:56em;margin-left:auto;margin-right:auto}
+footer .rangee a{padding:4px 2px;border-radius:4px}
+
+/* ---------- Barre de défilement, aux couleurs de la maison ---------- */
+html{scrollbar-color:#2b3644 var(--fond)}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--fond2)}
+::-webkit-scrollbar-thumb{background:#2b3644;border-radius:8px;border:2px solid var(--fond2)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* ---------- Mobile : le sommaire défile, le reste respire ---------- */
+@media(max-width:760px){
+  nav.sommaire-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;
+    scrollbar-width:none;padding-bottom:8px}
+  nav.sommaire-nav::-webkit-scrollbar{display:none}
+  nav.sommaire-nav a{flex:none}
+  .etape{grid-template-columns:52px 1fr;gap:14px;padding:22px 0}
+  .sceau-boite{padding:22px 20px}
+  .recalcul,.porte{padding:24px 20px}
+  .card{padding:24px 20px}
+  .nameplate{padding-top:20px}
+  .entete-page h1::after,section.bloc h2::after,div.bloc h2::after{margin-top:18px}
+}
+@media(max-width:480px){
+  .cta-rangee{gap:10px}
+  .cta{padding:0 22px}
+  .sec-tete{grid-template-columns:1fr}
+  .sec-no{margin-top:0;justify-self:start}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .sceau-boite,.spirale-cadre,.garanties>div,.index-ligne .fleche,
+  nav.sommaire-nav a,.recalcul input,.libre input{transition:none}
+  .sceau-boite:hover,.spirale-cadre:hover,.garanties>div:hover{transform:none}
+}
+
+/* ================================================================
+   PASSE ANIMATION — 4 décembre 2026 (chantier seulement)
+   Demande d’Alex : « il manque du fondu, je veux que ce soit
+   poussé dans l’animation ». Réponse : des fondus partout où ils
+   servent la lecture, jamais de mouvement gratuit.
+   - Ouverture de page : la page entière entre en fondu, le canvas
+     de la spirale et les couches de profondeur respirent derrière.
+   - Révélations : montée un peu plus profonde (40 px), toujours
+     opacity + transform seulement ; l’échelonnement des groupes
+     qui entrent ensemble est posé par app.js (délai --d en lot,
+     retiré après l’entrée pour ne jamais retarder un survol).
+   - Aucune image raster dans le chantier : les visuels sont le
+     canvas et la figure SVG de la spirale (déjà révélée en .rv) ;
+     la règle img ci-dessous couvre toute image future.
+   - Tout s’éteint sous prefers-reduced-motion ; sans JavaScript,
+     la classe .js n’existe pas et rien n’est jamais masqué.
+   ================================================================ */
+@keyframes ouverture{from{opacity:0}to{opacity:1}}
+.js .page{animation:ouverture .9s var(--ease) both}
+.js #esprit{animation:ouverture 1.8s var(--ease) .15s both}
+.js .couche{animation:ouverture 1.5s var(--ease) both}
+.js img{animation:ouverture 1.1s var(--ease) both}
+.js .rv{transform:translateY(40px)}
+
+@media (prefers-reduced-motion: reduce){
+  .js .page,.js #esprit,.js .couche,.js img{animation:none}
+  .js .rv{transform:none}
+}
+
+/* ================================================================
+   LA CHAÎNE QUI DESCEND — REFONTE, 4 décembre 2026 (chantier)
+   Première version rejetée par Alex : « T’as rien fait, t’as même
+   pas de chaîne ou de maillon » — elle vivait en marge fixe d’une
+   hauteur d’écran et s’effaçait sous 1024 px, donc elle n’existait
+   pas sur son iPhone. Refonte sur sa vision, verbatim : « pendant
+   que tu descends, je veux qu’on voit la chaîne qui continue, qui
+   se suit pis qui se connecte. »
+   La chaîne est maintenant un rail qui court sur TOUTE la hauteur
+   du document, du haut au bas de la page, section après section,
+   sans rupture — position absolue, jamais fixe, jamais masquée :
+   à toutes les largeurs, y compris 390 px, elle se voit. Elle est
+   centrée dans la bande que --pad réserve à gauche du contenu ;
+   sur mobile la bande fait ~23 px et les maillons rétrécissent
+   (10 × 18 px) pour y tenir sans jamais toucher au texte.
+   Les maillons sont construits par app.js dans le conteneur vide
+   #chaine-scroll, sur toute la hauteur mesurée du document.
+   État d’attente d’un maillon : l’anneau fantôme, relevé de 9 px
+   et dévissé de 16° — il y a un écart visible entre lui et le
+   maillon précédent, il n’est PAS accroché. Quand le front de
+   lecture (défilement + 82 % de l’écran) l’atteint, app.js pose
+   .allume : l’anneau DESCEND de 9 px, se revisse dans l’axe et
+   se referme sur le précédent, en or, avec un léger rebond
+   d’accrochage (cubic-bezier à dépassement) — on voit le maillon
+   venir se connecter, pas seulement changer d’opacité. Un point
+   d’or au joint (maillons impairs) marque la jonction fermée.
+   Le dernier maillon accroché porte .tete : un pouls discret.
+   Opacity + transform seulement, courbe --ease pour le reste.
+   Mouvement réduit : app.js accroche tout, d’un coup, statique.
+   Sans JavaScript : le conteneur reste vide et invisible, la
+   page est entière — la chaîne est un enrichissement.
+   — v16, chaînes réalistes (4 déc. 2026, demande d’Alex en
+   appel : « des chaînes qui aient l’air de vraies chaînes, pas
+   du dessin », et « des deux côtés de la page ») : les anneaux
+   CSS plats sont remplacés par de vrais maillons SVG — métal
+   doré à dégradés multiples, reflet haut-gauche, ombre portée
+   et ombre de creux, anneau de face en alternance avec anneau
+   de profil entrelacé — définis une seule fois dans app.js et
+   réemployés par <use>. L’enveloppe .maillon ne porte plus que
+   la mécanique (descente, accrochage, tête) ; le métal vit dans
+   le SVG, désaturé en fantôme tant que le maillon attend, plein
+   or quand il s’accroche. Et le rail est doublé : app.js clone
+   le conteneur en .droite, miroir à droite — les deux chaînes
+   descendent ensemble, pilotées par la même progression.
+   ================================================================ */
+.chaine-scroll{display:none}
+.js .chaine-scroll{display:block;position:absolute;top:0;left:calc(var(--pad)/2);
+  transform:translateX(-50%);width:34px;z-index:40;pointer-events:none}
+.js .chaine-scroll.droite{left:auto;right:calc(var(--pad)/2);transform:translateX(50%)}
+.chaine-scroll::before{content:"";position:absolute;top:0;bottom:0;left:50%;
+  width:1px;margin-left:-.5px;background:rgba(217,171,85,.10)}
+.chaine-scroll .maillon{display:block;position:relative;width:18px;height:30px;
+  margin:-9px auto 0;opacity:.32;
+  transform:translateY(-9px) rotate(-14deg) scale(.94);
+  transition:opacity .5s var(--ease),transform .5s cubic-bezier(.34,1.45,.64,1)}
+.chaine-scroll .maillon:nth-child(even){z-index:1;
+  transform:translateY(-9px) rotate(10deg) scale(.94)}
+.chaine-scroll .maillon:nth-child(odd){z-index:2}
+.chaine-scroll .maillon:first-child{margin-top:12px}
+.chaine-scroll .maillon svg{display:block;width:100%;height:100%;
+  filter:grayscale(.9) brightness(.78) contrast(.92);
+  transition:filter .5s var(--ease)}
+.chaine-scroll .maillon:nth-child(odd)::after{content:"";position:absolute;
+  left:50%;bottom:-4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;
+  background:var(--accent-fort);opacity:0;transform:scale(.4);
+  transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.chaine-scroll .maillon.allume{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}
+.chaine-scroll .maillon.allume svg{
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 0 7px rgba(217,171,85,.28))}
+.chaine-scroll .maillon.allume::after{opacity:.9;transform:scale(1)}
+.chaine-scroll .maillon.tete{animation:pouls-maillon 2.4s var(--ease) infinite}
+.chaine-scroll .maillon.tete svg{
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(232,191,116,.55))}
+@keyframes pouls-maillon{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
+  50%{transform:translateY(0) rotate(0deg) scale(1.13)}}
+@media(max-width:760px){
+  .js .chaine-scroll{width:24px}
+  .chaine-scroll .maillon{width:11px;height:19px;margin-top:-5px}
+  .chaine-scroll .maillon:first-child{margin-top:10px}
+}
+@media (prefers-reduced-motion: reduce){
+  .chaine-scroll .maillon{transition:none}
+  .chaine-scroll .maillon svg{transition:none}
+  .chaine-scroll .maillon.tete{animation:none}
+}
+
+/* ================================================================
+   v16, chaînes PHOTORÉALISTES (4 déc. 2026 — Alex, après la
+   version métal dessiné : « Mieux que ça »). Le SVG reste un
+   dessin ; ici, la matière devient une PHOTOGRAPHIE : une image
+   générée photoréaliste d’une vraie chaîne d’or (maillons
+   entrelacés, lumière de studio, fond #05080c quasi identique au
+   --fond #07090c du site), découpée en une tuile d’une période
+   complète (500 × 940, raccord fondu à la phase la plus sombre —
+   le centre du creux d’un maillon de face), déployée en
+   chaine-photo.webp (150 × 282, 6,3 Ko) et répétée verticalement
+   dans chaque rail.
+   Mécanique : deux couches par rail, posées par app.js seulement
+   si l’image charge (sinon, rien ne change : la chaîne SVG
+   ci-dessus reste seule, c’est le repli intégral). La couche
+   .fantome couvre tout le rail, désaturée et assombrie — la
+   chaîne à venir. La couche .pleine, même image en pleine
+   matière, est révélée par un masque (clip-path) dont le bord
+   suit EXACTEMENT le front de lecture (défilement + 82 % de
+   l’écran, la même fraction que les maillons) : en descendant,
+   on voit la chaîne se compléter en vrai métal. Un point d’or
+   (.chaine-tete-photo) marque le front, en pouls discret. Les
+   maillons SVG sont masqués dans ce mode (.photo) ; l’accrochage
+   maillon par maillon cède la place à la révélation continue —
+   la connexion, elle, est dans la photographie même.
+   Les bords verticaux de la bande fondent dans le fond de la
+   page (masque horizontal) : aucun rectangle visible. Jamais
+   masquée aux points de rupture : 30 px de bande au bureau,
+   24 px sous 1024 px, 16 px sous 760 px — à 390 px, le métal
+   (80 % de la bande) tient entre 5,3 et 18,1 px, ~5,3 px avant
+   le texte, des deux côtés. Mouvement réduit : app.js révèle
+   la chaîne entière, statique, sans tête. Sans JavaScript :
+   aucune couche, page entière. Décoratif : aria-hidden,
+   pointer-events hérité du rail (none).
+   ================================================================ */
+.chaine-scroll .chaine-photo{display:none}
+.js .chaine-scroll.photo .maillon{display:none}
+.js .chaine-scroll.photo .chaine-photo{display:block;position:absolute;top:0;bottom:0;
+  left:50%;width:30px;transform:translateX(-50%);
+  background-image:url("chaine-photo.webp");background-repeat:repeat-y;
+  background-size:100% auto;background-position:50% 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.js .chaine-scroll.photo .chaine-photo.fantome{
+  filter:grayscale(.92) brightness(.6) contrast(.95);opacity:.38}
+.js .chaine-scroll.photo .chaine-photo.pleine{clip-path:inset(0 0 100% 0)}
+.chaine-scroll .chaine-tete-photo{display:none}
+.js .chaine-scroll.photo .chaine-tete-photo{display:block;position:absolute;left:50%;top:0;
+  width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;z-index:3;
+  background:var(--accent-fort);box-shadow:0 0 10px 3px rgba(232,191,116,.55);
+  opacity:0;animation:pouls-tete-photo 2.4s var(--ease) infinite}
+@keyframes pouls-tete-photo{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.3)}}
+@media(max-width:1023px){
+  .js .chaine-scroll.photo .chaine-photo{width:24px}
+}
+@media(max-width:760px){
+  .js .chaine-scroll.photo .chaine-photo{width:16px}
+  .js .chaine-scroll.photo .chaine-tete-photo{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+}
+@media (prefers-reduced-motion: reduce){
+  .js .chaine-scroll.photo .chaine-tete-photo{animation:none}
+}
+
+/* ================================================================
+   DIRECTION v16 — LE SAUT IMMERSIF, 4 décembre 2026 (chantier)
+   Demande d’Alex, en appel : « plus immersif, un site web digne
+   de ce nom ». La v15 posait la scène ; la v16 la fait vivre
+   comme un lieu : le titre du héros entre ligne par ligne, la
+   page a une matière (le grain), les sections deviennent des
+   chapitres dont l’ambiance s’allume au passage, le sommaire
+   suit la lecture, les boutons attirent la main, les cartes
+   répondent à la lumière du pointeur. Le contenu ne change pas
+   d’un caractère : seule la grammaire visuelle monte d’un cran.
+   Tout reste opacity + transform ; tout s’éteint en mouvement
+   réduit ; rien d’essentiel ne dépend du pointeur ni de JS.
+   ================================================================ */
+
+/* ---------- Assise : pas de saut au chargement ---------- */
+html{scrollbar-gutter:stable}
+
+/* ---------- La matière : un grain fin sur tout le site ---------- */
+body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+
+/* ---------- Héros : le titre entre ligne par ligne ---------- */
+.hero h1 .masque{display:block}
+.js .hero h1.rv{opacity:1;transform:none;transition:none}
+.js .hero h1 .ligne{opacity:0;transform:translateY(.55em);
+  transition:opacity 1.15s var(--ease),transform 1.15s var(--ease)}
+.js .hero h1 .masque:nth-child(1) .ligne{transition-delay:.05s}
+.js .hero h1 .masque:nth-child(2) .ligne{transition-delay:.17s}
+.js .hero h1 .masque:nth-child(3) .ligne{transition-delay:.29s}
+.js .hero h1.vu .ligne{opacity:1;transform:none}
+
+/* ---------- Héros : la profondeur au défilement ---------- */
+.hero-grille{transform:translate3d(0,var(--psy,0px),0);will-change:transform}
+.hero-base,.invite-scroll{opacity:calc(1 - var(--fondu,0))}
+
+/* ---------- Chapitres : l’ambiance s’allume au passage ---------- */
+section.plein,section.bloc,div.bloc,.entete-page{isolation:isolate}
+section.plein::before,section.bloc::before,div.bloc::before,.entete-page::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none;
+  transition:opacity 1.5s var(--ease);
+  background:radial-gradient(52% 38% at 82% 0%,rgba(217,171,85,.07),transparent 65%)}
+section.bloc::before,div.bloc::before,.entete-page::before{
+  background:radial-gradient(46% 55% at 88% 0%,rgba(217,171,85,.06),transparent 68%)}
+main section.plein:nth-of-type(even)::before{
+  background:radial-gradient(52% 38% at 10% 100%,rgba(38,58,86,.45),transparent 66%)}
+section.plein.actif::before,section.bloc.actif::before,div.bloc.actif::before,
+.entete-page.actif::before{opacity:1}
+.devise{transition:box-shadow 1.6s var(--ease)}
+.devise.actif{box-shadow:inset 0 0 190px rgba(217,171,85,.055)}
+
+/* ---------- Chapitres : le numéro fantôme, en filigrane ---------- */
+main section.plein::after{position:absolute;z-index:-1;pointer-events:none;
+  top:clamp(18px,4vw,52px);right:calc(var(--pad)*.45);
+  font-family:var(--mono);font-weight:600;line-height:1;
+  font-size:clamp(110px,21vw,290px);letter-spacing:-.04em;
+  color:rgba(217,171,85,.05);
+  -webkit-text-stroke:1px rgba(217,171,85,.13);color:transparent}
+main section.plein:nth-of-type(1)::after{content:"01"}
+main section.plein:nth-of-type(2)::after{content:"02"}
+main section.plein:nth-of-type(3)::after{content:"03"}
+main section.plein:nth-of-type(4)::after{content:"04"}
+
+/* ---------- Le sommaire suit la lecture ---------- */
+nav.sommaire-nav{transition:box-shadow .45s var(--ease),background-color .45s var(--ease)}
+nav.sommaire-nav.defile{background:rgba(7,9,12,.985);
+  box-shadow:0 20px 36px -24px rgba(0,0,0,.95)}
+nav.sommaire-nav a.en-cours{color:var(--encre);background:rgba(217,171,85,.11)}
+nav.sommaire-nav a.en-cours .no{color:var(--accent-fort)}
+
+/* ---------- Micro-interactions : l’aimant des boutons ---------- */
+.cta{transform:translate3d(var(--mtx,0px),var(--mty,0px),0);
+  transition:transform .25s ease-out,background .3s var(--ease),box-shadow .3s var(--ease)}
+.cta:hover{transform:translate3d(var(--mtx,0px),calc(var(--mty,0px) - 2px),0)}
+.cta:active{transform:translate3d(var(--mtx,0px),var(--mty,0px),0)}
+.libre button{transform:translate3d(var(--mtx,0px),var(--mty,0px),0);
+  transition:transform .25s ease-out,background .3s var(--ease),box-shadow .3s var(--ease)}
+.libre button:hover{transform:translate3d(var(--mtx,0px),calc(var(--mty,0px) - 2px),0)}
+
+/* ---------- Micro-interactions : la lumière suit le pointeur ---------- */
+.sceau-boite{background-image:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(217,171,85,.10),transparent 70%)}
+.porte{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(217,171,85,.08),transparent 70%)}
+.spirale-cadre{background-image:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(217,171,85,.08),transparent 70%)}
+.card{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(217,171,85,.09),transparent 70%),linear-gradient(165deg,#10141a,var(--panneau) 62%)}
+.sceau-boite,.spirale-cadre{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.sceau-boite:hover,.spirale-cadre:hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)}
+
+/* ---------- Liens : le soulignement se tire comme un trait ---------- */
+.lien-lire{border-bottom:none;
+  background-image:linear-gradient(var(--accent),var(--accent));
+  background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;
+  transition:color .3s var(--ease),background-size .5s var(--ease)}
+.lien-lire:hover{background-size:100% 1px}
+footer .rangee a{background-image:linear-gradient(var(--accent),var(--accent));
+  background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;
+  transition:background-size .45s var(--ease),color .3s var(--ease)}
+footer .rangee a:hover{background-size:100% 1px}
+
+/* ---------- Pied : la lumière de la signature ---------- */
+footer{position:relative}
+footer::before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  width:min(420px,70%);height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+footer .grand{text-shadow:0 0 90px rgba(217,171,85,.13)}
+
+/* ---------- Mouvement réduit : la version statique, noble ---------- */
+@media (prefers-reduced-motion: reduce){
+  .js .hero h1 .ligne{opacity:1;transform:none;transition:none}
+  .hero-grille{transform:none;will-change:auto}
+  .hero-base,.invite-scroll{opacity:1}
+  .sceau-boite,.spirale-cadre,.sceau-boite:hover,.spirale-cadre:hover{transform:none}
+  .cta,.cta:hover,.cta:active,.libre button,.libre button:hover{transform:none;transition:none}
+  section.plein::before,section.bloc::before,div.bloc::before,.entete-page::before{
+    transition:none;opacity:1}
+  .devise{transition:none}
+  nav.sommaire-nav{transition:none}
+  body::after{opacity:.04}
+}
+
+/* ================================================================
+   CORRECTIONS RENDU — 4 décembre 2026 (chantier seulement)
+   Deux défauts VISIBLES, prouvés par les captures du navigateur
+   local (~/workspace/rendus-v16/) et par l’enregistrement d’écran
+   d’Alex sur son iPhone. On corrige la cause, pas le symptôme.
+
+   Défaut 1 (bureau-40.png) : à 1280 px, le sommaire collant
+   passait sur DEUX rangées (mesuré : 128,6 px de haut, 2 rangées)
+   et son fond translucide rgba(7,9,12,.94) laissait transparaître
+   le contenu — le haut du titre « Le contre-pouvoir qui
+   documente. » voilé, la pastille « 02 / 04 » à moitié cachée.
+   Correction : une seule rangée à TOUTES les largeurs — nowrap +
+   défilement horizontal de secours, comme le mobile l’avait déjà ;
+   les marges auto du premier et du dernier lien centrent le
+   sommaire quand il tient (et s’annulent quand il défile, pour ne
+   jamais rogner le premier onglet) ; liens resserrés au bureau
+   (police 12,5 px, écarts et remplissages réduits — mesuré :
+   ≈ 980 px de besoin contre ≈ 1111 px disponibles à 1280 px) ;
+   fond PLEIN var(--fond) dans les deux états, fini le voile ;
+   z-index 50 redéclaré (au-dessus du contenu et des chaînes, 40) ;
+   scroll-margin-top porté de 84 à 96 px : un titre ancré ne passe
+   plus jamais sous un sommaire redevenu mince (55 px).
+
+   Défaut 2 (mobile, défilement rapide) : brouillage transitoire —
+   texte doublé/décalé une fraction de seconde — sur le bloc
+   « CHAÎNE SOPHIA — TÊTE ACTUELLE » / « Essayez le recalcul »
+   (chapitre 01, #preuve) quand il se révélait sous le sommaire.
+   Cause visée : sa révélation .rv en translateY(40px) (mesuré :
+   matrix(1,0,0,1,0,40)) repeinte pendant le défilement rapide,
+   sous un sommaire alors translucide. Correction : pour ces deux
+   blocs précis, la révélation devient un FONDU SEUL — opacity,
+   aucun transform, avant comme après la révélation — et le
+   sommaire opaque (défaut 1) supprime la couche translucide
+   intermédiaire au-dessus d’eux. Aucune autre animation touchée.
+   ================================================================ */
+nav.sommaire-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  background:var(--fond);z-index:50}
+nav.sommaire-nav::-webkit-scrollbar{display:none}
+nav.sommaire-nav a{flex:none}
+nav.sommaire-nav a:first-child{margin-left:auto}
+nav.sommaire-nav a:last-child{margin-right:auto}
+nav.sommaire-nav.defile{background:var(--fond)}
+@media(min-width:761px){
+  nav.sommaire-nav{gap:clamp(10px,1.25vw,16px)}
+  nav.sommaire-nav a{font-size:12.5px;padding-left:7px;padding-right:7px}
+  nav.sommaire-nav a .no{margin-right:6px}
+}
+[id]{scroll-margin-top:96px}
+.js #preuve .sceau-boite.rv,.js #preuve .recalcul.rv{transform:none}
+
+/* ================================================================
+   v17 — PEAU CLAIRE « clair lumineux » (4 décembre 2026, chantier)
+   Demandée par Alex pour décider : la même v16, l’autre pôle.
+   Aucune structure, aucune animation, aucun texte ne change —
+   seule la peau : fond ivoire lumineux (#f3f0e8, la couleur
+   MESURÉE du fond de la nouvelle tuile photo), texte marine
+   profond, or resserré pour rester lisible sur fond clair
+   (--accent #9a7418), et les blocs forts — héros, boîte de
+   sceau, pied, cartes des conditions — en panneaux marine
+   plein qui portent l’encre claire d’origine (--encre-claire,
+   --attenue-clair, --or-clair : les valeurs mêmes de la v16).
+   La tuile chaine-photo.webp est la chaîne claire : photographie
+   d’une vraie chaîne d’or sur fond ivoire, une période complète
+   face + profil (150 × 762, raccord fondu au creux d’un maillon
+   de face, y0 = 786, P = 1220 dans la source 1120 × 2240).
+   ================================================================ */
+
+/* ---------- Assise : lumières, voiles, ombres portées ---------- */
+.couche-2{background:radial-gradient(70% 55% at 12% 88%,rgba(38,58,86,.08) 0%,transparent 65%)}
+.bandeau-haut{background:rgba(243,240,232,.82)}
+.nameplate .mot{text-shadow:none}
+h1{text-shadow:none}
+.devise p{text-shadow:none}
+section.plein{background:linear-gradient(180deg,#f8f4ea 0%,#f5f1e7 18%,#f5f1e7 82%,#f8f4ea 100%)}
+section.bloc,div.bloc{background:linear-gradient(180deg,#f8f4ea 0%,#f5f1e7 14%,#f5f1e7 86%,#f8f4ea 100%)}
+main section.plein:nth-of-type(even)::before{
+  background:radial-gradient(52% 38% at 10% 100%,rgba(154,116,24,.06),transparent 66%)}
+main section.plein::after{-webkit-text-stroke:1px rgba(154,116,24,.30);color:rgba(154,116,24,.05)}
+.sec-no,.entete-bloc .num{background:rgba(255,253,246,.78)}
+nav.sommaire-nav.defile{box-shadow:0 20px 36px -24px rgba(18,38,52,.45)}
+html{scrollbar-color:#c6b995 var(--fond)}
+::-webkit-scrollbar-thumb{background:#c6b995}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* ---------- Boutons fantômes : la version claire (hors héros) ---------- */
+.cta-fantome{background:rgba(255,253,246,.5);color:var(--encre);border-color:var(--ligne)}
+.cta-fantome:hover{background:var(--panneau);border-color:var(--attenue)}
+.cta:hover,.libre button:hover{color:#fff8ea}
+
+/* ---------- Le héros : panneau marine plein ---------- */
+.hero{background:linear-gradient(180deg,var(--marine-2),var(--marine) 55%,#08111a);
+  color:var(--encre-claire)}
+.hero h1{text-shadow:0 3px 44px rgba(0,0,0,.5)}
+.hero .surtitre{color:var(--or-clair)}
+.hero .lede{color:var(--attenue-clair);text-shadow:none}
+.hero .lede strong{color:var(--encre-claire)}
+.hero figcaption,.hero .invite-scroll{color:var(--attenue-clair)}
+.hero .cta-fantome{background:rgba(7,9,12,.5);color:var(--encre-claire);border-color:#33424f}
+.hero .cta-fantome:hover{background:#13202e;border-color:var(--attenue-clair)}
+.hero .spirale-cadre{background:rgba(8,13,19,.55);border-color:#2a3742}
+.hero .hero-base{background:rgba(4,8,12,.32);border-top-color:#22303d}
+.hero .hero-base>div{border-right-color:#22303d}
+.hero .hero-base .l{color:var(--attenue-clair)}
+.hero .hero-base .n em{color:var(--or-clair)}
+
+/* ---------- La boîte de sceau : panneau marine plein ---------- */
+.sceau-boite{background-color:var(--marine);border-color:#2a3742;color:var(--encre-claire);
+  background-image:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(217,171,85,.12),transparent 70%),
+  linear-gradient(165deg,#13222f,var(--marine) 65%)}
+.sceau-boite::before{border-color:#22303d}
+.sceau-boite .t{color:var(--attenue-clair)}
+.sceau-boite .t b{color:var(--encre-claire)}
+.sceau-boite h3{color:var(--or-clair)}
+.sceau-boite .hash{color:var(--encre-claire)}
+.sceau-boite .hash em{color:var(--or-clair)}
+.sceau-boite .note{color:var(--attenue-clair)}
+
+/* ---------- Blocs clairs : finitions de contraste ---------- */
+.recalcul input:focus,.libre input:focus{background:#fffdf6}
+.depot-ligne:hover{background:rgba(18,38,52,.05)}
+.lecture .source{background:#fffdf6}
+.card{background-image:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(217,171,85,.09),transparent 70%),
+  linear-gradient(165deg,#fffdf6,var(--panneau) 62%)}
+
+/* ---------- Le pied : panneau marine plein ---------- */
+footer{background:linear-gradient(180deg,#0d1a27,#08111a);border-top-color:#26313c;
+  color:var(--encre-claire)}
+footer .grand .phi{color:var(--or-clair)}
+footer .releve-pied{color:var(--attenue-clair)}
+footer .releve-pied b{color:var(--encre-claire)}
+footer .releve-pied .etiquette{color:var(--or-clair)}
+footer .rangee,footer .colophon{color:var(--attenue-clair)}
+footer a:hover{color:var(--or-fort)}
+
+/* ---------- La chaîne claire : le fantôme reste un fantôme ---------- */
+.chaine-scroll::before{background:rgba(154,116,24,.16)}
+.js .chaine-scroll.photo .chaine-photo.fantome{
+  filter:grayscale(.78) brightness(1.05) contrast(.94);opacity:.5}
+.chaine-scroll .maillon svg{filter:grayscale(.88) brightness(1.02) contrast(.95)}
+
+/* ---------- Conditions de l’utilisateur : ses cartes fortes
+   restent marine (leur texte #bfc9d6 y est né), le reste suit
+   la peau claire. Spécificité renforcée (body …) : la page
+   porte son propre bloc <style>, il faut passer devant lui
+   sans toucher à la page. ---------- */
+body .cu-cond{background:linear-gradient(160deg,#152430,#0a141f 62%);
+  box-shadow:0 14px 34px -22px rgba(18,38,52,.55)}
+body .cu-modele{background:linear-gradient(165deg,#152430,#0a141f 62%);
+  box-shadow:0 12px 30px -22px rgba(18,38,52,.55)}
+body .cu-cond-1{background:linear-gradient(165deg,rgba(217,171,85,.20),#101c28 58%)!important}
+body .cu-cond::before{color:var(--or-clair)}
+body .cu-cond-1::before{color:var(--or-fort)}
+body .cu-ancre{color:var(--or-clair)}
+body .cu-cond:hover{box-shadow:0 24px 48px -22px rgba(18,38,52,.5)}
+body .cu-modele:hover{box-shadow:0 22px 44px -22px rgba(18,38,52,.5)}
+body .cu-table th{color:#e8edf2}
+body .cu-table tbody tr:nth-child(even) td{background:rgba(18,38,52,.03)}
+body .cu-tablewrap{box-shadow:0 14px 34px -24px rgba(18,38,52,.35);
+  scrollbar-color:#c6b995 var(--fond2)}
+body .cu-exergue,body .cu-entete p.cu-note,body .cu-citation{
+  box-shadow:0 14px 34px -26px rgba(18,38,52,.30)}
+
+/* ---------- Chaîne claire sur panneaux marine : le ruban se retire
+   (ajout après première capture, 4 déc.) — la tuile claire porte un
+   fond ivoire ; sur les panneaux marine (héros, pied), ce fond
+   paraîtrait en ruban pâle derrière le métal. Deux réponses :
+   le FANTÔME passe en produit (multiply) — son fond ivoire devient
+   la couleur du dessous, quelle qu’elle soit, et ses maillons
+   restent lisibles sur l’ivoire ; la PLEINE resserre son masque
+   horizontal (30 % / 70 %) — sur l’ivoire la fonte des bords est
+   invisible (même couleur), sur le marine le ruban s’efface et
+   seul le métal, au centre, reste plein. ---------- */
+.js .chaine-scroll.photo .chaine-photo.fantome{mix-blend-mode:multiply}
+.js .chaine-scroll.photo .chaine-photo{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
