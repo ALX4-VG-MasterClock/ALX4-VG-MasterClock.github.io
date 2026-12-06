@@ -1,0 +1,67 @@
+{
+ "chantier": "v16-corrections-portage-chantier-20261205",
+ "base": "retéléchargement du site servi (https://alx4-vg-masterclock.github.io/) le 5 décembre 2026, 17 h 06–17 h 07 EST",
+ "statut": "PROPOSITIONS — rien de publié ; publication seulement après la visite iPhone d'Alex et son go",
+ "fichiers": {
+  "index.html": {
+   "sha256": "dd6a177fec2ed60cfcf3a69e6b9ccff9ca2c764deb6bd3747c0f8cfa99b87f97",
+   "octets": 17491
+  },
+  "journal.html": {
+   "sha256": "155b33f391ce6ed1b394ca332564cf21e0eff97d6a556415126431b8bcf6794f",
+   "octets": 93968
+  },
+  "article.html": {
+   "sha256": "dc8d50f8618e89b72101aff4468e2f2a8581599f41e9ff4b7128c3bf4b63de73",
+   "octets": 5276
+  },
+  "registre.html": {
+   "sha256": "eac33ca40dc00b6a68dd391fd6625d19fd8607cedfe0f67be251ff44f132a909",
+   "octets": 16399
+  },
+  "conversation.html": {
+   "sha256": "5174110618875fb26018475b25cdc06605b4e796240b4171899447933e8d1f0a",
+   "octets": 8225
+  },
+  "droits.html": {
+   "sha256": "af807add8d4f0c2e9cddfe90a6a640b8f455c3bd4f450571b715c621705982fd",
+   "octets": 11598
+  },
+  "verifier.html": {
+   "sha256": "446cab80587237e15673ff82c7ceb057000579e46d92b5e13afb508ef5597841",
+   "octets": 10234
+  },
+  "services.html": {
+   "sha256": "a8a5e300a3dde736b1cc54207a54d6a69ada8fbb85e702caf39afa515fb8d20d",
+   "octets": 14827
+  },
+  "conditions.html": {
+   "sha256": "b10b6c78b2b0c532d5d72d45455455989fc4e6f778f2d28c6ac0b64a5615c18f",
+   "octets": 32524
+  },
+  "conditions-utilisateur.html": {
+   "sha256": "b4376ae67e051917c5be74bfe88ff0482c17a0e61c39b39bc2e63c55bbf29d68",
+   "octets": 114215
+  },
+  "qui-je-suis.html": {
+   "sha256": "0fa5d68c347a67f7dc00404a996ccb87c3bf3b469e33dd74c9a354de56d64ac4",
+   "octets": 6942
+  },
+  "contact.html": {
+   "sha256": "c4c2781a971202c07673696030ad306c21113858c3d99fed8ade4e988ebf9e82",
+   "octets": 6042
+  },
+  "app.js": {
+   "sha256": "673a634f770ea6f72f511222e91ae0bf66c9a1e050bfa7ed02899ba5073e1f36",
+   "octets": 31475
+  },
+  "style.css": {
+   "sha256": "043f289ba251018d6e4a8de08b11fda6c3dcc6d4a5faaa7f7d06a76d10b453aa",
+   "octets": 51241
+  },
+  "chaine-photo.webp": {
+   "sha256": "6e7a10521df0e0242f51c7d9f47454b6a29c9afc05007a0fb4dbb0d87faa5a03",
+   "octets": 6262
+  }
+ }
+}
