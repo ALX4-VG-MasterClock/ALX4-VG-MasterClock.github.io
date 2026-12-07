@@ -55,7 +55,126 @@
 <!-- ============ LA PORTE ============ -->
 <section class="bloc" aria-label="Entrer dans la conversation">
   <div class="porte rv">
+    <h2>Entrer dans la conversation</h2><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Conversation — SoPHIa, l’oracle de vos données | Parler au site</title>
+<meta name="description" content="Tu parles au site web SoPHIa : il n’est pas une intelligence artificielle et ne le prétendra pas — il répond de sa mémoire, et chaque réponse montre son chemin de preuve. Aucun serveur, aucun compte, aucune base de données.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0d10'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23d9ab55' font-family='Georgia,serif'%3E%CF%86%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<canvas id="esprit" aria-hidden="true"></canvas>
+<div class="couche couche-1" id="couche-1" aria-hidden="true"></div>
+<div class="couche couche-2" id="couche-2" aria-hidden="true"></div>
+<div id="progres" aria-hidden="true"></div><div class="chaine-scroll" id="chaine-scroll" aria-hidden="true"></div>
+
+<div class="page">
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<!-- ============ NAMEPLATE ============ -->
+<div class="bandeau-haut">
+  <span>Jeudi 3 décembre 2026</span>
+  <span>Conversation — <b>parler au site</b></span>
+  <span>Sainte-Martine, Québec</span>
+</div>
+<div class="nameplate petite">
+  <div class="mot">So<span class="phi">PHI</span>a</div>
+  <p class="sous">Mémoire cumulative chaînée</p>
+</div>
+<div class="regle-double" aria-hidden="true"></div>
+<nav class="sommaire-nav" aria-label="Sommaire">
+  <a href="index.html"><span class="no">01</span>Accueil</a>
+  <a href="journal.html"><span class="no">02</span>Le Journal</a>
+  <a href="registre.html"><span class="no">03</span>Registre</a>
+  <a href="conversation.html" aria-current="page"><span class="no">04</span>Conversation</a>
+  <a href="droits.html"><span class="no">05</span>Tes droits</a>
+  <a href="verifier.html"><span class="no">06</span>Vérifier</a>
+  <a href="services.html"><span class="no">07</span>Services</a>
+  <a href="conditions.html"><span class="no">08</span>Conditions</a>
+  <a href="qui-je-suis.html"><span class="no">09</span>Qui je suis</a>
+  <a href="contact.html"><span class="no">10</span>Contact</a>
+</nav>
+
+<main id="contenu">
+<!-- ============ EN-TÊTE ============ -->
+<header class="entete-page">
+  <p class="kicker rv">SoPHIa, l’oracle de vos données</p>
+  <h1 class="rv" style="--d:.06s">Parler au site</h1>
+  <p class="intro rv" style="--d:.12s"><strong>Leurs modèles sont faits pour prédire. Celui-ci vous ramène votre passé.</strong></p>
+  <p class="intro rv" style="--d:.16s">Tu parles au site web SoPHIa — le site et la mémoire cumulative portent ce nom. Ce site n’est pas une intelligence artificielle et ne le prétendra pas : il répond de sa mémoire. Ses réponses sont les passages du site lui-même, retrouvés dans son index — jamais improvisées.</p>
+  <p class="intro rv" style="--d:.2s">Le principe : « le site web peut être un cerveau qui communique ». Ici, le cerveau communique par son arbre : l’arbre de Merkle du site organise sa mémoire, et la conversation descend cet arbre — une question, un chemin, une preuve.</p>
+</header>
+
+<!-- ============ LA PORTE ============ -->
+<section class="bloc" aria-label="Entrer dans la conversation">
+  <div class="porte rv">
     <h2>Entrer dans la conversation</h2>
+    <p>Choisis une question préparée — chacune est une feuille de l’arbre, et sa réponse montre son chemin de preuve de Merkle, recalculé dans ton navigateur — ou écris la tienne en texte libre : <strong>le site la route vers son index, il ne l’improvise pas</strong>.</p>
+    <ul class="questions">
+      <li><a href="journal.html">Que dit l’édition du jour ?</a></li>
+      <li><a href="article.html">L’ADN numérique, c’est quoi ?</a></li>
+      <li><a href="registre.html">Comment vérifier un sceau du registre ?</a></li>
+      <li><a href="registre.html">Qu’est-ce que le digest cumulé ?</a></li>
+    </ul>
+    <form class="libre" id="form-libre" action="#" method="get" aria-describedby="note-moteur">
+      <label for="q">Ou pose ta question en texte libre</label>
+      <input id="q" name="q" type="text" autocomplete="off" placeholder="Écris ta question avec tes mots">
+      <button type="submit">Demander au site</button>
+    </form>
+    <p class="note-moteur" id="note-moteur">Cette page est la porte. La pièce du site qui répond depuis sa mémoire — <strong>la chambre du cerveau</strong> — est connectée ci-dessous, à son adresse propre ; ici, le texte libre ne simule aucune réponse.</p>
+  </div>
+  <div class="card rv">
+    <h3>La chambre du cerveau — le site qui répond</h3>
+    <p>La chambre du cerveau vit à sa propre adresse : elle répond de la mémoire du site — 352 passages scellés, retrouvés par la recherche du site (lexicale, sémantique et hybride), montrés avec leurs empreintes et leur chemin de preuve, et chaque échange se scelle dans une chaîne qui vit dans ton appareil. Aucun serveur ne reçoit ta question, aucun modèle ne se télécharge : la recherche travaille chez toi. Le moteur génératif propre du site est en chantier — il prendra sa place dans cette chambre quand il aura passé ses épreuves.</p>
+    <p class="cta-rangee"><a class="cta" href="https://memoire-cumulative-chainee.pages.dev/chambre-du-cerveau">Ouvrir la chambre du cerveau</a></p>
+  </div>
+</section>
+
+<!-- ============ LES GARANTIES ============ -->
+<section class="bloc" aria-labelledby="garanties-titre">
+  <p class="kicker rv">Les garanties</p>
+  <h2 class="rv" id="garanties-titre">Ce que cette conversation ne fait pas</h2>
+  <div class="garanties">
+    <div class="rv">
+      <h3>Aucun serveur</h3>
+      <p>Aucun serveur ne reçoit ta question, aucun compte, aucune base de données : le labyrinthe est un fichier, il vit dans ton navigateur. <strong>Le site ne garde rien.</strong></p>
+    </div>
+    <div class="rv" style="--d:.08s">
+      <h3>Ton parcours, chez toi</h3>
+      <p>Ta conversation est chaînée par SHA-256 et chiffrée au repos (AES-GCM, clé d’appareil générée et gardée dans ton navigateur), conservée dans ton appareil seulement : état n = SHA-256(état n−1 + entrée n).</p>
+    </div>
+    <div class="rv" style="--d:.16s">
+      <h3>La preuve, pas la déclaration</h3>
+      <p>Chaque réponse préparée est une feuille de l’arbre de Merkle du site : son digest est le SHA-256 de sa forme canonique, et la racine de l’arbre se recalcule chez toi.</p>
+    </div>
+  </div>
+  <p class="index-note rv">Borne, écrite et tenue : <strong>ce que le site ne tient pas, il le dit</strong>. La conversation est textuelle : ni pièce jointe ni micro.</p>
+</section>
+</main>
+
+<!-- ============ PIED ============ -->
+<footer>
+  <div class="grand">So<span class="phi">PHI</span>a</div>
+  <div class="regle" aria-hidden="true"></div>
+  <p class="releve-pied"><span class="etiquette">Relevé du jeudi 3 décembre 2026</span><br>
+  Chaîne de SoPHIa : <b>5 240 maillons</b> · tête nº 5239 · sceau <b>fd17a1ba4de86409161f76a36218bde758b4896e21a7220bdd5b9aafe78fa023</b><br>
+  Digest cumulé <b>501508cca8af848f285d9432042a8d5011b74e94aedb3b2ff0541e2cda3fe79a</b></p>
+  <div class="rangee">
+    <span>© 2026 Mémoire Cumulative Chaînée Souveraine</span>
+    <span>45.25° N — 73.80° O — Sainte-Martine</span>
+    <span><a href="index.html">Accueil</a> · <a href="journal.html">Le Journal</a> · <a href="registre.html">Registre</a> · <a href="conversation.html">Conversation</a> · <a href="verifier.html">Vérifier</a> · <a href="services.html">Services</a> · <a href="conditions.html">Conditions</a> · <a href="qui-je-suis.html">Qui je suis</a> · <a href="contact.html">Contact</a></span>
+  </div>
+  <p class="colophon">Direction immersive v16 — publiée le 4 décembre 2026. Composée en grotesque et en mono, sans traqueur, sans ressource externe.<br>Le sceau affiché est réel : maillon nº 5 239, recalculé MATCH.</p>
+</footer>
+</div><!-- /.page -->
+
+<script src="app.js"></script>
+</body>
+</html>
     <p>Choisis une question préparée — chacune est une feuille de l’arbre, et sa réponse montre son chemin de preuve de Merkle, recalculé dans ton navigateur — ou écris la tienne en texte libre : <strong>le site la route vers son index, il ne l’improvise pas</strong>.</p>
     <ul class="questions">
       <li><a href="journal.html">Que dit l’édition du jour ?</a></li>
