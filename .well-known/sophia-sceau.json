@@ -3,11 +3,11 @@
   "site": "https://alx4-vg-masterclock.github.io/",
   "auteur": "Alexandre Vautour Gagnon",
   "orcid": "0009-0006-9124-4407",
-  "genere": "2026-12-01T19:36:33-05:00",
+"genere": "2026-12-08T21:31:58-05:00",
   "manifeste": {
-    "fichier": "manifeste-v12-images.json",
-    "racine": "b2eccbba441672d4cec3fe72b50005f85d42cda7986708b6a8446d887233496d",
-    "sceau": "72fd2d8d1f9f9f8ad15b4996600224ebc039616fab81eaee06a2a011f3512450"
+"fichier": "manifeste-v16.json",
+"racine": "cd10b79cbe6c34a8888441aaebabc430f968aea92f5b4057c2364096348e6bec",
+    "sceau": "9aba58ec8d2696e2807327dce6f2530d08b9da68c0a151bc1baa386659c35ffc"
   },
   "verification": "Recalculer le SHA-256 du fichier manifeste : il doit égaler « sceau ». La racine de Merkle se recalcule depuis les empreintes des fichiers listés dans le manifeste (convention : empreintes prises avant la pose de la meta « manifeste-sceau » dans les pages)."
 }
