@@ -4,7 +4,7 @@ Site public d'Alexandre Vautour Gagnon (Sainte-Martine, Québec), concepteur ind
 
 - **Adresse publique** : https://alx4-vg-masterclock.github.io/
 - **ORCID** : 0009-0006-9124-4407
-- **État publié** : v16 « Direction immersive » (4 décembre 2026) — sommaire à onze entrées, journal des éditions nº 1 à 7, chaque section dans sa propre page ; manifeste de la version scellé par SHA-256 et vérifiable au servi.
+- **État publié** : v16 « Direction immersive » (4 décembre 2026) — sommaire à onze entrées, journal des éditions nº 1 à 9, chaque section dans sa propre page ; manifeste de la version scellé par SHA-256 et vérifiable au servi.
 ## Hébergement
 
 Ce dépôt est publié par **GitHub Pages** : hébergement gratuit, sans abonnement, sans date d'expiration tant que le compte GitHub existe. C'est le seul foyer du site.
