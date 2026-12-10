@@ -114,6 +114,13 @@
       "fait": "L'édition nº 13 du Journal est publiée : les ventes ouvrent (un hub par client, 499 $ les dix premiers, prix plus taxes en double affichage, pages revérifiées au servi), le stock de 50 hubs construit, « Effectue les tous » mesuré (fidélité 64,7 % sous le seuil, cas médical fictif 10/10, grille corrigée en couches), le Commissaire fédéral sur C-34, le NIST Privacy Framework 1.1, le comité québécois sur les hypertrucages, C-40 à l'étape du rapport, le KEV 2026.12.08 sans ajout (échéance Exchange du 10 déc.), IBC Bank confirmée au SEC, Anthropic interdit les attaques cryptographiques, et le ratissage vérifié du 8 décembre 2026.",
       "source": "Journal du site — édition du 8 décembre 2026, empreinte 08736cf923f9c17146e164c4b61d7ba2174013e87910d414a9ff04b733380c26",
       "sceau": "830b80e05d7e3314873dd2446e788b934a255cb46d4069c32cec83c173faaf18"
+    },
+    {
+      "seq": 16,
+      "date": "2026-12-09",
+      "fait": "L'édition nº 14 du Journal est publiée : le défi fédéral était déjà fermé le 8 décembre (le texte relayé par Alex avait raison, la copie ISDE datait du 13 novembre, correction le soir même, cartographie aux trois écarts nommés, lettre au programme en préparation), la réparation du site fermée au servi (87/87, porte d'activation réparée, restes nommés), le test de continuité échoue aux deux étapes (fidélité 88,1 % contre 90 %), le hub à 152 dépôts et trois erreurs (seq 26, 111, 117), Audited ZDR vide à son échéance (publié-lié 0/3), Carney sur la souveraineté des données, Dufresne sur S-8, le NIST ouvre son cadre 2.0 aux commentaires, la consultation D'Astous ouverte, aucun geste parlementaire le 9 à LEGISinfo contre l'annonce OpenMedia sur C-22 (écart nommé), le KEV 2026.12.09 à 1 821 entrées (+6, échéance Exchange du 10 déc. sans correctif), et le ratissage vérifié du 9 décembre 2026.",
+      "source": "Journal du site — édition du 9 décembre 2026, empreinte 369a4d8fc9dd085d9397d27b2e3c315f66fdc1373728961151985baab337a372",
+      "sceau": "e34f7fa461e9a62e3b3ebadff2b9167f76e1c646950a27439e0c40e035777e58"
     }
   ]
 }
