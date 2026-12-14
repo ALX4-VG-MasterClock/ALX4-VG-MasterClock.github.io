@@ -1,11 +1,16 @@
 {
- "maillons": 5196,
- "dernier_maillon": 5195,
- "sceau_dernier": "d2befda61c9a378810a2ba5cdc1e8d6fa115910ffa41d9adc024616ad01c9586",
- "digest_cumule": "1113b7ab307d9940d158960a1b940f58af5a45ba1910d6fe746c89aeb1eb3122",
- "mis_a_jour": "2026-12-01T19:00:57-05:00",
+ "maillons": 5401,
+ "dernier_maillon": 5400,
+ "sceau_dernier": "c4735f208400758b075886b3fe980aec8db5e8e51f543697ee0699b0a9f4d5b8",
+ "digest_cumule": "c4b2e7ed1dcea3a6bf6f4079dc38c9304dab011db77aff7ccb827f922e7fa136",
+ "mis_a_jour": "2026-12-14T10:07:56-05:00",
  "propriete": {
   "chaine": "Mémoire cumulative chaînée d’Alexandre Vautour Gagnon",
   "note": "État de la chaîne au moment de l’assemblage de cette version du site. La chaîne continue d’avancer ; seul le recalcul des maillons fait foi."
+ },
+ "verification": {
+  "verdict": "MATCH",
+  "verifie_le": "2026-12-14T10:07:56-05:00",
+  "verificateur": "verifie-chaine-erratum.py (lecture consolidée, erratum nº 3420)"
  }
 }
