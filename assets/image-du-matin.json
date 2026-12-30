@@ -1,1 +1,29 @@
-{"approuve_a": "18 h 04 (30 nov. 2026)", "conditions": "neige", "date": "2026-12-29", "heure": "6 h", "heure_tableau": "6 h", "jour": "Mardi 29 décembre 2026", "maximum_c": 1, "minimum_c": -4, "montreal": {"conditions": "neige", "maximum_c": 1, "minimum_c": -3, "temperature": "0 °C (max 1 °C, min -3 °C)", "temperature_c": 0, "vent": "du nord, 18 km/h à 6 h (rafales 32 km/h) ; du nord, 18 km/h le jour", "ville": "Montréal"}, "principe": "Un seul environnement pour l'avatar et pour le site web — tout matche ensemble (Alex, 30 nov. 2026, 18 h 05-18 h 06).", "probabilite_precipitations": "100 % de neige le jour (94 % à 6 h, 5,20 cm attendus)", "sha256_image": "11b2faf27816053a2337df6f08d5bc044fad30e8548f1b4435c54faa84cc8727", "source_image": "workspace/avatars/sophie-v23.png — portrait approuvé par Alex (29 oct. 2026), personnage figé (ordre d'Alex, 15 déc. 2026) ; aucune régénération, conversion WebP du portrait seulement", "source_meteo": "weather.com — Sainte-Martine et Montréal, relevés du 29 décembre 2026 au passage de 6 h", "temperature": "0 °C", "temperature_c": 0, "tenue": "tailleur marine, col en V blanc, dossiers dans les bras, badge SOPHIA — portrait de référence approuvé (sophie-v23)", "vent": "du nord-nord-est, 19 km/h à 6 h (rafales 31 km/h) ; du nord-nord-ouest, 21 km/h le jour", "ville": "Sainte-Martine"}
+{
+  "approuve_a": "18 h 04 (30 nov. 2026)",
+  "conditions": "nuageux",
+  "date": "2026-12-30",
+  "heure": "6 h",
+  "heure_tableau": "6 h",
+  "jour": "Mercredi 30 décembre 2026",
+  "maximum_c": -2,
+  "minimum_c": -8,
+  "montreal": {
+    "conditions": "nuageux",
+    "maximum_c": -1,
+    "minimum_c": -8,
+    "temperature": "-2 °C (max -1 °C, min -8 °C)",
+    "temperature_c": -2,
+    "vent": "du nord-nord-ouest, 10 km/h à 6 h ; du nord-ouest, 10 km/h le jour",
+    "ville": "Montréal"
+  },
+  "principe": "Un seul environnement pour l'avatar et pour le site web — tout matche ensemble (Alex, 30 nov. 2026, 18 h 05-18 h 06).",
+  "probabilite_precipitations": "20 % de précipitations hivernales le jour (5 % à 6 h)",
+  "sha256_image": "11b2faf27816053a2337df6f08d5bc044fad30e8548f1b4435c54faa84cc8727",
+  "source_image": "workspace/avatars/sophie-v23.png — portrait approuvé par Alex (29 oct. 2026), personnage figé (ordre d'Alex, 15 déc. 2026) ; aucune régénération, conversion WebP du portrait seulement",
+  "source_meteo": "weather.com — Sainte-Martine et Montréal, relevés du 30 décembre 2026 au passage de 6 h",
+  "temperature": "-3 °C",
+  "temperature_c": -3,
+  "tenue": "tailleur marine, col en V blanc, dossiers dans les bras, badge SOPHIA — portrait de référence approuvé (sophie-v23)",
+  "vent": "du nord-ouest, 12 km/h à 6 h ; de l'ouest-nord-ouest, 19 km/h le jour (rafales 29 km/h)",
+  "ville": "Sainte-Martine"
+}
